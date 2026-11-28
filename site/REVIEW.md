@@ -84,7 +84,7 @@ The session starts with no memory of earlier nights. Everything it needs is in t
   email address but contact@polylabs-research.net, or a username.
 - **Machine details:** pod or instance ids, hostnames, local paths, account balances, or what a
   run cost.
-- **Links into private repositories.** Protocell and Corpus Lens are private
+- **Links into private repositories.** Protocell, Microwave background and Corpus Lens are private
   (`"public": false` in `review-state.json`): describe them, quote their records, link nowhere
   into them.
 - **Anything measured on the Corpus Lens owner's own documents:** nothing from its `data/`
@@ -107,7 +107,7 @@ repositories and no GitHub tools, so it cannot do this review. Create it from th
 tasks (routines) page on claude.ai instead, with:
 
 - **Repositories:** PolyLabs-research/lattice-lab, Tiny-AlphaZero-v2, reckoner, protocell,
-  the_organisation and corpus-lens. The session pushes only to lattice-lab.
+  the_organisation and corpus-lens, and tripptytrip/cmb_analysis. The session pushes only to lattice-lab.
 - **Connector:** GitHub, so the session can open the pull request.
 - **Schedule:** daily at 02:39, Europe/London.
 - **Notifications:** push, so the result reaches your phone.
@@ -118,8 +118,8 @@ Nightly review of the PolyLabs Research website, polylabs-research.net. Its owne
 keep the site in step with each research programme. You start with no memory of earlier nights:
 the procedure is written down in the repository.
 
-1. This session should hold six repositories: PolyLabs-research/lattice-lab, Tiny-AlphaZero-v2,
-   reckoner, protocell, the_organisation and corpus-lens. If any is missing, or you have no tool
+1. This session should hold seven repositories: PolyLabs-research/lattice-lab, Tiny-AlphaZero-v2,
+   reckoner, protocell, the_organisation and corpus-lens, and tripptytrip/cmb_analysis. If any is missing, or you have no tool
    to open a GitHub pull request, change nothing: report what is missing and stop.
 2. In lattice-lab, fetch main. If origin/main has no site/REVIEW.md, stop and report that.
 3. Follow site/REVIEW.md, as it is on lattice-lab's origin/main, exactly. It says what counts as

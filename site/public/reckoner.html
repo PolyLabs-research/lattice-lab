@@ -52,6 +52,7 @@
       <a href="tiny-alphazero">Tiny AlphaZero</a>
       <a href="reckoner" aria-current="page">Reckoner</a>
       <a href="protocell">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
       <a href="organisation">the_organisation</a>
       <a href="corpus-lens">Corpus Lens</a>
       <a href="contact">Contact</a>
@@ -83,7 +84,7 @@
     <div><dt>Started</dt><dd>13 August 2026</dd></div>
     <div><dt>Model</dt><dd>5,073,156 parameters</dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/reckoner">Open, on GitHub</a></dd></div>
-    <div><dt>Now</dt><dd>First campaign closed; the next not yet registered</dd></div>
+    <div><dt>Now</dt><dd>A round on a weak start held, 16 November; the next campaign not yet registered</dd></div>
   </dl>
 
   <section class="prose" aria-labelledby="game-title">
@@ -126,7 +127,7 @@ solved in 3 steps, par 3, outcome 0</pre>
       numbers: the floor, what a model that knows nothing scores, the threshold, and the
       measurement. That rule came from a gate that passed vacuously, below.</p>
     <p>Every defect is written up, the small ones included, in a numbered list of findings
-      (57 so far), and a finding that turns out wrong is withdrawn in place, not deleted.</p>
+      (59 so far), and a finding that turns out wrong is withdrawn in place, not deleted.</p>
   </section>
 
   <section class="figure" aria-labelledby="m1-title">
@@ -138,7 +139,9 @@ solved in 3 steps, par 3, outcome 0</pre>
     <p class="note" id="m1-cap">Problems solved in fewer steps than par, out of the 600 deeper
       problems the campaign was registered on, at the start (the supervised anchor) and after
       iterations 4, 9, 14 and 19. Twenty iterations ran in 9.6 hours, with no alarms, and both
-      no-regress floors held. The registered test compares the anchor with the final model:
+      no-regress floors held. That time is for a search evaluator later found to pad every state
+      to 512 tokens; cropping it changed no bit of its output and ran 18.8 times faster on 192
+      real search states. The registered test compares the anchor with the final model:
       101 against 209, a mean difference of 0.18, 95% interval 0.137 to 0.222.</p>
     <div class="open">
       <p><strong>What the gain is.</strong> Taken apart, it is shorter paths to solutions the
@@ -151,6 +154,12 @@ solved in 3 steps, par 3, outcome 0</pre>
         the search's policy targets in the wrong coordinates, and 89–96% of their mass was
         dropped. The campaign improved without the target the loop exists to learn from. In the
         project's words, its gain "is real. Its cause is open."</p>
+      <p><strong>What its search could see.</strong> Recorded on 16 November: the campaign's value
+        head never went live in its twenty iterations, so the search read 0 for every state it
+        had not proven, and could refute a move only by exhausting everything beneath it. It also
+        scored an unsolved state at or past par as level, when it is a certain loss. The gain of
+        108 was made by a loop with both faults. What the two repairs do from the campaign's own
+        starting network is not measured: the round below tests them from a weaker one.</p>
     </div>
   </section>
 
@@ -180,6 +189,55 @@ solved in 3 steps, par 3, outcome 0</pre>
       whether the next campaign uses <em>f</em> = 0 is left to its own rehearsal.</p>
   </section>
 
+  <section class="figure" aria-labelledby="w1-title">
+    <div class="figure-head">
+      <h2 id="w1-title">A weak start, and two things the search was not told</h2>
+      <span class="eyebrow">16 November 2026 · 7 of 7 predictions held</span>
+    </div>
+    <p style="margin: 0">The campaign's starting network was supervised on problems of depth 1 to
+      6, the band the exact-par suites measure, and already plays 1,176 of their 1,200 problems
+      at par without search, so nothing the loop does can be seen against it. This round started
+      instead from a network supervised only on problems of depth 3 or less, and ran the loop for
+      ten iterations of 200 episodes with no rehearsal. Three arms, three seeds each, each arm the
+      one before plus one setting: the loop as merged (A); an unsolved state at or past par is
+      scored as a loss (B); the search reads its value off the steps head, the model's own
+      estimate of the steps left, against par (V). The page was written and approved before any
+      arm ran, and the round ran once.</p>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>At par, of 1,200</th><th>Policy alone</th><th>With search</th></tr></thead>
+        <tbody>
+          <tr><td>The starting network, never shown a problem deeper than 3</td><td>722</td><td>841</td></tr>
+          <tr><td>A: the loop as merged</td><td>729, 730, 795</td><td>739, 746, 809</td></tr>
+          <tr><td>B: A, and a state past par is a loss</td><td>847, 852, 853</td><td>856, 859, 872</td></tr>
+          <tr><td>V: B, and the search reads the steps head</td><td>1,175, 1,143, 1,156</td><td>1,200, 1,200, 1,200</td></tr>
+          <tr><td>For reference: the network supervised on every depth</td><td>1,176</td><td>1,193</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Problems finished in the fewest possible steps, on the six exact-par suites of
+      200 problems each; one number per seed. The starting network is read under arm A's search.
+      Without search an episode ends at par only if every move in it was optimal.</p>
+    <div class="open">
+      <p><strong>What held.</strong> The loop as merged damaged what the network knew: on depths
+        1 to 3 arm A ended 77, 53 and 27 problems below the starting network, and its search did
+        not get them back. Arm B ended 0, 1 and 0 below, and beat A over all 1,200 by 0.083 (95%
+        interval 0.072 to 0.094). Arm V reached the deep problems: on depths 5 and 6 its policy
+        alone was at par on 380, 348 and 361 of 400, where B's was on 52 to 58, a difference of
+        0.768 (0.738 to 0.796). With search, V was at par on every problem in every seed; the
+        supervised reference with search misses 7. No exact-solver move label for a problem
+        deeper than 3 reached any of these networks. Each was given what every network here is
+        given: each training problem's par.</p>
+      <p><strong>What it does not show.</strong> One benchmark: a start at depth 3 or less,
+        problems to depth 6, one rule set, ten iterations. Nothing from the campaign's own
+        starting network, which these suites cannot measure, and nothing past depth 6. Arm V's
+        policy alone is still 1 to 33 problems short of the supervised reference. Par is given to
+        the search, as it always has been, and arm V uses it once more to turn predicted steps
+        into a value. The steps head still trains on unsolved episodes, and whether repairing
+        that adds anything is untested.</p>
+    </div>
+  </section>
+
   <section class="figure" aria-labelledby="rk-board-title">
     <div class="figure-head">
       <h2 id="rk-board-title">Gates, tests and findings</h2>
@@ -200,6 +258,7 @@ solved in 3 steps, par 3, outcome 0</pre>
           <tr id="result-9"><td>A run can be replicated with another seed</td><td>the campaign's random streams</td><td><span class="badge bad">defect</span> the seed reached none of them; fixed</td></tr>
           <tr id="result-10"><td>Rehearsal sweep, the visit-share target</td><td>3 registered predictions</td><td><span class="badge ok">3 of 3</span> held; an earlier finding of "immediate" forgetting withdrawn</td></tr>
           <tr id="result-11"><td>Rehearsal sweep, the improved target</td><td>4 registered predictions, 28 arms</td><td><span class="badge bad">3 of 4 failed</span> no fraction forgot, and none was needed</td></tr>
+          <tr id="result-12"><td>From a network supervised only to depth 3, the loop reaches depth 6 once its search scores a state past par as a loss and reads a value off the steps head</td><td>7 registered predictions; nine runs, three seeds an arm, 1,200 exact-par problems</td><td><span class="badge ok">7 of 7</span> held; with both changes, at par on all 1,200 with search in every seed, the policy alone 1 to 33 short of the supervised network. One benchmark, and not measured from the campaign's own starting network</td></tr>
         </tbody>
       </table>
     </div>
@@ -207,8 +266,16 @@ solved in 3 steps, par 3, outcome 0</pre>
 
   <section class="prose" aria-labelledby="rk-next-title">
     <h2 id="rk-next-title">Where it stands</h2>
-    <p>The first campaign is closed and written up with its errata. The next is not yet
-      registered, and no seed but one has been. Three one-change rounds are registered and not
+    <p>The first campaign is closed and written up with its errata. A review of the training on
+      15 November found its benchmark used up, and the round on a weak start followed from it.
+      After that round a ruling made its two settings the defaults for rounds registered from
+      here on; in the code on the main branch both still default to the search the first campaign
+      ran. A further round is to be registered and has not been: starting networks with one-step
+      supervision and with none. Whether the sweep's readings change under the new search is
+      not measured.</p>
+    <p>The next campaign is not yet
+      registered, and no seed but one has been. It needs a benchmark with headroom above depth 6,
+      which does not exist yet. Three one-change rounds on the rule set are registered and not
       run, among them whether a rule the optimal derivations never use (it appears in 0 of 920)
       should stay in the set. The question the base-625 substrate was chosen to ask, whether
       numbers drawn as glyphs beat learned embeddings, has not been run either.</p>
@@ -224,8 +291,10 @@ solved in 3 steps, par 3, outcome 0</pre>
     <ul class="sources">
       <li><a href="https://github.com/PolyLabs-research/reckoner/blob/main/experiment2_math_base625_spec.md">The specification</a>: the thesis, the game and the checker</li>
       <li><a href="https://github.com/PolyLabs-research/reckoner/blob/main/RUNLOG-m1.md">The first campaign's run log</a>, with its erratum</li>
-      <li><a href="https://github.com/PolyLabs-research/reckoner/blob/main/FINDINGS.md">Findings</a>: F-39 takes the gain apart, F-53 is the erratum, F-57 the sweep</li>
+      <li><a href="https://github.com/PolyLabs-research/reckoner/blob/main/FINDINGS.md">Findings</a>: F-39 takes the gain apart, F-53 is the erratum, F-57 the sweep, F-58 the padded evaluator, F-59 the weak-start round</li>
       <li><a href="https://github.com/PolyLabs-research/reckoner/blob/main/SWEEP-m3.md">The sweep</a>, registered before any arm ran</li>
+      <li><a href="https://github.com/PolyLabs-research/reckoner/blob/main/WEAK-w1.md">The weak-start round</a>, registered before any arm ran, with its readings and the ruling on them</li>
+      <li><a href="https://github.com/PolyLabs-research/reckoner/blob/main/REVIEW-2026-11-15.md">The training review</a> of 15 November, as delivered, with its corrections</li>
       <li><a href="https://github.com/PolyLabs-research/reckoner/blob/main/docs/derivations.md">Fifty derivations</a>, rendered</li>
       <li><a href="https://github.com/PolyLabs-research/base-625">base-625</a>, the numeral system</li>
     </ul>

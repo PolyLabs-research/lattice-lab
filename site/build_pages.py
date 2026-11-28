@@ -113,6 +113,12 @@ PAGES = {
         "the hypothesis, the worlds, and the first cell to beat every simple rule.",
         "protocell",
     ),
+    "microwave-background": (
+        "Microwave background: testing a search for round imprints",
+        "A search for round imprints in the Planck microwave background, built on simulated "
+        "skies first: which methods could see one, tested before the real sky is read.",
+        "microwave-background",
+    ),
     "organisation": (
         "the_organisation: a company of AI agents",
         "An open-source company of AI agents with gates between phases and a person who pays and "
@@ -140,6 +146,7 @@ NAV = [
     ("tiny-alphazero", "Tiny AlphaZero"),
     ("reckoner", "Reckoner"),
     ("protocell", "Protocell"),
+    ("microwave-background", "Microwave background"),
     ("organisation", "the_organisation"),
     ("corpus-lens", "Corpus Lens"),
     ("contact", "Contact"),
@@ -356,7 +363,7 @@ def structured(page: str) -> str:
 
 # The programmes whose pages hold a table of results, in the order the home page shows them. The
 # home page draws one cell for each row of each table, so it cannot say more than the pages do.
-RECORD_PAGES = ["lattice", "tiny-alphazero", "reckoner", "protocell", "organisation", "corpus-lens"]
+RECORD_PAGES = ["lattice", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "organisation", "corpus-lens"]
 # A row's first badge says how it came out: held, did not hold, held with a caveat, or open.
 VERDICTS = {"ok": "h", "bad": "m", "gold": "q", "muted": "o"}
 # The words for a count of each kind, where a page's table is not one of claims that held or not.
@@ -374,6 +381,7 @@ RECORD_WORDS_FOR = {
         "q": "run in part",
         "o": "not yet run for real",
     },
+    "microwave-background": {"noun": "stages", "o": "a look, or not yet run"},
     "corpus-lens": {"noun": "checks", "o": "not yet run"},
 }
 
