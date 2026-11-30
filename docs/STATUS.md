@@ -34,6 +34,12 @@ is on the branch **`ccr-ab9f0bb1-qb20sx`** in each repository. Merging it is a d
   (2026-11-23): the zoom-out module (`coarse-graining`, `d690cae`), the birth tie-break as a
   setting (`tie-break`, `456e044`) and several species without the app. Kepler's is current for
   code: every later commit on its working branch changes only the README.
+- **Merging the scale-up ladder** (rehearsed 2026-11-30). LatticeLife's `competition`
+  fast-forwards its `main` (17 commits, the October ones of `ccr-ab9f0bb1-qb20sx` among them),
+  and lattice-lab's `scale-up-step-4d` then merges into its `main` with no conflict: the
+  merged tree passes the suite and every ledger in it verifies. Merge commits, not squash.
+  The order and what each merge brings are in decision D6 of
+  [scale-up-plan.md](scale-up-plan.md#decisions-for-you).
 - **The move.** Links, the Kepler pin's URL and the lockfile point at PolyLabs-research. The
   study ledgers still record `tripptytrip` URLs in their provenance. That is deliberate: they are
   hash-chained records of what ran, and GitHub redirects the old URLs.
@@ -168,6 +174,9 @@ tried) explain three square rules at 25, 29, 35, 53 and 55. The seventh pilot's 
 **A new direction: scaling up** ([scale-up-plan.md](scale-up-plan.md), 2026-11-23). A ladder
 from a rule to its large-scale law: zoom out by blocks, propose a coarse rule, and test whether
 running then zooming out matches zooming out then running.
+What its eighteen steps found is told as one account in
+[scale-up-ladder.md](scale-up-ladder.md) (2026-11-30); the bullets below are the steps as
+they were done.
 - **Step 0 is done: calibrated.** `examples/scale-up-linear` tried the instrument on
   LatticeLife's four parity rules, where the answers are known. All 296 registered cases held:
   no supercell differed at blocks from 2 to 128 on grids up to 768 x 768 (10.1 million

@@ -41,6 +41,10 @@ PolyLabs Research programme, with lattice-lab's own section at
 **Picking this up?** [docs/STATUS.md](docs/STATUS.md) says where things stand: the three
 repositories, how to resume, what is established, and what is open.
 
+**The scale-up ladder** (zooming out a world by blocks, steps 0 to 4m) is told as one account in
+[docs/scale-up-ladder.md](docs/scale-up-ladder.md); the rows below that link to
+`scale-up-plan.md` are its steps.
+
 Every finding below was tested by predictions written to a ledger, committed and pushed before the
 runs that test them. `uv run lattice-lab verify --lab examples/<study>` checks the order. Where
 reasoning after the fact went beyond the tools, the write-up says so.

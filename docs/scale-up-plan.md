@@ -1,5 +1,9 @@
 # Scaling up: a ladder from a rule to its large-scale law (plan)
 
+**The ladder so far, told as one account:** [scale-up-ladder.md](scale-up-ladder.md)
+(2026-11-30). What follows is the plan, its eighteen step reports with every figure, what
+the runs cost, and the decisions that were yours.
+
 **Status:** a plan, written 2026-11-23. **Steps 0 to 3 are done, and the birth tie-break is a
 setting.** The instrument is calibrated (`examples/scale-up-linear`, 296 of 296 registered
 cases held), and it now lives in LatticeLife (`experiments.coarse`), which reproduces the
@@ -4023,6 +4027,10 @@ What each one gives:
   on unmerged branches are a debt that grows with every step added. If you would rather
   have the last word registered before the write-up calls it a finding, (b) is the one I
   would do first.
+  You chose (a), on 2026-11-30. The ladder is told as one account in
+  [scale-up-ladder.md](scale-up-ladder.md), and the merges were rehearsed in a worktree
+  of my own: both are clean, so there was nothing to mend, and D6 gives the order to
+  merge in. No pull request was opened, as you had not asked for one.
 - **D4. When to move the instrument into LatticeLife.** Done: step 1.
 - **D5. The pod.** Done. You chose the pod over this machine; it cost $2.57 of the $6.72
   agreed.
@@ -4061,3 +4069,35 @@ What each one gives:
   studies to the census dashboards' table, so they meet it on one line: the count of studies
   and predictions in `tests/test_census_dashboards.py`. With everything merged that line is 48
   studies and 2,468 predictions.
+
+  **Rehearsed on 2026-11-30, and the order to merge in.** Both merges were made in a worktree
+  of my own and nothing was pushed from it. Neither has a conflict, so nothing needed mending.
+
+  1. **LatticeLife first: merge `competition` into its `main`.** That `main` has not moved since
+     2026-10-15, so this is a fast-forward of 17 commits. It brings `coarse-graining` and
+     `tie-break`, which `competition` contains, and 14 commits of October from the older
+     working branch `ccr-ab9f0bb1-qb20sx` (the observables layer, damage curves, event times,
+     count series, local transients, and README changes). Among those is `256450b`, the
+     commit lattice-lab's `main` pins today, which is on no LatticeLife `main` yet.
+  2. **Then lattice-lab: merge `scale-up-step-4d` into `main`.** It contains the other six
+     branches. `main`'s two commits since the ladder branched touch only `site/`, which the
+     ladder never touches. The merged tree passes the whole suite (778 pass; the 8 that fail
+     are the ones that need the optional SCIP install, as on every branch here). All 47
+     ledgers in it verify with no problem. Its LatticeLife pin moves from `256450b` to
+     `f0ee136`, where the default tie-break is the old rule draw for draw, and records
+     computed again under it came out byte for byte for the two older labs that rerun
+     through LatticeLife (`settling-time-replication`, `lab-b2s34`) and for three of the
+     ladder's own (`scale-up-linear`, `scale-up-tie-break`, `scale-up-territories`): 15 of 15.
+
+  - **Use a merge commit (or a fast-forward), not squash or rebase**, for both. The ledgers
+    record the commits their registrations were pushed at, and lattice-lab pins `f0ee136`
+    by its hash. Squashed or rebased, those commits would live on the branches only.
+  - After both merges all ten branches are in `main`. Deleting them is then safe, and
+    keeping them costs nothing.
+  - **The qec-parents branch** `ccr-effac3f1-udftpr` merges cleanly into `main` today. After
+    the ladder it conflicts on one line, the count in `tests/test_census_dashboards.py`,
+    which with both in is 48 studies and 2,468 predictions (on `main` today 34 and 1,325;
+    with the ladder 47 and 2,465). Whichever of the two goes second needs that line set.
+  - **lattice-lab's own `ccr-ab9f0bb1-qb20sx`** (the census branch, 58 commits ahead) already
+    conflicts with `main`, on four files under `site/` only, and the ladder adds nothing to
+    that.
