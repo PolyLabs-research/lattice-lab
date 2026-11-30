@@ -69,11 +69,15 @@ world the way it changes from rung to rung of one world. The ten missed are not 
 world at any block down to 2. And run on, the look's one calm rule still ends nearest
 every world. A registered test of that likeness through another block
 (`examples/scale-up-ruler`, 105 predictions: twelve worlds read through blocks of 8 and of
-16, each on its own clock) is registered and its run is under way. Its sizing look, on
-six of the worlds from starts already run, found the two just-missed worlds it read one
-rung down the ruler and served there: through blocks of 16 the rule that misses them by
-8% through blocks of 8 is within 1% of their own. Step 5 is not built. The decisions
-that are yours are at the end.
+16, each on its own clock) held on all 105. Read through blocks of 16, all five worlds
+the rule just missed are nearest the still world's blocks of 8 and within 0.8% to 2.0%
+of that rule, inside the bar that defines the class; the rule that misses them by 7% to
+9% through blocks of 8 is within 0.8% to 1.8% of them at half their walls' tick. The
+worlds served are the still world's blocks of 16 there, the world missed moves up a
+rung and stays missed, and every world outside the class is nearer the ladder through
+the larger block. So near the class a world differs from the still world by a clock
+and a ruler. It was shown one tick ahead, with plain rules, over one doubling of the
+block. Step 5 is not built. The decisions that are yours are at the end.
 
 ## What the ladder is for
 
@@ -3029,7 +3033,7 @@ for its flicker. The walls a rule keeps do not have that fault, and they say the
 
 **Gate:** none, as nothing was registered. What it gives is decision D16.
 
-### Step 4l: the ruler (registered 2026-11-30; the run is under way)
+### Step 4l: the ruler (registered and run 2026-11-30: all 105 held)
 
 Step 4k found the five worlds the rule just missed nearest the still world's blocks of 4,
 when they are read through blocks of 8: as if such a world were the still world on a ruler
@@ -3188,6 +3192,121 @@ any of its runs was made.
 
 **Gate:** the verdict, whichever way it goes.
 
+**The run** (2026-11-30, on a rented pod: 96 fine runs in 108 minutes, $2.69; two pods
+before it landed on a broken host, were refused by the speed check within minutes and
+deleted, $0.21). **All 105 predictions held. None failed and none was left untested.** The
+ledger verifies; the verdict, judged again from the records, is the ledger's to the last
+figure; and eight records computed again came out byte for byte. The pod's kept runs came
+home for 94 of the 96. Two runs were made here from their starts while the pod ran
+(B23456/S4678 from 21001 and B2458/S578 from 21105): their leaders at both blocks are the
+pod's entry for entry, and their four records are the pod's byte for byte. The two whose
+leaders did not come home (B23456/S4678 from 21006 and 21008) are queued to be made again
+here when other jobs leave this machine a core; nothing above depends on them.
+
+| Family | Held | Failed | Not tested |
+| --- | --- | --- | --- |
+| X, the anchor | 6 | 0 | 0 |
+| C, its clock | 22 | 0 | 0 |
+| N, its nearest block | 19 | 0 | 0 |
+| A, through blocks of 8, as step 4k found | 23 | 0 | 0 |
+| R, through blocks of 16, the ruler | 25 | 0 | 0 |
+| W, the world missed | 2 | 0 | 0 |
+| U, nearer up the ladder | 8 | 0 | 0 |
+
+Each world, from its four fresh starts to learn from and four to try on:
+
+| World | In step 4f | Walls' tick at blocks of 8; of 16 | Through blocks of 8: nearest reading; that rule, more surprise | And blocks of 8 at 16 generations (step 4j's rule) | Through blocks of 16: nearest reading; that rule, more surprise | And blocks of 16 at 64 generations (the block's own rung) | Through blocks of 16 at half its walls' tick: step 4j's rule |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| still | (itself) | 16; 64 | blocks of 8 at 16; 0.0% | 0.0% | blocks of 16 at 64; −0.1% | −0.1% | +7.8% |
+| B23456/S4678 | served | 16; 64 | blocks of 8 at 16; +1.0% | +1.0% | blocks of 16 at 48; +0.8% | +1.1% | +15.1% |
+| B345/S02457 | served | 18; 68 | blocks of 8 at 16; +0.4% | +0.4% | blocks of 16 at 64; +0.1% | +0.1% | +4.5% |
+| B34568/S247 | served | 18; 66 | blocks of 8 at 24; +0.5% | +1.2% | blocks of 16 at 80; +0.3% | +0.5% | +2.7% |
+| B2456/S35 | nearly served | 20; 76 | blocks of 8 at 32; +1.8% | +3.4% | blocks of 8 at 16; +0.9% | +2.8% | +1.2% |
+| B234678/S1578 | nearly served | 32; 120 | blocks of 8 at 24; +1.4% | +2.6% | blocks of 8 at 16; +0.4% | +1.7% | +1.4% |
+| B2458/S578 | just missed | 20; 76 | blocks of 4 at 8; +2.4% | +7.3% | blocks of 8 at 24; +1.2% | +6.0% | +1.2% |
+| B2367/S3 | just missed | 22; 82 | blocks of 4 at 8; +2.4% | +7.9% | blocks of 8 at 24; +1.0% | +6.0% | +1.1% |
+| B3468/S2378 | just missed | 28; 104 | blocks of 4 at 8; +2.8% | +6.8% | blocks of 8 at 24; +0.8% | +5.2% | +0.8% |
+| B38/S013467 | just missed | 36; 128 | blocks of 4 at 8; +2.8% | +8.0% | blocks of 8 at 24; +0.9% | +5.4% | +1.2% |
+| B234567/S01247 | just missed | 80; 270 | blocks of 4 at 8; +4.3% | +9.3% | blocks of 8 at 24; +2.0% | +6.7% | +1.8% |
+| B13458/S358 | missed | 24; 84 | blocks of 4 at 8; +7.0% | +17.5% | blocks of 8 at 32; +5.5% | +13.2% | +4.2% |
+
+1. **The five worlds just missed are the still world one rung down the ruler, and served
+   there.** Through blocks of 16 all five are nearest the still world's blocks of 8, and
+   that rule is within 0.8% to 2.0% of the world's own: inside step 4j's bar of 2.5% in all
+   five. Through blocks of 8 their nearest reading, of blocks of 4, is within the bar of
+   two (2.4% to 4.3%). The rule of step 4j itself, blocks of 8 at 16 generations, is 6.8%
+   to 9.3% from these worlds through blocks of 8, and 0.8% to 1.8% from them through blocks
+   of 16 at half their walls' tick. That is D16's prediction, and it held on fresh starts
+   in all five, three of which had never been read through blocks of 16. I expected those
+   three at about 1.4%, 1.4% and 2.0%; they came out at 0.8%, 0.9% and 2.0%.
+   B234567/S01247, the furthest of the five and the world I said R could fail in, is
+   inside the bar by half a point at its walls' tick and by 0.7 of a point at half of it.
+2. **They are still not the still world's blocks of 16.** The block's own rung is 5.2% to
+   6.7% from them, and their nearest reading of blocks of 16 is 2.3 to 3.1 points behind
+   their nearest of blocks of 8. So the offset is real, and it is the same offset through
+   both blocks: one rung. It moves with the ruler, as a length does.
+3. **The worlds served are the still world's blocks of 16.** All three are nearest blocks
+   of 16 through blocks of 16, with the block's own rung within 0.1% to 1.1%. That
+   includes the thin one, B34568/S247, of which I claimed no block: blocks of 16, by 0.7 of
+   a point over blocks of 8. The full one, B23456/S4678, leans the other way: through
+   blocks of 16 the still world's blocks of 32 are as near it as its blocks of 16 (0.8%
+   each on the starts it is tried on).
+4. **The two worlds nearly served are between the rungs, and served.** Both are nearest
+   blocks of 8 through blocks of 8 and through blocks of 16 alike, as the one I sized was,
+   with blocks of 16 behind by 0.6 and 0.8 of a point. Their nearest reading is within
+   0.4% and 0.9% where through blocks of 8 it was 1.4% and 1.8%. Through blocks of 16 that
+   nearest reading is step 4j's rule at the walls' tick, unchanged: the rule that is 2.6%
+   and 3.4% from them through blocks of 8.
+5. **The world missed moves up a rung with the rest, and stays missed.** B13458/S358 is
+   nearest blocks of 4 through blocks of 8 (7.0%) and blocks of 8 through blocks of 16
+   (5.5%; 4.2% at half its walls' tick).
+6. **Every world outside the class is nearer the ladder through the larger block.** The
+   nearest reading is 0.9 to 2.2 points nearer through blocks of 16 in all eight. In the
+   five just missed the gap falls to between a quarter and a half of what it is through
+   blocks of 8.
+7. **The anchor and the clocks.** Run again on this grid from fresh starts, the still
+   world has walls' ticks of 16 and 64, is nearest its own rung at both blocks, and is
+   within 0.02% and 0.13% of it. Every world's walls' tick at blocks of 16 is 3.4 to 4.0
+   times its tick at blocks of 8, with 0.50 to 0.55 of its walls left at the end of its
+   window there. Every world has a tick at both blocks inside its run; the slowest came
+   out at 270 generations where the guess was 291.
+8. **With how long in view** (told, not claimed). Through blocks of 16, in the five just
+   missed, the nearest reading's remembering rule is from 0.9% better to 1.6% worse than
+   the world's own as the world learned it, and 0.0% to 3.7% worse than the world's own as
+   it would be with endless data. The yardstick itself is that far out: the still world's
+   own rung comes out 2.1% and 0.7% better than the still world's own rule by those two
+   measures. So a block's past does not contradict the plain picture, and it cannot be
+   held to a bar of 2.5% on a grid this size.
+
+**What step 4l shows.** Near the class, one world differs from another by a clock and a
+ruler. A world the rule just missed is not another kind of world. Read through blocks
+twice as large, on the clock its walls set there, it is the still world read through
+blocks of 8, to within the bar that defines the class, and the rule that missed it by 7%
+to 9% serves it. Its offset from the still world is one rung through blocks of 8 and one
+rung through blocks of 16. And the larger the block, the nearer every world outside the
+class comes to the still world's ladder, the one missed included.
+
+Read after the verdict, and not registered: the twelve worlds fall in an order, as if each
+had a length of its own beside the still world's. The full world served leans towards
+blocks of 32 through blocks of 16; the other two served sit on the block they are read
+through; the two nearly served are nearest blocks of 8 through both; the five just missed
+are one rung down through both. On that reading step 4f's class is the worlds whose length
+is near the still world's, and what step 4f just missed is a length up to twice as long.
+
+**What it does not show.** It is one tick ahead only: no rule was run on. Step 4k found
+that a rule nearer one tick ahead ran a world on no better, and whether the still world's
+rule for blocks of 8 runs a just-missed world on, through blocks of 16, as that world's
+own rule does was not asked. The ruler is known to a rung: blocks double from one reading
+to the next, and nothing between them was read, so "twice as long" means nearer two than
+one or four. It is one doubling, from blocks of 8 to 16; that the offset keeps moving with
+the ruler at blocks of 32 is not shown, nor that the world missed keeps coming nearer.
+Every claim is of plain rules. The worlds are twelve, chosen from the ones steps 4j and 4k
+had read; two of the five just missed were in the sizing look, and the bound of 2.5% was
+set after seeing them. And a grid of side 1,024 holds 4,096 blocks of 16: the anchor says
+that is enough for the still world, and says nothing of a world with fewer walls.
+
+**Gate: passed.** The verdict is in: 105 of 105. What it gives is decision D17.
+
 ### Step 5: reversible variants
 
 - **What:** the second-order form of a rule, next = F(now) + before (mod 2), as a wrapper that
@@ -3243,6 +3362,8 @@ Measured, on one core of this machine unless it says otherwise.
 | step 4j, the registered test, 120 runs read every two generations and 240 rules run on sixteen times each | 1.0 million | 5,120 | 62 minutes on 30 workers of a pod of the same kind, $1.52 | a pod |
 | step 4k, the look: the still world at 64 blocks and ticks (four runs of 64 generations made for blocks of 2), 30 worlds read at four ticks each, and 4,800 run-ons of coarse rules | 4.2 million for the four runs | 64 | 2 minutes for the still world's readings and 6 for the worlds | here, one core |
 | step 4l, the sizing look: 48 runs read through blocks of 8 and of 16 every two generations | 1.0 million | up to 7,168 | 34 minutes on 30 workers of a pod with 32 vCPUs and 128 GB, $0.89; a run takes about 12 to 28 minutes there beside 29 others | a pod |
+| step 4l, the registered test: 96 runs read through blocks of 8 and of 16 every two generations | 1.0 million | 4,992 to 24,320 | 108 minutes on 30 workers of a pod of the same kind, $2.69; the eight longest runs take about an hour and three quarters there, and a run of 4,992 generations takes six minutes of one core here | a pod |
+| step 4l, getting that pod: two that landed on one broken host (a plain loop took 13.8 s there against 0.19 s), refused within eight minutes and within two | | | $0.18 and $0.03 | pods |
 
 A generation costs about 95 ns per cell for two species and 160 to 220 ns for five, and a
 little more per cell on the largest grids, which no longer fit the processor's cache. The
@@ -3673,7 +3794,38 @@ What each one gives:
   within 0.8% to 1.2% through blocks of 16, inside the bar, so the bound registered is
   the bar and not the looser 5% I had drafted. You agreed to two pods before either was
   launched, this machine being shared with other jobs: at most $1.85 for the sizing and
-  $4.44 for the registered run. The sizing cost $0.89.
+  $4.44 for the registered run. The sizing cost $0.89 and the registered run $2.90
+  ($2.69 for the pod that made it, $0.21 for two before it that landed on a broken host
+  and were refused): $3.79 of the $6.29 agreed, where I had told you to expect about
+  $3.30. All 105 predictions held.
+- **D17. Where next, now that a world near the class is the still world on a longer
+  ruler** (2026-11-30). Step 4l says that near the class one world differs from another
+  by a clock and a ruler, and that the rule which just missed five worlds serves them
+  through blocks twice as large. Two things about that are open: it was shown one tick
+  ahead, and the ruler is known only to a rung. Four ways on, cheapest first:
+  (a) **Run it on: a look.** Step 4k found that a rule nearer a world one tick ahead ran
+  it on no better: the calm rule for blocks of 8 ended nearest every world, served or
+  not. If the ruler is real the two should now agree. Through blocks of 16, at half a
+  just-missed world's walls' tick, the still world's rule for blocks of 8 should run
+  that world on as its own rule does, and better than the block's own rung does. This
+  step kept the leaders of every run at both blocks, so it is a re-reading: no runs, no
+  cost, registering nothing.
+  (b) **The ruler as a number: a look.** Blocks double from rung to rung, so a world's
+  ruler is known to one rung. The still world read through blocks of 5, 6, 7, 10, 12
+  and 14 (short runs here, an hour or two of one core when this machine is free) would
+  place the twelve worlds on a finer scale, and say whether one length for a world
+  places it through blocks of 8 and of 16 alike. If it does, the next question is what
+  in a rule sets that length.
+  (c) **A longer ruler for the worlds missed: a registered test.** The one missed world
+  here came a point and a half nearer through blocks of 16 (7.0%, then 5.5%). Whether
+  the ten missed keep coming at blocks of 32 needs a grid of side 2,048 and runs four
+  times as long again: a pod for about $15, to be agreed first.
+  (d) **Leave the ladder here:** bring the ten branches home, and take up D8's other two.
+  I recommend (a). It is free, it uses what this step already kept, and it asks the one
+  thing this result has not been asked: whether a rule that serves a world one tick
+  ahead, by the ruler, also says where its territories will be. (b) sharpens the ruler
+  and is also free, so it could follow or go first if you would rather. (c) costs real
+  money and I would not spend it before (a).
 - **D4. When to move the instrument into LatticeLife.** Done: step 1.
 - **D5. The pod.** Done. You chose the pod over this machine; it cost $2.57 of the $6.72
   agreed.

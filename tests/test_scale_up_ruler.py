@@ -613,3 +613,132 @@ def test_the_study_end_to_end_on_small_worlds(small):
     assert off["missing"] == [f"the tallies of {tally['world']} from start {tally['seed']} "
                               "at its ticks"]  # fmt: skip
     assert STUDY.decide(rows[:4], claims)["missing"]  # the tallies not made yet
+
+
+# --- what the run found --------------------------------------------------------------------------
+
+
+def _verdict():
+    ledger = LAB / "ledger.jsonl"
+    if not ledger.exists():
+        pytest.skip("not registered yet")
+    entries = [json.loads(line) for line in ledger.read_text().splitlines()]
+    verdicts = [e["body"] for e in entries if e["kind"] == "verdict"]
+    if not verdicts:
+        pytest.skip("not run yet")
+    return verdicts[0]
+
+
+def test_the_verdict_is_what_the_records_give():
+    """Judged again here from the records in the repository: the ledger's verdict, to the
+    last figure."""
+    verdict = _verdict()
+    rows = [json.loads(line) for line in (LAB / "records.jsonl").read_text().splitlines()]
+    assert Counter(r["kind"] for r in rows) == {"start": 96, "tally": 96}
+    again = STUDY.decide(rows, STUDY.claims())
+    assert again["missing"] == [] and set(again) == set(verdict) - {"question", "cites"}
+    for part in again:
+        assert again[part] == verdict[part], part
+
+
+def test_the_registered_run_found_what_the_plan_says():
+    """The figures docs/scale-up-plan.md tells of step 4l, from the ledger's verdict."""
+    verdict = _verdict()
+    assert verdict["missing"] == [] and set(verdict["outcomes"].values()) == {"holds"}
+    assert verdict["counts"] == {"X": {"holds": 6}, "C": {"holds": 22}, "N": {"holds": 19},
+                                 "A": {"holds": 23}, "R": {"holds": 25}, "W": {"holds": 2},
+                                 "U": {"holds": 8}}  # fmt: skip
+    value = {label: found["value"] for label, found in verdict["measured"].items()}
+    told, chosen = verdict["worlds"], STUDY.worlds()
+    just = [name for name, w in chosen.items() if w["group"] == JUST]
+
+    def spread(ending: str, names=just) -> tuple[float, float]:
+        found = [v for label, v in value.items()
+                 if label.endswith(ending) and any(f" {n}:" in label for n in names)]  # fmt: skip
+        assert len(found) == len(names), ending
+        return round(min(found), 4), round(max(found), 4)
+
+    def nearest(name: str, block: int, which: str = WALLS) -> tuple[int, int]:
+        near = told[name][f"through blocks of {block}"][which]["the nearest reading"]
+        return near["block"], near["tick"]
+
+    # every world's two clocks
+    assert {name: tuple(w["walls' ticks"][b] for b in ("8", "16")) for name, w in told.items()} == {
+        STILL: (16, 64), "B23456/S4678": (16, 64), "B345/S02457": (18, 68),
+        "B34568/S247": (18, 66), "B2456/S35": (20, 76), "B234678/S1578": (32, 120),
+        "B2458/S578": (20, 76), "B2367/S3": (22, 82), "B3468/S2378": (28, 104),
+        "B38/S013467": (36, 128), "B234567/S01247": (80, 270), "B13458/S358": (24, 84)}  # fmt: skip
+    others = [name for name in chosen if name != STILL]
+    assert spread("its clock at blocks of 16", others) == (3.375, 4.0)
+    assert spread("the same picture at blocks of 16", others) == (0.5004, 0.5493)
+    # the anchor
+    assert nearest(STILL, 8) == (8, 16) and nearest(STILL, 16) == (16, 64)
+    assert value[f"X {STILL}: through blocks of 8 at its walls' tick, blocks of 8 at 16 "
+                 "generations serve it"] == -0.00015  # fmt: skip
+    assert value[f"X {STILL}: through blocks of 16 at its walls' tick, blocks of 16 at 64 "
+                 "generations serve it"] == -0.00127  # fmt: skip
+    # the five just missed: blocks of 4 through blocks of 8, as step 4k found
+    assert all(nearest(n, 8) == (4, 8) and nearest(n, 8, HALF) == (4, 4) for n in just)
+    assert spread("through blocks of 8, its nearest reading of blocks of 4 is like it") == (
+        0.024, 0.0425)  # fmt: skip
+    assert spread("blocks of 4 at 4 generations are like it") == (0.022, 0.0439)
+    assert spread("through blocks of 8 at its walls' tick, blocks of 8 at 16 generations miss "
+                  "it") == (0.0679, 0.0926)  # fmt: skip
+    assert spread("through blocks of 8, blocks of 4 beat blocks of 8") == (0.0113, 0.0277)
+    # and blocks of 8 through blocks of 16, inside the bar in all five
+    assert all(nearest(n, 16) == (8, 24) and nearest(n, 16, HALF) == (8, 16) for n in just)
+    served = spread("through blocks of 16, its nearest reading of blocks of 8 serves it")
+    assert served == (0.0076, 0.0201) and served[1] < STUDY.SERVES
+    assert spread("through blocks of 16 at half its walls' tick, blocks of 8 at 16 generations "
+                  "serve it") == (0.0078, 0.0183)  # fmt: skip
+    assert spread("blocks of 16 at 64 generations miss it") == (0.0521, 0.0672)
+    assert spread("through blocks of 16, blocks of 8 beat blocks of 16") == (0.0235, 0.0314)
+    unseen = ("B3468/S2378", "B38/S013467", "B234567/S01247")  # not in the sizing look
+    assert [round(value[f"R {n}: through blocks of 16, its nearest reading of blocks of 8 "
+                        "serves it"], 4) for n in unseen] == [0.0076, 0.0095, 0.0201]  # fmt: skip
+    # the worlds served are the still world's blocks of 16; the full one leans to blocks of 32
+    assert [nearest(n, 16) for n in ("B23456/S4678", "B345/S02457", "B34568/S247")] == [
+        (16, 48), (16, 64), (16, 80)]  # fmt: skip
+    assert spread("blocks of 16 at 64 generations serve it",
+                  ("B23456/S4678", "B345/S02457", "B34568/S247")) == (0.0005, 0.0106)  # fmt: skip
+    full = told["B23456/S4678"]["through blocks of 16"][WALLS]["the nearest reading of each block"]
+    plain = f"{PLAIN}, beside its own {LEARNED}"
+    assert (full["16"][plain], full["32"][plain]) == (0.0084, 0.0077)
+    thin = told["B34568/S247"]["through blocks of 16"][WALLS]["the nearest reading of each block"]
+    assert (thin["16"][plain], thin["8"][plain]) == (0.0025, 0.0092)
+    # the two nearly served are nearest blocks of 8 through both blocks, and served
+    for name, at8, behind in (("B2456/S35", (8, 32), 0.0083), ("B234678/S1578", (8, 24), 0.0058)):
+        assert nearest(name, 8) == at8 and nearest(name, 16) == (8, 16)
+        each = told[name]["through blocks of 16"][WALLS]["the nearest reading of each block"]
+        assert round(each["16"][plain] - each["8"][plain], 4) == behind
+    assert spread("through blocks of 16, its nearest reading serves it",
+                  ("B2456/S35", "B234678/S1578")) == (0.004, 0.0088)  # fmt: skip
+    # the world missed moves up a rung and stays missed
+    far = "B13458/S358"
+    assert nearest(far, 8) == (4, 8) and nearest(far, 16) == (8, 32)
+    assert value[f"W {far}: through blocks of 8, its nearest reading does not serve it"] == 0.07041
+    assert value[f"W {far}: through blocks of 16, its nearest reading does not serve it"] == 0.05503
+    # every world outside the class is nearer through blocks of 16
+    outside = [name for name, w in chosen.items() if w["group"] in (NEAR, JUST, FAR)]
+    assert spread("its nearest reading is nearer through blocks of 16", outside) == (
+        -0.0224, -0.009)  # fmt: skip
+    # the worlds against the bars, by group
+    met = verdict["worlds met a bar, of those with the number, by group"]
+    assert met["through blocks of 8, its nearest reading serves it"][JUST] == [2, 5]
+    assert met["through blocks of 16, its nearest reading serves it"] == {
+        SERVED: [3, 3], NEAR: [2, 2], JUST: [5, 5], FAR: [0, 1]}  # fmt: skip
+    assert met["through blocks of 16 at half its walls' tick, the still world's rule for blocks "
+               "of 8 serves it"][JUST] == [5, 5]  # fmt: skip
+    assert met["through blocks of 16, the still world's rule for blocks of 16 serves it"] == {
+        SERVED: [3, 3], NEAR: [1, 2], JUST: [0, 5], FAR: [0, 1]}  # fmt: skip
+    assert met["through blocks of 16 it is nearest twice the block it is nearest through blocks "
+               "of 8"] == {SERVED: [3, 3], NEAR: [0, 2], JUST: [5, 5], FAR: [1, 1]}  # fmt: skip
+    # with how long in view, which nothing is claimed of: the yardstick is a point or two out
+    how = {y: f"{HOW}, beside its own {y}" for y in (LEARNED, ENDLESS)}
+    rung = told[STILL]["through blocks of 16"][WALLS]["the nearest reading"]
+    assert (rung[how[LEARNED]], rung[how[ENDLESS]]) == (-0.0214, -0.0072)
+    near = [told[n]["through blocks of 16"][WALLS]["the nearest reading"] for n in just]
+    assert (min(x[how[LEARNED]] for x in near), max(x[how[LEARNED]] for x in near)) == (
+        -0.0087, 0.0164)  # fmt: skip
+    assert (min(x[how[ENDLESS]] for x in near), max(x[how[ENDLESS]] for x in near)) == (
+        0.0002, 0.037)  # fmt: skip
