@@ -384,6 +384,23 @@ running then zooming out matches zooming out then running.
   seven of them and not what their blocks' past says. Run on, none of it helps: the look's
   calm rule at a world's walls' tick ends nearest every world, and the nearest reading's
   rule does as the world's own. Where next is decision D16 of the plan.
+- **Step 4l, the ruler: registered, the run under way** (2026-11-30,
+  `examples/scale-up-ruler/study.py`, 105 predictions; a pod for the sizing look, $0.89).
+  Step 4k's likeness was shown by reading worlds at other ticks. This is the test that
+  matters, through another block: if a world the rule just missed is, through blocks of 8,
+  the still world's blocks of 4, then through blocks of 16 it should be the still world's
+  blocks of 8. Twelve worlds (the still world, three served, two nearly served, all five
+  just missed and one missed), each from eight fresh starts on side 1,024, read through
+  blocks of 8 and of 16, each block on a clock set by the world's walls there, and placed
+  among the still world's 64 readings. The sizing look, on six of the worlds from starts
+  already run, went further than I had told you to expect: through blocks of 16 the two
+  just-missed worlds it read are nearest the still world's blocks of 8 and within 1.0% to
+  1.1% of that rule, and the rule of step 4j itself, 8% from them through blocks of 8, is
+  within 0.8% to 1.2% at half their walls' tick. So what is registered is that the rule
+  serves all five within step 4j's bar of 2.5%, not the looser 5% first drafted. One
+  thing drafted was dropped: a world step 4k found between two rungs does not move a whole
+  rung, and nothing is said of which block such a world is nearest through blocks of 16.
+  Every claim is of plain rules. The verdict will be told here whichever way it goes.
 
 **A direction with an application** ([next-direction.md](next-direction.md)): the ring every
 result here lives in is the ring of bivariate bicycle quantum codes (IBM's gross code), and their

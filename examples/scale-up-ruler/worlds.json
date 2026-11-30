@@ -1,0 +1,148 @@
+{
+ "worlds": [
+  {
+   "rule": "B245678/S3678",
+   "first": 21901,
+   "group": "the still world",
+   "generations": 5376,
+   "walls' tick at blocks of 8 in step 4j": 16,
+   "nearest reading in step 4k": [
+    8,
+    16
+   ],
+   "block predicted at blocks of 16": 16
+  },
+  {
+   "rule": "B23456/S4678",
+   "first": 21001,
+   "group": "served",
+   "generations": 4992,
+   "walls' tick at blocks of 8 in step 4j": 16,
+   "nearest reading in step 4k": [
+    8,
+    16
+   ],
+   "block predicted at blocks of 16": 16
+  },
+  {
+   "rule": "B345/S02457",
+   "first": 21021,
+   "group": "served",
+   "generations": 5760,
+   "walls' tick at blocks of 8 in step 4j": 18,
+   "nearest reading in step 4k": [
+    8,
+    16
+   ],
+   "block predicted at blocks of 16": 16
+  },
+  {
+   "rule": "B34568/S247",
+   "first": 21041,
+   "group": "served",
+   "generations": 5760,
+   "walls' tick at blocks of 8 in step 4j": 18,
+   "nearest reading in step 4k": [
+    8,
+    24
+   ],
+   "block predicted at blocks of 16": null
+  },
+  {
+   "rule": "B2456/S35",
+   "first": 21061,
+   "group": "nearly served",
+   "generations": 6016,
+   "walls' tick at blocks of 8 in step 4j": 20,
+   "nearest reading in step 4k": [
+    8,
+    32
+   ],
+   "block predicted at blocks of 16": null
+  },
+  {
+   "rule": "B234678/S1578",
+   "first": 21081,
+   "group": "nearly served",
+   "generations": 9088,
+   "walls' tick at blocks of 8 in step 4j": 32,
+   "nearest reading in step 4k": [
+    8,
+    24
+   ],
+   "block predicted at blocks of 16": null
+  },
+  {
+   "rule": "B2458/S578",
+   "first": 21101,
+   "group": "just missed",
+   "generations": 6272,
+   "walls' tick at blocks of 8 in step 4j": 22,
+   "nearest reading in step 4k": [
+    4,
+    8
+   ],
+   "block predicted at blocks of 16": 8
+  },
+  {
+   "rule": "B2367/S3",
+   "first": 21121,
+   "group": "just missed",
+   "generations": 6912,
+   "walls' tick at blocks of 8 in step 4j": 22,
+   "nearest reading in step 4k": [
+    4,
+    8
+   ],
+   "block predicted at blocks of 16": 8
+  },
+  {
+   "rule": "B3468/S2378",
+   "first": 21141,
+   "group": "just missed",
+   "generations": 8320,
+   "walls' tick at blocks of 8 in step 4j": 28,
+   "nearest reading in step 4k": [
+    4,
+    8
+   ],
+   "block predicted at blocks of 16": 8
+  },
+  {
+   "rule": "B38/S013467",
+   "first": 21161,
+   "group": "just missed",
+   "generations": 10240,
+   "walls' tick at blocks of 8 in step 4j": 36,
+   "nearest reading in step 4k": [
+    4,
+    8
+   ],
+   "block predicted at blocks of 16": 8
+  },
+  {
+   "rule": "B234567/S01247",
+   "first": 21181,
+   "group": "just missed",
+   "generations": 24320,
+   "walls' tick at blocks of 8 in step 4j": 80,
+   "nearest reading in step 4k": [
+    4,
+    8
+   ],
+   "block predicted at blocks of 16": 8
+  },
+  {
+   "rule": "B13458/S358",
+   "first": 21201,
+   "group": "missed",
+   "generations": 7168,
+   "walls' tick at blocks of 8 in step 4j": 24,
+   "nearest reading in step 4k": [
+    4,
+    8
+   ],
+   "block predicted at blocks of 16": 8
+  }
+ ]
+}

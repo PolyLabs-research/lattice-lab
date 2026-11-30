@@ -106,7 +106,7 @@ def test_summary_counts(data):
 
 def test_every_study_and_prediction(data):
     studies, preds = data["studies"], data["predictions"]
-    assert len(studies) == 46 and len(preds) == sum(s["predictions"] for s in studies) == 2360
+    assert len(studies) == 47 and len(preds) == sum(s["predictions"] for s in studies) == 2465
     vocabulary = {"held", "failed", "not tested", "incomplete", "not applicable", "reported",
                   "pending", "no verdict"}  # fmt: skip
     assert {p["outcome"] for p in preds} <= vocabulary
