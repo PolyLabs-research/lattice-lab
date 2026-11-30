@@ -77,7 +77,16 @@ worlds served are the still world's blocks of 16 there, the world missed moves u
 rung and stays missed, and every world outside the class is nearer the ladder through
 the larger block. So near the class a world differs from the still world by a clock
 and a ruler. It was shown one tick ahead, with plain rules, over one doubling of the
-block. Step 5 is not built. The decisions that are yours are at the end.
+block. A look at whether that rule then runs those worlds on by itself
+(`examples/scale-up-ruler-run-on`, exploratory, from the runs the test kept) found that
+where it serves them it does not: at half a world's walls' tick it loses a fifth of the
+walls and ends furthest from the world of the rules tried, because a rule of the still
+world brings the still world's clock with it, and a world just missed changes hands
+nearly twice as often for the same movement of its walls. At the walls' tick the same
+rule, and the rung above it, run every one of the twelve worlds on about as its own
+rule does. So what puts a world outside the class one tick ahead is real, it behaves
+as a length, and it does not move the territories. Step 5 is not built. The decisions
+that are yours are at the end.
 
 ## What the ladder is for
 
@@ -3200,8 +3209,8 @@ figure; and eight records computed again came out byte for byte. The pod's kept 
 home for 94 of the 96. Two runs were made here from their starts while the pod ran
 (B23456/S4678 from 21001 and B2458/S578 from 21105): their leaders at both blocks are the
 pod's entry for entry, and their four records are the pod's byte for byte. The two whose
-leaders did not come home (B23456/S4678 from 21006 and 21008) are queued to be made again
-here when other jobs leave this machine a core; nothing above depends on them.
+leaders did not come home (B23456/S4678 from 21006 and 21008) were made again here from
+their starts the same afternoon, and their four records too are the pod's byte for byte.
 
 | Family | Held | Failed | Not tested |
 | --- | --- | --- | --- |
@@ -3307,6 +3316,159 @@ that is enough for the still world, and says nothing of a world with fewer walls
 
 **Gate: passed.** The verdict is in: 105 of 105. What it gives is decision D17.
 
+### Step 4m: does the ruler run a world on? (a look, exploratory, 2026-11-30)
+
+Step 4l found the five worlds the rule just missed served, one tick ahead, by the still
+world's rule for blocks of 8 when they are read through blocks of 16. Step 4k had found
+that a rule nearer a world one tick ahead ran it on no better. You chose to ask whether
+the two now agree (decision D17, option a). `examples/scale-up-ruler-run-on/look.py` is
+that look. Nothing in it is registered, and nothing was run of any world: it reads the
+leaders step 4l's registered run kept of its 96 runs, at both blocks.
+
+- **What is run on.** In each of the twelve worlds, through blocks of 8 and of 16, over
+  the world's window, from each of the four starts the world is tried on: its own rule
+  (learned from the four starts it learns from), at its walls' tick and at half of it;
+  the block's own rung of the still world, at the walls' tick; the rung below, at half the
+  walls' tick and at the walls' tick; and its nearest readings where those are others.
+  Each as it is and with how long a block has had its leader in view. Through blocks of
+  16 "the rung below" is step 4j's rule, and half the walls' tick is where step 4l found
+  it serving the worlds just missed.
+- **How.** As steps 4i and 4j ran a rule on, with their code: from the leaders of a start
+  at the first generation of the window, a tick at a time to the last, eight runs of each
+  rule from each start. The measure is step 4e's: blocks whose leader is not the real
+  world's at the end, over blocks that changed leader meanwhile, so a rule that supposes
+  nothing moves scores 1.
+- **A measure I had not named: the vote.** D17 asked whether a rule says where a world's
+  territories will be, and the measure above has a fault I wrote down in step 4k: one run
+  of a rule that changes hands as the world does ends far from the world for that alone,
+  so it favours a calm rule over a true one. A rule says most about where the territories
+  will be through many runs together. So sixteen more runs of each rule from each start
+  were put to the vote: every block is given the leader most of them end with, and the
+  vote is scored as one run is. I added it after the first figures came out as step 4k's
+  had.
+- **Two checks, also added on the way.** Two runs of one rule end with different leaders
+  in some blocks; if the real world were one more run of the rule, a run would end as far
+  from the world as from its twin (blocks amiss over twins apart: 1). And the walls a rule
+  keeps were set beside what the still world's own walls do over as many of the rule's
+  ticks as it was run for (point 2 below).
+
+**What it found.** The five worlds just missed, through blocks of 16 (a range is over the
+five; blocks amiss over blocks changed, so lower is nearer):
+
+| Rule, and the tick it is run at | One tick ahead, more surprise | One run at a time: as it is; with how long | By the vote: as it is; with how long | Walls kept, with how long |
+| --- | --- | --- | --- | --- |
+| the world's own, at its walls' tick | (itself) | 0.61 to 0.70; 0.43 to 0.50 | 0.48 to 0.56; 0.31 to 0.37 | 0.98 to 1.02 |
+| the world's own, at half its walls' tick | (itself) | 0.75 to 0.87; 0.46 to 0.54 | 0.61 to 0.76; 0.30 to 0.37 | 0.93 to 0.99 |
+| the block's own rung (blocks of 16 at 64), at the walls' tick | 5.2% to 6.7% | 0.48 to 0.55; 0.41 to 0.45 | 0.34 to 0.40; 0.31 to 0.36 | 1.02 to 1.07 |
+| step 4j's rule (blocks of 8 at 16), at half the walls' tick | 0.8% to 1.8% | 0.78 to 0.89; 0.52 to 0.58 | 0.67 to 0.80; 0.41 to 0.47 | 0.76 to 0.80 |
+| step 4j's rule, at the walls' tick | 1.7% to 2.8% | 0.54 to 0.61; 0.42 to 0.47 | 0.38 to 0.47; 0.30 to 0.35 | 1.00 to 1.04 |
+| its nearest reading (blocks of 8 at 24), at the walls' tick | 0.8% to 2.0% | 0.60 to 0.69; 0.44 to 0.49 | 0.48 to 0.55; 0.32 to 0.38 | 0.88 to 0.90 |
+
+1. **Where the ruler's rule serves a world, it does not run it on. I expected it to.**
+   D17 said that through blocks of 16, at half a just-missed world's walls' tick, the
+   still world's rule for blocks of 8 should run the world on as its own rule does, and
+   better than the block's own rung. With how long in view it is the worst of the six
+   rules in all five worlds, one run at a time and by the vote. As it is, it ends amiss in
+   0.78 to 0.89 of the blocks that changed, which is what the world's own plain rule does
+   at that tick (0.98 to 1.04 of it; those two are the worst) and 1.6 to 1.7 times the
+   block's own rung. With how long in view, by the vote, it is 1.25 to 1.39 times the
+   world's own rule at either tick. It loses a fifth to a quarter of the walls even with
+   how long in view (0.76 to 0.80 kept), and the world is not a run of it: its runs end
+   1.15 to 1.25 times as far from the world as from each other, where the world's own
+   remembering rule's end 0.93 to 0.98 times as far.
+2. **Why: a lent rule brings the still world's clock with it.** Run for so many of its
+   ticks, a rule of the still world thins a world's walls as the still world's own walls
+   thin over that many of its ticks, whatever the pace of the world it is run in. Checked
+   in all twelve worlds through blocks of 16, for the 47 lent rules of blocks of 8 or 16:
+   the walls their run-ons keep, with how long in view, are within 0.05 of what that
+   account gives in 37 and within 0.10 in 46 (0.03 on average). Step 4j's rule run for
+   96 half ticks should keep 0.77 to 0.83 of a just-missed world's walls by it, and keeps
+   0.76 to 0.80; run for 48 walls' ticks it should keep 1.00 to 1.07, and keeps 1.00 to
+   1.04. So step 4l's likeness and this failure are one fact seen twice. A just-missed
+   world's blocks change hands at the pace of the still world's blocks of 8 at half its
+   walls' tick: that is what one tick ahead reads. Its walls move at its walls' tick. The
+   still world keeps those two paces in one ratio and a world just missed keeps them in
+   another: its blocks change hands 1.7 to 1.8 times as often, in a tick of its walls, as
+   the block's own rung would have them. No one rung at one tick has both paces.
+3. **At the walls' tick the same rule does run these worlds on, as their own rule does.**
+   Step 4j's rule through blocks of 16 at the walls' tick is 1.7% to 2.8% from them one
+   tick ahead (inside the bar in four of the five). With how long in view it ends amiss
+   in 0.94 to 1.02 of the blocks of the world's own remembering rule one run at a time,
+   and 0.94 to 0.99 by the vote; it keeps the walls (1.00 to 1.04); and the world is a
+   run of it (0.97 to 1.02 as far from the world as from a twin). By the vote, with how
+   long in view, it ends nearest in three of the five and in seven of the twelve worlds.
+4. **So, nearly, does the block's own rung, which is 5% to 7% off one tick ahead.** One
+   run at a time it ends nearest in all five, as it is and with how long in view: that is
+   step 4k's finding again, one rung up, and it is the measure's doing, since this is the
+   calmest rule (its blocks change hands 0.51 to 0.58 times as often as the world's). By
+   the vote, with how long in view, it is level with the world's own rule (0.97 to 1.08
+   of it) and step 4j's rule at the walls' tick is a little nearer than either (0.92 to
+   0.98 of the block's own rung). For where the territories will be, the ruler is worth
+   a few blocks in a hundred.
+5. **What the vote changes.** A vote of sixteen runs ends nearer the world than one run
+   does: with a quarter fewer blocks amiss on average, and three quarters of the runs
+   agree in 0.84 to 0.92 of the blocks. It does not change which plain rule ends nearest
+   (the block's own rung, in eleven of the twelve worlds one run at a time and in ten by
+   the vote). With how long in view it does: one run at a time the block's own rung ends
+   nearest in seven of the twelve worlds, and by the vote in none.
+6. **All twelve worlds, through blocks of 16.** With how long in view and by the vote,
+   step 4j's rule at the walls' tick ends amiss in 0.88 to 1.02 of the blocks of each
+   world's own rule, and the block's own rung in 0.97 to 1.08: the still world, the worlds
+   served, nearly served and just missed, and the world missed, which the first is 7% from
+   one tick ahead and the second 13%. With how long in view the rung below at half the
+   walls' tick is the worst rule in every one of the twelve one run at a time, and in
+   eleven by the vote (1.25 to 1.43 of the world's own), the two nearly served included,
+   where it is inside the bar one tick ahead (1.2% and 1.4%). So being
+   inside the bar one tick ahead does not say a rule will run a world on.
+7. **Through blocks of 8, on these fresh starts, it is step 4k again, and the same shape.**
+   One run at a time step 4j's rule ends nearest all five worlds just missed (0.55 to 0.58
+   as it is, 0.47 to 0.51 with how long), their nearest reading does as badly as step 4k
+   found (0.73 to 0.78; 0.56 to 0.60), and their own rule comes between (0.70 to 0.75; 0.51
+   to 0.56). The rung below at half the walls' tick, which is the still world's blocks of
+   4 where step 4k found them fitting best, is the worst there too with how long in view
+   (0.59 to 0.65), and as it is no better than the world's own plain rule at that tick
+   (0.87 to 0.94 beside 0.88 to 0.92). And by the vote with how long in view the rung below at the walls' tick is level
+   with the world's own rule (0.96 to 0.99 of it) and with step 4j's rule (0.97 to 0.99).
+   The clock holds there as well: over both blocks, of 68 lent rules of blocks of 8 or
+   16, the walls kept are within 0.05 of what the still world's clock gives in 57 and
+   within 0.10 in 67.
+8. **The worlds outside the class run on nearer through the larger block.** A world's own
+   remembering rule, at its walls' tick, ends amiss in 0.51 to 0.56 of the blocks that
+   changed through blocks of 8 and 0.43 to 0.50 through blocks of 16 in the five just
+   missed; 0.45 to 0.48 and 0.40 to 0.42 in the two nearly served; 0.68 and 0.60 in the
+   world missed. The three served are level (0.41 to 0.43 and 0.39 to 0.43), and the still
+   world is not nearer (0.42 and 0.47). And what orders the groups is how often a world's
+   blocks change hands in a tick of its walls, beside the block's own rung: as often in
+   the still world (1.03 times), 0.79 to 1.16 times in the worlds served, 1.38 to 1.48 in
+   the nearly served, 1.72 to 1.83 in the just missed and 2.38 in the world missed,
+   through blocks of 16 (through blocks of 8: 0.98, 0.84 to 1.27, 1.46 to 1.55, 1.85 to
+   1.98 and 2.59).
+
+**What step 4m shows.** One tick ahead and run on are two questions, and a world near the
+class answers them with two paces. One tick ahead, a world just missed is the still world
+on a ruler twice as long, at half its walls' tick: that is how its blocks change hands,
+and it is what step 4l registered. Run on, the rule that says so loses the world's walls,
+because the walls move at the walls' tick, and a rule of the still world brings the still
+world's own ratio of the two with it. For where the territories will be, the clock that
+matters is the walls'. At the walls' tick the still world's rule for blocks of 8, or for
+blocks of 16, with how long in view, runs every one of the twelve worlds on about as its
+own rule does, the worlds outside the class included. So what puts a world outside the
+class one tick ahead is real, it behaves as a length, and it does not move the
+territories: it is changing of hands that is undone.
+
+**What it does not show.** Nothing here is registered, and the worlds are the ones whose
+verdict I had just read. D17 named one comparison. I added the vote after the first
+figures came out as step 4k's had, and the two checks after that, so the order in which
+things were tried flatters what is told. "About as its own rule does" is a range read
+afterwards (0.88 to 1.08), not a bound written beforehand. Sixteen runs is a small jury,
+and its votes use draws of their own. Each world has four starts to try on, run on from
+the first generation of its window only, at two ticks. The clock was checked for the
+still world's blocks of 8 and 16, the only ones step 4l kept on this grid. And why a
+rule with more changing of hands than the world, the rung below at the walls' tick, does
+as well by the vote as the world's own is not explained here.
+
+**Gate:** none, as nothing was registered. What it gives is decision D18.
+
 ### Step 5: reversible variants
 
 - **What:** the second-order form of a rule, next = F(now) + before (mod 2), as a wrapper that
@@ -3364,6 +3526,7 @@ Measured, on one core of this machine unless it says otherwise.
 | step 4l, the sizing look: 48 runs read through blocks of 8 and of 16 every two generations | 1.0 million | up to 7,168 | 34 minutes on 30 workers of a pod with 32 vCPUs and 128 GB, $0.89; a run takes about 12 to 28 minutes there beside 29 others | a pod |
 | step 4l, the registered test: 96 runs read through blocks of 8 and of 16 every two generations | 1.0 million | 4,992 to 24,320 | 108 minutes on 30 workers of a pod of the same kind, $2.69; the eight longest runs take about an hour and three quarters there, and a run of 4,992 generations takes six minutes of one core here | a pod |
 | step 4l, getting that pod: two that landed on one broken host (a plain loop took 13.8 s there against 0.19 s), refused within eight minutes and within two | | | $0.18 and $0.03 | pods |
+| step 4m, the look: 148 coarse rules run on, each as it is and with how long in view, from four starts a world, eight runs one at a time and sixteen to the vote (28,416 run-ons), from step 4l's kept leaders | | | under half an hour of one core, spread over 48 minutes while four other jobs had the machine | here, one core |
 
 A generation costs about 95 ns per cell for two species and 160 to 220 ns for five, and a
 little more per cell on the largest grids, which no longer fit the processor's cache. The
@@ -3826,6 +3989,40 @@ What each one gives:
   ahead, by the ruler, also says where its territories will be. (b) sharpens the ruler
   and is also free, so it could follow or go first if you would rather. (c) costs real
   money and I would not spend it before (a).
+  You chose (a): it is step 4m, a look, done on 2026-11-30 from the runs step 4l kept. It
+  went against what this entry said to expect. At half a just-missed world's walls' tick,
+  where the still world's rule for blocks of 8 serves it one tick ahead, that rule is the
+  worst of those tried at running it on; at the walls' tick it runs the world on as its
+  own rule does, and so, nearly, does the block's own rung. I added a measure this entry
+  did not name, the vote of sixteen runs of a rule, because one run at a time favours a
+  calm rule over a true one. It cost nothing.
+- **D18. Where next, now that the ruler is known not to move the territories**
+  (2026-11-30). Steps 4j to 4m say one thing of the worlds near the class. One tick ahead
+  they differ from the still world by how often their blocks change hands in a tick of
+  their walls, which reads as a ruler (registered, step 4l). Run on they hardly differ,
+  since that changing of hands is undone and the walls' clock is the one that matters (a
+  look, step 4m). Four ways on, cheapest first:
+  (a) **Bring the ladder home.** Ten branches hold eighteen steps and none is merged,
+  while main has moved on. I rehearse the merges in a worktree of my own, mend what
+  conflicts on a branch you can read, and give you the order to merge in (or open the
+  pull requests, if you say so). Then the ladder is written up as one account in place
+  of eighteen step reports. No cost.
+  (b) **Put step 4m on the record: a registered test.** Its two claims with their bounds
+  written first: with how long in view and by the vote, step 4j's rule at the walls' tick
+  runs each of the twelve worlds on within a tenth of its own rule through blocks of 16,
+  and at half the tick it does not; and a lent rule keeps the walls the still world's
+  clock says. Only the starts a world is tried on need be fresh, so 48 fine runs: a pod
+  for about $2.50, to be agreed first.
+  (c) **The ruler as a number: a look** (D17's b, still open): the still world through
+  blocks of 5 to 14, to place each world on a finer scale than rungs a factor of two
+  apart. Free, an hour or two of one core when this machine has one.
+  (d) **Step 5, the reversible variants:** the plan's own next step, best started from
+  main once (a) is done.
+  I recommend (a). Nothing that would come next depends on step 4m being registered, the
+  ladder has reached a statement that holds together from end to end, and eighteen steps
+  on unmerged branches are a debt that grows with every step added. If you would rather
+  have the last word registered before the write-up calls it a finding, (b) is the one I
+  would do first.
 - **D4. When to move the instrument into LatticeLife.** Done: step 1.
 - **D5. The pod.** Done. You chose the pod over this machine; it cost $2.57 of the $6.72
   agreed.
@@ -3833,7 +4030,7 @@ What each one gives:
   the registered test held on all nine predictions, and the pod cost $2.49 of the $6.72
   agreed.
 - **D6. The branches.** Ten, none merged and none with a pull request yet (the tenth now
-  holds nine steps):
+  holds ten steps):
   - lattice-lab `scale-up-linear`: step 0, the study, its tests and this plan;
   - lattice-lab `scale-up-step-1`, on top of it: the pin, the rerun hook and the gate;
   - LatticeLife `coarse-graining`: the zoom-out module;
@@ -3856,7 +4053,8 @@ What each one gives:
     the look at a rule that remembers (step 4h), which registers nothing; its registered
     test (step 4i, 74); the class again with that rule (step 4j, 223); the look at
     every world beside the still world at another block and tick (step 4k), which
-    registers nothing; and the registered test of the ruler (step 4l, 105). Six studies
+    registers nothing; the registered test of the ruler (step 4l, 105); and the look at
+    whether the ruler runs a world on (step 4m), which registers nothing. Six studies
     and 641 predictions more in the census dashboards' table.
 
   Like the unmerged `ccr-effac3f1-udftpr` (the qec-parents study), these branches add their

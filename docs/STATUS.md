@@ -408,6 +408,25 @@ running then zooming out matches zooming out then running.
   rules, over one doubling of the block: no rule was run on. The ledger verifies, eight
   records computed again match, and two fine runs made here from their starts are the
   pod's. Where next is decision D17 of the plan.
+- **Step 4m, does the ruler run a world on: a look** (2026-11-30,
+  `examples/scale-up-ruler-run-on`; exploratory, nothing registered, nothing run of any
+  world, nothing spent). Decision D17 asked whether the rule that serves a just-missed
+  world one tick ahead, by the ruler, also says where its territories will be. The look
+  ran the rules of step 4l on by themselves through blocks of 8 and of 16, from the
+  leaders its registered run kept, and read them one run at a time, as steps 4e to 4k did,
+  and by the vote of sixteen runs, which I added because one run at a time favours a calm
+  rule over a true one. I expected the ruler's rule to run those worlds on. Where it
+  serves them, at half their walls' tick, it does not: with how long in view it is the
+  worst rule tried in all five, 1.25 to 1.39 times the world's own by the vote, and it
+  loses a fifth to a quarter of the walls. The reason checks out in numbers: a rule of
+  the still world thins a world's walls as the still world's own walls thin over as many
+  of the rule's ticks as it is run for (within 0.05 for 57 of 68 lent rules), and a world
+  just missed changes hands 1.7 to 1.8 times as often as the block's own rung for the same
+  movement of its walls. At the walls' tick the same rule runs every one of the twelve
+  worlds on within 0.88 to 1.02 of its own rule by the vote, and the block's own rung
+  within 0.97 to 1.08, the world missed included. So what puts a world outside the class
+  one tick ahead is real, behaves as a length, and does not move the territories. Where
+  next is decision D18 of the plan.
 
 **A direction with an application** ([next-direction.md](next-direction.md)): the ring every
 result here lives in is the ring of bivariate bicycle quantum codes (IBM's gross code), and their
