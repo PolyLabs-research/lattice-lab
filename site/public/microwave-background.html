@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Microwave background: testing a search for round imprints · PolyLabs Research</title>
+<meta name="description" content="A search for round imprints in the Planck microwave background, built on simulated skies first: which methods could see one, tested before the real sky is read.">
+<link rel="canonical" href="https://polylabs-research.net/microwave-background">
+<meta property="og:url" content="https://polylabs-research.net/microwave-background">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="Microwave background: testing a search for round imprints">
+<meta property="og:description" content="A search for round imprints in the Planck microwave background, built on simulated skies first: which methods could see one, tested before the real sky is read.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/microwave-background", "url": "https://polylabs-research.net/microwave-background", "name": "Microwave background: testing a search for round imprints", "description": "A search for round imprints in the Planck microwave background, built on simulated skies first: which methods could see one, tested before the real sky is read.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Microwave background", "item": "https://polylabs-research.net/microwave-background"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice">lattice-lab</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background" aria-current="page">Microwave background</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+      <a href="contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Microwave background</div>
+    <h1>Which methods could see a round mark in the oldest light, before anyone looks for one?</h1>
+    <p class="lede">Some theories of the early universe say ours could have collided with another.
+      A collision would leave a faint round mark on the cosmic microwave background: a disk,
+      anywhere on the sky, of any size. This programme builds simulated skies where the truth is
+      known, runs many detection methods on them at many sizes to learn what works, freezes the
+      best combination, and only then runs it once on the real sky, the Planck satellite's 2018
+      maps. The real sky has not been searched yet.</p>
+  </header>
+
+  <dl class="facts" aria-label="The microwave background programme in brief">
+    <div><dt>Started</dt><dd>25 November 2026</dd></div>
+    <div><dt>The data</dt><dd>The Planck 2018 maps: 25 files, 14.8 GB</dd></div>
+    <div><dt>Looked for</dt><dd>Six shapes at eleven radii, from 2° to 90°</dd></div>
+    <div><dt>False alarms</dt><dd>1 empty sky in 20, for the whole search</dd></div>
+    <div><dt>Source</dt><dd>Private for now; the records quoted here are its own</dd></div>
+  </dl>
+
+  <section class="prose" aria-labelledby="mb-q-title">
+    <h2 id="mb-q-title">The problem, and the order of the work</h2>
+    <p>The microwave background is one picture of a random texture whose statistics are known.
+      The question is whether it also holds zero or a few faint round additions of unknown place,
+      size, strength and sign. The texture is strong in large features and weak in fine detail,
+      so a pattern's sharp edge is far easier to see than its smooth body. The published searches
+      we found all used the older WMAP maps.</p>
+    <p>The plan was agreed before any method was built, and it has nine stages. No method is
+      tuned on the real sky. Simulated skies come first: empty ones, and ones with a pattern
+      planted at a known place. Every method sees the same skies and is scored by the same rule:
+      the strength at which half of the planted patterns are found. Two marks stand on either
+      side of every method. The <strong>floor</strong> is a calculation: for a pattern of known
+      shape at a known place, the best any method could do. The <strong>oracle</strong> is the
+      matched filter told the true shape, place and size: the mark each searching method is
+      measured against.
+      Once the methods, sizes, thresholds and checks are frozen, the real sky is read once. The
+      plan names the likely outcome in advance: not a discovery, but a statement of how strong a
+      pattern would have had to be to be seen.</p>
+    <p>The repository holds the real sky's mask and its measured statistics, never its map. A
+      preregistration with predictions comes before every registered run, each run uses seeds
+      nobody has looked at, and a ledger records which seeds are spent.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="mb-chart-title">
+    <div class="figure-head">
+      <h2 id="mb-chart-title">The floor: how faint a pattern any method could see</h2>
+      <span class="eyebrow">a calculation · stage 1's setting</span>
+    </div>
+    <p style="margin: 0">For each shape and radius, the strength at which a pattern at a known
+      place stands one standard deviation clear of the sky's own texture. No method can do
+      better, and a search over every place and size needs several times more.</p>
+    <div class="chart-box fit"><svg id="mb-chart" viewBox="0 0 760 340" role="img" aria-labelledby="mb-chart-title mb-chart-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--cell); stroke-width: 2.5"/></svg>shapes with an edge: a flat disk, its edge sharp, 1° wide or 3° wide</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--gold); stroke-width: 2.5"/></svg>shapes without one: a ramp falling to zero at the rim, and a smooth bump</span>
+    </div>
+    <p class="tip" id="mb-tip" aria-live="polite">Point at a radius, or tap it, for its readings.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="mb-table"></div></details>
+    <p class="note" id="mb-chart-cap">One-sigma strength in µK, at the low-resolution setting the
+      first stages use (multipoles 2 to 256). The edged shapes get easier to see as they grow;
+      the smooth ones do not, being limited by the sky's own large features. The disk whose edge is 0.25° wide is left off the chart: at this setting
+      it is within 0.7 µK of the sharp disk at every radius. At full resolution a sharp edge is
+      worth much more: for a 10° pattern at a known place, the plan's calculation gives 16 µK for
+      five sigma with a sharp edge, 77 µK with an edge 1° wide and 208 µK for a smooth bump.
+      Stage 1 checked that the test harness measures this floor.</p>
+  </section>
+
+  <section class="open" aria-label="What has and has not been shown">
+    <p><strong>What stands so far is the instrument, not a finding about the sky.</strong> Stage 0
+      asked whether the simulated empty skies are like the real one. Its first registered run
+      missed one of the check's own three tests by one sky, so the stage did not pass. The miss
+      was diagnosed, the preregistration amended, and the run repeated once on fresh seeds, where
+      all four predictions held. Both runs are on the record. The agreement is good to about 5%
+      in strength, and not finer.</p>
+    <p>Stage 1 asked whether the harness measures what the floor predicts, on the one case that
+      can be worked out beforehand. All five predictions held: to within 0.6% on a whole sky, and
+      within 4% with the mask that hides the Galaxy.</p>
+    <p>The caveats: the simulated skies leave out leftover emission from the Galaxy and from
+      point sources; everything so far reads only coarse detail, where a sharp edge keeps little
+      of its advantage; and the real sky's spread at the largest scales is low, as was known in
+      advance: about 1 in 250 of the empty skies is lower on the coarsest map. The first look at
+      the methods (stage 2) is on building seeds and claims nothing.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="mb-board-title">
+    <div class="figure-head">
+      <h2 id="mb-board-title">Stage by stage</h2>
+      <span class="eyebrow">25 to 28 November 2026</span>
+    </div>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr id="result-1"><td>0, first run</td><td>Are our simulated empty skies like the real one, on 28 statistics? And does the check that says so pass its own three tests?</td><td><span class="badge bad">one test missed</span> the real sky had none of the 28 outside its limits, but of 100 stand-in skies made 5% too strong the check failed 94, where at least 95 were predicted. By the preregistration's rule the stage had not passed</td></tr>
+          <tr id="result-2"><td>0, repeat</td><td>The same, with 1,000 stand-ins for each of the check's tests, on fresh seeds</td><td><span class="badge gold">after amendment</span> all four predictions held: the real sky passes again, noise ratio 0.999; 976 of 1,000 skies from the model pass (960 needed); 987 of 1,000 made 5% too strong fail (950 needed); 1,000 of 1,000 built with a deliberate error fail</td></tr>
+          <tr id="result-3"><td>1</td><td>Does the harness measure what the floor predicts?</td><td><span class="badge ok">all five held</span> the oracle's half-found strength is 0.994 to 1.006 of the predicted value for all 66 kinds of pattern on a whole sky, and 1.000 to 1.036 with the mask for the 54 kinds judged; 300 of 300 checks by planting for real agree; 94 of 2,000 empty skies give the baseline a false alarm, where 1 in 20 is 100</td></tr>
+          <tr id="result-4"><td>2</td><td>A first look at six methods on building seeds: what works where?</td><td><span class="badge muted">a look, claims nothing</span> one bank of matched filters under one threshold came within 10% of the filter for the right shape; searching cost 2.5 to 2.9 times the oracle's strength; rules that ask methods to agree found no more. Each is for stage 3 to test</td></tr>
+          <tr id="result-5"><td>3</td><td>The registered test of what the look found, on fresh seeds</td><td><span class="badge muted">not yet run</span> in preparation</td></tr>
+          <tr id="result-6"><td>4 to 6</td><td>Fine detail and realistic skies; then the freeze of methods, sizes, thresholds and checks</td><td><span class="badge muted">not yet run</span></td></tr>
+          <tr id="result-7"><td>7</td><td>The real sky, once</td><td><span class="badge muted">not yet run</span> the outcome is candidates that pass every check, or limits on how strong a pattern could be</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="mb-look-title">
+    <h2 id="mb-look-title">What the first look suggests, and a correction to the plan</h2>
+    <p>The plan began from an idea: if several methods flag the same place, that is strong
+      evidence. The first look does not support it for the sky's own chance fluctuations. Methods
+      of one family gave nearly the same scores on empty skies: the edge finder and the matched
+      filter for an edge were 0.96 to 0.99 alike, so their agreeing verifies nothing. A rule that
+      splits the matched filter into three bands of detail and asks all three to agree needed 11
+      to 18% more strength than the plain filter for a disk with a 1° edge. For a pattern of known
+      shape in a Gaussian sky, the matched filter's score already holds everything the map has to
+      say, and a chance fluctuation that scores as high looks, band by band, like a real pattern.
+      The plan's sentence that a band check "separates a pattern from a fluctuation" is recorded
+      as wrong for the sky's own fluctuations.</p>
+    <p>So the design changed, before anything is registered: one bank of matched filters is to
+      detect, and independent data is to verify. A real pattern must appear in all four of
+      Planck's cleaned maps, in both halves of the mission, at the frequencies where the
+      background dominates, and in the WMAP map. None of this is a result until stage 3 has
+      tested it on seeds nobody has looked at.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="mb-next-title">
+    <h2 id="mb-next-title">Where it stands</h2>
+    <p>Stages 0 and 1 have passed and stage 2's look is done. Stage 3, the registered test of
+      what the look found, is being prepared. After it come the stages on fine detail, where a
+      sharp edge would show its advantage, and on Planck's own simulated skies, which went
+      through the mission's processing. Then the freeze, and the one reading of the real sky.</p>
+    <p>One thing is said in advance so that it is not mistaken for a finding: methods that
+      respond to cold patches are expected to flag the Cold Spot, which is already known.</p>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Every number on this site comes from a programme's own records (its registered
+      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
+      test failed, the page says so, and a result counts because a check outside the work passed
+      it, not because the work says so.</p>
+    <div class="links">
+      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
+      <a href="./#method">How we work</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
+      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/microwave-background.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/lib.js"></script>
+<script src="assets/js/microwave-background.js"></script>
+</body>
+</html>

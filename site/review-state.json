@@ -1,11 +1,11 @@
 {
   "_comment": "The commit on each repository's default branch that the website was last checked against. The nightly review (site/REVIEW.md) reads what has been committed since, and moves each commit forward when it opens its pull request. Change by hand only to make the review look again at older work.",
-  "reviewed": "2026-11-18",
+  "reviewed": "2026-11-28",
   "repos": {
     "lattice-lab": {
       "repo": "PolyLabs-research/lattice-lab",
       "public": true,
-      "commit": "27f9396b19354db83d905450150bc3aedc9475e8",
+      "commit": "3d9e7cf27f145f52a01e2edfec66fb67368c11e8",
       "pages": [
         "lattice",
         "model",
@@ -21,7 +21,7 @@
     "tiny-alphazero": {
       "repo": "PolyLabs-research/Tiny-AlphaZero-v2",
       "public": true,
-      "commit": "98280c9cf26f3980185cf0c6743cbaa9ad457bf6",
+      "commit": "dec2e32922050ebbd2b88df63a4c3ba4b9fc184a",
       "pages": [
         "tiny-alphazero"
       ]
@@ -29,7 +29,7 @@
     "reckoner": {
       "repo": "PolyLabs-research/reckoner",
       "public": true,
-      "commit": "52d7dcbf67f03c7b5cb3bdf0d398e0ec4caf896b",
+      "commit": "d15b31c74e90efb73f3fd130cda25ad65ef3b576",
       "pages": [
         "reckoner"
       ]
@@ -37,9 +37,17 @@
     "protocell": {
       "repo": "PolyLabs-research/protocell",
       "public": false,
-      "commit": "a5d08187981b63eb416bdbfa3616f515e3d898e8",
+      "commit": "ad2f5a5aab7c9b5372ab1ec8a2e17d557f031ef7",
       "pages": [
         "protocell"
+      ]
+    },
+    "microwave-background": {
+      "repo": "tripptytrip/cmb_analysis",
+      "public": false,
+      "commit": "c0a657ad9884d3c08c97b3dfe6effc32774a7c0d",
+      "pages": [
+        "microwave-background"
       ]
     },
     "organisation": {

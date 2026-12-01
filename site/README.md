@@ -22,7 +22,8 @@ site/
     index.html                       the home page: every programme, and how we work
     lattice.html, model.html, parity.html, atlas.html, settling.html, proofs.html, codes.html,
     census.html                      lattice-lab's section
-    tiny-alphazero.html, reckoner.html, protocell.html, organisation.html, corpus-lens.html
+    tiny-alphazero.html, reckoner.html, protocell.html, microwave-background.html,
+    organisation.html, corpus-lens.html
                                      one page per programme
     contact.html, 404.html
     sitemap.xml, robots.txt, favicon.ico, apple-touch-icon.png
@@ -71,7 +72,8 @@ change must pass (`python3 site/check_site.py`, after building the pages).
 
 ## The other programmes' pages
 
-The pages for Tiny AlphaZero, Reckoner, Protocell, the_organisation and Corpus Lens are written by
+The pages for Tiny AlphaZero, Reckoner, Protocell, Microwave background, the_organisation and
+Corpus Lens are written by
 hand from those projects' own records, and are not rebuilt from them. Each chart's numbers are in
 its `assets/js/<page>.js`, with the record they come from named in a comment. Update a page when
 its programme records something new, and keep the home page's "Latest on the record" list and
@@ -79,7 +81,8 @@ cards in step.
 
 - Tiny AlphaZero, Reckoner and the_organisation are public, and their pages link into them on
   GitHub at `main`.
-- Protocell and Corpus Lens are private: their pages describe them and link nowhere.
+- Protocell, Microwave background and Corpus Lens are private: their pages describe them and link
+  nowhere.
 - Corpus Lens's rules keep its owner's documents, and anything measured on them, out of any demo.
   Its page uses only synthetic and public data, and its citation-gate demonstration runs on an
   invented page.
