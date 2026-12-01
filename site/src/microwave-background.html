@@ -4,88 +4,85 @@
     <h1>Which methods could see a round mark in the oldest light, before anyone looks for one?</h1>
     <p class="lede">Some theories of the early universe say ours could have collided with another.
       A collision would leave a faint round mark on the cosmic microwave background: a disk,
-      anywhere on the sky, of any size. This programme builds simulated skies where the truth is
-      known, runs many detection methods on them at many sizes to learn what works, freezes the
-      best combination, and only then runs it once on the real sky, the Planck satellite's 2018
-      maps. The real sky has not been searched yet.</p>
+      anywhere on the sky, of any size. This programme built simulated skies where the truth is
+      known, tested detection methods on them, froze the best, and only then read the real sky
+      once: the Planck satellite's 2018 map. <strong>The real sky holds no candidate.</strong> What
+      the search can say is how strong a mark could be and still have escaped.</p>
   </header>
 
   <dl class="facts" aria-label="The microwave background programme in brief">
     <div><dt>Started</dt><dd>25 November 2026</dd></div>
-    <div><dt>The data</dt><dd>The Planck 2018 maps: 25 files, 14.8 GB</dd></div>
-    <div><dt>Looked for</dt><dd>Six shapes at eleven radii, from 2° to 90°</dd></div>
-    <div><dt>False alarms</dt><dd>1 empty sky in 20, for the whole search</dd></div>
+    <div><dt>Closed</dt><dd>1 December 2026</dd></div>
+    <div><dt>Looked for</dt><dd>Eight shapes at eleven radii, from 2° to 90°, of either sign</dd></div>
+    <div><dt>False alarms</dt><dd>40 of 1,000 fresh empty skies give a candidate</dd></div>
+    <div><dt>The real sky</dt><dd>No candidate</dd></div>
     <div><dt>Source</dt><dd>Private for now; the records quoted here are its own</dd></div>
   </dl>
 
   <section class="prose" aria-labelledby="mb-q-title">
     <h2 id="mb-q-title">The problem, and the order of the work</h2>
     <p>The microwave background is one picture of a random texture whose statistics are known.
-      The question is whether it also holds zero or a few faint round additions of unknown place,
-      size, strength and sign. The texture is strong in large features and weak in fine detail,
-      so a pattern's sharp edge is far easier to see than its smooth body. The published searches
-      we found all used the older WMAP maps.</p>
-    <p>The plan was agreed before any method was built, and it has nine stages. No method is
-      tuned on the real sky. Simulated skies come first: empty ones, and ones with a pattern
-      planted at a known place. Every method sees the same skies and is scored by the same rule:
-      the strength at which half of the planted patterns are found. Two marks stand on either
-      side of every method. The <strong>floor</strong> is a calculation: for a pattern of known
-      shape at a known place, the best any method could do. The <strong>oracle</strong> is the
-      matched filter told the true shape, place and size: the mark each searching method is
-      measured against.
-      Once the methods, sizes, thresholds and checks are frozen, the real sky is read once. The
-      plan names the likely outcome in advance: not a discovery, but a statement of how strong a
-      pattern would have had to be to be seen.</p>
-    <p>The repository holds the real sky's mask and its measured statistics, never its map. A
-      preregistration with predictions comes before every registered run, each run uses seeds
-      nobody has looked at, and a ledger records which seeds are spent.</p>
+      The question is whether it also holds a faint round addition of unknown place, size,
+      strength and sign. The theory of such collisions predicts the mark's shape: no jump at its
+      edge, but a ramp rising from the edge inwards, its kink rounded over about a degree. The
+      search looked for that shape, for the theory's other form, and for six shapes spanning every
+      sharpness of edge, from a disk with a sharp edge to a smooth bump. The published searches we
+      found all used the older WMAP maps.</p>
+    <p>The plan was agreed before any method was built. No method was tuned on the real sky.
+      Every registered test had a preregistration with predictions, made on seeds nobody had
+      looked at, with a ledger of the seeds spent. Then everything was frozen (the methods, sizes,
+      thresholds and the checks a candidate must pass) and the real sky was read once by the
+      frozen code.</p>
   </section>
 
   <section class="figure" aria-labelledby="mb-chart-title">
     <div class="figure-head">
-      <h2 id="mb-chart-title">The floor: how faint a pattern any method could see</h2>
-      <span class="eyebrow">a calculation · stage 1's setting</span>
+      <h2 id="mb-chart-title">The limits: how strong a mark could be and still have escaped</h2>
+      <span class="eyebrow">the frozen search · read against the real sky</span>
     </div>
-    <p style="margin: 0">For each shape and radius, the strength at which a pattern at a known
-      place stands one standard deviation clear of the sky's own texture. No method can do
-      better, and a search over every place and size needs several times more.</p>
+    <p style="margin: 0">For each shape and radius, the strength at which the frozen search finds
+      95 patterns in 100 in fresh simulated skies. The real sky gave no candidate, so no pattern of
+      that shape and size, at a place the mask leaves in view, is this strong.</p>
     <div class="chart-box fit"><svg id="mb-chart" viewBox="0 0 760 340" role="img" aria-labelledby="mb-chart-title mb-chart-cap"></svg></div>
     <div class="legend">
-      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--cell); stroke-width: 2.5"/></svg>shapes with an edge: a flat disk, its edge sharp, 1° wide or 3° wide</span>
-      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--gold); stroke-width: 2.5"/></svg>shapes without one: a ramp falling to zero at the rim, and a smooth bump</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--cell); stroke-width: 2.5"/></svg>shapes with an edge: a flat disk, its edge sharp, 0.25°, 1° or 3° wide</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--gold); stroke-width: 2.5"/></svg>shapes without one: the theory's rounded ramp, and a smooth bump</span>
     </div>
     <p class="tip" id="mb-tip" aria-live="polite">Point at a radius, or tap it, for its readings.</p>
     <details class="numbers"><summary>The numbers in this chart</summary><div id="mb-table"></div></details>
-    <p class="note" id="mb-chart-cap">One-sigma strength in µK, at the low-resolution setting the
-      first stages use (multipoles 2 to 256). The edged shapes get easier to see as they grow;
-      the smooth ones do not, being limited by the sky's own large features. The disk whose edge is 0.25° wide is left off the chart: at this setting
-      it is within 0.7 µK of the sharp disk at every radius. At full resolution a sharp edge is
-      worth much more: for a 10° pattern at a known place, the plan's calculation gives 16 µK for
-      five sigma with a sharp edge, 77 µK with an edge 1° wide and 208 µK for a smooth bump.
-      Stage 1 checked that the test harness measures this floor.</p>
+    <p class="note" id="mb-chart-cap">Strength in µK at the centre of the pattern (for a flat disk,
+      its height). The plain ramp and the theory's other form, the squared start, are in the table
+      and not drawn: the ramp lies within 2% of the rounded ramp from 10° up. The limits are an
+      average over the places the mask leaves in view: near its edge a pattern would need to be
+      stronger, and behind it nothing can be said. They hold at the eleven radii searched, for one
+      pattern in a sky.</p>
   </section>
 
   <section class="open" aria-label="What has and has not been shown">
-    <p><strong>What stands so far is the instrument, not a finding about the sky.</strong> Stage 0
-      asked whether the simulated empty skies are like the real one. Its first registered run
-      missed one of the check's own three tests by one sky, so the stage did not pass. The miss
-      was diagnosed, the preregistration amended, and the run repeated once on fresh seeds, where
-      all four predictions held. Both runs are on the record. The agreement is good to about 5%
-      in strength, and not finer.</p>
-    <p>Stage 1 asked whether the harness measures what the floor predicts, on the one case that
-      can be worked out beforehand. All five predictions held: to within 0.6% on a whole sky, and
-      within 4% with the mask that hides the Galaxy.</p>
-    <p>The caveats: the simulated skies leave out leftover emission from the Galaxy and from
-      point sources; everything so far reads only coarse detail, where a sharp edge keeps little
-      of its advantage; and the real sky's spread at the largest scales is low, as was known in
-      advance: about 1 in 250 of the empty skies is lower on the coarsest map. The first look at
-      the methods (stage 2) is on building seeds and claims nothing.</p>
+    <p><strong>No candidate.</strong> Read once by the frozen code, no member of the search reached
+      its threshold anywhere on the real sky, at any radius, of either sign. An empty sky gives no
+      candidate 96 times in 100, so this is what a sky without such a mark most often looks like.</p>
+    <p><strong>In the theory's terms.</strong> The earlier searches write the mark's central
+      strength as a fraction of the sky's temperature, z0. If collisions fall on the sky at random,
+      with large ones likelier as the theory has it, the search would see one of strength 10⁻⁴
+      (273 µK) 84 times in 100, so the sky holds fewer than 3.6 of them on average, at 95%; fewer
+      than 16 of strength 5 × 10⁻⁵; and fainter than about 4 × 10⁻⁵ the search says little. WMAP's
+      2013 search put the collisions within its own detection thresholds below 4.0 at 95%, by
+      different rules. The theory does not predict the strength, so rare collisions, or faint
+      ones, are untouched.</p>
+    <p><strong>What the checks could and could not do.</strong> Before the real sky was read,
+      thirteen checks were fixed for any candidate: the same score in Planck's three other cleaned
+      maps, in the two halves of the mission, at the frequencies where the background is strong,
+      in WMAP's map, and clear of the mask. They separate the microwave background from what is
+      not it. Nothing can separate a mark from a chance fluctuation of the background once a search
+      has found it on the same map: a look confirmed that the plan's band check cannot either. Only
+      the false-alarm rate does that.</p>
   </section>
 
   <section class="figure" aria-labelledby="mb-board-title">
     <div class="figure-head">
       <h2 id="mb-board-title">Stage by stage</h2>
-      <span class="eyebrow">25 to 28 November 2026</span>
+      <span class="eyebrow">25 November to 1 December 2026</span>
     </div>
     <div class="table-box">
       <table class="stack">
@@ -94,41 +91,37 @@
           <tr><td>0, first run</td><td>Are our simulated empty skies like the real one, on 28 statistics? And does the check that says so pass its own three tests?</td><td><span class="badge bad">one test missed</span> the real sky had none of the 28 outside its limits, but of 100 stand-in skies made 5% too strong the check failed 94, where at least 95 were predicted. By the preregistration's rule the stage had not passed</td></tr>
           <tr><td>0, repeat</td><td>The same, with 1,000 stand-ins for each of the check's tests, on fresh seeds</td><td><span class="badge gold">after amendment</span> all four predictions held: the real sky passes again, noise ratio 0.999; 976 of 1,000 skies from the model pass (960 needed); 987 of 1,000 made 5% too strong fail (950 needed); 1,000 of 1,000 built with a deliberate error fail</td></tr>
           <tr><td>1</td><td>Does the harness measure what the floor predicts?</td><td><span class="badge ok">all five held</span> the oracle's half-found strength is 0.994 to 1.006 of the predicted value for all 66 kinds of pattern on a whole sky, and 1.000 to 1.036 with the mask for the 54 kinds judged; 300 of 300 checks by planting for real agree; 94 of 2,000 empty skies give the baseline a false alarm, where 1 in 20 is 100</td></tr>
-          <tr><td>2</td><td>A first look at six methods on building seeds: what works where?</td><td><span class="badge muted">a look, claims nothing</span> one bank of matched filters under one threshold came within 10% of the filter for the right shape; searching cost 2.5 to 2.9 times the oracle's strength; rules that ask methods to agree found no more. Each is for stage 3 to test</td></tr>
-          <tr><td>3</td><td>The registered test of what the look found, on fresh seeds</td><td><span class="badge muted">not yet run</span> in preparation</td></tr>
-          <tr><td>4 to 6</td><td>Fine detail and realistic skies; then the freeze of methods, sizes, thresholds and checks</td><td><span class="badge muted">not yet run</span></td></tr>
-          <tr><td>7</td><td>The real sky, once</td><td><span class="badge muted">not yet run</span> the outcome is candidates that pass every check, or limits on how strong a pattern could be</td></tr>
+          <tr><td>2</td><td>A first look at six methods on building seeds: what works where?</td><td><span class="badge muted">a look, claims nothing</span> one bank of matched filters under one threshold came within 10% of the filter for the right shape; searching cost 2.5 to 2.9 times the oracle's strength; rules that ask methods to agree found no more</td></tr>
+          <tr><td>3</td><td>The registered test of what the look found, on fresh seeds</td><td><span class="badge gold">all seven held, two bars amended first</span> one bank of matched filters goes forward: it needs at most 7% more than a filter told the shape; asking methods to agree finds no more. Two bars were amended after the pilot and before the run, on the record</td></tr>
+          <tr><td>4a</td><td>Does reading fine detail help, on a finer map?</td><td><span class="badge ok">all seven held</span> with two filters reading to multipole 1024, the bank finds a sharp-edged disk at 0.55 to 0.58 of the strength it needed before, at no cost to the other shapes</td></tr>
+          <tr><td>4b</td><td>Do Planck's own simulated skies, made through the mission's processing, behave like ours? Is the real sky like ours in fine detail?</td><td><span class="badge ok">all seven held</span> in 240 of Planck's skies the bank finds what it finds in ours, to within 0.6%; the real sky passes the likeness check at the finer map; the theory's shapes need at most 7% more from the bank than from filters made for them</td></tr>
+          <tr><td>6a</td><td>The freeze: thresholds set on skies made the way the real sky is processed, and the false-alarm and found rates measured on fresh skies</td><td><span class="badge ok">all three held</span> a false alarm in 40 of 1,000 fresh empty skies; every kind of pattern found at the strengths in the chart above, 95 in 100</td></tr>
+          <tr><td>6b</td><td>The checks a candidate must pass, set before the real sky is read</td><td><span class="badge gold">set, after two corrections</span> a true pattern passes all thirteen at least 87 times in 100. Planting found the frequency maps' beams handled in the wrong order, and the mask check's first rule failed true patterns; both were mended before any rule was computed. The band check turned out unable to tell a pattern from a chance fluctuation, and is kept as a report only</td></tr>
+          <tr><td>7</td><td>The real sky, once</td><td><span class="badge muted">no candidate</span> no member of the frozen search reached its threshold anywhere; the limits are in the chart above</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="prose" aria-labelledby="mb-look-title">
-    <h2 id="mb-look-title">What the first look suggests, and a correction to the plan</h2>
-    <p>The plan began from an idea: if several methods flag the same place, that is strong
-      evidence. The first look does not support it for the sky's own chance fluctuations. Methods
-      of one family gave nearly the same scores on empty skies: the edge finder and the matched
-      filter for an edge were 0.96 to 0.99 alike, so their agreeing verifies nothing. A rule that
-      splits the matched filter into three bands of detail and asks all three to agree needed 11
-      to 18% more strength than the plain filter for a disk with a 1° edge. For a pattern of known
-      shape in a Gaussian sky, the matched filter's score already holds everything the map has to
-      say, and a chance fluctuation that scores as high looks, band by band, like a real pattern.
-      The plan's sentence that a band check "separates a pattern from a fluctuation" is recorded
-      as wrong for the sky's own fluctuations.</p>
-    <p>So the design changed, before anything is registered: one bank of matched filters is to
-      detect, and independent data is to verify. A real pattern must appear in all four of
-      Planck's cleaned maps, in both halves of the mission, at the frequencies where the
-      background dominates, and in the WMAP map. None of this is a result until stage 3 has
-      tested it on seeds nobody has looked at.</p>
+    <h2 id="mb-look-title">Afterwards: how close the real sky came, and a correction</h2>
+    <p>Outside the freeze, and claiming nothing, two looks asked how close the real sky came to a
+      threshold. The search's nearest approach was 95% of one, which 171 of 1,000 empty skies pass:
+      an ordinary sky. The Cold Spot, known since 2004, is where the filters for a bump and a ramp
+      came nearest, an ordinary maximum for this search. What does stand out is the largest scales:
+      the smooth filters at 30° to 90° see a real sky well below our skies' typical strength, the
+      low power at the largest scales that Planck's own analyses report.</p>
+    <p><strong>A correction.</strong> The first of the two looks reported that the real sky's fine
+      detail ran lower than in any of 1,000 empty skies. That came from setting the real sky and the
+      empty skies against different thresholds; the second look found the mistake, and with like
+      compared with like the fine detail is ordinary at every radius.</p>
   </section>
 
   <section class="prose" aria-labelledby="mb-next-title">
     <h2 id="mb-next-title">Where it stands</h2>
-    <p>Stages 0 and 1 have passed and stage 2's look is done. Stage 3, the registered test of
-      what the look found, is being prepared. After it come the stages on fine detail, where a
-      sharp edge would show its advantage, and on Planck's own simulated skies, which went
-      through the mission's processing. Then the freeze, and the one reading of the real sky.</p>
-    <p>One thing is said in advance so that it is not mistaken for a finding: methods that
-      respond to cold patches are expected to flag the Cold Spot, which is already known.</p>
+    <p>The search is closed as planned: its account, its limits and what they mean for the theory
+      are written down. The next programme step is the polarisation of the microwave background:
+      the theory predicts a polarised version of the mark too, which needs a search of its own,
+      planned and frozen in the same way before Planck's polarisation maps are read.</p>
   </section>
 </main>
