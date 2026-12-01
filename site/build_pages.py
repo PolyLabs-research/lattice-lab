@@ -43,8 +43,8 @@ HISTORY = "https://github.com/PolyLabs-research/lattice-lab/commits/main/site/sr
 PAGES = {
     "index": (
         "PolyLabs Research: small systems, judged by machines",
-        "What small systems can actually do: cellular automata and quantum codes, a 6.5M-parameter "
-        "chess network, algebra by search, an evolved cell and AI agents.",
+        "What small systems can do: cellular automata, quantum codes, a small chess network, "
+        "algebra by search, an evolved cell, the microwave sky, LHC data, AI agents.",
         "home",
     ),
     "lattice": (
@@ -75,6 +75,12 @@ PAGES = {
         "Settling time of Life-like cellular automata",
         "How long a random soup takes to settle: a logarithmic law replicated to tori of side "
         "1024, and fluctuations with one shape across lattices.",
+        "lattice",
+    ),
+    "scale-up": (
+        "Zooming out cellular automata: the scale-up ladder",
+        "Can what a cellular automaton does on large grids be found from small ones? Worlds of "
+        "competing species, zoomed out: 13 registered studies, 1,140 predictions.",
         "lattice",
     ),
     "proofs": (
@@ -109,8 +115,8 @@ PAGES = {
     ),
     "protocell": (
         "Protocell: an evolved cell that manages light",
-        "A simulated cell whose wall and brain are one neural network, evolved to manage light: "
-        "the hypothesis, the worlds, and the first cell to beat every simple rule.",
+        "A simulated cell whose wall and brain are one network, evolved to manage light: the "
+        "worlds, cells that beat the first simple rules, and the rule read from them.",
         "protocell",
     ),
     "microwave-background": (
@@ -118,6 +124,24 @@ PAGES = {
         "A search for round imprints in the Planck microwave background, built on simulated "
         "skies first: which methods could see one, tested before the real sky is read.",
         "microwave-background",
+    ),
+    "grid-paths": (
+        "Grid paths: what decides a best-path world's limit",
+        "An open problem in a best-path grid world: the limit measured in over 130 simulated "
+        "worlds, 172 predictions written first, and a hazard rule held in 42 kinds.",
+        "grid-paths",
+    ),
+    "lhc": (
+        "LHC from the data: muons and vertices in CMS open data",
+        "Public CMS collision data read from the data up: what is seen, what is tested and what is "
+        "taken on trust, with predictions written before each look.",
+        "lhc",
+    ),
+    "research-loop": (
+        "Research loop and Kepler: finding the law in your data",
+        "Fit every candidate law to an experiment, record each prediction before the run that "
+        "tests it, and say when none fits: the research loop and Kepler.",
+        "research-loop",
     ),
     "organisation": (
         "the_organisation: a company of AI agents",
@@ -140,16 +164,18 @@ PAGES = {
     "404": ("Not found", "This page does not exist.", ""),
 }
 
-# The header's first row: one link per programme, then contact.
+# The header's row of programmes, one link each. Contact sits beside the theme switch, above them.
 NAV = [
     ("lattice", "lattice-lab"),
     ("tiny-alphazero", "Tiny AlphaZero"),
     ("reckoner", "Reckoner"),
     ("protocell", "Protocell"),
     ("microwave-background", "Microwave background"),
+    ("grid-paths", "Grid paths"),
+    ("lhc", "LHC"),
+    ("research-loop", "Research loop"),
     ("organisation", "the_organisation"),
     ("corpus-lens", "Corpus Lens"),
-    ("contact", "Contact"),
 ]
 
 # A programme's own pages, shown as a second row on each of them.
@@ -160,6 +186,7 @@ SUBNAV = {
         ("parity", "Parity laws"),
         ("atlas", "Linear atlas"),
         ("settling", "Settling time"),
+        ("scale-up", "Zooming out"),
         ("proofs", "Proofs"),
         ("codes", "Quantum codes"),
         ("census", "Code census"),
@@ -214,10 +241,11 @@ HEAD = """<!doctype html>
       {mark}
       <span class="brand-name">PolyLabs Research</span>
     </a>
+    <a class="head-link" href="contact.html"{contact}>Contact</a>
+{toggle}
     <nav class="nav" aria-label="Programmes">
 {nav}
     </nav>
-{toggle}
   </div>
 {subnav}</header>
 """
@@ -363,7 +391,10 @@ def structured(page: str) -> str:
 
 # The programmes whose pages hold a table of results, in the order the home page shows them. The
 # home page draws one cell for each row of each table, so it cannot say more than the pages do.
-RECORD_PAGES = ["lattice", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "organisation", "corpus-lens"]
+RECORD_PAGES = [
+    "lattice", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
+    "research-loop", "organisation", "corpus-lens",
+]
 # A row's first badge says how it came out: held, did not hold, held with a caveat, or open.
 VERDICTS = {"ok": "h", "bad": "m", "gold": "q", "muted": "o"}
 # The words for a count of each kind, where a page's table is not one of claims that held or not.
@@ -382,6 +413,8 @@ RECORD_WORDS_FOR = {
         "o": "not yet run for real",
     },
     "microwave-background": {"noun": "stages", "o": "a look, or not yet run"},
+    "research-loop": {"noun": "runs", "h": "passed", "m": "failed"},
+    "lhc": {"noun": "stages", "m": "mostly did not hold", "q": "held in part", "o": "no result yet"},
     "corpus-lens": {"noun": "checks", "o": "not yet run"},
 }
 
@@ -559,6 +592,7 @@ def build(page: str, html_links: bool = False) -> str:
         base=base,
         mark=MARK,
         nav=nav,
+        contact=' aria-current="page"' if page == "contact" else "",
         subnav=subnav,
     )
     # data.js holds lattice-lab's records, which only its own pages compute from.

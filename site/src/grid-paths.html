@@ -1,0 +1,173 @@
+<main class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Grid paths</div>
+    <h1>In a grid of random numbers, what decides how much the best path can collect?</h1>
+    <p class="lede">Fill a grid with random numbers, all drawn the same way, and let a path cross it
+      from corner to corner, stepping only right or up. Its best total grows in proportion to the
+      grid's side. After the numbers are levelled to average 0 and spread 1, the constant of
+      proportion on a square grid is the world's limit. It is known exactly for two kinds of
+      number, where it is 2, and for no other. This programme measured the limit in more than 130
+      simulated worlds and tested what it read with 172 predictions written down before the data
+      that tested them: 145 held, 16 failed and 11 could not be tested. <strong>A kind of number
+      whose hazard falls (the chance of a number ending, given it has got this far, shrinks as it
+      grows) reads above 2, and one whose hazard rises reads below 2, in 42 kinds from 16
+      families.</strong> None of the formulas found is proved.</p>
+  </header>
+
+  <dl class="facts" aria-label="The grid paths programme in brief">
+    <div><dt>Started</dt><dd>29 November 2026</dd></div>
+    <div><dt>Stages</dt><dd>0 to 7, done by 1 December 2026</dd></div>
+    <div><dt>Worlds</dt><dd>More than 130, by simulation</dd></div>
+    <div><dt>Predictions</dt><dd>172 written down first: 145 held, 16 failed, 11 not tested</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/grid-paths">PolyLabs-research/grid-paths</a>, public; the records quoted here are its own</dd></div>
+  </dl>
+
+  <section class="prose" aria-labelledby="gp-q-title">
+    <h2 id="gp-q-title">The problem, and how it was worked</h2>
+    <p><strong>The world.</strong> A grid of rows and columns holds independent random numbers of
+      one kind. A path starts at one corner and ends at the opposite one, each step going right or
+      up, and collects the numbers of the cells it visits. The quantity of interest is the best
+      total over all paths. Shifting or scaling every number shifts or scales every path's total
+      alike, so only the shape of the kind matters: the numbers are levelled, and a grid's reading
+      is its best total divided by the square root of its area. As the grid grows the reading
+      settles to a limit. In the field's words this is directed last-passage percolation, and the
+      limit is its time constant, standardised.</p>
+    <p><strong>What was known.</strong> For exponential numbers the limit is 2 in every direction
+      of travel, proved in 1981, and the same holds for geometric numbers: these are the two solved
+      kinds. For any kind with enough moments the limit tends to 2 as the grid thins to a strip,
+      proved in 2004. Simulations published in 1993 put a fair coin's limit between 1.60 and 1.70.
+      For any other kind the limit is unknown, and a search of the literature found no sweep of it
+      across kinds of number for this model. The aim was a law for how a kind's limit depends on
+      its properties. Anything found by simulation is a conjecture.</p>
+    <p><strong>How it was worked.</strong> This was the first real project run through the
+      <a href="research-loop.html">research loop</a>. A world's limit is read from the mean reading
+      at twelve grid sides from 100 to 4,800, with 100 or 200 grids at each. The loop fits nine
+      candidate laws of the side, writes every law's predictions for held-out sides to a ledger
+      before those grids are run, and judges; a limit is on the record only where it finds the law
+      that levels off as a power of the side. After a registered check of its errors, every limit
+      is quoted from a sharper reading of the same grids, with the power held at the solved worlds'
+      −2/3: its error is about 0.002, against the loop's 0.007. Each test is a registered study. A
+      first look claims nothing. The predictions, each a number and a bound set by a stated rule,
+      are committed and pushed before the run, which uses fresh random streams, each claimed in a
+      ledger; each prediction is judged held, failed or not tested by the rule fixed beforehand. A
+      miss by a hair is a failure.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="gp-chart-title">
+    <div class="figure-head">
+      <h2 id="gp-chart-title">Which side of 2: every square world of stages 0 to 2b</h2>
+      <span class="eyebrow">49 worlds · the limit with the power held</span>
+    </div>
+    <p style="margin: 0">Each mark is one kind of number on a square grid: its limit against its
+      skewness, which measures how far the kind leans to one side (0 for a symmetric kind, 2 for
+      the exponential). The mark's shape is the direction of the kind's hazard: the chance that a
+      number stops at a given size, given that it got that far. Every kind whose hazard falls reads
+      above 2, and every kind whose hazard rises reads below it. The kinds with no memory,
+      exponential and geometric, read 2 at every skewness from 2 to 3.48, while the gamma kinds at
+      those skewnesses read above 2: skewness alone does not decide.</p>
+    <div class="chart-box fit"><svg id="gp-chart" viewBox="0 0 760 360" role="img" aria-labelledby="gp-chart-title gp-chart-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 1.5 L12 11 L1 11 Z" style="fill: var(--cell)"/></svg>hazard falls</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" style="fill: none; stroke: var(--ink); stroke-width: 1.6"/></svg>no memory: the hazard is level</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 11.5 L12 2 L1 2 Z" style="fill: var(--gold)"/></svg>hazard rises</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><path d="M6.5 1 L12 6.5 L6.5 12 L1 6.5 Z" style="fill: none; stroke: var(--muted); stroke-width: 1.6"/></svg>rises, then falls</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--ink); stroke-width: 1.4" stroke-dasharray="3 2"/></svg>2, the solved kinds' limit</span>
+    </div>
+    <p class="tip" id="gp-tip" aria-live="polite">Point at a mark, or tap it, for its reading.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="gp-table"></div></details>
+    <p class="note" id="gp-chart-cap">The limit is the one read with the power of the approach held
+      at −2/3, as the project's table of square worlds
+      (<a href="https://github.com/PolyLabs-research/grid-paths/blob/main/lab/sharp.json">lab/sharp.json</a>)
+      gives it, to four decimals; its errors, 0.0008 to 0.0025, are too small to draw. These limits
+      were all first seen through the loop, so nothing in this chart is a prediction: the registered
+      tests are rows of the table below, stage 2 for the hazard rule and stage 2b for the cases
+      chosen to break it, sparse whole-number kinds with a skewness above 2 and a rising hazard. A
+      coin with p = 0.8 reads 1.0000, where its limit is known to be exactly 1, and is in the table,
+      not drawn. Gamma numbers of shape 0.25, where the loop gave no limit, are left out. Worlds
+      from stage 3 on, among them the eight fresh kinds of stage 4, are in their own records and are
+      not drawn.</p>
+  </section>
+
+  <section class="open" aria-label="What has and has not been shown">
+    <p><strong>The hazard rule.</strong> A hazard that falls belongs to a kind with a fat upper
+      tail, one that rises to a kind with a thin one, and a level hazard to the two solved kinds,
+      which have no memory. A falling hazard reads above 2, a rising one below, a level one 2. The
+      rule has held in 42 kinds from 16 families, on the square and in every direction of travel
+      measured, including the cases chosen to break it. It says nothing about how far from 2. Two
+      searches of the literature by an agent did not find it in any form; the proofs of the papers
+      they turned up were not read. For gamma kinds of shape 0.146 to 1, Weibull kinds of 0.485 to
+      1 and Lomax kinds above 3.33 its falling side is proved, given a published theorem. Its
+      rising side is not proved for any kind.</p>
+    <p><strong>Why, near the solved world.</strong> Change every number a little, and the best
+      total changes, to first order, by the change along the best path. What the exponential
+      world's best path collects is a theorem published in 2021. Put together, they give a nearby
+      kind's limit with nothing fitted; for a small change to the exponential kind it is</p>
+    <p class="formula">limit ≈ 2 + (skewness − 2) / 12.</p>
+    <p>Eight kinds never simulated read within the registered 0.006 of the formula, the largest
+      miss 0.0052. The same argument, through each world's own best path, gives the slope of the
+      gamma family's curve far from the solved world. In whole-number worlds, where many paths tie
+      for the best total, it works through the cells on some best path, by an identity proved here.
+      Not proved: that the limit has a derivative at the exponential kind, which needs every
+      nearly-best path to collect the same numbers as the best one. Far from that kind the formula
+      has the right sign and too small a size: for the bell curve it gives 2 − 0.154, where the
+      world reads 2 − 0.260.</p>
+    <p><strong>Whole numbers.</strong> Whole-number kinds read below continuous kinds of the same
+      skewness, the sparse ones by up to 0.12; that was a look, not registered. Rounding a
+      continuous kind down to whole numbers hardly moves its limit but does move its skewness, so
+      measured against skewness it lands low. For rounded kinds, then, the gap is mostly about the
+      ruler: skewness is not the right measure to compare a lattice with a continuum.</p>
+    <p><strong>How sure.</strong> Every limit is extrapolated from grids of side at most 4,800,
+      with an assumed power that is checked on the solved worlds and against the spread of the
+      readings; a change in the approach beyond the sides used would not be seen. Limits are good to
+      about 0.001 to 0.003, and several claims sit within one or two errors of their bounds. Each
+      registration says what had been seen before it. One independent agent derived the stage 4
+      argument a second time, with the same numbers. No specialist has reviewed any of it.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="gp-board-title">
+    <div class="figure-head">
+      <h2 id="gp-board-title">Stage by stage</h2>
+      <span class="eyebrow">29 November to 1 December 2026</span>
+    </div>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>Does the instrument read the ten solved worlds right?</td><td><span class="badge ok">11 of 11 held</span> the loop read the limit in all ten, exponential and geometric at nine values of q, named the right law every time, and gave 2 within 1.1 of its own errors; across the geometric family it found "constant", 2.0016 ± 0.0026, and a trend of 0.1 planted by hand was read as 0.105 ± 0.010</td></tr>
+          <tr><td>1</td><td>How does the limit move along the gamma family, whose shape 1 is the exponential kind?</td><td><span class="badge ok">held</span> the limit was read in fourteen of fifteen worlds and falls steadily as the shape grows: read with the power held, 2.083 at shape 0.35, 2.003 at 1, 1.801 at 32. The loop found a law that, fitted to shapes up to 8, predicted shapes 16 to 32 before it saw them, and rejected the other eight laws on offer there; refitted to every shape measured, it is 1.684 + 0.309 × shape<sup>−0.284</sup></td></tr>
+          <tr><td>1, the family's end</td><td>Gamma numbers become bell-curve numbers as the shape grows: is the law's level, 1.684, the bell-curve world's limit?</td><td><span class="badge bad">1 of 2 held</span> by the loop's reading the bell-curve world is at 1.7401 ± 0.0037, outside the registered 1.635 to 1.734: the law's level is 2.3 errors too low. A rough look had put it near 1.747, and the registration expected the prediction to fail. That it reads below shape 32 held. The law describes the family over the shapes measured, not how it approaches its end</td></tr>
+          <tr><td>1, against skewness</td><td>The same limits against the kinds' skewness: what law does the loop find?</td><td><span class="badge muted">inconclusive</span> it named none. Two curves that bend over and level off near 2.2 pass every held-out test and cannot be told apart; a straight line is ruled out. These were the second and third questions put to the loop about the same limits, chosen after the first was answered</td></tr>
+          <tr><td>2</td><td>Does the direction of a kind's hazard say which side of 2 it reads? Nine kinds nothing here had simulated, from five families</td><td><span class="badge ok">10 of 10 held</span> by the loop's readings, the four with a falling hazard read 2.059 to 2.079, each 5 to 9 errors above 2; the four with a rising hazard 1.771 to 1.922, each 13 to 47 errors below; the control, a kind with no memory, 2.0021 ± 0.0073. Before this the rule had been seen only in the gamma family. It is a rule about which side of 2, not how far, and not a proof</td></tr>
+          <tr><td>errors</td><td>Are the loop's stated errors honest, and is a limit read with the power of the approach held at −2/3?</td><td><span class="badge ok">8 of 8 held</span> the loop's errors are about a fifth too wide. With the power held, the limit averaged 2.0001 over 300 fresh draws of an exact second implementation of the exponential world, with an error, 0.0017, that matched its real spread, and read 2 within two errors in each of four fresh solved worlds. The power it assumes is borne out by the spread of the readings in 22 unsolved worlds, −0.666 on average. Every limit after this is quoted this way</td></tr>
+          <tr><td>2b</td><td>The hazard rule where it could break; skewness; and tails at skewness 0</td><td><span class="badge gold">16 of 18 held</span> four sparse whole-number kinds, whose hazard rises while their skewness is above 2, all read below 2 (1.934 to 1.979), as the rule says and the gamma family's curve against skewness does not. A fair coin reads 1.6394 ± 0.0009, inside the published 1.60 to 1.70, and a coin with p = 0.8 reads 1.0000, known to be exactly 1. Four continuous kinds that lean right, placed on that curve in advance, landed within 0.003 of it. At skewness 0 five kinds read in the order of their tails, 1.7254 to 1.7561. That uniform and Laplace numbers read within 0.010 of the bell curve failed; the registration had said those claims could not all hold</td></tr>
+          <tr><td>3</td><td>The shape: three unsolved worlds from the square to 1 by 32</td><td><span class="badge gold">7 held, 6 not tested</span> in all 28 oblong directions read, the limit moves steadily toward 2 as the grid thins and stays on the side of 2 the hazard rule says; solved worlds read 2 off the square. The registered fit for the level on a thin strip ignored that a grid on its side is the same world; it could not be made, and six claims were not tested. A guard against that fit's crash is the one change made to a registered study in the project, and it is recorded</td></tr>
+          <tr><td>3, amended</td><td>The same limits, fitted in a form that is the same for a grid and the grid on its side: do they head for exactly 2 on a strip?</td><td><span class="badge bad">placed in 1 of 3</span> for uniform numbers the fit puts the strip's level at 2.050 ± 0.024, two errors from 2; for the bell-curve and gamma worlds it could not place it to the registered 0.05, and those claims failed. 5 of 12 held, 2 failed, 5 not tested. Registered while the run was going, after five bell-curve limits had been seen, and taken without a repeat on fresh data</td></tr>
+          <tr><td>3b</td><td>Thinner grids, down to 1 by 181: do kinds of the same skewness come to read the same?</td><td><span class="badge gold">12 of 17 held</span> the bell-curve and uniform worlds go on rising toward 2, to 1.943 and 1.938 at 1 by 181, and stay within 1.3 errors of each other; Laplace numbers join them at 1 by 16 and 1 by 32. Failed: a fair coin does not join them (17 and 9 errors apart); Poisson and gamma numbers of one skewness differ at 1 by 16 (4.5 errors, not repeated in stage 7); and the single-power form places the strip's level above 2, at 2.053 ± 0.010 and 2.023 ± 0.007, where the theorem says 2</td></tr>
+          <tr><td>4</td><td>What does the exponential world's best path collect, and what limit does that give kinds near it?</td><td><span class="badge gold">21 of 22 held</span> the path's numbers matched the 2021 theorem on fresh grids up to side 4,000 (average 2.0002 ± 0.0010). Eight kinds never simulated read within the registered 0.006 of the formula with nothing fitted (the largest miss 0.0052; their distances from 2 are 0.013 to 0.035), among them two whose hazard rises and falls by turns, placed on either side of 2 as it said; four oblong worlds read within 0.0032 of it times the direction factor. The one failure: the highest of eleven levels at 1 by 16, 3.8 errors off against a bound of 3.5. The formula is not proved</td></tr>
+          <tr><td>4b</td><td>Does the same argument give the gamma family's slope far from the solved world, through each world's own best path?</td><td><span class="badge ok">9 of 9 held</span> at shapes 0.6, 3.4 and 19, never measured, the predicted slopes were −0.0801, −0.0677 and −0.0359, and those measured from fresh limits either side −0.0827, −0.0686 and −0.0408: 0.7, 0.3 and 2.0 errors apart. Made from the exponential world's path numbers instead, the prediction misses by 9.3, 8.1 and 4.4 errors</td></tr>
+          <tr><td>5</td><td>In whole-number worlds best paths tie: does the set of all best paths give the slope where one best path cannot?</td><td><span class="badge ok">12 of 12 held</span> Poisson numbers of average 1 and 4, moved along the average: predicted −0.0428 and −0.0080, measured −0.0503 and −0.0085. Geometric numbers of q = 0.7 moved toward the negative binomial kinds: −0.0790 against −0.0810. The geometric family at q = 0.3, whose slope is exactly 0: −0.029 ± 0.022. Within 1.1, 0.1, 0.4 and 1.3 errors; the leftmost best path alone misses by 54 to 291. It rests on an exact identity, proved here, between the cells on some best path and those on every one</td></tr>
+          <tr><td>5b</td><td>A form with nothing fitted for what the geometric world's best path collects, a question the 2021 paper asks</td><td><span class="badge gold">the form at 3 of 4</span> it fitted at q = 0.3, 0.58 and 0.72 (chi-square per class 0.65, 0.75 and 1.61, against a bound of 2) and failed at 0.42 (2.28); 13 of the study's 14 predictions held. After the verdict its misses lean one way, more zeros and fewer ones than it says at 8 of 9 values of q, by 0.2% to 2%: good to about 1%, not exact. The form was chosen after the look's coefficients were seen, and its registration says so</td></tr>
+          <tr><td>6</td><td>Why do whole-number kinds read low? Continuous kinds rounded down to whole numbers</td><td><span class="badge gold">11 of 13 held</span> rounding hardly moves the limit, by at most 0.04 at scales up to 1.5 times the spread (4 of 4), and exponential numbers, whose roundings are geometric, not at all; but it moves the skewness, so every rounded kind falls further below the skewness curve, by 6.9 to 9.1 errors at one spread for four fresh kinds. The limit moves down for kinds with a rising hazard (2 of 2); that it moves up for kinds with a falling hazard failed (0 of 2)</td></tr>
+          <tr><td>7</td><td>On thin grids, do continuous kinds of no skew leave 2 at one rate?</td><td><span class="badge gold">9 of 11 held</span> their distance from 2, divided by a direction factor that goes as the square root of the grid's proportion, was predicted at stage 3b's 0.2216. Logistic and triangular numbers gave 0.221 to 0.230 at 1 by 64 and 1 by 128, Laplace 0.229 at 1 by 64; pooled, 0.2297 ± 0.0024, 2.7 errors off against a bound of 3. Laplace at 1 by 128 gave 0.258 ± 0.008, 4.2 errors off: failed, and so the three do not read the same there. Stage 3b's unexplained Poisson and gamma gap did not repeat (1.2 errors)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="gp-next-title">
+    <h2 id="gp-next-title">Where it stands</h2>
+    <p>Stages 0 to 7 are done, and the whole project is written up in one account,
+      <a href="https://github.com/PolyLabs-research/grid-paths/blob/main/docs/report.md">docs/report.md</a>,
+      with every decision in its
+      <a href="https://github.com/PolyLabs-research/grid-paths/blob/main/docs/decisions.md">decisions log</a>.
+      The repository installs from GitHub alone: from an anonymous clone its 127 tests pass and its
+      ledger check makes 45 records again, all identical. The questions the report leaves open:
+      whether the hazard rule is true for every kind, where a proof of its rising side would need a
+      different argument from the bound's; why the formula stays good far from the exponential kind
+      for continuous kinds that lean right, and what its second-order term is; what exactly the
+      geometric world's best path collects, and what the set of all its best paths collects;
+      whether heavy tails slow the approach to 2 on thin grids; and what the natural continuous
+      partner of a whole-number kind such as the Poisson is, so that its limit can be predicted and
+      not only placed.</p>
+  </section>
+</main>

@@ -5,13 +5,14 @@
     "lattice-lab": {
       "repo": "PolyLabs-research/lattice-lab",
       "public": true,
-      "commit": "3d9e7cf27f145f52a01e2edfec66fb67368c11e8",
+      "commit": "af92282c55e62c84657f28500148c859076761c2",
       "pages": [
         "lattice",
         "model",
         "parity",
         "atlas",
         "settling",
+        "scale-up",
         "proofs",
         "codes",
         "census"
@@ -36,8 +37,8 @@
     },
     "protocell": {
       "repo": "PolyLabs-research/protocell",
-      "public": false,
-      "commit": "ad2f5a5aab7c9b5372ab1ec8a2e17d557f031ef7",
+      "public": true,
+      "commit": "889b52cb8ed39c2a66b38192ebb1fcc321a02cf0",
       "pages": [
         "protocell"
       ]
@@ -48,6 +49,39 @@
       "commit": "6b99078a13cba5b99d806d0640d9221b53054045",
       "pages": [
         "microwave-background"
+      ]
+    },
+    "grid-paths": {
+      "repo": "PolyLabs-research/grid-paths",
+      "public": true,
+      "commit": "903a6af6de90f6ad67b3eee89d055deb81a9a490",
+      "pages": [
+        "grid-paths"
+      ]
+    },
+    "lhc": {
+      "repo": "tripptytrip/lhc_analysis",
+      "public": false,
+      "commit": "693c08bb28840b6a90c29d0c775c190b524f700f",
+      "pages": [
+        "lhc"
+      ]
+    },
+    "research-loop": {
+      "repo": "PolyLabs-research/research-loop",
+      "public": true,
+      "commit": "33a903ad40e4ac542a6c0935fe0f197c23c339a1",
+      "pages": [
+        "research-loop"
+      ],
+      "note": "The research-loop page covers Kepler (PolyLabs-research/kepler) too; its commit is in the kepler entry."
+    },
+    "kepler": {
+      "repo": "PolyLabs-research/kepler",
+      "public": true,
+      "commit": "88974988d8fb97823b139b40ac0d4a96cb1d96fd",
+      "pages": [
+        "research-loop"
       ]
     },
     "organisation": {

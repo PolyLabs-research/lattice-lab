@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research loop and Kepler: finding the law in your data · PolyLabs Research</title>
+<meta name="description" content="Fit every candidate law to an experiment, record each prediction before the run that tests it, and say when none fits: the research loop and Kepler.">
+<link rel="canonical" href="https://polylabs-research.net/research-loop">
+<meta property="og:url" content="https://polylabs-research.net/research-loop">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="Research loop and Kepler: finding the law in your data">
+<meta property="og:description" content="Fit every candidate law to an experiment, record each prediction before the run that tests it, and say when none fits: the research loop and Kepler.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/research-loop", "url": "https://polylabs-research.net/research-loop", "name": "Research loop and Kepler: finding the law in your data", "description": "Fit every candidate law to an experiment, record each prediction before the run that tests it, and say when none fits: the research loop and Kepler.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research loop", "item": "https://polylabs-research.net/research-loop"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <a class="head-link" href="contact">Contact</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice">lattice-lab</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop" aria-current="page">Research loop</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Research loop and Kepler</div>
+    <h1>Can a machine name the law in your data, and say when none fits?</h1>
+    <p class="lede">The research loop runs an experiment you describe, fits every candidate law,
+      and chooses further settings where the laws disagree most. It writes each law's predictions
+      for those settings to a hash-chained ledger, makes the measurements, and judges. Kepler is
+      the library underneath: it fits the laws, ranks them and makes their error bars. Both were
+      tested first on data whose answer is known: synthetic laws, real measurements, and a
+      question lattice-lab had already answered. <strong>The loop's first new question, how long
+      Life-like soups take to settle on tori of side 1024, found that none of seven laws fits; the
+      logarithm came closest, within 7.8%.</strong></p>
+  </header>
+
+  <dl class="facts" aria-label="The research loop and Kepler in brief">
+    <div><dt>Started</dt><dd>Kepler 14 October 2026; the loop 28 November 2026</dd></div>
+    <div><dt>A question</dt><dd>How one y depends on one x, from runs of any experiment</dd></div>
+    <div><dt>Verdicts</dt><dd>Found, fragile, inconclusive, approximate, or none fits</dd></div>
+    <div><dt>First new question</dt><dd>None of seven laws fits; the logarithm within 7.8%</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/research-loop">research-loop</a>
+      and <a href="https://github.com/PolyLabs-research/kepler">kepler</a>, both public; the records
+      quoted here are their own</dd></div>
+  </dl>
+
+  <section class="prose" aria-labelledby="rl-q-title">
+    <h2 id="rl-q-title">How the loop decides</h2>
+    <p>A question names x and y, the settings the fit may see, a pool of settings held back, and
+      how many runs to make at each. The loop measures the fit settings, fits every law on offer,
+      and picks from the pool the settings where the leading laws disagree most. Every law's
+      predictions there, with everything its test will need, go into the ledger before those
+      settings are measured. A law is <strong>found</strong> only if it passes its test on the
+      held-out settings, no rival as simple comes within 10 BIC points of it on all the data, and
+      the verdict survives leaving out the smallest settings and each setting in turn. When every
+      law is rejected the verdict is <strong>none fits</strong>, and the loop says how close each
+      law's recorded predictions came to the held-out settings' true values, with a bound that
+      holds for every law at once.</p>
+    <p><strong>Inconclusive</strong> is the common answer on hard cases, and is meant to be. In the
+      loop's latest self-check, on synthetic data from known laws with 20 runs a setting, it named
+      an exponential in all 20 questions and a logarithm in 8, said inconclusive for the other 12,
+      and named no wrong law. The laws come from Kepler's library or are written into the
+      question; nothing proposes a new form. The loop is lattice-lab's law-discovery loop with the
+      lattices taken out: in <a href="lattice">lattice-lab</a> the question was always how a
+      cellular automaton's settling time grows with the torus.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="rl-bars-title">
+    <h2 id="rl-bars-title">The error bars underneath</h2>
+    <p>Kepler fits a law's constants with error bars, ranks rival laws, and predicts with a
+      confidence band. Before the loop rested on it, Kepler's benchmark asked whether those error
+      bars can be trusted. Each of its questions draws data from a known law, so the law is true
+      by construction, and a test of it at the 1% level should reject it 1% of the time. For the
+      way lattice-lab and the loop had made error bars, each setting's own scatter taken as exact,
+      the answer was no: with 3 runs a setting a true law failed 16.1% of the time. With the
+      scatter pooled over the settings and judged on its degrees of freedom, it failed 0.92% to
+      1.07% of the time, at every count from 1 to 20 runs.</p>
+    <p>The same order of work followed for each kind of data the loop meets: runs that go wild,
+      errors in x, counts and yes-or-no outcomes, runs that do not scatter alike, several groups,
+      and medians. Each was looked at first on streams of its own; then its pass marks were
+      committed; then one registered run on a fresh stream was judged against them. Every run is
+      in the benchmark's history, failures included. Real data came too: NIST's 27 certified
+      problems found three faults in Kepler's fitting, now fixed, and fixing the last exposed a
+      fourth. Kepler's other half, Galileo Trainer, trains specialist transformer models that
+      propose formulas from data; the runs on this page are of the library.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="rl-known-title">
+    <h2 id="rl-known-title">A question with a known answer first</h2>
+    <p>Before any new question, the loop was asked one lattice-lab had answered: how the settling
+      time of eight Life-like rules, two drawn at random on each of four lattices, grows with the
+      torus, from lattice-lab's registered runs at L = 8 to 512. lattice-lab's analysis, each rule
+      on its own with the median and a wider error, had passed the logarithm for all eight (see
+      <a href="settling">settling time</a>). Asked by the loop with the eight rules pooled,
+      the verdict was <strong>none fits</strong>. The logarithm was by far the best fit and passed
+      in five rules on their own, but over all eight its predictions for L = 128 to 512 were
+      rejected. Asked again on plain means, a question decided after the first answer, the
+      logarithm was still rejected, with two rules departing from it on both scales; its
+      predictions came within 18.9% of every held-out setting.</p>
+    <p>The table was on the disk throughout and the answer was known: the example was for testing
+      the loop, and what it says about the rules is, in the record's words, "one table read two
+      ways after the fact, not a registered finding". The record drew two lessons for the loop:
+      "none fits" needs a second sentence, and the loop had no median. It now says how close each
+      law came, and since 1 December it can summarise a setting by the median of its runs.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="rl-chart-title">
+    <div class="figure-head">
+      <h2 id="rl-chart-title">The first new question: each law's prediction for L = 1024, against the soups</h2>
+      <span class="eyebrow">eight rules · 100 fresh soups each</span>
+    </div>
+    <p style="margin: 0">The same eight rules, with every size run before as the fit (L = 8 to 512,
+      100 soups each), and L = 1024 held out with 100 soups never run before. Beside the library's
+      six laws the question offered one of its own, a logarithm whose slope eases:
+      T = a ln L + c ln ln L + b. Every law's prediction for L = 1024 was in the ledger before the
+      first soup of that size was run.</p>
+    <div class="chart-box fit"><svg id="rl-chart" viewBox="0 0 760 380" role="img" aria-labelledby="rl-chart-title rl-chart-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" style="fill: var(--cell)"/></svg>the logarithm, T = a ln L + b</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="2.6" y="2.6" width="7.8" height="7.8" transform="rotate(45 6.5 6.5)" style="fill: var(--gold)"/></svg>the eased logarithm</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.6" style="fill: none; stroke: var(--muted); stroke-width: 1.6"/></svg>hollow: fails its test on that rule alone; filled: passes</span>
+    </div>
+    <p class="tip" id="rl-tip" aria-live="polite">Point at a rule, or tap it, for its readings.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="rl-table"></div></details>
+    <p class="note" id="rl-chart-cap">How far the mean settling time at L = 1024 lies from each
+      law's recorded prediction, as a share of the prediction: (measured − predicted) / predicted,
+      worked out here from the values in the record. Left of zero, the soups settled sooner than
+      the law said. A law passes on one rule alone when its test there gives p of at least 0.01;
+      the verdict was the test over the rules at once, where both laws, and every other, were
+      rejected. In three rules some soups had not repeated within the cap of 8,000 generations,
+      so the registered run left those rules out; their soups were run again after the verdict
+      with a longer cap, and they are drawn below the line.</p>
+  </section>
+
+  <section class="open" aria-label="What the question found">
+    <p><strong>None fits.</strong> Over the rules at once, every law's predictions for L = 1024
+      were rejected (p below 0.00025 for each). The closest is the plain logarithm: its recorded
+      predictions came within 7.6% of every tested setting's true value (95%), and within 7.8%
+      once all eight rules were measured. The eased law came within 14.6%, the power law within
+      19.2%.</p>
+    <p><strong>The easing goes on, at the bar.</strong> In six of the eight rules the soups at
+      L = 1024 settled sooner than the logarithm fitted to 8 to 512 said, by 3.1% to 5.5%; in two
+      they settled later, by 5% and 1.9%. The expectation written first (P1) asked for six of
+      eight. In the registered run only five rules could be measured, so it could not be judged
+      as written; it holds exactly at its bar once the other three were completed, after the
+      verdict.</p>
+    <p><strong>The eased law fits some rules, not all.</strong> It passes on its own in five rules:
+      both hexagon rules and three triangle rules. For triangle-edge B123/S012 it was nearer than
+      the logarithm, as P2 predicted: 88.8 measured, 87.8 from the eased law, 92.5 from the
+      logarithm. It overshoots both square rules and one triangle rule, so over the rules together
+      it was rejected, and P3, that it would pass there, failed. No single form of the seven covers
+      every rule. In the record's words, the question "says what the next one should ask, not what
+      the law is."</p>
+    <p><strong>Three rules nearly went untested.</strong> In the registered run 2, 11 and 24 of
+      the 100 soups of three rules did not repeat within 8,000 generations, and the loop leaves out
+      any setting where a run gave no number. lattice-lab's records at L = 512 had already shown
+      such soups; the record says the cap was set without looking at them. Run again from their
+      seeds with a cap of 256,000 generations, all 37 entered their final cycle at generation 37 to
+      66, like the soups that had settled; their cycles are 9,240 to 65,520 generations long.
+      Nothing was settling late: the cap was too short to see the cycles close. The rerun used a
+      faster stepper, checked against LatticeLife cell for cell on 22 soups, and did not change the
+      ledger.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="rl-board-title">
+    <div class="figure-head">
+      <h2 id="rl-board-title">Every run against what was written first, in order</h2>
+      <span class="eyebrow">28 November to 1 December 2026</span>
+    </div>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr id="result-1"><td>Kepler, real data, run 1</td><td>On NIST's 27 certified nonlinear problems, does Kepler get the constants and their errors to the marked digits, with no fit called a success that is not one?</td><td><span class="badge bad">failed all three marks</span> constants right to 3.06 digits at worst, where 4 were needed; errors to 2.46, where 3 were; and 5 fits reported as successes that were not. The other 24 problems were right to 4.4 to 10.6 digits</td></tr>
+          <tr id="result-2"><td>Kepler, real data, runs 2 to 6</td><td>The same marks, after each fault found was fixed, one at a time</td><td><span class="badge gold">passed from run 3, after fixes</span> the faults: tolerances too loose for flat valleys, residuals clipped at an absolute 10⁶, and the optimiser's status never checked; run 2, with the first fix alone, failed one mark. Fixing the last exposed a fourth fault, a guess helper that threw away right but small starting values, and showed that run 1's reading of Jupiter's irregular moons came from a fit that had not converged</td></tr>
+          <tr id="result-3"><td>Loop, self-check, run 1</td><td>Given synthetic data from six known laws, 20 questions each, does the loop name the right law often and a wrong one rarely, by marks fixed before it ran?</td><td><span class="badge bad">failed one of four marks</span> on thin data, 4 runs a setting, it named a wrong law for 3 of 20 straight lines, where the mark allows 2. It named no wrong law on normal or single-run data. The marks were not changed</td></tr>
+          <tr id="result-4"><td>Loop, self-check, run 2</td><td>The same stream and marks, with error bars made by Kepler from the runs</td><td><span class="badge gold">passed, at the mark</span> on normal data the worst law was named wrongly once in 20, a power law named logarithmic: 0.050, the mark itself. On thin data no wrong law, where run 1 had 0.150</td></tr>
+          <tr id="result-5"><td>Kepler, calibration</td><td>Data drawn from a known law at 1 to 20 runs a setting: does its held-out test reject it at the stated rate, and do the constants' intervals hold the truth?</td><td><span class="badge ok">all seven marks passed</span> at the 1% level a true law failed 0.92% to 1.07% of the time with Kepler's pooled errors, at every count of runs; with each setting's own scatter taken as exact, 16.1% at 3 runs</td></tr>
+          <tr id="result-6"><td>Kepler, robust summaries</td><td>With 5% of runs wild, do robust summaries keep the held-out test honest?</td><td><span class="badge ok">all seven marks passed</span> a true law failed at the 1% level 1.2% to 2.4% of the time with robust summaries, against 5.8% to 11.1% with plain means. On clean runs they ran a little hot at 3 to 5 runs a setting</td></tr>
+          <tr id="result-7"><td>Loop, self-check, run 3</td><td>The same stream and marks, after a study on other streams, against a rule fixed before it ran, raised the margin a law must win by from 6 BIC points to 10</td><td><span class="badge ok">passed, no wrong answers</span> all four marks, with no wrong law named. The cost, from the study: with 20 runs a setting a logarithm is named 60 times in 240 instead of 119</td></tr>
+          <tr id="result-8"><td>Loop, real data</td><td>Seven real tables whose law is known from elsewhere, scored by a rule written before the first run</td><td><span class="badge gold">4 right, none wrong, 3 no answer</span> the power law for the planets and for Jupiter's regular and irregular moons, and Newton's cooling for a mug of water. No answer for a discharging capacitor, whose voltage levels off above zero, which no library law extrapolates, nor for an enzyme whose law is not in the library</td></tr>
+          <tr id="result-9"><td>Kepler, the robust error's degrees of freedom</td><td>Counting Huber's scale at its efficiency, 0.658 of the degrees of freedom: is the excess at 3 to 5 runs gone?</td><td><span class="badge ok">all seven marks passed</span> on clean runs a true law failed at the 1% level 0.6% to 1.1% of the time with robust summaries, and 1.1% to 1.9% with wild runs. The price: robust intervals 3% to 5% wider than plain ones on clean runs</td></tr>
+          <tr id="result-10"><td>Kepler, errors in x</td><td>When x is measured with error too, does carrying it into y keep the tests honest and the constants unbiased?</td><td><span class="badge bad">failed one mark of five</span> the tests and intervals passed, but the slope of a line with the largest x errors had a mean error of +0.57%, against a mark of 0.5%. Its median error is +0.07%: a long right tail pulls the mean up. The mark stays as written, and the run stays failed</td></tr>
+          <tr id="result-11"><td>Kepler, counts and successes</td><td>Fitted as tallies, by binomial or Poisson likelihood with the test's p by simulation, do counts and yes-or-no outcomes get honest held-out tests?</td><td><span class="badge ok">all five marks passed</span> as tallies a true law failed at the 1% level 0.3% to 1.35% of the time; taken as plain values, counts made it fail 12% to 18% of the time, and proportions never let it fail. Counts whose variance grows with the square of the mean were not modelled, and failed it 7.3% to 11.5% of the time</td></tr>
+          <tr id="result-12"><td>Kepler, scatter that changes with x</td><td>Where runs do not scatter alike at every setting, does a variance that follows the setting's mean keep the test honest?</td><td><span class="badge ok">all six marks passed</span> a true law failed at the 1% level 0.6% to 1.8% of the time; with one pooled variance, 43% to 78% where the scatter grew towards the new settings. Where the runs scatter alike it cost nothing. In one situation the honest test has little power at these numbers of runs</td></tr>
+          <tr id="result-13"><td>Kepler, counts whose dispersion grows</td><td>Counts whose variance grows with the square of the mean: does a dispersion that grows with the count fix them?</td><td><span class="badge ok">all seven marks passed</span> a true law failed at the 1% level 1.1% to 1.9% of the time, against 7.0% to 11.0% with one dispersion. Poisson counts pay a little for it. Three runs of such counts could not tell the true law from a line that overshoots by a tenth</td></tr>
+          <tr id="result-14"><td>Loop, self-check, run 4</td><td>The same stream and marks, with a variance that follows the mean as the default</td><td><span class="badge ok">passed</span> all four marks, with one wrong answer on thin data, a logarithm named for a straight line, where the mark allows two in 20. On 1,440 thin questions from other streams the new default named a wrong law twice, the old one once</td></tr>
+          <tr id="result-15"><td>Kepler, groups</td><td>Asked which constants three groups share, with errors made from a few runs, is a difference claimed only when there is one?</td><td><span class="badge ok">all 14 marks passed</span> with each setting's own error from 3 runs taken as exact, groups that share an exponent were said to differ 32% to 36% of the time at the 1% level; with errors made from the runs, 0.6% to 1.35%. Where a shared exponent comes with an amplitude for each group, the verdict was undecided 88% to 95% of the time</td></tr>
+          <tr id="result-16"><td>Loop, group self-check, run 1</td><td>Three groups following one law, pooled: is the law named more often than group by group, and no wrong law, by marks written after a look on other streams?</td><td><span class="badge ok">all six marks passed</span> pooled, the right law was named in 78% of questions against 49% group by group; a logarithm 18 times in 20, never by a group alone. No wrong law in 360 questions. On thin data pooling did not rescue the slow laws: the logarithm, the line and the power law were named 0 times in 60</td></tr>
+          <tr id="result-17"><td>Kepler, groups compared inside the data</td><td>With the law written about the middle of the settings, can the verdict say which constant the groups differ in?</td><td><span class="badge ok">all eight marks passed</span> where groups share an exponent and have an amplitude each, the verdict names that 90%, 98% and 99% of the time at 3, 5 and 10 runs (2%, 4% and 10% before), and is undecided at most 0.5% of the time. What it gets wrong, it gets wrong by saying too little</td></tr>
+          <tr id="result-18"><td>Loop, group self-check, run 2</td><td>The same, with the groups' level compared inside the data</td><td><span class="badge ok">all six marks passed</span> finding the law is unchanged. On normal data the verdict on the constants is right in 93 of the 94 questions that named the right law, where run 1 had 91, with 3 undecided</td></tr>
+          <tr id="result-19"><td>Loop, settling times, eight rules</td><td>lattice-lab's registered runs of eight Life-like rules to L = 512, a known answer. With the rules pooled, does the loop name the logarithm (P1), and reject the power law (P2)?</td><td><span class="badge bad">P1 failed, P2 held</span> none fits: every law's predictions were rejected over the eight rules (p below 0.00025 for each). The logarithm was the best fit by far and passed in five rules alone, failing in three; the observed times lay below its predictions on average by 1.0% at L = 128, 3.7% at 256 and 5.1% at 512</td></tr>
+          <tr id="result-20"><td>Loop, settling times, plain means</td><td>The same, with each setting's value the plain mean of its runs: is the power law still rejected (F1), and does the logarithm overshoot less (F2)? Decided after the first answer</td><td><span class="badge gold">both held, asked after the first answer</span> the one-sided miss was gone: the times at 128 to 512 lay above the logarithm's predictions by 3.3%, 2.4% and 2.4% on average. None fits still: the logarithm is rejected over the eight rules, and two rules depart from it on both scales. Read once the loop could say, its predictions came within 18.9% of every held-out setting</td></tr>
+          <tr id="result-21"><td>Loop, the closeness check</td><td>When no law fits exactly, do the loop's bounds on how close each law came hold, on synthetic questions with a known truth?</td><td><span class="badge ok">all five marks passed</span> every law's bound held at every held-out setting in 98.5% of 2,640 questions; of the 46 laws named approximate, none was in truth more than 10% off</td></tr>
+          <tr id="result-22"><td>Loop, settling times to L = 1024</td><td>The same eight rules on fresh soups at L = 1024, with an eased logarithm added. P1: the easing goes on, in at least 6 of 8 rules. P2: for triangle-edge B123/S012 the time is nearer the eased law's prediction than the logarithm's. P3: the eased law passes over the rules at once, and the plain logarithm fails</td><td><span class="badge bad">P3 failed</span> none fits: every law rejected (p below 0.00025); the closest, the logarithm, came within 7.6% of every tested setting. P2 held. P1 could not be judged as written: in three rules some soups did not repeat within the cap of 8,000 generations, and the loop left those rules out</td></tr>
+          <tr id="result-23"><td>Kepler, medians</td><td>Summarised by their runs' medians, do settings get honest held-out tests?</td><td><span class="badge ok">all five marks passed</span> from 10 runs a setting a true law failed at the 1% level 0% to 0.8% of the time, a little cold, once the medians' errors were pooled over the settings; in the first look, with each median's own error taken as known, they had run hot. With normal scatter the median rejects a wrong law less often than the mean: 29% against 68% at 100 runs</td></tr>
+          <tr id="result-24"><td>Loop, L = 1024, the three rules completed</td><td>After the verdict: the 37 soups that had not repeated, run again from their seeds with a cap of 256,000 generations, and judged on the predictions recorded before</td><td><span class="badge gold">P1 held at its bar, after the verdict</span> all 37 entered their final cycle at generation 37 to 66; their cycles are 9,240 to 65,520 generations long. Over all eight rules none fits still, the logarithm within 7.8%; the time at 1024 lies below its prediction in 6 of 8 rules, P1's bar. P2 unchanged, P3 still fails. The ledger's verdict stands</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="rl-next-title">
+    <h2 id="rl-next-title">Where it stands</h2>
+    <p>The loop has been through self-checks on synthetic laws, real tables with known answers, a
+      question whose answer lattice-lab had, and one new registered question, whose verdict is none
+      fits, with the logarithm closest. Each kind of data it handles has had a registered run in
+      Kepler's benchmark; the run for errors in x failed a mark and stays failed. Medians came into
+      the loop on 1 December, once Kepler's registered run of them had passed.
+      <a href="grid-paths">Grid paths</a>, the first real project through the loop, needed
+      laws the library could not express, and a question can now write its own.</p>
+    <p>What it does not do yet, by its own account: it asks about one x and one y; it tries only
+      the laws it is given; it does not use times that are only bounds; and its report has no
+      plot. The settling question added a lesson: a run that times out should be run again with a
+      longer cap, as lattice-lab does, and the loop has no way to ask for that. A cap set without
+      looking at earlier records cost three of eight rules their test until the completion.</p>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Every number on this site comes from a programme's own records (its registered
+      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
+      test failed, the page says so, and a result counts because a check outside the work passed
+      it, not because the work says so.</p>
+    <div class="links">
+      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
+      <a href="./#method">How we work</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
+      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/research-loop.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/lib.js"></script>
+<script src="assets/js/research-loop.js"></script>
+</body>
+</html>

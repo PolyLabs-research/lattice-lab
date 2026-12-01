@@ -20,10 +20,11 @@ site/
   src/*.html        the page bodies
   public/           what gets deployed
     index.html                       the home page: every programme, and how we work
-    lattice.html, model.html, parity.html, atlas.html, settling.html, proofs.html, codes.html,
-    census.html                      lattice-lab's section
+    lattice.html, model.html, parity.html, atlas.html, settling.html, scale-up.html,
+    proofs.html, codes.html, census.html
+                                     lattice-lab's section
     tiny-alphazero.html, reckoner.html, protocell.html, microwave-background.html,
-    organisation.html, corpus-lens.html
+    grid-paths.html, lhc.html, research-loop.html, organisation.html, corpus-lens.html
                                      one page per programme
     contact.html, 404.html
     sitemap.xml, robots.txt, favicon.ico, apple-touch-icon.png

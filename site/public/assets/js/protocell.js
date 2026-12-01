@@ -1,6 +1,7 @@
 // Protocell: the cell's wiring, and stage 4a's world from the project's own records
 // (docs/prereg/stage4b.md, stage4d.md, stage4e.md, stage5.md, stage5c.md, stage6.md and
-// stage6b.md, and docs/data/stage6/test/stage6.json for stage 6's B0; private repository).
+// stage6b.md, and docs/data/stage6/test/stage6.json for stage 6's B0), in
+// https://github.com/PolyLabs-research/protocell at main.
 
 // ---- the cell, drawn to its wiring: 16 wall nodes in a ring, 8 core neurons, spokes both ways ----
 function drawCell() {
@@ -103,7 +104,7 @@ function drawChart() {
   svg.onpointerleave = () => cursor.setAttribute("opacity", "0");
 }
 
-numbersTable("pc-table", ["Approach", "Where it is from", "B0, a still cell", "The cell", "B8, the best simple rule"],
+numbersTable("pc-table", ["Approach", "Where it is from", "B0, a still cell", "The cell", "B8, the best of the first four rules"],
   ROWS.map(r => [r.name, r.detail, r.b0.toFixed(3),
                  r.cells.map(c => c[0].toFixed(3) + (c[1] ? " (above B8, interval clear of zero)" : "")).join("; "), r.b8.toFixed(3)]));
 
