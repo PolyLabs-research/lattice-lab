@@ -4030,7 +4030,9 @@ What each one gives:
   You chose (a), on 2026-11-30. The ladder is told as one account in
   [scale-up-ladder.md](scale-up-ladder.md), and the merges were rehearsed in a worktree
   of my own: both are clean, so there was nothing to mend, and D6 gives the order to
-  merge in. No pull request was opened, as you had not asked for one.
+  merge in. On 2026-12-01 you asked for the pull requests, and they are open:
+  PolyLabs-research/gameoflife_advanced#2 (`competition` into `main`, first) and
+  PolyLabs-research/lattice-lab#10 (`scale-up-step-4d` into `main`, after it).
 - **D4. When to move the instrument into LatticeLife.** Done: step 1.
 - **D5. The pod.** Done. You chose the pod over this machine; it cost $2.57 of the $6.72
   agreed.
