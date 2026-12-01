@@ -1,6 +1,6 @@
 {
   "_comment": "The commit on each repository's default branch that the website was last checked against. The nightly review (site/REVIEW.md) reads what has been committed since, and moves each commit forward when it opens its pull request. Change by hand only to make the review look again at older work.",
-  "reviewed": "2026-11-28",
+  "reviewed": "2026-12-01",
   "repos": {
     "lattice-lab": {
       "repo": "PolyLabs-research/lattice-lab",
@@ -45,7 +45,7 @@
     "microwave-background": {
       "repo": "tripptytrip/cmb_analysis",
       "public": false,
-      "commit": "c0a657ad9884d3c08c97b3dfe6effc32774a7c0d",
+      "commit": "b89b8f61eceb6e38042fabfa429b3bea3ec6ae15",
       "pages": [
         "microwave-background"
       ]
