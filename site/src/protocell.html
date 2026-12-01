@@ -11,9 +11,11 @@
 
   <dl class="facts" aria-label="Protocell in brief">
     <div><dt>Started</dt><dd>1 November 2026</dd></div>
+    <div><dt>First chapter</dt><dd>Closed 30 November 2026: one cell, one job</dd></div>
     <div><dt>The cell</dt><dd>16 wall nodes and 8 core neurons, one recurrent network</dd></div>
     <div><dt>Its genome</dt><dd>103 or 135 numbers, set by evolution</dd></div>
-    <div><dt>Source</dt><dd>Private for now; the records quoted here are its own</dd></div>
+    <div><dt>The bar now</dt><dd>B12, a rule of six numbers read from the evolved cells (B9 when shaded)</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/protocell">PolyLabs-research/protocell</a>, public; the records quoted here are its own</dd></div>
   </dl>
 
   <figure class="figure" aria-labelledby="cell-cap" style="margin: 0">
@@ -41,8 +43,11 @@
       mechanisms are written as rules and run in the same world as baselines. The reflex beats
       harder on its brighter side. <em>Run and wait</em> swims straight while the light it feels
       is rising and waits otherwise. <em>Read and run</em> aims each run by reading the light
-      across its wall. The strongest, called B8, uses run-and-wait's trigger with read-and-run's
-      aim.</p>
+      across its wall. The strongest of these four, called B8, uses run-and-wait's trigger with
+      read-and-run's aim. Two more were written at the end of the first chapter: B9 swims faster
+      while the light rises, and B12, written from how the evolved cells were found to climb,
+      swims in loops, turns its loop more slowly and swims faster while the light rises, and leans
+      toward its brighter side when shaded: six settings.</p>
     <p>A cell's fitness is its mean energy reserve over a lifetime of a day or two, with the
       ticks after death counting zero, on a scale from 0 to 1. Every world must pass its own checks
       before any cell evolves in it: sitting still must fail, the light must be sensable and
@@ -53,7 +58,7 @@
 
   <section class="figure" aria-labelledby="pc-chart-title">
     <div class="figure-head">
-      <h2 id="pc-chart-title">The road to beating the best simple rule</h2>
+      <h2 id="pc-chart-title">The road to beating B8</h2>
       <span class="eyebrow">stage 4a's world · fresh starts</span>
     </div>
     <p style="margin: 0">For three stages a simple rule sat within 2–3% of the best any cell could
@@ -63,7 +68,7 @@
     <div class="chart-box fit"><svg id="pc-chart" viewBox="0 0 760 330" role="img" aria-labelledby="pc-chart-title pc-chart-cap"></svg></div>
     <div class="legend">
       <span><i class="swatch" style="border: 2px solid var(--muted); background: transparent"></i>B0, a still cell</span>
-      <span><i class="swatch sq" style="background: var(--gold)"></i>B8, the best simple rule</span>
+      <span><i class="swatch sq" style="background: var(--gold)"></i>B8, the best of the first four rules</span>
       <span><i class="swatch" style="background: var(--cell)"></i>the cell</span>
       <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.5" style="fill: none; stroke: var(--ok); stroke-width: 1.5"/><circle cx="6.5" cy="6.5" r="3" style="fill: var(--ok)"/></svg>the cell, above B8 with an interval clear of zero</span>
     </div>
@@ -78,50 +83,71 @@
       search starting there, moving each gene about 1%, found cells that beat B8. Then evolution
       from random genomes on the new cell, otherwise the search that had failed: at 200
       generations two of three runs did B8's job, one beat it and one ended as the still cell; at
-      400, four of five did its job and two beat it.</p>
+      400, four of five did its job and two beat it. B8 was the best of the four rules written
+      then. Rules written later reach these cells: on stage 9's starts at home, B9 is level with
+      the best of them (see the table).</p>
   </section>
 
   <section class="open" aria-label="What the result does and does not show">
-    <p><strong>The strong sense, in one world, with its caveats.</strong> In stage 4a's world, two
+    <p><strong>The strong sense is not supported by these cells.</strong> Cells made at home beat
+      B8, the best of the four simple rules written first, and evolution in four worlds at once
+      found generalists, cells that do the job of the best of those four rules in all four worlds.
+      Then two
+      more rules were written. The second, B12, was read from how the evolved cells were found to
+      climb. Tuned per world, it reaches the median generalist in all four of those worlds, and it
+      is the best rule in eight of the nine worlds and above the median generalist in those
+      eight. Against the best rule now, the cells' lead holds only narrowly: under the travelling
+      spot 5 of the 19 generalists beat B12, by 0.003 to 0.009, and when shaded, where B9 is the
+      best rule, 14 of 19 beat it, by up to 0.016. This page said the cells beat the best simple
+      rule; the record corrected that on 30 November: it holds only against the rules written
+      before the cells were read.</p>
+    <p>What came before stands as written, against the rules then tried. In stage 4a's world, two
       of three cells searched from a designed start beat B8 on 100 fresh starts: 0.610 and 0.593
       against 0.557. Evolution from random genomes on the same cell then did B8's job in six of
       eight preregistered runs and beat it in three: one of three at 200 generations and two of
-      five at 400, where the criteria asked for two and three. The best, 0.642 against B8's 0.558,
-      is the best cell so far. Twice a preregistration predicted that no champion would beat B8,
-      and twice one did; stage 6b's predicted that three of five would, and two did.</p>
-    <p>The caveats: by its own criterion the strong sense is not shown from nothing. It is one
-      world, one spoke mode and one way of sensing; the sensor, and the path that eases the world
-      in, were designed by hand; and B8 is only the best simple rule tried. Away from home the lead
-      mostly goes: in six worlds they never saw, the four champions beat each world's best simple
-      rule, re-tuned there, in 4 of 24 pairs. Evolved in four worlds at once, one champion of five
-      beats each world's re-tuned rule in five of nine worlds, two of which it never met; the
-      stage's criteria asked for three generalists in five runs and found one.</p>
-    <p>More runs and more time changed that count. A generalist is a cell that does the best
-      simple rule's job in all four worlds it evolved in. At 400 generations, 13 of 45 runs from
-      random genomes give one: 29% (95% interval 18% to 43%), about three runs in ten. After the
-      first fifteen runs the record said about half; thirty more runs corrected it, and both of
-      their criteria failed. Carried on to 800 generations with none chosen, 19 of those thirty
-      runs give one, 63% (46% to 78%), against 7 of the same thirty at 400. Of the nineteen, 18 do
-      the rule's job in all five worlds held back, and each beats the rule in 5 to 8 of the nine.
-      The runs were made on a compiled engine and every cell was judged on the reference one. The
-      bars are the best of four simple rules, one setting re-tuned per world; a rule written from
-      what the generalists do has not yet been tried.</p>
+      five at 400, where the criteria asked for two and three. The best scored 0.642 against B8's
+      0.558. Twice a preregistration predicted that no champion would beat B8, and twice one did;
+      stage 6b's predicted that three of five would, and two did. By its own criterion that was
+      not shown from nothing; it was one world, one spoke mode and one way of sensing, and the
+      sensor, and the path that eases the world in, were designed by hand. B9, written later, is
+      level with the best of the champions made at home, 6402, on stage 9's starts at home: 0.637
+      against 0.632, a lead of 0.006 whose interval (&minus;0.001 to +0.012) reaches below zero.
+      The other three are below it.</p>
+    <p>Away from home the lead over the first four rules mostly went: in six worlds they never
+      saw, the four champions beat each world's best rule, re-tuned there, in 4 of 24 pairs.
+      Evolved in four worlds at once, one champion of five beat each world's re-tuned rule in five
+      of nine worlds, two of which it never met. A generalist does the job of the best of the first
+      four rules, 0.9 of the gap from sitting still to it, in all four worlds it evolved in. At 400 generations, 13 of 45 runs from random genomes give one: 29% (95% interval
+      18% to 43%), about three runs in ten. After the first fifteen runs the record said about
+      half; thirty more runs corrected it, and both of their criteria failed. Carried on to 800
+      generations with none chosen, 19 of those thirty runs give one, 63% (46% to 78%), against 7
+      of the same thirty at 400. The runs were made on a compiled engine and every cell was judged
+      on the reference one.</p>
     <p>Probes read how the cells do it. The search from the design retuned it rather than rebuilt
       it: the core's links carry about two thirds of the gain, and its champion starts 86% of its
       fresh runs while the light is rising, against 51% for the hand-written cell. Evolution from
       random genomes found another way. Its cells need the ring's links, which the design does not
-      use, and the one read swims in circles almost all day. The five generalists read closely do
-      the same where the body gives no direction, and steer by their own shading where it does.
-      Their circles climb by speed, not curvature: each swims faster on the half of its circle
-      that faces the light. The network alone answers a swinging light with a swing in speed,
-      late; whether that delay is matched to the circle has not been measured. Five of the seven
-      predictions about the climbing failed.</p>
+      use; where the body gives no direction they swim in loops almost all day, and where it shades
+      itself they steer by the shading. The loops climb by dwelling: the path turns more slowly
+      while the cell heads for the light, because the pattern of its beating travels round the
+      wall against the body's turn, so the cell spends about twice as long heading for the light
+      as heading away. In transit that gives 65% to 84% of the climb; swimming faster on a rise
+      adds the smaller part. <strong>A correction:</strong> from 27 November this page said the
+      circles climb by speed, not curvature. That does not follow, and the record corrected it on
+      29 November: a path that turns by a fixed amount per distance travelled is the same circle
+      at any speed, and a rule built to do just that circles without climbing.</p>
+    <p>Not shown: that no network could beat B12. These cells were evolved against the first four
+      rules, never against it, and B12 reads the light directly, where the cell senses it relative
+      to its recent level. Each generalist, as one cell for every world, is a little above one
+      setting of B12 used everywhere, by 0.015 to 0.04 on average over the four worlds it evolved
+      in; that was counted after the fact, against a setting chosen from a grid and not tuned
+      further, and the record rests no claim on it.</p>
   </section>
 
   <section class="figure" aria-labelledby="pc-board-title">
     <div class="figure-head">
       <h2 id="pc-board-title">Stage by stage</h2>
-      <span class="eyebrow">1 to 28 November 2026</span>
+      <span class="eyebrow">1 to 30 November 2026</span>
     </div>
     <div class="table-box">
       <table class="stack">
@@ -153,43 +179,49 @@
           <tr><td>probe</td><td>Do the eight near-misses move differently from the seven generalists?</td><td><span class="badge muted">no</span> the same share of the day running, and under flicker their running breaks less often, not more; what differs there is fitness, 0.015 lower. Fourteen of the fifteen circle at home by the rule set earlier. Three of five predictions failed</td></tr>
           <tr><td>8d</td><td>Does more time carry the near-misses over? The eight, and four runs that do not follow the spot, carried on to 800 generations</td><td><span class="badge ok">all 8</span> are generalists at 800 generations, where 5 were asked for, closing 1.07 to 1.16 of the gap under flicker; one of the four controls is, where at most one was allowed. On these starts five of the eight were generalists already at 400, and the twelve were chosen, so no rate follows. Two of six predictions failed</td></tr>
           <tr><td>engine</td><td>Does a single-precision engine, built for a GPU, give the reference's outcomes?</td><td><span class="badge ok">5 of 5 criteria</span> checked on a CPU: every pair's mean fitness within 0.006 of the reference's, and the lives that survive in one engine only split 17 and 20. Its speed on a GPU has not been measured, and the searches stay on the double-precision engine</td></tr>
-          <tr><td>probe</td><td>How does a circling cell climb toward the light?</td><td><span class="badge muted">by speed</span> the five circlers swim 1.02 to 1.50 times as fast while the light they feel rises as while it falls, at 0.98 to 1.08 times the curvature. The network alone does not do it on steady ramps; under a swinging light its speed swings, late. The timing in the cell's own circle is not measured. Five of seven predictions failed, and the first probe's smoke test showed some of its numbers before its plan was committed</td></tr>
+          <tr><td>probe</td><td>How does a circling cell climb toward the light?</td><td><span class="badge muted">faster on a rise</span> the five circlers swim 1.02 to 1.50 times as fast while the light they feel rises as while it falls, at 0.98 to 1.08 times the body's turning per distance. This row first read that as climbing by speed; the record withdrew that reading on 29 November, as a circle that turns by a fixed amount per distance is the same circle at any speed (see part D below). The network alone does not do it on steady ramps; under a swinging light its speed swings, late. Five of seven predictions failed, and the first probe's smoke test showed some of its numbers before its plan was committed</td></tr>
           <tr><td>8e</td><td>All thirty of 8c's runs at 800 generations, none chosen: what rate, and does circling at 400 foretell it?</td><td><span class="badge ok">19 of 30</span> are generalists, 63% (46% to 78%), where the criterion asked for 15; the same thirty gave 7 at 400. Every run that followed the spot at 400 is one, and so are 4 of the 15 that did not, none of which circled at 400. The forecast from circling was right for 11 of those 15, where the prediction asked for 13: one of six predictions failed</td></tr>
+          <tr><td>9</td><td>A fifth rule, B9, written from what the generalists seemed to do: swim faster while the light rises. Tuned per world, does it reach the median generalist in all four trained worlds?</td><td><span class="badge bad">3 of 4 worlds</span> it closes 1.01 of the gap at home, 0.99 when shaded and 0.91 under flicker, but 0.22 under the travelling spot, where not one life of its 288 settings survives. It beats the first four rules in five of the nine worlds. Its best settings do not circle, so it is not what the generalists do. Against the better of B9 and the first four rules, all nineteen generalists still beat it under both spots. Two of six predictions failed</td></tr>
+          <tr><td>probe</td><td>Do the four champions made at home beat B9 at home?</td><td><span class="badge bad">no</span> the best, 6402, is level with it: 0.637 against 0.632, +0.006 (&minus;0.001 to +0.012). The other three are below it. All four still beat B8. One of three predictions failed: that 6402 would beat B9</td></tr>
+          <tr><td>probe</td><td>Part D: how does a circle climb, with each tick placed by the direction the cell travels relative to the light?</td><td><span class="badge muted">by dwelling</span> the path turns more slowly while the cell heads for the light, 0.59 to 0.94 of its rate heading away, because the pattern of beating travels round the wall against the body's turn. In transit at home 65% to 84% of the climb comes from where the time goes: about twice as long heading for the light as heading away. A circling B9, the check, does not climb. All five predictions held</td></tr>
+          <tr><td>9b</td><td>B12, written from part D: loops that turn more slowly while the light rises, and may swim faster then; six settings. Tuned per world, does it reach the median generalist in all four trained worlds?</td><td><span class="badge ok">yes, all four</span> it closes 1.04 of the gap at home, 1.08 under flicker, 1.02 under the spot and 0.97 when shaded. Under the spot it survives every start: 0.593, against B9's 0.239. It is the best rule in eight of the nine worlds and above the median generalist in those eight; in seven worlds no generalist beats it, and under the spot 5 of 19 do, by 0.003 to 0.009. Counted after the fact, one setting of it, used everywhere, would count as a generalist. The last rule of the chapter, tested once. Two of five predictions failed, among them that every generalist would still beat the best rule under the spot</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="note">Until stage 9 every bar was the best of the four rules written first (the
+      reflex, run and wait, read and run, and B8), with its setting re-tuned for each world; "the
+      best simple rule" in the rows before stage 9 means that bar. From stage 9b the bar in each
+      world is the best rule there now: B12 tuned for it, or B9 when shaded. The full record is
+      the <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/decisions.md">decisions
+      log</a>, and stages 4 to 9b are written up in
+      <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/stages-4-5.md">docs/stages-4-5.md</a>.</p>
   </section>
 
   <section class="prose" aria-labelledby="pc-next-title">
     <h2 id="pc-next-title">Where it stands</h2>
-    <p>Stages 4 to 8e are written up. In stage 4a's world, evolution from random genomes on the
-      cell that senses relative light reliably finds a cell that does the best simple rule's job,
-      and in a minority of runs one that beats it. Every run was still improving at 400
-      generations; whether more would carry the others past B8 is not known. In worlds the cells
-      never saw, the simple rules, with one setting re-tuned for each world, hold up better than
-      cells made in one world. One evolved cell closes at least 0.81 of the gap at home and in all
-      six; why it does, and its sibling from the same search does not, has not been read.</p>
-    <p>Stage 8 evolved cells in four worlds at once: home, flickering clouds, a circling spot of
-      light and a shaded cell, with five more worlds held back. One run in five gave a generalist,
-      which left open whether more generations or more runs would make it reliable. Both have
-      now been tried. More runs: at 400 generations 13 of 45 give a generalist, about three in
-      ten. The record's "about half", from the first fifteen, was withdrawn after thirty more.
-      More generations: of thirty runs carried on to 800 with none chosen, 19 give one, about two
-      in three (46% to 78%). Every run that followed the spot at 400 generations is a generalist
-      at 800. Of the fifteen that did not, four are; the forecast from circling failed for them, and
-      what marks those four at 400, if anything does, is not shown. Under the spot a run at 800 either closes 1.15
-      to 1.25 of the gap or 0.11 or less.</p>
-    <p>The five generalists read closely are one kind of cell: a circler where its body gives no
-      direction, a steerer by its own shading where it does, with nothing switching between the
-      two but the light. The circles climb by speed. Whether the delay in the network's answer to
-      the light is matched to its circle has not been measured.</p>
-    <p>The next step is a stronger bar: a simple rule written from what the generalists do, running
-      all day in loops, swimming faster after the light rises and steering by its own shading,
-      with its few settings tuned per world as the other rules' were. If it matches the
-      generalists, evolution found a better simple rule; if not, the network does more than the
-      rule. Also open: what at 400 generations foretells a generalist at 800, the single-precision
-      engine's speed on a GPU, more generations for stage 6b's runs, the cell with no front on
-      the new sensing, and the plan's stage on damage from too much light, which has not been
-      run.</p>
+    <p>The first chapter, one cell with one job, to find the light and hold a good place in it,
+      closed on 30 November 2026. Its write-up ends with what the chapter shows. Evolution, given
+      a cell that can use its senses, finds a way from random genomes: not in the cell as first
+      built, but after one change to how it senses, in most runs at home and in about two runs of
+      three across four worlds, given 800 generations. The generalists it finds work alike, and
+      how they work is known: they swim in loops and turn the loop more slowly while the light
+      rises, by letting the pattern of their beating travel round the wall.</p>
+    <p>That mechanism is a simple rule. Written down in six numbers and tuned per world, it does as
+      well as the evolved cells or better in eight of nine worlds. So the strong sense of the
+      hypothesis, that interacting parts do better than every simple mechanism, is not supported
+      by these cells. The rule was read from the cells: four rules written without them did not
+      find it, and a fifth, written from a wrong reading of them, failed under the travelling spot,
+      where they succeed. Left to the cells is a margin too small and too loosely measured to rest
+      a claim on: one evolved cell covers every world a little better than the rule's one
+      setting.</p>
+    <p>Not shown: that no network could beat B12, since none was evolved against it, or anything
+      beyond one spoke mode, one sensor and one job. Damage from too much light was off from
+      stage 4 on, and the plan's stage on it was never run; learning within a lifetime has not been
+      started. Still open from this chapter: what, at 400 generations, foretells a generalist at
+      800, and the single-precision engine's speed on a GPU.</p>
+    <p>The write-up's last word on what follows: with one job, a rule of six numbers is enough. The
+      hypothesis is about systems interacting, and this cell has had one system. The next chapter
+      gives it a second, which manages the cell's own reserve and damage; nothing of it is on the
+      record here yet.</p>
   </section>
 </main>

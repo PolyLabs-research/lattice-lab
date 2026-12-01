@@ -47,16 +47,7 @@
       </svg>
       <span class="brand-name">PolyLabs Research</span>
     </a>
-    <nav class="nav" aria-label="Programmes">
-      <a href="lattice">lattice-lab</a>
-      <a href="tiny-alphazero">Tiny AlphaZero</a>
-      <a href="reckoner">Reckoner</a>
-      <a href="protocell">Protocell</a>
-      <a href="microwave-background" aria-current="page">Microwave background</a>
-      <a href="organisation">the_organisation</a>
-      <a href="corpus-lens">Corpus Lens</a>
-      <a href="contact">Contact</a>
-    </nav>
+    <a class="head-link" href="contact">Contact</a>
     <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
         <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
@@ -67,6 +58,18 @@
         <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
       </svg>
     </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice">lattice-lab</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background" aria-current="page">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop">Research loop</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
   </div>
 </header>
 <main id="main" class="wrap gutter">
@@ -87,7 +90,7 @@
     <div><dt>Looked for</dt><dd>Eight shapes at eleven radii, from 2° to 90°, of either sign</dd></div>
     <div><dt>False alarms</dt><dd>40 of 1,000 fresh empty skies give a candidate</dd></div>
     <div><dt>The real sky</dt><dd>No candidate</dd></div>
-    <div><dt>Source</dt><dd>Private for now; the records quoted here are its own</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/tripptytrip/cmb_analysis">tripptytrip/cmb_analysis</a>, public and open source; the records quoted here are its own</dd></div>
   </dl>
 
   <section class="prose" aria-labelledby="mb-q-title">
@@ -126,7 +129,10 @@
       and not drawn: the ramp lies within 2% of the rounded ramp from 10° up. The limits are an
       average over the places the mask leaves in view: near its edge a pattern would need to be
       stronger, and behind it nothing can be said. They hold at the eleven radii searched, for one
-      pattern in a sky.</p>
+      pattern in a sky. Below about 10° they hold for the ramp as a template, not one-for-one for a
+      physical collision: worked through the physics of the early universe, a small collision's edge
+      is washed out by the thickness of the layer the light comes from (at 2° its fine detail keeps
+      1% of the ramp's), so it would need to be stronger to be seen.</p>
   </section>
 
   <section class="open" aria-label="What has and has not been shown">
@@ -169,6 +175,7 @@
           <tr id="result-8"><td>6a</td><td>The freeze: thresholds set on skies made the way the real sky is processed, and the false-alarm and found rates measured on fresh skies</td><td><span class="badge ok">all three held</span> a false alarm in 40 of 1,000 fresh empty skies; every kind of pattern found at the strengths in the chart above, 95 in 100</td></tr>
           <tr id="result-9"><td>6b</td><td>The checks a candidate must pass, set before the real sky is read</td><td><span class="badge gold">set, after two corrections</span> a true pattern passes all thirteen at least 87 times in 100. Planting found the frequency maps' beams handled in the wrong order, and the mask check's first rule failed true patterns; both were mended before any rule was computed. The band check turned out unable to tell a pattern from a chance fluctuation, and is kept as a report only</td></tr>
           <tr id="result-10"><td>7</td><td>The real sky, once</td><td><span class="badge muted">no candidate</span> no member of the frozen search reached its threshold anywhere; the limits are in the chart above</td></tr>
+          <tr id="result-11"><td>Polarisation</td><td>What could the polarisation of the microwave background add, read with the temperature?</td><td><span class="badge muted">a calculation, claims nothing</span> a collision's polarisation is the pattern the theory says, and small: for a central temperature of 273 µK it reaches 0.05 µK at 10° and 0.53 µK at 90°. Read with the temperature it could make a search at most 2 to 7% more sensitive up to 60°, and 21% at 90°. The work stopped there</td></tr>
         </tbody>
       </table>
     </div>
@@ -191,9 +198,14 @@
   <section class="prose" aria-labelledby="mb-next-title">
     <h2 id="mb-next-title">Where it stands</h2>
     <p>The search is closed as planned: its account, its limits and what they mean for the theory
-      are written down. The next programme step is the polarisation of the microwave background:
-      the theory predicts a polarised version of the mark too, which needs a search of its own,
-      planned and frozen in the same way before Planck's polarisation maps are read.</p>
+      are written down. The polarisation of the microwave background was looked at next: worked out
+      from the physics, it could add at most a few percent below 60° and a fifth at 90°, so no
+      polarised search was built, and Planck's temperature map has the last word on these
+      collisions, as a published forecast said. Searches for other shapes come next. The first
+      chosen is the "Hawking points", small discs of raised temperature that a 2020 paper reported
+      in Planck's map at 99.98%; a reply the same year put the same evidence at 87% once the many
+      ring sizes tried were allowed for. A plan to register both readings and calibrate them on simulated skies
+      before the real sky is read is drafted and waits for a go; nothing has been run.</p>
   </section>
 </main>
 <footer class="site-foot gutter">

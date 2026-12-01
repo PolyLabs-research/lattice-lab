@@ -47,16 +47,7 @@
       </svg>
       <span class="brand-name">PolyLabs Research</span>
     </a>
-    <nav class="nav" aria-label="Programmes">
-      <a href="lattice" aria-current="page">lattice-lab</a>
-      <a href="tiny-alphazero">Tiny AlphaZero</a>
-      <a href="reckoner">Reckoner</a>
-      <a href="protocell">Protocell</a>
-      <a href="microwave-background">Microwave background</a>
-      <a href="organisation">the_organisation</a>
-      <a href="corpus-lens">Corpus Lens</a>
-      <a href="contact">Contact</a>
-    </nav>
+    <a class="head-link" href="contact">Contact</a>
     <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
         <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
@@ -67,6 +58,18 @@
         <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
       </svg>
     </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice" aria-current="page">lattice-lab</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop">Research loop</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
   </div>
   <div class="bar sub">
     <nav class="nav subnav" aria-label="lattice-lab pages">
@@ -75,6 +78,7 @@
       <a href="parity">Parity laws</a>
       <a href="atlas">Linear atlas</a>
       <a href="settling">Settling time</a>
+      <a href="scale-up">Zooming out</a>
       <a href="proofs">Proofs</a>
       <a href="codes">Quantum codes</a>
       <a href="census">Code census</a>
@@ -138,9 +142,9 @@
       <h2 id="board-title">Registered tests, misses included</h2>
       <span class="eyebrow">predictions written before the runs</span>
     </div>
-    <p class="note" style="font-size: 0.95rem">Seven of these tests refuted something we
-      registered. We count that as the method working: each miss pointed at something real, and
-      where a corrected claim followed, it was registered and tested again.</p>
+    <p class="note" style="font-size: 0.95rem">In nine of these tests what we registered was
+      refuted, and in four more a part of it failed. We count that as the method working: where a
+      corrected claim followed, it was registered and tested again.</p>
     <div class="table-box">
       <table class="stack">
         <thead><tr><th>Claim</th><th>Tested at</th><th>Outcome</th></tr></thead>
@@ -172,6 +176,18 @@
           <tr id="result-25"><td>Laws refitted on the census, tested on 110 new sizes from 302 to 400 qubits: the best distance under a fitted envelope, growth past the record d/√n, a new record k d²/n, but none above 17</td><td>633,390 code classes, registered before any was computed; a second distance tool, with a checked logical for every distance</td><td><span class="badge bad">failed</span> growth and a new record held ([[384,12,24]] scores 18.0), but that breaks the ceiling of 17, and one code at 306 qubits is a step above the envelope</td></tr>
           <tr id="result-26"><td>The 53 classes that run left at its 4-hour limit, all at 396 qubits, settle with no practical limit</td><td>registered before any class reached the limit; up to 14 days per class</td><td><span class="badge muted">running</span> 17 of 53 so far, all d = 30: [[396,4,30]], at 1.51 √n the highest in the census</td></tr>
           <tr id="result-27"><td>The deep dive's classification of rule 4850's family, the hexagon family</td><td>41 held-out predictions of period odd parts, at sizes from 13 to 1,861</td><td><span class="badge ok">35 of 35 tested</span> the six at the largest sizes, 709 to 1,861, were not tested: two ran out of time, and four were recorded as not run</td></tr>
+          <tr id="result-28"><td>The scale-up instrument: zooming out a parity rule by 2<sup>k</sup>, with the clock slowed by 2<sup>k</sup>, gives the rule itself, as two Lean theorems say, and a fair coin where the scales do not match</td><td>260 cases at blocks from 2 to 128 on grids up to 768 × 768, and 36 controls at mismatched scales</td><td><span class="badge ok">296 of 296</span> nothing differed in over ten million comparisons, and every control was a fair coin; LatticeLife then computed all 3,084 records again, identical</td></tr>
+          <tr id="result-29"><td>The birth tie-break (a random draw, or a standoff that leaves a contested cell empty) changes a world of several species only where contests are common</td><td>Life against itself and against HighLife, 128 starts each, and 24 soups of five species</td><td><span class="badge ok">15 of 15</span> no difference where 0.41% of births are contested; in all nine soups where a fifth or more are, the standoff lowers the live fraction</td></tr>
+          <tr id="result-30"><td>Laws for Life against HighLife and a soup of five species, fitted on grids of side 32 to 256, hold on grids up to sixteen times as wide: means that do not depend on the side, spreads that fall as one over it</td><td>sides 512 to 4,096 from starts no run had used, in two parts registered together before either ran</td><td><span class="badge ok">124 of 124</span> the soup's live fraction under the random draw, predicted at 0.76615 ± 0.00013, came out 0.76623 ± 0.00002 at side 4,096</td></tr>
+          <tr id="result-31"><td>The large grids agree with each other: nothing in Life against HighLife creeps with the size of the grid</td><td>sides 1,024, 2,048 and 4,096, from 512 fresh starts</td><td><span class="badge ok">9 of 9</span> every pair of sides within its margin; read after the verdict, the live fraction changes by 0.04% ± 0.04% a doubling</td></tr>
+          <tr id="result-32"><td>Zoomed out by blocks, Life against HighLife and the soup are maps of where things still move: no block starts moving where nothing around it moved, and movement spreads by one rule at every time</td><td>a torus of side 2,048 from sixteen fresh starts, at blocks of 4 to 64</td><td><span class="badge gold">43 of 45</span> none of 902 million still neighbourhoods broke the exact law. The two misses were our own: a band at block 64 drawn from a short trend, and a claim at block 32 that the first look had shown could not be tested</td></tr>
+          <tr id="result-33"><td>Which rules sort into territories against a copy of themselves goes with how few of their own kind a cell needs to be born</td><td>600 rules no run had used, and 242 more for one claim, from a start no run had used</td><td><span class="badge ok">10 of 10</span> 17.7% hold territories: 61.5% of the rules that need two or three of their own kind for a birth, and none of the 43 that need four or more</td></tr>
+          <tr id="result-34"><td>A coarse rule (who leads each block, and how many of its neighbours the rival leads) runs a world of territories on without its cells, and for worlds whose grounds fill it is one rule with a pace</td><td>six worlds from fresh starts: the first look's two, three never zoomed out, and a control</td><td><span class="badge gold">73 of 89</span> all 58 claims about the first look's two worlds held. Of the three new worlds one follows the rule as it is, one at half the pace, and a sparse one not at all. 8 failed, one of them by 0.00003, and 8 could not be tested</td></tr>
+          <tr id="result-35"><td>A world of territories that keeps the clock of the still world (B245678/S3678 against its copy), its walls thinning as the square root of time, follows the still world's coarse rule</td><td>38 worlds that grow territories, never zoomed out, on a 1,024 grid from four fresh starts each</td><td><span class="badge bad">refuted</span> 54 of 128 held. 29 worlds keep the clock; one tick ahead the rule serves 10 within 1% and misses 15 by 4% to 38%. What marks the 10 is a grid more than half live. Run on, the rule keeps 19 of the 29</td></tr>
+          <tr id="result-36"><td>One rung further up, at blocks of 32, the coarse rule changes less again, and the rule of each rung runs the rung above</td><td>the still and the busy world on a 2,048 grid to generation 16,384, from eight fresh starts each</td><td><span class="badge ok">22 of 22</span> the rule from the rung below has 2.8% more surprise at blocks of 16 and 1.4% at 32 in the still world, 3.0% and 1.6% in the busy one: less at each rung, but it has not stopped changing</td></tr>
+          <tr id="result-37"><td>A coarse rule that remembers how long a block has had its leader runs a world of territories on better, and nearly as well when learned one rung down</td><td>sixteen fresh starts of each of two worlds, at blocks of 4, 8 and 16</td><td><span class="badge ok">74 of 74</span> at four rival neighbours, a block that has had its leader one tick changes hands eight times as often as one that has had it sixteen; run on, the rule ends amiss in 0.73 to 0.88 of the plain rule's blocks</td></tr>
+          <tr id="result-38"><td>With how long in view, the still world's coarse rule serves the worlds the plain rule served and nearly served, and not those it missed</td><td>the 29 worlds that keep the still world's clock, each read on a clock of its own</td><td><span class="badge gold">222 of 223</span> it serves 12 to 14 worlds, depending on how a world's own rule is measured, and none of the ten missed; run on, it runs 19 of the 29. The one miss was a world where the plain rule already ran on nearly as well</td></tr>
+          <tr id="result-39"><td>A world the coarse rule just missed is the still world on a ruler twice as long: read through blocks twice the size, the rule that missed it serves it</td><td>twelve worlds through blocks of 8 and of 16, each on a clock set by its walls</td><td><span class="badge ok">105 of 105</span> through blocks of 16 all five just-missed worlds are within 0.8% to 2.0% of the still world's blocks of 8. Shown one tick ahead only: a later look found that, run on, that rule is the worst of the tables tried</td></tr>
         </tbody>
       </table>
     </div>
@@ -243,6 +259,17 @@
         then found [[294,10,20]], above the published [[288,12,18]] on k d²/n. A fourth stage, up
         to 400 qubits, found [[384,12,24]], with k d²/n = 18.0, and distances still growing faster
         than √n.</p>
+    </a>
+    <a class="card wide" href="scale-up">
+      <span class="badge gold status">a class, no fixed point yet</span>
+      <h3>Zooming out</h3>
+      <p>Replace each block of cells by one symbol, learn a rule for the symbols, and repeat: a
+        ladder that asks whether what a rule does on large grids can be found from small ones. In
+        the first worlds of competing species, bigger was more of the same, out to grids 4,096
+        cells across. Worlds of territories have a coarse rule that works, shared by a class of
+        worlds, and near the class worlds differ by a clock and a ruler. The rule changes less at
+        each rung and has not stopped. Thirteen registered studies made 1,140 predictions: 1,047
+        held, 66 failed and 27 could not be tested.</p>
     </a>
   </div>
 </main>

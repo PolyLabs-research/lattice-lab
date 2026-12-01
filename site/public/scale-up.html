@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zooming out cellular automata: the scale-up ladder · PolyLabs Research</title>
+<meta name="description" content="Can what a cellular automaton does on large grids be found from small ones? Worlds of competing species, zoomed out: 13 registered studies, 1,140 predictions.">
+<link rel="canonical" href="https://polylabs-research.net/scale-up">
+<meta property="og:url" content="https://polylabs-research.net/scale-up">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="Zooming out cellular automata: the scale-up ladder">
+<meta property="og:description" content="Can what a cellular automaton does on large grids be found from small ones? Worlds of competing species, zoomed out: 13 registered studies, 1,140 predictions.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/scale-up", "url": "https://polylabs-research.net/scale-up", "name": "Zooming out cellular automata: the scale-up ladder", "description": "Can what a cellular automaton does on large grids be found from small ones? Worlds of competing species, zoomed out: 13 registered studies, 1,140 predictions.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "lattice-lab", "item": "https://polylabs-research.net/lattice"}, {"@type": "ListItem", "position": 3, "name": "Zooming out", "item": "https://polylabs-research.net/scale-up"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <a class="head-link" href="contact">Contact</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice" aria-current="true">lattice-lab</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop">Research loop</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
+  </div>
+  <div class="bar sub">
+    <nav class="nav subnav" aria-label="lattice-lab pages">
+      <a href="lattice">Overview</a>
+      <a href="model">The model</a>
+      <a href="parity">Parity laws</a>
+      <a href="atlas">Linear atlas</a>
+      <a href="settling">Settling time</a>
+      <a href="scale-up" aria-current="page">Zooming out</a>
+      <a href="proofs">Proofs</a>
+      <a href="codes">Quantum codes</a>
+      <a href="census">Code census</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Findings · zooming out</div>
+    <h1>The scale-up ladder: zooming out worlds of competing species</h1>
+    <p class="lede">Can what a rule does on a large grid be found from small ones? The scale-up
+      ladder tries it a step at a time: replace each block of cells by one symbol, learn a rule
+      for the symbols, check that it does what the fine world does, and repeat with that rule.
+      Its steps 0 to 4m ran from 23 to 30 November 2026, on worlds where two or more species
+      share one grid.</p>
+  </header>
+
+  <section class="cards" aria-label="The ladder in numbers" style="grid-template-columns: repeat(auto-fill, minmax(190px, 1fr))">
+    <div class="card"><span class="big">13</span><p>registered studies, each with its predictions
+      pushed before any of its runs</p></div>
+    <div class="card"><span class="big">1,140</span><p>predictions: 1,047 held, 66 failed and 27
+      could not be tested</p></div>
+    <div class="card"><span class="big">4,096</span><p>cells across the widest grid, sixteen times
+      the side the first laws were fitted on</p></div>
+    <div class="card"><span class="big">1.4%</span><p>more surprise for the rule from the rung
+      below, at blocks of 32 in the still world: less at each rung, but not yet nothing</p></div>
+  </section>
+
+  <section class="prose" aria-labelledby="su-q-title">
+    <h2 id="su-q-title">The question</h2>
+    <p>The question is what a rule does as the grid gets large, and whether that can be found from
+      small grids. Simulating a large grid directly soon stops being possible, so the ladder zooms
+      out instead: each block of
+      b × b cells becomes one symbol, and a stretch of fine generations becomes one coarse
+      generation. A coarse rule is a table learned from zoomed-out runs: for each way a block and
+      its neighbours can look, how often the block was each thing next. It is tried on starts it
+      was not learned from, and scored by its <strong>surprise</strong>, the bits it would take
+      to be told what came, given the chances it gave.</p>
+    <p>The ladder looks for two things. A <strong>class</strong> is a set of different fine rules
+      that land on the same coarse rule. A <strong>fixed point</strong> is a coarse rule that
+      stops changing from one rung to the next; it would be the large-scale law. This measures
+      whether a simpler world stands in for a finer one, in these automata. It says nothing about
+      physics.</p>
+    <p>Two words are used strictly. A result is <strong>registered</strong> when its predictions
+      were written to a ledger, committed and pushed before any of its runs, and judged by bounds
+      fixed then. It is <strong>a look</strong> when it was read off runs already seen: a lead,
+      not a finding.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-inst-title">
+    <h2 id="su-inst-title">First, an instrument that is right where the answer is known</h2>
+    <p>For a parity rule, zooming out is exact. Two theorems in the <a href="proofs">Lean
+      library</a>
+      (<a href="https://github.com/PolyLabs-research/lattice-lab/blob/main/proofs/LatticeProofs/GroupRing.lean"><code>GroupRing.lean</code></a>)
+      say that 2<sup>k</sup> generations are one generation with neighbours 2<sup>k</sup> apart,
+      and that each coset of that sublattice then runs as the rule on a torus 2<sup>k</sup> times
+      smaller. So a parity rule zoomed out by 2<sup>k</sup>, with the clock slowed by
+      2<sup>k</sup>, is itself: a fixed point of the ladder.</p>
+    <p>The instrument was registered against that. In 260 cases nothing may differ, at blocks from
+      2 to 128 on grids up to 768 × 768. In 36 controls, where the scales do not match, every
+      block must be a fair coin, inside an exact interval, so that an instrument that always
+      answered zero would fail. <strong>All 296 held</strong>, over more than ten million
+      comparisons. The instrument then moved into
+      <a href="https://github.com/PolyLabs-research/gameoflife_advanced/blob/main/src/latticelife/experiments/coarse.py">LatticeLife</a>,
+      which computed all 3,084 of the calibration's records again, identical to the last bit.</p>
+    <p>LatticeLife also gained a setting for the birth tie-break. When two species could both be
+      born into an empty cell it had always drawn one at random, so a world of two species
+      depended on the random stream as well as on its grid. Under the <strong>standoff</strong>
+      the cell stays empty, and the world is a function of its grid. The ladder's worlds of
+      territories all use the standoff.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-size-title">
+    <h2 id="su-size-title">In the first worlds, bigger is more of the same</h2>
+    <p>The first worlds were Conway's Life against HighLife, and a soup of five species. With these
+      rules nobody wins: the species live on in separate patches. A registered test of the
+      tie-break (15 of 15 held) found that it matters only where contests are common. In the
+      pair, where 0.41% of births are contested, every measure stayed within its margin; in the
+      nine soups where a fifth of births or more are contested, the standoff lowered the live
+      fraction in all nine.</p>
+    <p>Laws fitted on grids of side 32 to 256 were then registered against sides 512 to 4,096.
+      <strong>All 124 predictions held</strong>, and then all 9 of a test of whether the large
+      grids agree with each other. No mean depends on the side: the soup's live fraction under the
+      random draw was predicted at 0.76615 ± 0.00013 and came out 0.76623 ± 0.00002 at side 4,096. Every spread
+      falls as one over the side. Read after that verdict, the pair's live fraction changes by
+      0.04% ± 0.04% for each doubling of the side. The one thing that seemed to depend on size,
+      whether the soup's rarest species survives, was a count of unbreakable 2 × 2 blocks formed
+      in the first few generations, as dense at every size: a large grid keeps the species
+      because it has room for a block.</p>
+    <p>So these worlds are made of independent patches, and nothing in them is organised over a
+      distance that a grid of 256 cells cannot see.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-patch-title">
+    <h2 id="su-patch-title">Zoomed out, a world of patches is a map of where things still move</h2>
+    <p>Read through blocks, those worlds are not a contest between species. A registered test on a
+      torus of side 2,048, twice as wide as the first look's and at a block twice as large, held
+      on 43 of 45 predictions:</p>
+    <ul>
+      <li><strong>One exact law:</strong> a block cannot start moving where nothing around it
+        moved. Not one of 902 million still neighbourhoods broke it, in the pair at blocks of 4 to
+        64 and in the soup at blocks of 4 to 16.</li>
+      <li><strong>One rule at every time:</strong> in the pair, movement spreads from moving
+        neighbours and dies without them, by a table learned early that serves late to within 1%
+        of its surprise.</li>
+      <li><strong>One number at every block:</strong> a still block with one moving neighbour
+        starts to move with a chance of 0.0075 to 0.0086 at every block from 4 to 64.</li>
+      <li><strong>No fixed point:</strong> every other entry of the table changes with the block.
+        Run on by itself, the table keeps the right amount of movement for about eight coarse
+        generations, then lets it die too fast at small blocks.</li>
+    </ul>
+    <p>The two failures were our own: a band at block 64 drawn from a short trend, and
+      a claim about the soup at block 32 that the first look had already shown could not be
+      tested. These worlds organise nothing over a growing distance, so the ladder had nothing to
+      climb in them.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-terr-title">
+    <h2 id="su-terr-title">Territories come from competition</h2>
+    <p>A search of 2,407 worlds on a small grid, a look, found that a rule alone seldom organises
+      itself over a growing distance: about one in fifty seems to, and most of those are one kind
+      of ground taking the grid. But about one rule in six sorts into territories that keep
+      growing when it meets a copy of itself, the two species level by construction.</p>
+    <p>The registered test, on 600 rules no run had used (and, for one claim, 242 more of the kind
+      it needs), <strong>held on all ten predictions</strong>. 17.7% of the fresh rules hold
+      territories against their copy. Which ones is mostly a matter of how few of its own kind a
+      cell needs to be born: 61.5% of the rules that need two or three hold them, and none of the
+      43 that need four or more. Of the rules that need two or three to be born, cannot last on
+      one or two, and do not die in every contest, 84 of 85 hold territories. Rules that organise when alone
+      are not the ones that do (1 of 21).</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-coarse-title">
+    <h2 id="su-coarse-title">A world of territories has a coarse rule that works</h2>
+    <p>Two such worlds were zoomed out, each a rule against a copy of itself under the standoff, on
+      a wrapped grid of side 1,024 for 4,096 generations: the <strong>still world</strong>,
+      B245678/S3678, which fills its grounds, and where nothing moves but the walls between them,
+      and the <strong>busy world</strong>, B23467/S4568, whose grounds stay busy inside. A
+      block's symbol is the species that leads it, and the walls are the share of neighbouring
+      blocks with different leaders.</p>
+    <ul>
+      <li><strong>A block changes hands by being surrounded.</strong> A table of who leads a block
+        and how many of its eight neighbours the rival leads removes 44% of the surprise at blocks
+        of 4. Where the neighbours are adds little to how many there are.</li>
+      <li><strong>The clock belongs to the world.</strong> Through blocks twice the size these
+        worlds are the same picture four times later, not twice: the <em>square clock</em>, a tick
+        of a quarter of the block's size squared.</li>
+      <li><strong>Run on by itself, the table keeps the world.</strong> From generation 1,024 to
+        4,096, with no cells under it, it ends with the real world's leader in all but 7% to 12%
+        of the blocks at blocks of 4 to 16, where supposing that nothing moved gets 21% wrong. At
+        blocks of 16 it keeps the walls.</li>
+      <li><strong>Two worlds, one table.</strong> Learned in one world and tried in the other, it
+        has 0.1% to 0.5% more surprise than the other world's own at blocks of 8 and 16.</li>
+    </ul>
+    <p>Those came from a first look. The registered test, on fresh starts, held on 73 of 89
+      predictions. All 58 claims about the two worlds held, most at the look's figure to two
+      places. Of three worlds never zoomed out, a near relative followed the still world's table
+      as it is, another still world followed it at half the pace, and a sparse world, B2/S0, on
+      another clock, did not follow it at all. Eight claims failed: one bound missed by 0.00003,
+      three that showed the pace belongs to the world, and four that found the edge in the sparse
+      world. Eight could not be tested.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-rung-text-title">
+    <h2 id="su-rung-text-title">Rung after rung, the rule changes less</h2>
+    <p>One rung more: the still and the busy world on a grid of side 2,048 for 16,384 generations,
+      read through blocks of 4 to 32, each rung at its matched age on the square clock.
+      <strong>All 22 predictions held.</strong> Every rung is the same picture: at the start of
+      each rung's age a world has as many walls, to within 7%, and over the age they fall to
+      about half. The rule changes less at each rung. And the ladder's own move works: used
+      unchanged as the rule of the rung above, the rule from below runs the world on with 6% to
+      15% more blocks amiss than the rung's own.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="su-rung-title">
+    <div class="figure-head">
+      <h3 id="su-rung-title">Four rungs of two worlds</h3>
+      <div class="seg" role="group" aria-label="Measure shown">
+        <button id="su-gap" type="button" aria-pressed="true">the rule from below</button>
+        <button id="su-walls" type="button" aria-pressed="false">walls</button>
+        <button id="su-run" type="button" aria-pressed="false">run on</button>
+      </div>
+    </div>
+    <div class="chart-box fit"><svg id="su-chart" viewBox="0 0 760 330" role="img" aria-labelledby="su-rung-title su-rung-cap"></svg></div>
+    <div class="legend">
+      <span><i class="swatch" style="background: var(--cell)"></i>the still world, B245678/S3678: circles, solid</span>
+      <span><i class="swatch sq" style="background: var(--gold)"></i>the busy world, B23467/S4568: squares, dashed</span>
+    </div>
+    <p class="tip" id="su-tip" aria-live="polite">Point at a rung, or tap it, to read both worlds there.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="su-table"></div></details>
+    <p class="note" id="su-rung-cap">The rule from below: how much more surprise the rule
+      learned one rung down has than the rung's own. Walls: the share of
+      neighbouring blocks with different leaders when the rung's age starts. Run on: a rung's own
+      rule, run by itself over the rung's age, as the blocks with the wrong leader at the end over
+      the blocks whose leader changed; 1 would be no better than supposing that nothing moved.
+      All from the registered run, eight fresh starts of each world. Its claims covered the walls
+      from blocks of 8 up, the rule from below at blocks of 16 and 32, and the run-on at blocks of
+      32; the other numbers were measured in the same run.</p>
+  </section>
+
+  <section class="prose" aria-label="What the rungs add up to">
+    <p>Read after that verdict: the gaps do not add, they compound, as if each were the square of a
+      distance. As distances the steps shorten by about three tenths a rung. If they go on
+      shortening that way they add up to an end, about as far beyond blocks of 32 as blocks of 32
+      are beyond blocks of 8, and three more rungs would come within about 1% of it. That is a
+      guess, nothing on it is registered, and each rung takes sixteen times the computing of the
+      one below.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-mem-title">
+    <h2 id="su-mem-title">The coarse rule has a memory, though the worlds have none</h2>
+    <p>How long a block has had its leader says what it does next. Registered on fresh starts,
+      <strong>all 74 predictions held</strong>. At four rival neighbours, a block of 16 that has
+      had its leader one tick changes hands eight times as often as one that has had it sixteen
+      ticks or more. Run on, the rule with that in view ends with the wrong leader in 0.73 to 0.88
+      of the plain rule's blocks, keeps the walls (the plain rule loses 7% to 14% of them), and
+      goes back to a block's old leader as often as the world does. Learned at blocks of 8 and
+      used at blocks of 16, it ends amiss in 1.05 and 1.00 times as many blocks as the rule
+      learned there, where the plain rule from below pays 1.15 and 1.14. Where a block is all but
+      surrounded, the table is the same from rung to rung once its past is in view. Along a wall
+      it still changes.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-class-title">
+    <h2 id="su-class-title">How wide the class is</h2>
+    <p>The registered test of 38 fresh worlds that grow territories <strong>held on 54 of 128
+      predictions, and refuted the claim it was built for</strong>: a world can keep the class's
+      clock and not follow its rule. 29 of the 38 thin their walls as about the square root of
+      time, as the still world does. One tick ahead, the still world's table serves 10 of those
+      within 1%, and 4 more within 2%; it misses the other 15 by 4% to 38%. What marks the worlds
+      it serves is how full they are: all have more than half the grid live. Weighted by how many
+      rules each kind stands for, they are about a quarter of the rules of an even draw that grow
+      territories.</p>
+    <p>Run on, the still world's table reaches further than it serves. At the pace a world's walls
+      give, it keeps 19 of the 29 within the registered bound, and it ends nearer the world than
+      the world's own table in 23 of them. Our reading, which is not tested: in a thin, busy world
+      the world's own table, the better one tick ahead, learns how a block's leader flickers, and
+      the flicker is not where the walls go.</p>
+    <p>A second registered test read each of the 29 on a clock of its own, set by its walls, and
+      tried the still world's table with and without how long in view. <strong>222 of 223
+      predictions held.</strong> With how long in view the table serves the four worlds the plain
+      table nearly served, 12 to 14 in all depending on how a world's own table is measured, none
+      of the five it just missed, and none of the ten it missed: in those a block changes hands
+      whatever its past. How much a block's past matters falls steadily with how far the plain
+      table missed a world (rank correlation −0.94). The one failure was a world where the plain
+      table already ran on nearly as well as the remembering one.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-ruler-title">
+    <h2 id="su-ruler-title">Near the class, worlds differ by a clock and a ruler</h2>
+    <p>A look set every world beside the still world read at every block and tick its kept runs
+      give, 64 tables in all. The five worlds the table just missed are the still world read
+      through blocks of 4, to within 2% to 4%, where its table for blocks of 8 is 7% to 9% off.
+      The ten it missed are no block of the still world, down to blocks of 2.</p>
+    <p>The registered test of that, which <strong>held on all 105 predictions</strong>, read twelve
+      worlds through blocks of 8 and of 16, each block on a clock set by the world's walls.
+      Through blocks of 16 all five just-missed worlds are nearest the still world's blocks of 8,
+      within 0.8% to 2.0% of that table: inside the bar that defines the class. The offset is one
+      rung at both blocks, as a length would be. So, one tick ahead, a world the table just misses
+      is the still world on a ruler twice as long. The ruler is known only to a rung: blocks
+      double from one reading to the next, so "twice as long" means nearer two than one or
+      four.</p>
+    <p>A last look ran those tables on. Where the ruler's table serves a just-missed world one tick
+      ahead, at half its walls' tick, it is the worst of the tables tried at running it on. A table borrowed from the still
+      world brings the still world's clock with it, and a just-missed world changes hands 1.7 to
+      1.8 times as often for the same movement of its walls. At the walls' tick the same table
+      runs all twelve worlds on within 0.88 to 1.02 of the world's own (by the vote of sixteen
+      runs, with how long in view). So what puts a world outside the class one tick ahead is
+      real, behaves as a length, and is changing of hands that is undone: it does not move the
+      territories. That is a look, and not yet registered.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-sum-title">
+    <h2 id="su-sum-title">What it adds up to</h2>
+    <p>Against the five things the plan set out to measure, for worlds of territories:</p>
+    <ul>
+      <li><strong>Closure</strong>, whether a coarse world run by its rule stays like the fine world zoomed out. A table of who leads a block, how many neighbours the rival leads and how long the block has had its leader runs the world on over a rung's whole matched age (48 coarse generations: 768 generations at blocks of 8, 12,288 at blocks of 32), ending with 0.4 to 0.6 as many blocks amiss as supposing that nothing moved, and an eighth to a quarter fewer again with how long in view.</li>
+      <li><strong>Horizon</strong>, how long before the coarse rule does no better than chance. Not reached within the ages tried: in every world of the class the table ended nearer the world than supposing that nothing moved, and from blocks of 16 up it erred about as much as a second run of itself.</li>
+      <li><strong>What survives</strong> of the fine rule in the coarse one: the leader, the number of neighbours each species leads, and how long the block has had its leader; where the neighbours are, and whether a block is contested, add little.</li>
+      <li><strong>Classes:</strong> yes. The fuller worlds that keep the square-root clock share one table one tick ahead, and more worlds share it for where the territories go; beyond them, worlds differ by a pace and a ruler before they differ in kind.</li>
+      <li><strong>Fixed points:</strong> not reached. The rule changes less at each rung, and with how long in view one rung's rule runs the next about as well as that rung's own.</li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-label="Two lessons">
+    <p>Two lessons run through it. <strong>The clock belongs to the world:</strong> these worlds
+      keep the square clock, and each world's own pace can be read off its walls with no coarse
+      rule at all. And <strong>the next tick and the long run are different questions.</strong> A
+      table that is best one tick ahead learns flicker that is undone; for where the territories
+      will be, the calmer table at the walls' clock serves more widely.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="su-open-title">
+    <h2 id="su-open-title">What is still open</h2>
+    <ul>
+      <li><strong>The fixed point.</strong> By the sums above it is about three rungs above blocks
+        of 32, and each rung takes sixteen times the one before.</li>
+      <li><strong>Why blocks on a wall keep changing hands from rung to rung.</strong> One reading
+        is that a wall wavers by a width of its own, a smaller share of a larger block. It fits the
+        sums and has not been tested.</li>
+      <li><strong>Why a thin world's blocks change hands whatever their past.</strong> Two fitted
+        numbers describe it; nothing explains it.</li>
+      <li><strong>The last look's two claims</strong> (the walls' tick runs every world on about as
+        its own table does; a borrowed table brings its own clock) could be registered on fresh
+        starts.</li>
+      <li><strong>Worlds on other clocks.</strong> The sparse world B2/S0, three filling worlds
+        whose walls thin as the 0.14th to 0.27th power of time, and the worlds that set are
+        outside, and no table for them has been looked for.</li>
+      <li><strong>Two worlds carry the rung-to-rung findings,</strong> the still and the busy one,
+        both inside the class.</li>
+      <li><strong>Step 5,</strong> the reversible forms of the rules, is not built.</li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="su-wrong-title">
+    <h2 id="su-wrong-title">Where we were wrong</h2>
+    <p>Each of these is told in its step's report. Together they say how far to trust our
+      expectations.</p>
+    <ul>
+      <li><strong>Step 2.</strong> The plan expected contests with winners and fronts. With these
+        rules nobody wins.</li>
+      <li><strong>Step 4.</strong> We drew a band at block 64 from a short trend, and registered a
+        claim the first look had already shown could not be tested. Both failed.</li>
+      <li><strong>Step 4e.</strong> One bound drawn too tight, missed by 0.00003.</li>
+      <li><strong>Step 4f.</strong> We took the square-root clock for the mark of the class, and
+        drew two families of claims over every world on the clock. The clock is common and the
+        table is not: 20 worlds refuted it. We also expected most of the worlds that fill their
+        grid to be served; five of eleven were.</li>
+      <li><strong>Step 4j.</strong> We recommended it expecting the remembering table to carry the
+        thin worlds. The sizing said it would not before anything was registered, and the run
+        agreed.</li>
+      <li><strong>Step 4l.</strong> A draft claim that every world's nearest block doubles with the
+        block it is read through was dropped before registration, when the sizing showed it does
+        not for worlds between two rungs.</li>
+      <li><strong>Step 4m.</strong> We expected the ruler's table to run the just-missed worlds on.
+        Of the tables tried it is the worst at it.</li>
+    </ul>
+  </section>
+
+  <section class="prose" aria-labelledby="su-studies-title">
+    <h2 id="su-studies-title">The studies</h2>
+    <p>Each folder holds the study's code and, where it was registered, its ledger and records. Every registered run's
+      ledger verifies, and in every one records were computed again and came out byte for byte;
+      for the runs made on rented machines, fine runs were also made again from their starts and
+      matched.</p>
+  </section>
+  <div class="table-box">
+    <table>
+      <thead><tr><th>Step</th><th>Folder</th><th>Kind</th><th>Predictions</th></tr></thead>
+      <tbody>
+        <tr><td>0, 1</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-linear">scale-up-linear</a></td><td>registered</td><td>296 of 296 held</td></tr>
+        <tr><td>2</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-compete">scale-up-compete</a></td><td>a look, and the laws for step 3</td><td></td></tr>
+        <tr><td>2</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-tie-break">scale-up-tie-break</a></td><td>registered</td><td>15 of 15 held</td></tr>
+        <tr><td>3</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-sizes">scale-up-sizes</a></td><td>registered</td><td>62 of 62 held</td></tr>
+        <tr><td>3</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-sizes-large">scale-up-sizes-large</a></td><td>registered</td><td>62 of 62 held</td></tr>
+        <tr><td>3b</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-gap">scale-up-gap</a></td><td>registered</td><td>9 of 9 held</td></tr>
+        <tr><td>4</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-closure">scale-up-closure</a></td><td>a look and a registered test</td><td>43 of 45 held; 2 failed</td></tr>
+        <tr><td>4b</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-search">scale-up-search</a></td><td>a look</td><td></td></tr>
+        <tr><td>4c</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-territories">scale-up-territories</a></td><td>registered</td><td>10 of 10 held</td></tr>
+        <tr><td>4d, 4e</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-closure-territories">scale-up-closure-territories</a></td><td>a look and a registered test</td><td>73 of 89 held; 8 failed, 8 not tested</td></tr>
+        <tr><td>4f</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-class">scale-up-class</a></td><td>registered</td><td>54 of 128 held; 55 failed, 19 not tested</td></tr>
+        <tr><td>4g</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-rung">scale-up-rung</a></td><td>registered</td><td>22 of 22 held</td></tr>
+        <tr><td>4h, 4i</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-memory">scale-up-memory</a></td><td>a look and a registered test</td><td>74 of 74 held</td></tr>
+        <tr><td>4j</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-class-memory">scale-up-class-memory</a></td><td>registered</td><td>222 of 223 held; 1 failed</td></tr>
+        <tr><td>4k</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-family">scale-up-family</a></td><td>a look</td><td></td></tr>
+        <tr><td>4l</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-ruler">scale-up-ruler</a></td><td>registered</td><td>105 of 105 held</td></tr>
+        <tr><td>4m</td><td><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/scale-up-ruler-run-on">scale-up-ruler-run-on</a></td><td>a look</td><td></td></tr>
+        <tr><td></td><td></td><td><strong>13 registered</strong></td><td><strong>1,047 of 1,140 held; 66 failed, 27 not tested</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="prose" aria-labelledby="su-check-title">
+    <h2 id="su-check-title">Check it yourself</h2>
+    <p>From a clone of lattice-lab, <code>uv run --no-sync lattice-lab verify --lab
+      examples/scale-up-ruler --rerun 8</code> checks a ledger's chain and computes sampled records
+      again; it works the same on any of the thirteen registered folders.
+      <code>uv run --no-sync pytest -q tests/test_scale_up_*.py</code> checks each study's code
+      against made-up records whose answers are known, and judges each verdict again from the
+      records in the repository.</p>
+    <p class="note">Sources: the whole ladder in one account,
+      <a href="https://github.com/PolyLabs-research/lattice-lab/blob/main/docs/scale-up-ladder.md">docs/scale-up-ladder.md</a>;
+      the plan, with every step's report and every figure,
+      <a href="https://github.com/PolyLabs-research/lattice-lab/blob/main/docs/scale-up-plan.md">docs/scale-up-plan.md</a>.
+      The runs use LatticeLife's
+      <a href="https://github.com/PolyLabs-research/gameoflife_advanced/blob/main/src/latticelife/experiments/coarse.py"><code>experiments.coarse</code></a>
+      and
+      <a href="https://github.com/PolyLabs-research/gameoflife_advanced/blob/main/src/latticelife/experiments/competition.py"><code>experiments.competition</code></a>.
+      The <a href="settling">settling page</a> has another question about Life-like rules on
+      large grids.</p>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Every number on this site comes from a programme's own records (its registered
+      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
+      test failed, the page says so, and a result counts because a check outside the work passed
+      it, not because the work says so.</p>
+    <p>Experiments run on
+      <a href="https://github.com/PolyLabs-research/gameoflife_advanced">LatticeLife</a>; laws are
+      fitted by <a href="https://github.com/PolyLabs-research/kepler">Kepler</a>; both are open
+      source. The studies, with their ledgers and records, and the Lean library are in
+      <a href="https://github.com/PolyLabs-research/lattice-lab">lattice-lab</a>, which is open
+      source too.</p>
+    <p>The agents in the pilots are Claude Code sessions, each started fresh with no context but a
+      problem card; the seventh pilot's second round ran over the API. Their proofs count because
+      Lean accepts them, not because they say so.</p>
+    <div class="links">
+      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
+      <a href="./#method">How we work</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
+      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/scale-up.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/data.js"></script>
+<script src="assets/lib.js"></script>
+<script src="assets/js/scale-up.js"></script>
+</body>
+</html>
