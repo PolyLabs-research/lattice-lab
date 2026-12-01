@@ -33,6 +33,11 @@ AREAS = {
                    "llm-pilot-37", "llm-pilot-37b", "llm-pilot-37c"],
     "Settling times": ["lab-b2s34", "settling-time-replication", "settling-universality",
                        "settling-time-local"],
+    "Scaling up": ["scale-up-linear", "scale-up-tie-break", "scale-up-sizes",
+                   "scale-up-sizes-large", "scale-up-gap", "scale-up-closure",
+                   "scale-up-territories", "scale-up-closure-territories", "scale-up-class",
+                   "scale-up-rung", "scale-up-memory", "scale-up-class-memory",
+                   "scale-up-ruler"],
 }  # fmt: skip
 CODE_AREAS = ("Code census", "Code distances")
 WORDS = {"pass": "held", "hold": "held", "holds": "held", "supported": "held",
@@ -237,6 +242,37 @@ def settling_replication(P, v, ctx):
     return out, f"survivors: {', '.join(v['survivors'])}"
 
 
+def scale_up_linear(P, v, ctx):
+    bad = {r["case"]: r["outcome"] for r in v["not_holding"]}
+    words = {"fails": "failed", "missing": "incomplete", "untested": "not tested"}
+    out = []
+    for b in P:
+        zero = b["predicted"] == "zero"
+        expects = "no supercell differs" if zero else "a fair coin per supercell"
+        text = (f"{b['kind']}: {b['shape']} {b['rule']}, side {b['side']}, block {b['block']}, "
+                f"clock {b['clock']}, {b['projection']}; {expects}")  # fmt: skip
+        out.append(row(f"{b['hypothesis']} case {b['case']}", text,
+                       words.get(bad.get(b["case"]), "held")))  # fmt: skip
+    h = v["hypotheses"]
+    return out, f"{v['verdict']}: " + ", ".join(
+        f"{k} {h[k]['holds']} of {h[k]['cases']}" for k in sorted(h)
+    )
+
+
+def scale_up_tie_break(P, v, ctx):
+    words = {"missing": "incomplete"}
+    out = [row(b["label"], b["predicted"], words.get(v["outcomes"][b["label"]]) or
+               word(v["outcomes"][b["label"]])) for b in P]  # fmt: skip
+    return out, ", ".join(f"{claim} {v['verdict'][claim]}" for claim in ("S", "A", "B"))
+
+
+def scale_up_sizes(P, v, ctx):
+    words = {"missing": "incomplete"}
+    out = [row(b["label"], b["claim"], words.get(v["outcomes"][b["label"]]) or
+               word(v["outcomes"][b["label"]])) for b in P]  # fmt: skip
+    return out, ", ".join(f"{family} {v['verdict'][family]}" for family in v["verdict"])
+
+
 def settling_universality(P, v, ctx):
     out = []
     for b in P:
@@ -386,7 +422,14 @@ READERS = {
     "parity-lattices-hexagon": parity_lattices_hexagon, "parity-lattices": parity_lattices,
     "xor-periods": xor_periods, "xor-periods-algebra": xor_periods, "rule-4850": rule_4850,
     "settling-time-local": settling_local, "settling-time-replication": settling_replication,
-    "settling-universality": settling_universality, "qec-bb": qec_bb,
+    "settling-universality": settling_universality, "scale-up-linear": scale_up_linear,
+    "scale-up-tie-break": scale_up_tie_break, "scale-up-sizes": scale_up_sizes,
+    "scale-up-sizes-large": scale_up_sizes, "scale-up-gap": scale_up_sizes,
+    "scale-up-closure": scale_up_sizes, "scale-up-territories": scale_up_sizes,
+    "scale-up-closure-territories": scale_up_sizes, "scale-up-class": scale_up_sizes,
+    "scale-up-rung": scale_up_sizes, "scale-up-memory": scale_up_sizes,
+    "scale-up-class-memory": scale_up_sizes, "scale-up-ruler": scale_up_sizes,
+    "qec-bb": qec_bb,
     "qec-distance": qec_distance, "qec-distance-2": qec_distance_2,
     "qec-open-distance": parts, "qec-census-2": parts, "qec-census-2b": parts,
     "qec-census-3c": parts, "qec-census-3d": lambda P, v, c: parts(P, v, c, key="id"),
@@ -418,7 +461,8 @@ def build(examples: Path, interim4: dict) -> tuple[list[dict], list[dict]]:
         for e in entries:
             times.setdefault(e["kind"], e["time"])
         if v is None and folder not in ("qec-census-3b", "qec-census-4", "qec-census-4d"):
-            rows = [row(b["body"].get("part") or b["body"].get("test") or b["seq"],
+            rows = [row(b["body"].get("part") or b["body"].get("test") or
+                        b["body"].get("label") or b["seq"],
                         _text(b["body"]), "no verdict") for b in P]  # fmt: skip
             summary = "no verdict in the ledger"
         else:
