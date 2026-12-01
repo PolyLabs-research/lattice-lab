@@ -44,8 +44,8 @@
     },
     "microwave-background": {
       "repo": "tripptytrip/cmb_analysis",
-      "public": false,
-      "commit": "b89b8f61eceb6e38042fabfa429b3bea3ec6ae15",
+      "public": true,
+      "commit": "6b99078a13cba5b99d806d0640d9221b53054045",
       "pages": [
         "microwave-background"
       ]
