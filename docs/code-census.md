@@ -1147,6 +1147,17 @@ registration (part H). So stage 4d reruns those classes separately, as stage 3d 
   fits the k layers to about one even step. Proven bounds allow growth exponents from 1/2 to 3/4,
   and the observed exponent, about 0.6, lies inside that window. Stage 4's full data and stage
   4d's [[396,4,30]] continue the record ratio's rise (1.488, then 1.508).
+- **How d is spread over the classes: the two sets of fits reconciled**
+  (`examples/qec-census-4/regularity`, its last section; exploratory, 2026-12-02). The regularity
+  note and the dashboards fit the same stage 3a records two ways, and both recompute exactly.
+  - Per group, for k = 4 (37 groups, n = 42 to 198), the median of d grows like n^0.71 ± 0.09 and
+    the largest like n^0.67 ± 0.06. Pooled per n over every k, as the dashboards do, they are
+    n^0.67 ± 0.15 and n^0.62 ± 0.08. No difference is larger than the fits' own intervals, and
+    most of it is nine sizes that have no k = 4 code.
+  - The pooled count repeats isomorphic tori (stage 3a's 30,188 connected classes are 16,862)
+    and lacks ten groups below n = 200 that were held out of stage 1, 30% of the classes there.
+  - The number of classes grows about like n^2.5, give or take 0.3; the three figures in the
+    notes (2.1, 2.48, 2.7) count different things.
 - **The census explorer** (`examples/qec-census-4/explorer`). `census-explorer.html` is a single
   page that lists every (torus, k) frontier entry of stages 3a to 4, with the best connected
   code's A and B and the published codes. Its data come from `build_data.py`.

@@ -114,3 +114,81 @@ The predictions were computed by /tmp/claude-0/-home-user/8f17707b-68ac-58ba-8e5
 **Structure**
 - The single-frontier-point rule holds on all census groups but is not a general iff (Z5×Z85 is a counterexample).
 - The cyclic group's advantage at the column top is not fully explained by its larger class count (stratified test at n ≤ 200, P < 1e-4).
+
+## The two sets of fits, reconciled (2026-12-02, exploratory)
+
+**Question.** This note and the census dashboards (`../dashboards`, built 2026-11-05) give different exponents for how d is spread over stage 3a's classes, and between them three figures for how the number of classes grows. Which is right?
+
+**Answer.** Each is right for what it counts. They are the same records fitted two ways. Both recompute exactly from the records (`reconcile/reconcile.py`, output in `reconcile/reconcile.out`), and every difference between them is smaller than either fit's own 95% interval. Most of the difference is nine sizes that have no k = 4 code. The dashboard's way of counting has two faults that this note's does not, so this note's way is the one to quote. Nothing here is registered.
+
+| | Points | Mean | Median | 90th percentile | Largest d |
+|---|---|---|---|---|---|
+| Dashboard: every k, one point per n, n ≥ 30 | 34 | 0.66 ± 0.10 | 0.67 ± 0.15 | 0.67 ± 0.08 | 0.62 ± 0.08 |
+| This note: k = 4, one point per group, 20 or more classes | 37 | 0.69 ± 0.04 | 0.71 ± 0.09 | 0.68 ± 0.06 | 0.67 ± 0.06 |
+
+Each figure is the exponent b in statistic ∝ n^b, from least squares on the logarithms, with 1.96 standard errors. The dashboard shows no mean; 0.66 is what its way of counting gives.
+
+### From one to the other, one change at a time
+
+| Step | Points | Median | 90th percentile | Largest d |
+|---|---|---|---|---|
+| 0. The dashboard | 34 | 0.674 | 0.673 | 0.618 |
+| 1. Isomorphic copies counted once | 34 | 0.674 | 0.673 | 0.618 |
+| 2. k = 4 only | 25 | 0.716 | 0.714 | 0.652 |
+| 3. One point per group, not per n | 42 | 0.729 | 0.719 | 0.667 |
+| 4. Groups of 20 or more classes (this note) | 37 | 0.708 | 0.681 | 0.670 |
+
+- **Step 1 moves nothing.** Isomorphic tori carry the same codes, so counting a group two or three times changes the counts and not these exponents.
+- **Step 2 is nine sizes, not a mixing of k.** Stage 3a has no k = 4 code at n = 56, 70, 98, 112, 124, 154, 170, 182 and 196: the groups there allow only k of 6 or more. Most of them sit low (n = 124 and 170 reach d = 10 where their neighbours reach 14 and 18). Leaving those nine sizes out and keeping every k gives 0.714, 0.711 and 0.652, the same as keeping k = 4 alone. At the sizes that have a k = 4 code, 82% of the connected classes are k = 4. The step also halves the median's interval, from ± 0.15 to ± 0.07.
+- **Step 3** gives each group its own point. Pooled per n, a size's point is its best group.
+- **Step 4** drops the five groups with fewer than 20 classes. Every group left has n ≥ 42, so this note's n ≥ 42 changes nothing more.
+- **The two sets agree.** No step is larger than the interval of the fit it changes. Neither set tells the bulk's rate from the top's: the median's exponent is above the largest d's by 0.06 in the dashboard and 0.04 here, against intervals of ± 0.09 or more.
+
+### What the dashboard's count at one size holds
+
+- **It counts isomorphic copies.** Stage 3a's 30,188 connected classes are 16,862 once each group is counted once. At n = 168 the dashboard pools 7,990: three copies of the cyclic group's 2,206 (3x28, 4x21, 7x12) and two of the other group's 686 (2x42, 6x14), which is 2,892 classes. Its three classes at d = 18 there are one class.
+- **It lacks the held-out groups.** Stage 3a is stage 1's 116 tori, not every torus with n ≤ 200. Ten groups with codes, at nine sizes, were held out for stage 2 and came back in stage 3b with bounds: 7,088 connected classes, 30% of the connected classes at n ≤ 200, of which 4 to 22 in each group have an exact d. Five sizes are missing from the dashboard's bulk altogether (n = 132, 140, 156, 174, 186). At n = 192 it holds 257 of 2,917 classes: 4x24, without the cyclic group (3x32) or 2x48.
+- **The largest d can be completed**, because the held-out groups' best d is settled: 0.618 ± 0.079 on 34 sizes becomes 0.627 ± 0.071 on 39. The median and the 90th percentile cannot.
+- **This note's fits do not have either fault.** Each group is counted once and every group in them is whole. They do rest on stage 3a's groups only; the records mark the held-out ones as a random draw.
+
+### The held-out groups against this note's fit (a check, not a test)
+
+Eight held-out groups have 20 or more k = 4 classes and a settled best d that this note's fit did not use. The fit on stage 3a's 37 groups is largest d = 0.535·n^0.670.
+
+| n | Torus | k = 4 classes | Largest d | The fit | Difference |
+|---|---|---|---|---|---|
+| 126 | 3x21 | 162 | 14 | 13.64 | +0.36 |
+| 132 | 2x33 | 644 | 14 | 14.07 | −0.07 |
+| 144 | 4x18 | 291 | 14 | 14.92 | −0.92 |
+| 156 | 2x39 | 1,032 | 16 | 15.74 | +0.26 |
+| 174 | 3x29 | 730 | 18 | 16.93 | +1.07 |
+| 186 | 3x31 | 888 | 18 | 17.71 | +0.29 |
+| 192 | 3x32 | 1,792 | 18 | 18.09 | −0.09 |
+| 192 | 2x48 | 720 | 18 | 18.09 | −0.09 |
+
+The mean difference is +0.10 and the largest 1.07, where one step of d is 2. Refitted on all 45 groups the exponent is 0.672 ± 0.048. The comparison was made after both the fit and these distances were on record, with no prediction written first.
+
+### The best of a fixed-size sample
+
+This note's 0.633 ± 0.044 for the best of 20 classes, against 0.670 ± 0.056 for the real largest d, recomputes. On the dashboard's points with 20 or more classes the same two are 0.614 ± 0.047 and 0.667 ± 0.061. Either way the growing number of classes is worth 0.04 to 0.05 of the exponent.
+
+### How the number of classes grows: three figures
+
+| Figure | What it counts | Recomputed on the finished census |
+|---|---|---|
+| n^2.48, the dashboard | every class, connected or not, one point per torus, copies kept, all 231 tori with codes | 2.48 ± 0.23 |
+| n^2.7, this note | connected classes summed per n over distinct groups, n = 60 to 384, when stage 4 was 75% done | 2.71 ± 0.67 |
+| n^2.1, this note's check | k = 4 connected classes per group of 20 or more, stage 3a | 2.13 ± 0.63 |
+
+Counted alike over the finished census (n = 12 to 396), connected classes grow like n^2.41 ± 0.27 per group and n^2.56 ± 0.37 summed per n; k = 4 classes alone like n^2.53 ± 0.22 and n^2.73 ± 0.15. Over n ≤ 198 each is lower, 2.2 to 2.5. Groups at one size differ sevenfold (2,379 to 16,465 connected classes at n = 360), which is why the intervals are wide. So the count grows about like n^2.5, give or take 0.3. The per-group figure belongs with a group's own best d, and the per-n figure with the frontier.
+
+### What to quote
+
+- **The unit:** one point per group, isomorphic tori counted once, one k at a time.
+- **For k = 4, stage 3a's 37 groups, n = 42 to 198:** the mean of d grows like n^0.69 ± 0.04, the median like n^0.71 ± 0.09, the 90th percentile like n^0.68 ± 0.06 and the largest d like n^0.67 ± 0.06 (0.67 ± 0.05 with the eight held-out groups); the best of 20 classes like n^0.63 ± 0.04.
+- **How thin the top is:** a median of 11% of a group's classes hold its largest d (0.07% to 61%), and 31% are one step below. In 7 of the 37 groups the largest d is held by one or two classes.
+- **What it does not reach:** sizes above n = 198, where under 1% of the classes of the held-out tori to n = 300 and about 2% of stage 4's have an exact d, and any k but 4.
+
+### Left as it is
+
+`../dashboards/build.py` (`bulk()` and `population_fits()`) still pools per n, with copies and without the held-out groups, so the Populations page shows 0.67, 0.67, 0.62 and n^2.48. `docs/census-dashboards-plan.md` quotes this note's 0.68 to 0.71, 0.63 and n^2.7 for the same panels. Counting per group in `bulk()` would make the page and this note agree.

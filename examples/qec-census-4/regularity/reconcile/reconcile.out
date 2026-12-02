@@ -1,0 +1,98 @@
+1. THE RECORDS
+stage 3a: 116 tori, 75 with codes, 30188 connected classes, every one with an exact d
+isomorphic tori counted once: 16862 connected classes (13326 of the 30188 are second and third copies)
+
+2. THE TWO PUBLISHED SETS, RECOMPUTED FROM THE RECORDS
+dashboard (0.674, 0.673, 0.618)                 34 pts, n  30-198  mean 0.662±0.100  median 0.674±0.147  p90 0.673±0.082  max 0.618±0.079  classes 2.093±0.993
+note (0.686, 0.708, 0.681, 0.670)               37 pts, n  42-198  mean 0.686±0.040  median 0.708±0.092  p90 0.681±0.057  max 0.670±0.056  classes 2.134±0.634
+
+3. FROM THE DASHBOARD TO THE NOTE, ONE CHANGE AT A TIME
+0 the dashboard                                 34 pts, n  30-198  mean 0.662±0.100  median 0.674±0.147  p90 0.673±0.082  max 0.618±0.079  classes 2.093±0.993
+1 + isomorphic copies counted once              34 pts, n  30-198  mean 0.660±0.100  median 0.674±0.147  p90 0.673±0.082  max 0.618±0.079  classes 2.002±0.864
+2 + k = 4 only                                  25 pts, n  30-198  mean 0.714±0.029  median 0.716±0.072  p90 0.714±0.050  max 0.652±0.043  classes 2.485±0.475
+3 + one point per group, not per n              42 pts, n  30-198  mean 0.704±0.034  median 0.729±0.071  p90 0.719±0.051  max 0.667±0.048  classes 2.262±0.472
+4 + groups of at least 20 classes (the note)    37 pts, n  42-198  mean 0.686±0.040  median 0.708±0.092  p90 0.681±0.057  max 0.670±0.056  classes 2.134±0.634
+(every group of 20 or more k = 4 classes has n >= 42, so the note's n >= 42 changes nothing)
+
+4. STEP 2 IS NINE SIZES, NOT A MIXING OF k
+  n =  56: no k = 4 class; k = [6, 12],   31 classes, median d  4.0, largest 8
+  n =  70: no k = 4 class; k = [6],   28 classes, median d  6.0, largest 8
+  n =  98: no k = 4 class; k = [6, 12, 18],   15 classes, median d  8.0, largest 12
+  n = 112: no k = 4 class; k = [6],  168 classes, median d  8.0, largest 12
+  n = 124: no k = 4 class; k = [10],   39 classes, median d  8.0, largest 10
+  n = 154: no k = 4 class; k = [6],  248 classes, median d 12.0, largest 16
+  n = 170: no k = 4 class; k = [16],    3 classes, median d  4.0, largest 10
+  n = 182: no k = 4 class; k = [6],  412 classes, median d 14.0, largest 18
+  n = 196: no k = 4 class; k = [6, 12, 18], 1002 classes, median d 14.0, largest 18
+every k, only the sizes that have a k = 4 class  25 pts, n  30-198  mean 0.714±0.039  median 0.714±0.079  p90 0.711±0.055  max 0.652±0.043  classes 2.474±0.499
+at those sizes 82% of the connected classes have k = 4
+
+5. WHAT THE POOL AT ONE SIZE HOLDS
+  n = 168: the dashboard pools 7990; counted once 2892  [3x28 = 4x21 = 7x12: 2206; 2x42 = 6x14: 686]
+  n = 180: the dashboard pools 8340; counted once 3125  [2x45 = 5x18 = 9x10: 2090; 3x30 = 6x15: 1035]
+  n = 192: the dashboard pools 514; counted once 257  [4x24 = 8x12: 257]
+  n = 196: the dashboard pools 1002; counted once 1002  [2x49: 861; 7x14: 141]
+  n = 198: the dashboard pools 1698; counted once 1698  [9x11: 1128; 3x33: 570]
+
+groups with codes at n <= 200 that stage 3a does not hold (held out of stage 1):
+  n = 112  2x28     74 connected classes (   0 with k = 4),  8 with an exact d; best d by k {6: 12, 12: 8}; stage 3a holds 168 at this n
+  n = 126  3x21    214 connected classes ( 162 with k = 4), 22 with an exact d; best d by k {4: 14, 6: 12, 8: 10, 10: 10, 12: 6, 14: 6, 20: 2}; stage 3a holds 508 at this n
+  n = 132  2x33    644 connected classes ( 644 with k = 4),  4 with an exact d; best d by k {4: 14}; stage 3a holds 0 at this n
+  n = 140  2x35    396 connected classes (   0 with k = 4),  4 with an exact d; best d by k {6: 14}; stage 3a holds 0 at this n
+  n = 144  4x18    345 connected classes ( 291 with k = 4),  8 with an exact d; best d by k {4: 14, 8: 12}; stage 3a holds 1420 at this n
+  n = 156  2x39   1032 connected classes (1032 with k = 4),  4 with an exact d; best d by k {4: 16}; stage 3a holds 0 at this n
+  n = 174  3x29    730 connected classes ( 730 with k = 4),  4 with an exact d; best d by k {4: 18}; stage 3a holds 0 at this n
+  n = 186  3x31    993 connected classes ( 888 with k = 4), 13 with an exact d; best d by k {4: 18, 10: 14, 14: 10, 20: 2}; stage 3a holds 0 at this n
+  n = 192  2x48    868 connected classes ( 720 with k = 4),  8 with an exact d; best d by k {4: 18, 8: 16}; stage 3a holds 257 at this n
+  n = 192  3x32   1792 connected classes (1792 with k = 4),  4 with an exact d; best d by k {4: 18}; stage 3a holds 257 at this n
+10 groups at 9 sizes, 7088 connected classes: 30% of the connected classes at n <= 200
+largest d per n, stage 3a alone (the dashboard)     34 sizes  0.618±0.079
+largest d per n, the held-out groups added          39 sizes  0.627±0.071
+
+6. THE HELD-OUT GROUPS AGAINST THE NOTE'S FIT FOR THE LARGEST d (k = 4, per group)
+fit on stage 3a's 37 groups: largest d = 0.535 n^0.670; residuals' spread 0.072 in log d
+  n = 126  3x21   162 k = 4 classes: largest d 14, the fit gives 13.64 (+0.36)
+  n = 132  2x33   644 k = 4 classes: largest d 14, the fit gives 14.07 (-0.07)
+  n = 144  4x18   291 k = 4 classes: largest d 14, the fit gives 14.92 (-0.92)
+  n = 156  2x39  1032 k = 4 classes: largest d 16, the fit gives 15.74 (+0.26)
+  n = 174  3x29   730 k = 4 classes: largest d 18, the fit gives 16.93 (+1.07)
+  n = 186  3x31   888 k = 4 classes: largest d 18, the fit gives 17.71 (+0.29)
+  n = 192  3x32  1792 k = 4 classes: largest d 18, the fit gives 18.09 (-0.09)
+  n = 192  2x48   720 k = 4 classes: largest d 18, the fit gives 18.09 (-0.09)
+8 held-out groups: mean error +0.10, largest 1.07 (one step of d is 2)
+refitted on all 45 groups: largest d ~ n^0.672±0.048
+
+7. THE BEST OF A SAMPLE OF 20 CLASSES AGAINST THE REAL LARGEST d
+  the note's points                                37 pts  sample of 20: 0.633±0.044   all classes: 0.670±0.056
+  the dashboard's points with 20 or more classes   31 pts  sample of 20: 0.614±0.047   all classes: 0.667±0.061
+
+8. HOW THE NUMBER OF CLASSES GROWS: THREE FIGURES IN THE NOTES
+all stages: 348 tori, 231 with codes, 923256 classes
+  dashboard, 2.48: every class, per torus, copies kept               231 pts, n  12-396  n^2.48±0.23
+  note, 2.70: connected, summed per n over groups, n 60-384           76 pts, n  60-384  n^2.71±0.67
+  note's check, 2.1: k = 4, per group of 20 or more, stage 3a         37 pts, n  42-198  n^2.13±0.63
+like for like, every stage, n 12-400:
+  connected, per group                                               151 pts, n  12-396  n^2.41±0.27
+  connected, summed per n over groups                                 89 pts, n  12-396  n^2.56±0.37
+  k = 4 connected, per group                                         116 pts, n  12-396  n^2.53±0.22
+  k = 4 connected, summed per n over groups                           65 pts, n  12-396  n^2.73±0.15
+like for like, n 12-198:
+  connected, per group                                                68 pts, n  12-198  n^2.20±0.37
+  connected, summed per n over groups                                 43 pts, n  12-198  n^2.28±0.52
+  k = 4 connected, per group                                          54 pts, n  12-198  n^2.30±0.30
+  k = 4 connected, summed per n over groups                           32 pts, n  12-198  n^2.54±0.24
+  groups at n = 360 hold [2379, 4868, 7818, 16465] connected classes
+  groups at n = 396 hold [7853, 16560] connected classes
+
+9. HOW THIN THE TOP IS, PER GROUP (k = 4, connected, groups of 20 or more classes)
+37 groups: share of classes at the largest d: median 0.107, range 0.0007 to 0.607
+           share one step below it:           median 0.309, range 0.038 to 0.625
+           groups whose largest d is held by one or two classes: 7
+  n = 120   584 classes, most common d 10, largest 14:  16 at it ( 2.7%),  142 one step below (24.3%)
+  n = 144   780 classes, most common d 12, largest 16:   2 at it ( 0.3%),  165 one step below (21.2%)
+  n = 150   570 classes, most common d 14, largest 16:  16 at it ( 2.8%),  193 one step below (33.9%)
+  n = 168  1376 classes, most common d 14, largest 18:   1 at it ( 0.1%),  198 one step below (14.4%)
+  n = 180  1800 classes, most common d 12, largest 18:  29 at it ( 1.6%),  476 one step below (26.4%)
+  n = 180   818 classes, most common d 12, largest 18:   7 at it ( 0.9%),  172 one step below (21.0%)
+  n = 198  1128 classes, most common d 16, largest 18: 154 at it (13.7%),  442 one step below (39.2%)
+  n = 198   532 classes, most common d 16, largest 18:  51 at it ( 9.6%),  180 one step below (33.8%)
