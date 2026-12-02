@@ -666,20 +666,32 @@ def groups(tori: list[dict]) -> list[dict]:
     return sorted(rows, key=lambda r: (r["n"], r["iso_key"]))
 
 
+BULK_K = 4  # the bulk is read at one k: four in five of stage 3a's connected classes have k = 4
+BULK_FLOOR = 20  # the fewest classes a group needs for its quantiles to be worth fitting
+
+
 def bulk(c: Census) -> list[dict]:
-    """Stage 3a (every class exact): the median, 90th percentile and largest d of connected
-    classes at each n, counting each class once."""
-    at: dict[int, Counter] = defaultdict(Counter)
-    for (torus, stage, _k, connected, kind, value), count in c.hist.items():
-        if stage == "3a" and connected and kind == "exact":
-            ell, m = map(int, torus.split("x"))
-            at[2 * ell * m][value] += count
-    rows = []
-    for n, cnt in sorted(at.items()):
+    """Stage 3a (every class exact): the median, 90th percentile and largest d of each group's
+    connected k = 4 classes, one row per group of 20 or more of them. Isomorphic tori carry the
+    same codes, so a group is read from one of its tori and counted once. Why per group and not
+    per n: examples/qec-census-4/regularity/README.md, its last section."""
+    at: dict[str, Counter] = defaultdict(Counter)
+    for (torus, stage, k, connected, kind, value), count in c.hist.items():
+        if stage == "3a" and connected and kind == "exact" and k == BULK_K:
+            at[torus][value] += count
+    rows, seen = [], set()
+    for _key, t in sorted(c.tori.items()):
+        cnt = at.get(t["torus"])
+        if not cnt or t["iso_key"] in seen:
+            continue
+        seen.add(t["iso_key"])
         xs = sorted(cnt.elements())
-        rows.append({"n": n, "classes": len(xs), "median": statistics.median(xs),
-                     "p90": _quantile(xs, 0.9), "max": xs[-1]})  # fmt: skip
-    return rows
+        if len(xs) >= BULK_FLOOR:
+            rows.append({"n": t["n"], "torus": t["torus"], "group_name": t["group_name"],
+                         "k": BULK_K, "classes": len(xs), "median": statistics.median(xs),
+                         "p90": _quantile(xs, 0.9), "max": xs[-1],
+                         "at_max": cnt[xs[-1]]})  # fmt: skip
+    return sorted(rows, key=lambda r: (r["n"], r["torus"]))
 
 
 def tightness(c: Census) -> list[dict]:
@@ -687,37 +699,42 @@ def tightness(c: Census) -> list[dict]:
             for (stage, gap), count in sorted(c.gaps.items())]  # fmt: skip
 
 
-def power_fit(xs, ys) -> tuple[float, float]:
-    """Least squares on log y = log a + b log x."""
+def power_fit(xs, ys) -> tuple[float, float, float]:
+    """Least squares on log y = log a + b log x: a, b, and 1.96 standard errors of b."""
     lx = [math.log(x) for x in xs]
     ly = [math.log(y) for y in ys]
     mx, my = statistics.fmean(lx), statistics.fmean(ly)
-    b = sum((p - mx) * (q - my) for p, q in zip(lx, ly, strict=True)) / \
-        sum((p - mx) ** 2 for p in lx)  # fmt: skip
-    return math.exp(my - b * mx), b
+    sxx = sum((p - mx) ** 2 for p in lx)
+    b = sum((p - mx) * (q - my) for p, q in zip(lx, ly, strict=True)) / sxx
+    a0 = my - b * mx
+    sse = sum((q - a0 - b * p) ** 2 for p, q in zip(lx, ly, strict=True))
+    return math.exp(a0), b, 1.96 * math.sqrt(sse / (len(lx) - 2) / sxx)
 
 
 def population_fits(tori: list[dict], bulk_rows: list[dict]) -> list[dict]:
-    with_codes = [t for t in tori if t.get("classes")]
-    a, b = power_fit([t["n"] for t in with_codes], [t["classes"] for t in with_codes])
-    rows = [{"id": "classes", "label": f"Classes per torus ≈ {a:.3g}·n^{b:.2f}",
+    """Exploratory fits, each over groups: an isomorphic copy of a torus is not a second point."""
+    groups = [t for t in tori if t.get("classes") and t["primary"]]
+    a, b, err = power_fit([t["n"] for t in groups], [t["classes"] for t in groups])
+    formula = f"{a:.3g}·n^{b:.2f} (exponent ± {err:.2f})"
+    rows = [{"id": "classes", "label": f"Classes per group ≈ {formula}",
              "kind": "exploratory", "study": "this dashboard (least squares on log-log, every "
-             "torus with codes)", "part": "", "a": round(a, 6), "b": round(b, 3), "c": None,
+             "group with codes)", "part": "", "a": round(a, 6), "b": round(b, 3), "c": None,
              "outcome": "", "interim": False, "decided_by": None,
-             "status": "exploratory", "formula": f"{a:.3g}·n^{b:.2f}"}]  # fmt: skip
-    big = [r for r in bulk_rows if r["n"] >= 30]
+             "status": "exploratory", "formula": formula}]  # fmt: skip
     for col, name in (
         ("median", "Median d"),
         ("p90", "90th percentile of d"),
         ("max", "Largest d"),
     ):
-        a, b = power_fit([r["n"] for r in big], [r[col] for r in big])
-        rows.append({"id": f"bulk_{col}", "label": f"{name} over stage 3a's classes ≈ "
-                     f"{a:.2f}·n^{b:.2f}", "kind": "exploratory",
-                     "study": "this dashboard (least squares on log-log, n ≥ 30)", "part": "",
+        a, b, err = power_fit([r["n"] for r in bulk_rows], [r[col] for r in bulk_rows])
+        formula = f"{a:.2f}·n^{b:.2f} (exponent ± {err:.2f})"
+        rows.append({"id": f"bulk_{col}", "label": f"{name} of a group's k = {BULK_K} classes ≈ "
+                     f"{formula}", "kind": "exploratory",
+                     "study": "this dashboard (least squares on log-log, stage 3a's groups of "
+                     f"{BULK_FLOOR} or more k = {BULK_K} classes)", "part": "",
                      "a": round(a, 4), "b": round(b, 3), "c": None, "outcome": "",
                      "interim": False, "decided_by": None, "status": "exploratory",
-                     "formula": f"{a:.2f}·n^{b:.2f}"})  # fmt: skip
+                     "formula": formula})  # fmt: skip
     return rows
 
 
@@ -796,7 +813,7 @@ def cost_fits(rc: list[dict]) -> list[dict]:
                and r["d"] and r["d"] >= 16 and r["median_s"]]  # fmt: skip
         if len(pts) < 3:
             continue
-        a, b = power_fit([math.e ** (d / 2) for d, _ in pts], [t for _, t in pts])
+        a, b, _err = power_fit([math.e ** (d / 2) for d, _ in pts], [t for _, t in pts])
         factor = math.exp(b)
         out.append({"id": f"cost_{stage}", "label": f"{engine} (stage {stage}): about "
                     f"{factor:.1f}× per +2 in d", "kind": "exploratory",
@@ -1011,6 +1028,28 @@ def check(data: dict[str, list[dict]]) -> list[str]:
     # stage 4's torus list agrees with the study's count
     if sum(t["stage"] == "4" for t in tori) != len(S4_TORI):
         problems.append("stage 4 torus count")
+    # the bulk: each stage 3a group once, read straight from the records, and isomorphic tori
+    # with the same distances
+    want: dict[str, list[int]] = {}
+    for p in S3A:
+        lines = [json.loads(x) for x in open(p) if x.strip()]
+        key = group_info(lines[0]["l"], lines[0]["m"])["iso_key"]
+        ds = sorted(
+            r["d"]
+            for r in lines[1:]
+            if r["connected"] and r["status"] == "complete" and r["k"] == BULK_K
+        )
+        if want.setdefault(key, ds) != ds:
+            problems.append(f"bulk: isomorphic tori of {key} have different k = {BULK_K} distances")
+    want = {key: ds for key, ds in want.items() if len(ds) >= BULK_FLOOR}
+    got = {}
+    for r in data.get("bulk", []):
+        ell, m = map(int, r["torus"].split("x"))
+        got[group_info(ell, m)["iso_key"]] = (r["classes"], r["max"], r["at_max"])
+    if len(got) != len(data.get("bulk", [])):
+        problems.append("bulk: a group appears twice")
+    if got != {key: (len(ds), ds[-1], ds.count(ds[-1])) for key, ds in want.items()}:
+        problems.append("bulk: the groups differ from the records")
     return problems
 
 

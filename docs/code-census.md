@@ -1151,9 +1151,10 @@ registration (part H). So stage 4d reruns those classes separately, as stage 3d 
   (`examples/qec-census-4/regularity`, its last section; exploratory, 2026-12-02). The regularity
   note and the dashboards fit the same stage 3a records two ways, and both recompute exactly.
   - Per group, for k = 4 (37 groups, n = 42 to 198), the median of d grows like n^0.71 ± 0.09 and
-    the largest like n^0.67 ± 0.06. Pooled per n over every k, as the dashboards do, they are
-    n^0.67 ± 0.15 and n^0.62 ± 0.08. No difference is larger than the fits' own intervals, and
-    most of it is nine sizes that have no k = 4 code.
+    the largest like n^0.67 ± 0.06. Pooled per n over every k, as the dashboards did until this
+    date, they are n^0.67 ± 0.15 and n^0.62 ± 0.08. No difference is larger than the fits' own
+    intervals, and most of it is nine sizes that have no k = 4 code. The dashboards now count
+    per group.
   - The pooled count repeats isomorphic tori (stage 3a's 30,188 connected classes are 16,862)
     and lacks ten groups below n = 200 that were held out of stage 1, 30% of the classes there.
   - The number of classes grows about like n^2.5, give or take 0.3; the three figures in the

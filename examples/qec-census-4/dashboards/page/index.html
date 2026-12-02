@@ -396,8 +396,8 @@
     </div>
     <div class="cr-grid2">
       <div class="cr-card" id="po-classes-card">
-        <h2>Classes per torus</h2>
-        <p class="cr-note">The number of code classes on each torus with codes, on a log scale, with an exploratory power-law fit. More classes means more chances at a high d.</p>
+        <h2>Classes per group</h2>
+        <p class="cr-note">The number of code classes in each group with codes, on a log scale, with an exploratory power-law fit. Isomorphic tori carry the same codes and are one point. More classes means more chances at a high d.</p>
         <div class="cr-chart cr-mid" data-draw="po-classes" data-source="tori fits"></div>
         <div class="cr-legend" data-draw="po-classes-legend" data-source="fits"></div>
       </div>
@@ -411,7 +411,7 @@
     <div class="cr-grid2">
       <div class="cr-card" id="po-bulk-card">
         <h2>The bulk against the edge</h2>
-        <p class="cr-note">Over every connected class of stage 3a, where every d is exact: the median, the 90th percentile and the largest d at each n, with exploratory power-law fits. Stage 3a covers stage 1's tori only, so some n rest on a single torus: the dip at n = 170 is 5×17, with 3 classes.</p>
+        <p class="cr-note">Stage 3a, where every d is exact: the median, the 90th percentile and the largest d of the connected k = 4 classes of each group of 20 or more, with exploratory power-law fits. Each group is one point, whichever of its tori was run. Stage 3a covers stage 1's tori only: ten groups with codes below n = 200 were held out and are not here.</p>
         <div class="cr-chart cr-mid" data-draw="po-bulk" data-source="bulk fits"></div>
         <div class="cr-legend" data-draw="po-bulk-legend" data-source="fits"></div>
       </div>

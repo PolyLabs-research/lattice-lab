@@ -122,19 +122,20 @@
     void width;
   });
 
-  // ------------------------------------------------------------ classes per torus
+  // ------------------------------------------------------------ classes per group
+  // one point per group: isomorphic tori carry the same codes, so only the primary torus is drawn
   const stageColor = (t) => dash.colors[Math.max(0, CR.STAGES.indexOf(t.stage))];
   dash.draw('po-classes', (el) => {
     el.replaceChildren();
     if (!CR.ready(el, ['tori', 'fits'], { chart: true })) return;
-    const tori = CR.rows('tori').filter((t) => +t.classes > 0);
+    const tori = CR.rows('tori').filter((t) => +t.classes > 0 && CR.bool(t.primary));
     const F = CR.rows('fits').find((r) => r.id === 'classes');
     const x = d3.scaleLinear().domain([0, 410]);
     const lo = 1;
     const hi = d3.max(tori, (t) => +t.classes);
     const y = d3.scaleLog().domain([lo, hi * 1.5]);
     const yv = d3.range(0, Math.ceil(Math.log10(hi * 1.5)) + 1).map((e) => 10 ** e).filter((v) => v <= hi * 1.5);
-    const { svg } = CR.frame(el, { height: 260, x, y, yValues: yv, xFormat: f.int, yFormat: f.compact, xLabel: 'n', yLabel: 'Classes (log)', label: 'Classes per torus against n' });
+    const { svg } = CR.frame(el, { height: 260, x, y, yValues: yv, xFormat: f.int, yFormat: f.compact, xLabel: 'n', yLabel: 'Classes (log)', label: 'Classes per group against n' });
     if (F) {
       const pts = d3.range(12, 401, 4).map((n) => [n, +F.a * n ** +F.b]).filter((p2) => p2[1] >= lo);
       svg.append('path').attr('class', 'cr-law cr-law-exp').attr('d', d3.line().x((p2) => x(p2[0])).y((p2) => y(p2[1]))(pts));
@@ -152,7 +153,7 @@
       .style('stroke', 'var(--color-panel)');
     CR.hover(svg, tori.map((t) => ({ x: x(+t.n), y: y(+t.classes), d: t, click: false })), {
       tip: CR.tip(el),
-      describe: (t) => [t.torus, [[f.int(+t.classes), 'classes'], [`n = ${t.n}`, `stage ${t.stage}`]]],
+      describe: (t) => [`${t.group_name} (${t.torus})`, [[f.int(+t.classes), 'classes'], [`n = ${t.n}`, `stage ${t.stage}`]]],
     });
   });
   dash.draw('po-classes-legend', (el) => {
@@ -215,35 +216,45 @@
 
   // ------------------------------------------------------------ the bulk against the edge
   const BULK = [['median', 'Median d', 'bulk_median'], ['p90', '90th percentile', 'bulk_p90'], ['max', 'Largest d', 'bulk_max']];
+  const BULK_R = [2.6, 3.8, 5];
   dash.draw('po-bulk', (el) => {
     el.replaceChildren();
     if (!CR.ready(el, ['bulk', 'fits'], { chart: true })) return;
+    // one row per group (k = 4, 20 or more classes); several groups can share an n, so points
     const rows = CR.rows('bulk');
     const fits = CR.rows('fits');
-    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.n) + 4]);
+    const nLo = d3.min(rows, (r) => +r.n);
+    const nHi = d3.max(rows, (r) => +r.n);
+    const x = d3.scaleLinear().domain([0, nHi + 4]);
     const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.max) + 2]).nice();
-    const { svg } = CR.frame(el, { height: 260, x, y, xFormat: f.int, yFormat: f.int, xLabel: 'n (stage 3a)', yLabel: 'd', label: 'The median, 90th percentile and largest d at each n' });
-    for (const [i, [col, , fid]] of BULK.entries()) {
+    const { svg } = CR.frame(el, { height: 260, x, y, xFormat: f.int, yFormat: f.int, xLabel: 'n (stage 3a)', yLabel: 'd', label: "The median, 90th percentile and largest d of each group's k = 4 classes" });
+    for (const [, , fid] of BULK) {
       const F = fits.find((r) => r.id === fid);
-      if (F) {
-        const pts = d3.range(30, d3.max(rows, (r) => +r.n) + 1, 2).map((n) => [n, +F.a * n ** +F.b]);
-        svg.append('path').attr('class', 'cr-law cr-law-exp').attr('d', d3.line().x((p2) => x(p2[0])).y((p2) => y(p2[1]))(pts));
-      }
+      if (!F) continue;
+      const pts = d3.range(nLo, nHi + 1, 2).map((n) => [n, +F.a * n ** +F.b]);
+      svg.append('path').attr('class', 'cr-law cr-law-exp').attr('d', d3.line().x((p2) => x(p2[0])).y((p2) => y(p2[1]))(pts));
+    }
+    // the largest d first and widest, so a median or 90th percentile at the same height still shows
+    for (const i of [2, 1, 0]) {
+      const col = BULK[i][0];
       svg
-        .append('path')
-        .attr('d', d3.line().x((r) => x(+r.n)).y((r) => y(+r[col]))(rows))
-        .attr('fill', 'none')
-        .attr('stroke-width', 2)
-        .attr('stroke-linejoin', 'round')
-        .attr('stroke-linecap', 'round')
-        .style('stroke', dash.colors[i]);
+        .append('g')
+        .selectAll('circle')
+        .data(rows)
+        .join('circle')
+        .attr('cx', (r) => x(+r.n))
+        .attr('cy', (r) => y(+r[col]))
+        .attr('r', BULK_R[i])
+        .attr('stroke-width', 1)
+        .style('fill', dash.colors[i])
+        .style('stroke', 'var(--color-panel)');
     }
     const hov = rows.map((r) => ({ x: x(+r.n), y: y(+r.p90), d: r, click: false }));
     CR.hover(svg, hov, {
       tip: CR.tip(el),
       radius: 40,
       describe: (r) => [
-        `n = ${r.n}, ${f.int(+r.classes)} classes`,
+        `${r.group_name} (${r.torus}), n = ${r.n}, ${f.int(+r.classes)} classes with k = ${r.k}`,
         BULK.map(([col, name], i) => [d3.format('.1f')(+r[col]), name, dash.colors[i]]),
       ],
     });
@@ -256,9 +267,8 @@
       const k = document.createElement('span');
       k.className = 'cr-key';
       const sw = document.createElement('span');
-      sw.className = 'cr-sw cr-sw-line';
-      sw.style.borderTopColor = dash.colors[i];
-      sw.style.borderTopWidth = '2px';
+      sw.className = 'cr-sw';
+      sw.style.background = dash.colors[i];
       const F = fits.find((r) => r.id === fid);
       k.append(sw, document.createTextNode(F ? `${name}: fit ${F.formula}` : name));
       el.append(k);

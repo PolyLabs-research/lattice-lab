@@ -176,6 +176,11 @@ non-cyclic / with a Z2×Z2 or Z3×Z3 part); and whether to merge isomorphic tori
    both. Also the share of exact runs among all classes on each torus against n, which is what
    the instrument's pruning achieves.
 
+As built since 2026-12-02, panels 2 and 4 count per group, with isomorphic tori as one point:
+panel 2 over every group with codes (about n^2.4; the n^2.7 above is a count summed per n), and
+panel 4 over the k = 4 classes of each stage 3a group of 20 or more, each fit with its interval.
+`examples/qec-census-4/regularity/README.md`, in its last section, says why.
+
 ### Confidence
 
 1. **Tiers.** Each headline code, census or published, with its tier and a status chip for every

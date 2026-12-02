@@ -189,6 +189,12 @@ Counted alike over the finished census (n = 12 to 396), connected classes grow l
 - **How thin the top is:** a median of 11% of a group's classes hold its largest d (0.07% to 61%), and 31% are one step below. In 7 of the 37 groups the largest d is held by one or two classes.
 - **What it does not reach:** sizes above n = 198, where under 1% of the classes of the held-out tori to n = 300 and about 2% of stage 4's have an exact d, and any k but 4.
 
-### Left as it is
+### The dashboards, changed to match (2026-12-02)
 
-`../dashboards/build.py` (`bulk()` and `population_fits()`) still pools per n, with copies and without the held-out groups, so the Populations page shows 0.67, 0.67, 0.62 and n^2.48. `docs/census-dashboards-plan.md` quotes this note's 0.68 to 0.71, 0.63 and n^2.7 for the same panels. Counting per group in `bulk()` would make the page and this note agree.
+Until this date `../dashboards/build.py` (`bulk()` and `population_fits()`) pooled per n, with copies and without the held-out groups, so the Populations page showed 0.67, 0.67, 0.62 and n^2.48. It now counts as this note does:
+
+- **The bulk against the edge** has one point per stage 3a group of 20 or more connected k = 4 classes, 37 of them, and its fits are this note's: the median n^0.71 ± 0.09, the 90th percentile n^0.68 ± 0.06, the largest d n^0.67 ± 0.06. Each fit is shown with its interval.
+- **Classes per group** has one point per group, 151 where there were 231 tori, and its fit is n^2.38 ± 0.26 over every class of every stage.
+- **The data layer checks itself:** `check()` reads each stage 3a group straight from the records and fails if isomorphic tori disagree or a group is counted twice.
+
+The published dashboard was refreshed from the same build. It had still held the snapshot of 2026-11-02, when stage 4 had computed 84 of its 110 tori; it now holds the finished census.

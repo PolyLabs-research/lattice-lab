@@ -135,3 +135,22 @@ def test_checks(data):
                  "stage 4 validation": 16}  # fmt: skip
     assert not [r for r in data["checks"] if r["status"] in ("contradicts", "error")]
     assert len({r["key"] for r in data["checks"]}) == len(data["checks"])
+
+
+def test_bulk_is_one_row_per_group(data):
+    # stage 3a's groups of 20 or more connected k = 4 classes, each once whichever of its tori
+    # ran; the figures are examples/qec-census-4/regularity/README.md's (its last section)
+    rows = data["bulk"]
+    assert len(rows) == len({r["torus"] for r in rows}) == 37
+    assert all(r["k"] == 4 and r["classes"] >= 20 for r in rows)
+    assert (rows[0]["n"], rows[-1]["n"]) == (42, 198)
+    tori = {t["torus"]: t for t in data["tori"]}
+    assert all(tori[r["torus"]]["stage"] == "3a" for r in rows)
+    assert len({tori[r["torus"]]["iso_key"] for r in rows}) == 37
+    top = next(r for r in rows if r["torus"] == "9x11")
+    assert (top["classes"], top["max"], top["at_max"]) == (1128, 18, 154)
+    fits = {r["id"]: r for r in data["fits"]}
+    assert [fits[f"bulk_{c}"]["b"] for c in ("median", "p90", "max")] == [0.708, 0.681, 0.67]
+    # the class count is fitted over groups too: 151 of them, not the 231 tori with codes
+    assert sum(1 for t in data["tori"] if t["classes"] and t["primary"]) == 151
+    assert fits["classes"]["b"] == 2.383 and "per group" in fits["classes"]["label"]
