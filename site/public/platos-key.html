@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plato&#x27;s Key: moving internal states between small language models · PolyLabs Research</title>
+<meta name="description" content="Can one small language model use another&#x27;s internal state? Five models, 54 predictions written first, and a lookup that finds one name among a million.">
+<link rel="canonical" href="https://polylabs-research.net/platos-key">
+<meta property="og:url" content="https://polylabs-research.net/platos-key">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="Plato&#x27;s Key: moving internal states between small language models">
+<meta property="og:description" content="Can one small language model use another&#x27;s internal state? Five models, 54 predictions written first, and a lookup that finds one name among a million.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/platos-key", "url": "https://polylabs-research.net/platos-key", "name": "Plato's Key: moving internal states between small language models", "description": "Can one small language model use another's internal state? Five models, 54 predictions written first, and a lookup that finds one name among a million.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Plato's Key", "item": "https://polylabs-research.net/platos-key"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <a class="head-link" href="contact">Contact</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice">lattice-lab</a>
+      <a href="primes">Primes</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop">Research loop</a>
+      <a href="platos-key" aria-current="page">Plato's Key</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Plato's Key</div>
+    <h1>Can one small language model use another's internal state?</h1>
+    <p class="lede">A language model holds an internal state for each word it reads: a long list
+      of numbers at each of its layers. In November 2026 a post from Stanford's Hazy Research lab,
+      "Plato's Key", reported that one model can use another's. Ask a model "The capital of
+      Germany is" and it answers "Berlin". Take a second model's state at the word "France", turn
+      it into the first model's terms with a rotation and one scale, put it where the first
+      model's state for "Germany" was, and the first model answers "Paris". This programme checks
+      that on five small models, then asks what the post does not: can a state from one model be
+      looked up among another's, does it carry the fact or only point at the subject, and does
+      averaging models make a better one? <strong>Looking states up is the strong part: among a
+      million Wikipedia titles, a name's state from one model finds the same name first in
+      another model's index 85% of the time when the state kept is the mean over the name's
+      tokens, and 41% with the last token's state alone.</strong> Averaging models' states did not
+      make a model right more often.</p>
+  </header>
+
+  <dl class="facts" aria-label="The Plato's Key programme in brief">
+    <div><dt>Started</dt><dd>2 December 2026</dd></div>
+    <div><dt>Models</dt><dd>Five base models from five makers, 1.5 to 3 billion parameters</dd></div>
+    <div><dt>Stages</dt><dd>0 to 7, done by 5 December 2026; stage 8 registered, not yet run</dd></div>
+    <div><dt>Predictions</dt><dd>54 written down first, with 121 bars: 53 held, 1 failed</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/platos-key">PolyLabs-research/platos-key</a>, public; the records quoted here are its own</dd></div>
+  </dl>
+
+  <section class="prose" aria-labelledby="pk-words-title">
+    <h2 id="pk-words-title">The words used</h2>
+    <p>A <strong>key</strong> is a model's internal state at the last word of a subject's name
+      ("France"), at one layer. The post's picture is that a model builds a key for the subject
+      and its later layers use the key to fetch the answer, the way a key in a filing system
+      fetches a record. A <strong>swap</strong> replaces that one state in a running model and lets
+      the rest carry on; it counts when the model then gives the answer for the key's subject and
+      not the prompt's. Its yardstick is the <strong>self-swap</strong>, the model's own key for the
+      other subject. A <strong>rotation</strong> between two models is fitted from a few thousand
+      facts both have read, and a <strong>shared space</strong> gives every model one rotation into
+      a common space, in place of one for every pair.</p>
+    <p>A <strong>lookup</strong> runs no model at all. A key from one model is turned into another's
+      terms, that model's own keys are ranked by nearness, and the lookup is right when the nearest
+      is about the same subject. Whether this could become a search engine for the inside of
+      models was one of two questions put at the start; the other was whether models could be
+      averaged into a better one.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="pk-how-title">
+    <h2 id="pk-how-title">How it was worked</h2>
+    <p>The models are Qwen2.5-1.5B, Llama-3.2-3B, Granite-3.1-2B, SmolLM2-1.7B and Falcon3-3B, all
+      base models, with each one's chat-tuned version beside it for one stage. The facts are two
+      public sets of simple facts: 9,646 from a 2023 study of how language models decode
+      relations, and later 12,737 from PopQA whose subjects the first set does not have. The
+      lookup stages used a million Wikipedia article titles, and organisation and journal names
+      from OpenAlex.</p>
+    <p>Facts are split by subject into training, validation and test, and building uses the first
+      two. Each stage first looks at validation facts. Its predictions, each with numbered bars,
+      are committed and pushed before its test facts are read; the test facts are read once, the
+      result is committed before it is judged, and a prediction fails if any of its numbers falls
+      outside its bar. Nothing is rerun. Scrambled controls set the false-alarm level: facts
+      paired wrongly, a random rotation, a random row of the index. Made-up facts taught to one
+      model are planted patterns: where they sit is known, so the method must find them there and
+      nowhere else.</p>
+    <p>Of 54 predictions, with 121 numbered bars, 53 held and one failed. The record says this is
+      less striking than it sounds: the bars were set from what each stage's look saw, so "held"
+      means the picture from the look repeated on facts that had shaped nothing, not that bold
+      guesses came true. Stage 1, a map of where two models are alike, was a look throughout and
+      predicted nothing.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="pk-chart-title">
+    <div class="figure-head">
+      <h2 id="pk-chart-title">Lookup among a million names: the last token's state against the mean over the name</h2>
+      <span class="eyebrow">stages 6 and 7 · test titles · median of 20 pairs of models</span>
+    </div>
+    <p style="margin: 0">Each model read Wikipedia article titles bare, with nothing around them.
+      A key from one model was turned into another's terms through a shared space fitted on
+      30,000 other titles, and that model's keys for the titles in the index were ranked by
+      nearness. 10,000 titles were the queries, and the index was cut to random subsets from 1,000
+      names up to the whole million. Stage 6 kept the state at the name's last token; stage 7 kept
+      the mean of the states of all the name's tokens, at the same layer.</p>
+    <div class="chart-box fit"><svg id="pk-chart" viewBox="0 0 760 340" role="img" aria-labelledby="pk-chart-title pk-chart-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" style="fill: var(--cell)"/></svg>mean over the name's tokens (stage 7)</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="2.6" y="2.6" width="7.8" height="7.8" transform="rotate(45 6.5 6.5)" style="fill: none; stroke: var(--gold); stroke-width: 1.8"/></svg>last token, dashed (stage 6's key)</span>
+    </div>
+    <p class="tip" id="pk-tip" aria-live="polite">Point at a size, or tap it, for its readings.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="pk-table"></div></details>
+    <p class="note" id="pk-chart-cap">First hit right: the share of queries whose nearest title in
+      the other model's index is their own, as the median of the twenty ordered pairs of models,
+      from the table of stage 7's reading in the
+      <a href="https://github.com/PolyLabs-research/platos-key/blob/main/docs/decisions.md">decisions log</a>
+      (D26). Chance is one in the index's size. The figures for the million were predicted before
+      the reading, from the curve up to 100,000 on separate validation titles. This is the same
+      text read by two models and matched through their states; whether a state can be found
+      under another name is stage 8's question, not yet run.</p>
+  </section>
+
+  <section class="open" aria-label="What has and has not been shown">
+    <p><strong>The post's result holds on small models.</strong> Over the twenty ordered pairs of
+      models a swap works 29% to 52% of the time (median 45%; the post, on larger models, 41%).
+      Scrambled controls give 3%.</p>
+    <p><strong>Being alike does not say a swap will work.</strong> This was a look, with nothing
+      predicted. Six standard measures of how alike two models' states are all point at the last
+      layers of both networks, where a swap does nothing: chosen by those measures, swaps work 0%
+      to 5% of the time; chosen by trying, 43%, a quarter of the way up the recipient.</p>
+    <p><strong>Lookup is the strong part.</strong> Through one shared space a key finds its subject
+      first 91% of the time among 6,315 facts from another source, about kinds of subject the space
+      never saw, and 98% within ten. It does not need the model to know the fact, nor the subject
+      to be well known, and it works best half way up the networks, which is not where swaps work.
+      Among a million bare names the key to keep is the mean over the name's tokens (the chart
+      above).</p>
+    <p><strong>What a swap carries is a subject's broad properties.</strong> Where the answer is one
+      of a few, such as a person's language or a landmark's continent, a rotated key keeps nearly
+      all of the self-swap; where it names one thing among many, such as a film's director, it keeps
+      a half to a fifth. A key can carry a fact: a model never taught a made-up country gives its
+      made-up language three times in five when handed the key of a copy that could only have
+      stored it in the key. Left free, though, training puts a particular fact almost wholly above
+      the key, and the key only points at the subject.</p>
+    <p><strong>Averaging models does not make a better one.</strong> With the mean of the other four
+      models' keys in place of its own, a model is right 40.1% of the time, against 40.6% with its
+      own. Simply asking the best of the five is right 52% of the time.</p>
+    <p><strong>Tuning for chat moves the keys and leaves them usable</strong>, except in one family,
+      Falcon, where tuning made the keys worse in either model, and the method says where. Why, it
+      does not say.</p>
+    <p><strong>What it does not show.</strong> Everything is one state, at the last word of a named
+      subject, for simple facts; nothing here says it holds for reasoning, or for what is spread
+      over a sentence. The models are small, none larger than 3 billion parameters. Lookup among a
+      million was of bare names; among names inside sentences it has been tried on a few thousand
+      only. "Recalled" means the model's next token is the first token of the answer, a rule that
+      sometimes credits a lucky start.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="pk-board-title">
+    <div class="figure-head">
+      <h2 id="pk-board-title">Stage by stage</h2>
+      <span class="eyebrow">2 to 5 December 2026</span>
+    </div>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr id="result-1"><td>0</td><td>Does the post's result hold on five small models? A rotation and one scale, fitted on training facts, put one model's key into another's prompt about a different subject: does the recipient then give the key's answer?</td><td><span class="badge ok">5 of 5 held</span> over the twenty ordered pairs, 472 to 689 swaps a pair, the swap worked 0.448 of the time at the median pair (the post, on larger models: 0.41) and kept 0.929 of the self-swap; the largest control of any pair gave 0.083. Two rotations in a chain did 0.956 as well as one direct (median of 60 chains), and a rotation on only the key's top 16 principal components kept 0.377 of the full one's effect</td></tr>
+          <tr id="result-2"><td>2</td><td>One shared space for all five models, one rotation each, in place of a rotation for every pair: does it lose anything, can a model join it later, and is an index pooled over four models better?</td><td><span class="badge ok">9 of 9 held</span> swaps 0.439 through the shared space against 0.427 by each pair's own rotation; lookup among 1,916 test facts 0.884 against 0.861. A model added afterwards did 0.990 to 1.000 as well as one fitted in. An index pooled over four models found the subject first 0.958 of the time. The mean of four donors' keys guarded against a poor donor and did not beat the best one (0.010 below it)</td></tr>
+          <tr id="result-3"><td>3a</td><td>Each base model beside its own chat-tuned version: does tuning move the keys, and are they still usable?</td><td><span class="badge ok">7 of 7 held</span> with no map at all, a key of one finds its counterpart in the other 0.997 of the time, and a tuned model reads its base's key as well as its own (1.031). In Falcon tuning made the keys worse: in the tuned model the base's key does 0.102 better than its own. Of 921 facts lost in tuning the base's key brings back 0.235 (0.054 by a control): for about one lost fact in five the loss is in how the key is formed. For Qwen alone that figure, 0.17 against a control of 0.13 on 87 facts, shows nothing</td></tr>
+          <tr id="result-4"><td>3b</td><td>Fresh facts from PopQA, about kinds of subject the shared space never saw (films, books, songs, towns): does lookup carry over with the space left as it was?</td><td><span class="badge ok">7 of 7 held</span> among 6,315 fresh test facts the subject came first 0.908 of the time (lowest pair 0.811) and within ten 0.978; scrambled, 0.001; pooled over four models, 0.978. The most-viewed quarter of subjects did no better than the least-viewed (−0.037), and these models recall only 7% to 17% of these facts. Swaps worked 0.235 of the time, 0.614 of the self-swap, where stage 0's facts gave 0.93: the kind of fact decides</td></tr>
+          <tr id="result-5"><td>4</td><td>Does a key carry the fact, or only point at the subject? One model, Qwen2.5-1.5B, was taught 300 made-up countries in three copies (able to learn only below the layer where a key is written, only above the layer it is read from, or everywhere), and its keys were handed to models never taught them</td><td><span class="badge gold">6 of 6 held, one at its floor</span> the key of the copy taught only below gave the made-up language 0.610 of the time and the made-up capital 0.160, against a floor of 0.15 (the look had 0.27); another country's key gave 0.030 and 0.000. The copy taught only above gave nothing (0.000 and 0.040; chance for the language is 0.06). Taught everywhere, as in ordinary training: capital 0.010, language 0.285. Through the shared space into the other four makers, the language came out 0.297 of the time. One model was taught, by one recipe, which also cost it a third to a half of the real facts it knew; two relations, and countries that do not exist</td></tr>
+          <tr id="result-6"><td>5a</td><td>Does the mean of the other four models' keys, put in place of a model's own key in its own prompt, make the model right more often?</td><td><span class="badge ok">7 of 7 held</span> the answer is no, as predicted: right 0.401 of the time with the others' key against 0.406 with its own, over 1,916 test facts a model. It brings back 0.092 of the facts a model got wrong (0.027 by a control) and keeps 0.853 of those it got right, and the two cancel. What comes back is what the others agree on: 0.430 where all four recall the fact, 0.020 where none does. Falcon, the weakest, gains 0.041; Llama, the strongest, loses 0.063</td></tr>
+          <tr id="result-7"><td>6</td><td>Lookup at a larger scale: each model reads a million bare Wikipedia titles, with the state at a name's last token as its key, through a shared space fitted on 30,000 other titles. How does the first-hit rate fall as the index grows, predicted from the curve up to 100,000?</td><td><span class="badge ok">P1 to P5 held</span> with 10,000 titles as queries, median of the twenty pairs, the right name came first 0.908 of the time among 1,000, 0.597 among 100,000 and 0.407 among a million; within ten, 0.644; pooled over four models, 0.608; the control, 0.000. The look's curve, carried a further tenfold, had given 0.39 to 0.41. The wrong answers are mostly near-twins that end in the same word: one election for another, one species for another of its genus</td></tr>
+          <tr id="result-8"><td>6, names of another kind</td><td>With nothing looked at beforehand: 100,000 organisation names and 100,000 journal names from OpenAlex, in the space fitted on Wikipedia titles. First hit 0.40 to 0.75 each, and within ten 0.65 or more each (P6)?</td><td><span class="badge bad">failed, by 0.0004</span> organisations were found within ten 0.6496 of the time against a floor of 0.65, so P6 fails. Its other three numbers were inside their bars: first hit, organisations 0.451 and journals 0.540; journals within ten, 0.789. It is the one failure among the 54 predictions, and the only one made with no look at all. Organisation names, which end in a handful of words such as "University", are harder to look up than titles: 0.451 against 0.597 among 100,000</td></tr>
+          <tr id="result-9"><td>7</td><td>A richer key: the mean of the states of all a name's tokens, in place of the last token's state. Among the same million titles, and the OpenAlex names?</td><td><span class="badge ok">7 of 7 held</span> the right name came first 0.851 of the time among a million (bar 0.77 to 0.89), within ten 0.951, at the worst pair of models 0.799, and with an index pooled over four models 0.958, just inside its ceiling of 0.96; the last token's key gave stage 6's 0.407 again. Among 100,000: organisations 0.923, journals 0.830. Of the misses, 0.31 share the query's last word, where the last token's key had 0.56. It is the same text read by two models; whether a state can be found under another name is not tested here</td></tr>
+          <tr id="result-10"><td>8</td><td>Lookup by another name: 20,000 other titles of the test articles (Wikipedia's redirects, other titles that lead to an article), looked up among the million titles with stage 7's keys, beside lookup by the letters alone</td><td><span class="badge muted">predictions written, not yet run</span> the predictions were committed and pushed on 5 December 2026, after a look among 100,000 validation titles; the reading among the million has not been run</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="pk-next-title">
+    <h2 id="pk-next-title">Where it stands</h2>
+    <p>Stages 0 to 7 are done and told in one plain
+      <a href="https://github.com/PolyLabs-research/platos-key/blob/main/docs/account.md">account</a>,
+      with each stage's design, look, predictions and reading in the
+      <a href="https://github.com/PolyLabs-research/platos-key/blob/main/docs/decisions.md">decisions log</a>
+      and its predictions and bars in
+      <a href="https://github.com/PolyLabs-research/platos-key/tree/main/docs/predictions">docs/predictions</a>.
+      A planned stage 5b, writing the mean of other models' keys into a model's weights, was
+      dropped once stage 5a showed nothing to gain. Stage 8 asks whether a state can be found by
+      its meaning, under a name's other names; its predictions are pushed and its reading has not
+      been run. After it, the plan has states at any position in ordinary text, and
+      OpenAlex's organisations as a third source of facts.</p>
+    <p>The record names two uses. One is looking things up inside models: a compact shared index
+      that any model can be added to, where a hit says what a state is about but needs a swap as a
+      second check that the state can be used. The other is finding where a model fails: a fact
+      that comes back with another model's key was lost in forming the key, and one that does not
+      was lost further up, or was never there; the same test compares a model before and after
+      tuning. In its own words, it is not a cheap way to a more accurate model.</p>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Every number on this site comes from a programme's own records (its registered
+      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
+      test failed, the page says so, and a result counts because a check outside the work passed
+      it, not because the work says so.</p>
+    <div class="links">
+      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
+      <a href="./#method">How we work</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
+      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/platos-key.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/lib.js"></script>
+<script src="assets/js/platos-key.js"></script>
+</body>
+</html>

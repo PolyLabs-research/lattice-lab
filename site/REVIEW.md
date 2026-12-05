@@ -9,6 +9,29 @@ their own work, and that includes the agent that writes it.
 The session starts with no memory of earlier nights. Everything it needs is in this file,
 `review-state.json`, `README.md` (how the site is built) and the pages themselves.
 
+## Local sources: Primes
+
+The owner requested publication of the local primes work on 4 December 2026. These sources
+are not remote repositories and include uncommitted result files. They are recorded separately
+under `local_sources` in `review-state.json`, with file SHA-256 hashes, their own review date,
+and the local repositories' baseline commits. A baseline commit alone does not identify the
+published results. Source names are relative to the owner's Primes research workspace;
+`primes/` holds the data experiments and `outline/` the analytic companions.
+
+At the start of every review, inspect `local_sources` as well as `repos`. The hosted session
+cannot read a local workspace: report Primes as unavailable, leave its recorded hashes and
+review date unchanged, and continue checking accessible repositories. An otherwise quiet
+night must still report this coverage gap. Do not invent a remote, skip the gap silently,
+or describe Primes as automatically current.
+
+When a session has the local sources and the owner's authorisation to update them, compare
+the listed file hashes, read changed result records and their acceptance evidence, and update
+only this entry's hashes and review date. Do not commit or publish the research repositories
+as a side effect. A contour run counts as completed only with its final acceptance record;
+partial segment files and successful prerequisite checks are not a completed benchmark.
+If a remote is later published, verify its visibility and contents before moving the entry
+into `repos` and arranging access for the hosted review.
+
 ## What counts as progress
 
 - **Only what is on each repository's default branch (`main`).** Work on any other branch is not

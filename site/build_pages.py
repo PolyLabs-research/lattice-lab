@@ -43,8 +43,8 @@ HISTORY = "https://github.com/PolyLabs-research/lattice-lab/commits/main/site/sr
 PAGES = {
     "index": (
         "PolyLabs Research: small systems, judged by machines",
-        "What small systems can do: cellular automata, quantum codes, a small chess network, "
-        "algebra by search, an evolved cell, the microwave sky, LHC data, AI agents.",
+        "Checked research in cellular automata, quantum codes, prime numbers, chess, algebra, "
+        "artificial life, the microwave sky, LHC data, language models and AI agents.",
         "home",
     ),
     "lattice": (
@@ -101,6 +101,12 @@ PAGES = {
         "k d²/n at each size, and what was registered before each stage ran.",
         "lattice",
     ),
+    "primes": (
+        "Primes: gap forecasts and certified analytic checks",
+        "Prime tables, frozen gap forecasts, a failed correction, interval fluctuations and "
+        "certified L-function benchmarks. What passed, and what remains open.",
+        "primes",
+    ),
     "tiny-alphazero": (
         "Tiny AlphaZero: a 6.5M-parameter chess network",
         "A 6.5M-parameter chess network trained by self-play on one small computer: 25 registered "
@@ -128,7 +134,7 @@ PAGES = {
     "grid-paths": (
         "Grid paths: what decides a best-path world's limit",
         "An open problem in a best-path grid world: the limit measured in over 130 simulated "
-        "worlds, 172 predictions written first, and a hazard rule held in 42 kinds.",
+        "worlds, 237 predictions written first, and a hazard rule held in 53 kinds.",
         "grid-paths",
     ),
     "lhc": (
@@ -142,6 +148,12 @@ PAGES = {
         "Fit every candidate law to an experiment, record each prediction before the run that "
         "tests it, and say when none fits: the research loop and Kepler.",
         "research-loop",
+    ),
+    "platos-key": (
+        "Plato's Key: moving internal states between small language models",
+        "Can one small language model use another's internal state? Five models, 54 predictions "
+        "written first, and a lookup that finds one name among a million.",
+        "platos-key",
     ),
     "organisation": (
         "the_organisation: a company of AI agents",
@@ -167,6 +179,7 @@ PAGES = {
 # The header's row of programmes, one link each. Contact sits beside the theme switch, above them.
 NAV = [
     ("lattice", "lattice-lab"),
+    ("primes", "Primes"),
     ("tiny-alphazero", "Tiny AlphaZero"),
     ("reckoner", "Reckoner"),
     ("protocell", "Protocell"),
@@ -174,6 +187,7 @@ NAV = [
     ("grid-paths", "Grid paths"),
     ("lhc", "LHC"),
     ("research-loop", "Research loop"),
+    ("platos-key", "Plato's Key"),
     ("organisation", "the_organisation"),
     ("corpus-lens", "Corpus Lens"),
 ]
@@ -392,8 +406,8 @@ def structured(page: str) -> str:
 # The programmes whose pages hold a table of results, in the order the home page shows them. The
 # home page draws one cell for each row of each table, so it cannot say more than the pages do.
 RECORD_PAGES = [
-    "lattice", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
-    "research-loop", "organisation", "corpus-lens",
+    "lattice", "primes", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
+    "research-loop", "platos-key", "organisation", "corpus-lens",
 ]
 # A row's first badge says how it came out: held, did not hold, held with a caveat, or open.
 VERDICTS = {"ok": "h", "bad": "m", "gold": "q", "muted": "o"}
@@ -416,6 +430,7 @@ RECORD_WORDS_FOR = {
     "research-loop": {"noun": "runs", "h": "passed", "m": "failed"},
     "lhc": {"noun": "stages", "m": "mostly did not hold", "q": "held in part", "o": "no result yet"},
     "corpus-lens": {"noun": "checks", "o": "not yet run"},
+    "platos-key": {"o": "not yet run"},
 }
 
 

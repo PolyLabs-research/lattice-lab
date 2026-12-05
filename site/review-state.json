@@ -1,6 +1,6 @@
 {
   "_comment": "The commit on each repository's default branch that the website was last checked against. The nightly review (site/REVIEW.md) reads what has been committed since, and moves each commit forward when it opens its pull request. Change by hand only to make the review look again at older work.",
-  "reviewed": "2026-12-01",
+  "reviewed": "2026-12-05",
   "repos": {
     "lattice-lab": {
       "repo": "PolyLabs-research/lattice-lab",
@@ -54,7 +54,7 @@
     "grid-paths": {
       "repo": "PolyLabs-research/grid-paths",
       "public": true,
-      "commit": "903a6af6de90f6ad67b3eee89d055deb81a9a490",
+      "commit": "4195f1521602e3a8c19dcb1339ac091d461bb911",
       "pages": [
         "grid-paths"
       ]
@@ -62,7 +62,7 @@
     "lhc": {
       "repo": "tripptytrip/lhc_analysis",
       "public": false,
-      "commit": "693c08bb28840b6a90c29d0c775c190b524f700f",
+      "commit": "4deb19844a04b595426f34357f020b1252ad6202",
       "pages": [
         "lhc"
       ]
@@ -84,6 +84,14 @@
         "research-loop"
       ]
     },
+    "platos-key": {
+      "repo": "PolyLabs-research/platos-key",
+      "public": true,
+      "commit": "9eddc5f710aa3491b091fd57e3958e1533e0f9f1",
+      "pages": [
+        "platos-key"
+      ]
+    },
     "organisation": {
       "repo": "PolyLabs-research/the_organisation",
       "public": true,
@@ -98,6 +106,83 @@
       "commit": "ae5acf172bc80e2b12945562c59d45a9fba9cea0",
       "pages": [
         "corpus-lens"
+      ]
+    }
+  },
+  "local_sources": {
+    "primes": {
+      "public": false,
+      "review_mode": "local-only",
+      "reviewed": "2026-12-05",
+      "pages": [
+        "primes"
+      ],
+      "source_workspace": "Primes research",
+      "baseline_commits": {
+        "primes": "66d8bffae12142a33ae8146a2fad62fb13218080",
+        "outline": "e76174052ebd552662a244afeea38ba16cd72c5d"
+      },
+      "note": "Owner-requested summary of local records, including uncommitted results. No remote exists. File hashes identify the reviewed evidence; baseline commits do not contain all results. Hosted nightly review must report local sources unavailable and retain this date until they are actually reviewed.",
+      "files": {
+        "primes/README.md": "1e72d274ab02acfa5bc99528f6a858290cd4b1c0b5718680f1760128d947d70b",
+        "primes/viz/blocks-results.md": "f791018b6d320bd1c2c57792f336cbe3e34bfb06f13ff32a4ca2601fb9e0fcc4",
+        "primes/viz/memory-results.md": "4fafc90d2cdd0cddae6ff34828087c0c322cab8d81106881fa9b1515ee8d6ae5",
+        "primes/viz/density-results.md": "08c316e2a803cf8656641cdf8463e3630830b9975b11731d5f0b8e111c268b8d",
+        "primes/viz/eleven-results.md": "8976c2fd06916f061d9fc8a873c26b9397a3d07ddcef1010727b135ea82e7288",
+        "primes/viz/interval-results.md": "c8f432b10e4de474a5e9bc5e6851c8aa194f067d9252fc7ce595ac8eb9a83e7f",
+        "primes/viz/bridge-results.md": "92550d2a7feb573f85d29d77566a112fea8527613d95abb648c3991b6dd8bc73",
+        "outline/bridge/README.md": "7a69e1f68b8c9c1c92b84f9afdf8fddb435ee4af4e795342d17b2140ad661707",
+        "outline/bridge/verification/manifest.json": "a20b76f3253ae5f86d1a09b12a590ba5eab3d6eebe3194e654f461ae745eab19",
+        "outline/transform/README.md": "dbc16380b266b325d55e234fbc8f8ad42e79d3cf170015130b2f3b2e863391fc",
+        "outline/transform/verification/manifest.json": "d3a408c931a7b19c5cf892e1d045a0dcd99a6b7f18256f8eea6dbbca2c310b50",
+        "outline/benchmark/results.md": "24388742faf127351b0429de0eef9b9fc4c921118adb8a446fd234a74e7290be",
+        "outline/benchmark/run-bounded/results.json": "b52699fed492e06cb005e7caf51c7774aff3a45afd4c29578aaaf45beff2c0ee",
+        "outline/benchmark/audit.json": "4f52f8444c0d039f412c0ea34fe59625c2a207d47b2f5529336b5f11abde3608",
+        "outline/benchmark/family-results.md": "e11448fdabb3b0e8a9561cc2ecfe384e8e08d699863841f5bd87a60c1c7db86d",
+        "outline/benchmark/family-checks/results.json": "55d2f36d9ea5809a7afd85f05ee230c2cd0c7ed4d08946209ee83aa374a44816",
+        "outline/benchmark/family-contour-protocol.md": "c80fa7d1f70f35834c5fe422c59e3b6475eea69e6baa4859f3b626c716855c36",
+        "outline/benchmark/family-contour-run/results.json": "4f2e1fbb0237f03a086d886ae19488ee7c4e8616efeb257394415186c33d10e9",
+        "outline/benchmark/family-audit.json": "c51a305ecd22d0432bf33a58b8b5c6d03ecc0d8bd65b0420db3ed210941b71b2",
+        "outline/benchmark/family-tail-proof.md": "862421be0a81e2367f390b870ae7543f4945b8d38340a1a86ef1d0a527193db0",
+        "outline/STATUS.md": "9d0508a83d057b43454a8da77d20eefed3ca8a560fc4d55a5db72b485e56b2c4",
+        "outline/tail/results.md": "cac33cc9312944db1a6b36c123179a201be7fa31a27487937b02d0f80ed02379",
+        "outline/tail/verification-attempt-4/manifest.json": "61a5bd6372462f32f9638f80050dfa8e39ddac50492420d9b3689d8e5c3ba00e",
+        "outline/cutoff/results.md": "bcb6d75d3d3f0a0a5b9a2e41b620a97af5a077ae6cc581b4a19dfc7f6728abd3",
+        "outline/cutoff/attempt-7/manifest.json": "e4847dd8cf5d533694768384e27dd33b7fd34c0e59e1abd113143f7c20de6c69",
+        "outline/inversion/results.md": "42446426ff6b873f88b8d9b11e4f0d6614d971a2e64be6668dbffb1d654d4fdb",
+        "outline/inversion/attempt-5/manifest.json": "f9ed26f020c7fd4481b25f988e3de20940026aaaddd7a91a55ca40a2544950eb",
+        "outline/connection/results.md": "3b8a7d778f55b3c1bd3f9e35aa1ca35eef6abc50eefa6cd82901b8f0e51ae128",
+        "outline/connection/attempt-6/manifest.json": "dba4aa6d0473e7d9131c37ab19a6ceac646b94c6f824d3f3e82857d409a87570",
+        "outline/numerical-cutoff/results.md": "8e41ab9e3698afb4ad7b0beaeb33839026ca3afcdb021313bad92616f4a9925f",
+        "outline/numerical-cutoff/attempt-4/manifest.json": "b155a6249ed0c8acbc690d6253adf5b0f2ae96b46505c7558ce1372e2deb7ab0",
+        "outline/arithmetic-value/results.md": "01b62baf2d3f050e754bab5bad8dca7f655c5d96997feeaa27b74eb77a945bb2",
+        "outline/arithmetic-value/attempt-6/manifest.json": "2758b41aab50f549a1206a16d9bc5c638cf14f5cf196aa2fb7c361cba9fad583",
+        "outline/character-bridge/results.md": "c74cefc62f48bb74b42e82764fd39f4fd02c5cec82a6d8f869d51c8b5143a4c2",
+        "outline/character-bridge/attempt-5/manifest.json": "711d3795717154964e3367612614087aeddd9b114dc727106045f8e2b94b2c23",
+        "outline/character-bridge/runtime-1/audit.json": "0f0d8b8fdb9bda0c4c7007f64fa5cf807cb54f2356b617578b48ea3f69e48ccd",
+        "outline/hurwitz-bridge/results.md": "ea9ab5b23e8729a7094533ae4fec7c8acd4f897e21b617746be1ea2ca2284305",
+        "outline/hurwitz-bridge/attempt-5/manifest.json": "c45b4b7d8038d054877b3efde450d9b327c0d1512061241a643fb79d399d58ff",
+        "outline/hurwitz-tail/results.md": "6ff3b30c153692b38151d5cbd410d750bddf2071d3597af7bcd010e6c9ca8859",
+        "outline/hurwitz-tail/attempt-4/manifest.json": "788832b8dc925cbdec2068c3a51f1dd20b69a5f52f416548cfdabb14cc6d890b",
+        "outline/euler-maclaurin/results.md": "1747af72c40f0e988228e7a4f14fb64dd2a66c3f05d52eae995d1bb44e06dc38",
+        "outline/euler-maclaurin/attempt-11/manifest.json": "d94639c44d7a15bb4de29b9b3d1382727f7a4873019b265af1bd782c0b306bc9",
+        "outline/euler-maclaurin-second/results.md": "67d9e9c85d68c7d2a3a3f1118941a07543dc9479c70ade83902bd86093e25091",
+        "outline/euler-maclaurin-second/attempt-6/manifest.json": "f1e1ebd362f1e078900d70dd17ecadb50a392e96acaa1c07559f01f250ed6c85"
+      },
+      "acceptance_records": [
+        "outline/benchmark/audit.json",
+        "outline/benchmark/family-audit.json",
+        "outline/tail/verification-attempt-4/manifest.json",
+        "outline/cutoff/attempt-7/manifest.json",
+        "outline/inversion/attempt-5/manifest.json",
+        "outline/connection/attempt-6/manifest.json",
+        "outline/numerical-cutoff/attempt-4/manifest.json",
+        "outline/arithmetic-value/attempt-6/manifest.json",
+        "outline/character-bridge/attempt-5/manifest.json",
+        "outline/hurwitz-bridge/attempt-5/manifest.json",
+        "outline/hurwitz-tail/attempt-4/manifest.json",
+        "outline/euler-maclaurin/attempt-11/manifest.json",
+        "outline/euler-maclaurin-second/attempt-6/manifest.json"
       ]
     }
   }

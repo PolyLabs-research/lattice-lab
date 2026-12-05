@@ -1,0 +1,197 @@
+<main class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Primes</div>
+    <h1>What survives when the small-prime patterns are accounted for?</h1>
+    <p class="lede">The gaps between primes have structure: divisibility rules forbid some
+      sequences, and knowing the previous gap helps predict the next. This programme starts with
+      checked tables, tests models on primes generated only after their forecasts are frozen,
+      and connects a local prime-power measurement to an analytic formula. Including prime 11
+      improved the tested forecasts. A further correction for prime 13 failed. Three initial
+      certified analytic cases and a subsequent character-family case reproduced the arithmetic
+      within their registered error budgets. Lean has since proved the bound on the infinite
+      tail in the character-family case's budget, and its arithmetic value; its numerical
+      integral is not yet checked in Lean.</p>
+  </header>
+
+  <dl class="facts" aria-label="The primes programme in brief">
+    <div><dt>Records reviewed</dt><dd>5 December 2026</dd></div>
+    <div><dt>Complete table</dt><dd>455,052,511 primes below 10¹⁰</dd></div>
+    <div><dt>Prime-pair products</dt><dd>1,000,000,000 rows, checked by exact arithmetic</dd></div>
+    <div><dt>Fresh forecasts</dt><dd>Separate windows near 10¹¹, 10¹² and 10¹³</dd></div>
+    <div><dt>Source</dt><dd>Local research records, not yet published; named below</dd></div>
+  </dl>
+
+  <section class="prose" aria-labelledby="primes-data-title">
+    <h2 id="primes-data-title">From a table to a prediction</h2>
+    <p>The starting table lists every prime below 10¹⁰. Its ordering, counts and sums were
+      checked across the whole table; separate sample checks used trial division and a primality
+      test. These are checks of the build, not an independent primality proof for every row.
+      A second table holds a billion pairs of distinct primes drawn from the first table and
+      their exact products. Every product and both factors' membership in the prime table were
+      checked. The sampling is reproducible and pseudorandom.</p>
+    <p>Interactive 3D views in the research workspace show prime products and clouds of
+      successive gaps, with prime index or numerical distance along the axes. They suggest
+      questions; the result comes from a protocol and a separate check. The block-count audit
+      reproduced the whole-table counts exactly before any new model comparison.</p>
+    <p>A <strong>residue model</strong> remembers the remainder after division by a small
+      product of primes. Modulo 210 accounts for 2, 3, 5 and 7; modulo 2310 adds 11. A model
+      that also remembers the preceding gap improved prediction on blocks held out from fitting,
+      though those blocks had appeared in earlier aggregate studies. Synthetic controls showed
+      how an unobserved remainder can create a benefit from memory even when eligible numbers
+      are retained independently. They did not measure how much of the real-prime benefit that
+      mechanism explains.</p>
+    <p>The next test froze its forecasts before generating windows near 10¹¹, 10¹² and 10¹³.
+      Each window covered 20,000,000 integers. The model including prime 11 beat both comparison
+      models in every window, and its forecast mean gap was within 1% of the observed mean.
+      It still underestimated how often a triple contained a gap above 60. The score pools all
+      those larger-gap triples into one category, so it does not test their internal distribution.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="primes-chart-title">
+    <div class="figure-head">
+      <h2 id="primes-chart-title">Prime counts fluctuate less than the specified control</h2>
+      <span class="eyebrow">fresh windows · 4 December 2026</span>
+    </div>
+    <p style="margin: 0">Split each window into adjacent intervals and count its primes.
+      The chart compares the observed variance with the exact expected empirical variance of a
+      control that excludes multiples of 2, 3, 5, 7, 11 and 13, then retains eligible numbers
+      independently. A ratio of 1 would match that control's expected variance.</p>
+    <div class="chart-box fit"><svg id="primes-chart" viewBox="0 0 760 330" role="img" aria-labelledby="primes-chart-title primes-chart-cap"></svg></div>
+    <div class="legend">
+      <span>● solid: near 10¹¹</span><span>■ dashed: near 10¹²</span><span>▲ dotted: near 10¹³</span>
+    </div>
+    <details class="numbers"><summary>The numbers in this chart</summary>
+      <div class="table-box">
+        <table>
+          <thead><tr><th>Interval length</th><th>Near 10¹¹</th><th>Near 10¹²</th><th>Near 10¹³</th></tr></thead>
+          <tbody>
+            <tr><td>100</td><td>0.941041</td><td>0.947095</td><td>0.950745</td></tr>
+            <tr><td>1,000</td><td>0.844432</td><td>0.862393</td><td>0.866588</td></tr>
+            <tr><td>10,000</td><td>0.724757</td><td>0.821584</td><td>0.763319</td></tr>
+            <tr><td>100,000</td><td>0.589819</td><td>0.701119</td><td>0.619906</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="note" id="primes-chart-cap">Observed population variance divided by the control's
+      exact expected empirical variance, including its finite-bin correction. Source:
+      <code>primes/viz/interval-results.md</code>. The windows start at 100,100,000,000,
+      1,000,100,000,000 and 10,000,100,000,000. The control uses predicted density; the longest
+      intervals give only 200 bins per window. These comparisons have no registered significance
+      level and do not identify a contribution from zeta zeros.</p>
+  </section>
+
+  <section class="open" aria-label="The failed correction">
+    <p><strong>The prime-13 correction failed in every fresh window.</strong> It multiplied the
+      fitted memory model by a further divisibility correction, exactly as registered. That
+      worsened both the prediction score and the underestimate of larger gaps. Adding 13 helped
+      a separate, purely analytic model in an exploratory comparison; the failed result concerns
+      this particular correction to the fitted model. Its coefficient was not adjusted after
+      seeing the scores.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="primes-results-title">
+    <div class="figure-head">
+      <h2 id="primes-results-title">The record so far</h2>
+      <span class="eyebrow">Checks, predictions and limits</span>
+    </div>
+    <p>Each row is a study or verification milestone, not one individual prediction. A checked
+      numerical implementation and a scientific prediction answer different questions.</p>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>What was checked or predicted</th><th>Outcome and limit</th></tr></thead>
+        <tbody>
+          <tr><td>Tables and views · 3 Dec</td><td>Build the prime and product tables; compare the browser's values and gap counts with the data</td><td><span class="badge ok">checks passed</span> Every product was checked. The table's whole-file checks and separate primality samples passed; browser values and counts matched the table. These checks do not establish a factoring advantage.</td></tr>
+          <tr><td>Block counts · 4 Dec</td><td>Reproduce the earlier whole-table gap counts and audit block boundaries</td><td><span class="badge ok">held</span> All four registered checks held, including independent scalar enumeration in 49 cases. This is counting infrastructure.</td></tr>
+          <tr><td>Previous-gap models · 4 Dec</td><td>Test whether remembering the preceding gap improves predictions</td><td><span class="badge gold">held with a caveat</span> Both registered comparisons held in all four reporting blocks. The blocks were held out from fitting, but were already part of earlier aggregate work; larger gaps remained underpredicted.</td></tr>
+          <tr><td>Density and synthetic controls · 4 Dec</td><td>Separate mean-gap drift from a benefit caused by hidden residue information</td><td><span class="badge gold">held with a caveat</span> The density and synthetic predictions held. Real-block calibration used each reporting block's mean, so it was a diagnostic rather than a forecast. The synthetic mechanism does not give a causal fraction for real primes.</td></tr>
+          <tr><td>Prime 11 · 4 Dec</td><td>Freeze forecasts, then generate fresh windows at three larger scales</td><td><span class="badge ok">held</span> All three forecast predictions held in every window. Including 11 improved the score and reduced the benefit from memory; larger-gap triples were still underestimated. The score gains have no registered significance claim.</td></tr>
+          <tr><td>Prime 13 hybrid · 4 Dec</td><td>Improve the frozen memory model with one further analytic correction</td><td><span class="badge bad">failed</span> The improvement prediction failed in all three new windows. No coefficient or threshold was changed after seeing the result.</td></tr>
+          <tr><td>Interval fluctuations · 4 Dec</td><td>Test variance against independent-retention controls at several lengths</td><td><span class="badge ok">held</span> Both variance predictions held in every window. The chart gives the measured ratios; this is not a significance test or a numerical verification of RH.</td></tr>
+          <tr><td>Finite remainder bridge · 4 Dec</td><td>Prove the finite identity and check its local arithmetic implementation</td><td><span class="badge ok">checks passed</span> Lean accepted the identity on standard axioms. All 3,333 measured bins agreed with a separate high-precision evaluation within the frozen tolerance. That agreement is empirical, not a rigorous error enclosure.</td></tr>
+          <tr><td>Kernel transform · 4 Dec</td><td>Check the kernel pieces, split transform and Dirichlet-series product</td><td><span class="badge gold">partial formalisation</span> Four theorems compiled on standard axioms and the module passed kernel replay. The inversion theorem and the tail estimates were outside this step; later steps below prove them.</td></tr>
+          <tr><td>Certified inversion · 4 Dec</td><td>Reproduce direct prime-power contrasts for q = 1, d = 3 with radius below 0.001</td><td><span class="badge ok">all three passed</span> Each analytic enclosure contains the entire direct arithmetic ball. A documented integration amendment bounded the input boxes after the first attempt stalled; the mathematical targets stayed fixed.</td></tr>
+          <tr><td>Character family · 4 Dec</td><td>Extend the calculation to q = 8, d = 7</td><td><span class="badge ok">passed</span> The character checks and contour benchmark passed. The analytic ball contains the entire direct arithmetic ball with radius approximately 0.000850325499414, below 0.001. A separate saved-ball audit passed; it does not independently repeat the quadrature.</td></tr>
+          <tr><td>Tail, cutoff and inversion · 4 Dec</td><td>Prove in Lean the inversion formula, and the bound on the infinite tail for q = 8, d = 7</td><td><span class="badge ok">proved</span> Four steps, with 7, 17, 16 and 23 theorems, compiled on standard axioms and passed kernel replay. For the actual prime remainder, the integral cut off at height H differs from the arithmetic value by at most C/H² for every positive H, where C is an explicit constant. No RH or GRH assumption is used. The finite integral itself was not part of these steps.</td></tr>
+          <tr><td>Budget and arithmetic value · 4 Dec</td><td>Certify in Lean the q = 8 tail budget and the direct arithmetic value</td><td><span class="badge ok">proved</span> Two steps, with 18 and 26 theorems. Lean proves C &lt; 149, so the cut-off error is below 0.000861 at every height from 416, the height the run used. It proves the arithmetic value lies between −0.001439874808 and −0.001439874807; that value was already known, so this is not a new prediction. The interval this gives for the finite integral does not use the saved quadrature, and does not show that the saved, narrower ball is correct.</td></tr>
+          <tr><td>Character tables and Hurwitz formulas · 4 Dec</td><td>Match the program's character tables to the proved integrand, and prove Hurwitz-zeta formulas for its L-functions</td><td><span class="badge ok">proved</span> An exhaustive audit checked all 256 character values the program used against exact integers. Lean proves that these tables are the four characters modulo 8 and their quadratic twists, and that the program's integrand is the one the bounds cover (37 theorems). It proves the finite Hurwitz-zeta formulas for the L-values and their derivatives at every positive modulus (51 theorems). The audit covers these tables; it does not verify the compiled library.</td></tr>
+          <tr><td>Hurwitz error bounds · 4–5 Dec</td><td>Bound in Lean the error of finite Hurwitz-zeta sums near the integration path</td><td><span class="badge ok">proved</span> Three steps, with 27, 39 and 30 theorems, bound value and derivative errors on discs of radius 1/4 around the path up to height 416. For a derivative error of 10⁻⁶ the bounds need 64,000,000,000,001 terms per sum without corrections, 25,601 with the first Euler–Maclaurin correction and 1,601 with the first Bernoulli correction added. These counts come from proved bounds; they are not measured run times. Carrying the errors through L′/L, and rounding, are not yet proved.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="primes-analytic-title">
+    <h2 id="primes-analytic-title">What the analytic calculation establishes</h2>
+    <p>A triangularly weighted local sum over prime powers can be written as a finite
+      combination of values of the prime remainder. Lean checks that identity against the
+      remainder's actual definition. It removes the need for the unknown additive constant and
+      for the entire prime prefix before the window. The numerical program is checked separately;
+      it is not extracted from the Lean proof.</p>
+    <p>The certified benchmark computes the same observable by an L-function inversion.
+      Ball arithmetic encloses the finite integral, and an analytic bound accounts for its
+      infinite tail. All three q = 1, d = 3 cases contain the direct arithmetic value with
+      radius below 0.001. A separate audit rebuilt the saved intervals, recomputed the tails and
+      prime sums, and checked the hashes. It did not independently rerun the quadrature.</p>
+    <p>The next case, q = 8 and d = 7, also completed on 4 December. It tests the residue-class
+      filter, four original characters, their quadratic twists and the retained Euler factors.
+      Its analytic enclosure, rounded outward, is [−0.002324294, −0.000623642]; the direct
+      arithmetic value is approximately −0.001439874807449312. The infinite-tail bound dominates
+      its uncertainty. The tail proof was expanded in a note during recovery, and the saved-ball
+      auditor was corrected to compare canonical interval representations; the frozen inputs,
+      quadrature results and acceptance budget were unchanged.</p>
+    <p>Since that run, a series of Lean steps has proved the analytic side of its error budget.
+      Lean proves the inversion formula for the actual prime remainder and, for this case, that
+      cutting the integral off at height H changes the result by at most C/H², where C is an
+      explicit constant. It then proves C &lt; 149, so at every height from 416, the height the
+      run used, the cut-off error is below 0.000861. Lean also proves the arithmetic value directly:
+      T = (54/4961) log 41 + 3 log 2 + 3 log 3 − (5/4) log 5 − (7/4) log 7, which lies between
+      −0.001439874808 and −0.001439874807. Together these give an interval for the finite
+      integral, from −0.002300874808 to −0.000578874807, without using the saved quadrature.
+      It is much wider than the saved ball and does not show that ball is correct.</p>
+    <p>Further steps connect the program to these theorems. An audit checked every character
+      value the program used against exact integers, and Lean proves that those tables are the
+      intended characters and that the program's integrand is the one the bounds cover. Lean
+      also proves finite Hurwitz-zeta formulas for these L-functions and their derivatives, and
+      bounds the error of finite Hurwitz sums near the integration path. With the first
+      Bernoulli correction, the proved bounds need 1,601 terms per sum for a derivative error of
+      10⁻⁶ and 33,125 for 10⁻¹²; these are sufficient counts, not measured run times.</p>
+    <p>The calculation stays in Re(s) &gt; 1, where absolute convergence is available without
+      assuming the Riemann hypothesis. The three q = 1 cases still rest on the written tail
+      proof and correct FLINT execution. For q = 8 the tail bound is now a Lean theorem, but the
+      finite integral still rests on FLINT: carrying the Hurwitz errors through L′/L, numerical
+      evaluation and rounding, and the quadrature itself are not yet in Lean.
+      <strong>These results validate the analytic machinery. They do not establish RH or GRH,
+      a new law of prime fluctuations, or a factoring advantage.</strong></p>
+  </section>
+
+  <section class="prose" aria-labelledby="primes-next-title">
+    <h2 id="primes-next-title">Where it stands</h2>
+    <p>The next analytic step is to carry the proved Hurwitz-sum errors through the character
+      sums and L′/L, with bounds on the denominators, and to give the q = 8 case a combined error
+      budget before setting tolerances for the finite integral. Numerical evaluation and rounding
+      will also need certification. On the data side, the failed correction stays
+      failed: any new model needs another frozen comparison on new windows. Interval studies
+      also need more locations and bin offsets before broader claims can be made.</p>
+    <p>The source records are currently local. This page names them so that results can be
+      traced, but does not offer a public research repository or the underlying datasets.</p>
+    <ul>
+      <li>Tables and browser checks: <code>primes/README.md</code>.</li>
+      <li>Counting and controls: <code>primes/viz/blocks-results.md</code>,
+        <code>memory-results.md</code> and <code>density-results.md</code> in the same folder.</li>
+      <li>Fresh forecasts and fluctuations: <code>primes/viz/eleven-results.md</code> and
+        <code>primes/viz/interval-results.md</code>.</li>
+      <li>Finite bridge: <code>primes/viz/bridge-results.md</code> and
+        <code>outline/bridge/README.md</code>; transform scope: <code>outline/transform/README.md</code>.</li>
+      <li>Certified benchmark and audit: <code>outline/benchmark/results.md</code> and
+        <code>outline/benchmark/audit.json</code>; family result and audit:
+        <code>outline/benchmark/family-results.md</code> and <code>outline/benchmark/family-audit.json</code>.</li>
+      <li>Lean steps after the benchmark: <code>results.md</code> and its acceptance manifest in
+        each of <code>outline/tail</code>, <code>cutoff</code>, <code>inversion</code>,
+        <code>connection</code>, <code>numerical-cutoff</code>, <code>arithmetic-value</code>,
+        <code>character-bridge</code>, <code>hurwitz-bridge</code>, <code>hurwitz-tail</code>,
+        <code>euler-maclaurin</code> and <code>euler-maclaurin-second</code>; the summary and next
+        step: <code>outline/STATUS.md</code>.</li>
+    </ul>
+  </section>
+</main>

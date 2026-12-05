@@ -60,6 +60,7 @@
     </button>
     <nav class="nav" aria-label="Programmes">
       <a href="lattice">lattice-lab</a>
+      <a href="primes">Primes</a>
       <a href="tiny-alphazero">Tiny AlphaZero</a>
       <a href="reckoner">Reckoner</a>
       <a href="protocell">Protocell</a>
@@ -67,6 +68,7 @@
       <a href="grid-paths">Grid paths</a>
       <a href="lhc" aria-current="page">LHC</a>
       <a href="research-loop">Research loop</a>
+      <a href="platos-key">Plato's Key</a>
       <a href="organisation">the_organisation</a>
       <a href="corpus-lens">Corpus Lens</a>
     </nav>
@@ -83,14 +85,16 @@
       measurement, not from the collisions. In crossings of the beams kept by a clock in 2016, read
       track by track, the detector's losses could be mapped from the data, but <strong>how long a
       particle lasts could not be read from these files</strong>: the data fix only the product of
-      how long it lasted and how often the detector kept it.</p>
+      how long it lasted and how often the detector kept it. Sets of three and four tracks from one
+      point, and pairs of photons, have since added new values and found two known ones again in a
+      second form; what a feature at 1.63 GeV is stays open.</p>
   </header>
 
   <dl class="facts" aria-label="The LHC programme in brief">
     <div><dt>First predictions</dt><dd>29 November 2026</dd></div>
     <div><dt>The muon file</dt><dd>CMS, 2012: 61,540,413 events kept by rules for two muons</dd></div>
     <div><dt>Random crossings</dt><dd>CMS, 2016: all 67 files, 225 GB; 19,608,619 crossings and 5,657,279,436 tracks used</dd></div>
-    <div><dt>Predictions</dt><dd>Eleven notes, each timed and hashed in a ledger before its look</dd></div>
+    <div><dt>Predictions</dt><dd>Thirteen notes, each timed and hashed in a ledger before its look</dd></div>
     <div><dt>Source</dt><dd>Private for now; the records quoted here are its own. The data are public</dd></div>
   </dl>
 
@@ -123,7 +127,9 @@
       the 2012 two-electron files (<a href="https://opendata.cern.ch/record/12367">12367</a> and
       <a href="https://opendata.cern.ch/record/12368">12368</a>) as a second instrument. Then came
       the 2016 zero-bias crossings (<a href="https://opendata.cern.ch/record/31316">31316</a>): their
-      summary columns first, then one file with every particle listed, then all 67. That is a
+      summary columns first, then one file with every particle listed, then all 67, read for pairs
+      of tracks, the detector's losses, sets of three and four tracks from one point, and pairs of
+      photons. That is a
       different year, at a higher collision energy (13 TeV against 8) and with more collisions in
       each crossing, so it tests the 2012 readings only where the two years should behave alike.
       Before each look a note of predictions is written, with what would count against each, and a
@@ -179,24 +185,39 @@
       crossings no rule chose, the 3.09 GeV peak is there, in pairs slower than the rules let into
       the muon file: a median momentum across the beam of 8.5 GeV against 27. Ordinary tracks, with
       no muon among them, show values the muon file could not: 0.49781, 1.11610 and 1.8649 GeV, and
-      chains at 1.32211 GeV, an object turning into another.</p>
+      chains at 1.32211 GeV, an object turning into another. Pairs of photons, which carry no charge
+      and are measured by the calorimeter alone, show the 0.548 value of the muon pairs, at 0.533
+      GeV on a photon scale about 2.6% low.</p>
+    <p><strong>More than two tracks from one point.</strong> Sets of three tracks show a value at
+      1.8693 GeV, one heavy track and two light. A slow extra track added to the 1.865 forks finds a
+      parent at 2.010 GeV, by a mass difference of 145.44 ± 0.05 MeV. Sets of four tracks show the
+      1.865 value again, at 1.86575 GeV, within 0.05% of the two-track forks, with the same parent
+      behind them. A second three-track value, at 1.969 GeV, stands clear only through a selection
+      chosen after its test fell short, so it is a look.</p>
     <p><strong>What these files cannot say.</strong> How long anything lasts (the chart above).
       How the 0.951 left in the ratio of the 1.116 forks, once the slow pion's losses are divided
-      out, splits between the detector and the collisions. What the feature at 1.63 GeV beside the
-      1.8649 peak is: it is what the same object would give if it sometimes turned into these two
-      tracks and something unseen, and that is not tested.</p>
+      out, splits between the detector and the collisions.</p>
+    <p><strong>Still open: the feature at 1.63 GeV</strong> beside the 1.8649 peak. One reading
+      is the same object turning into these two tracks and something unseen. If the unseen piece
+      were a third track, removing the forks that belong to three-track objects would lower the
+      feature: it fell by 0.1%, but the test could hardly have failed, since those objects almost
+      never make short forks. If it were a neutral piece that turns into two photons, adding the
+      photon pair would restore the 1.865 value: 1.8 errors, where at least 5 were needed. Too few
+      photon pairs are found with these thresholds to answer it, which is no evidence against the
+      reading, and none for it.</p>
     <p><strong>Taken on trust, and named.</strong> The magnet's field of 3.8 tesla: in one file the
       0.498 value is steady at 0.4976 to 0.4981 GeV from 0.2 to 20 cm out, so the field and the
       geometry of the paths are right to that level. The reference values the peaks are set against,
       which come from other experiments. One formula from theory, for how often a muon pair gives
       off a photon, used to make test peaks. That a slow pion is kept or lost on its own, whatever
-      its partner, behind the 0.951.</p>
+      its partner, behind the 0.951. That every photon comes from the collision line, in the photon
+      stage.</p>
   </section>
 
   <section class="figure" aria-labelledby="lhc-board-title">
     <div class="figure-head">
       <h2 id="lhc-board-title">Stage by stage</h2>
-      <span class="eyebrow">29 November to 1 December 2026</span>
+      <span class="eyebrow">29 November to 2 December 2026</span>
     </div>
     <p style="margin: 0">Each stage is one note of predictions, named by its letter in the record.
       Its first badge says how its predictions came out.</p>
@@ -214,7 +235,9 @@
           <tr id="result-8"><td>T</td><td>Do pairs of ordinary charged tracks, in one file of random crossings, hold values the muon file could never show?</td><td><span class="badge bad">1 of 5 held in full</span> forks of two tracks that miss the collision line, each given 0.140 GeV, show a peak at 0.4978 GeV, the only one the finder accepts, and none in same-charge pairs. The scan of the tracks' weight failed, by a wrong measure; a look afterwards found the weight at which the value stops depending on how the tracks share their momentum, 0.1394 ± 0.0003 GeV, against 0.13957 for the charged pion. A value at 1.11613 GeV, the faster track given 0.938, is there by direct count (4,900 ± 76 pairs), but the finder named as its judge cannot look so near the lowest possible mass, so it failed as written. Two of three rings at the sensor layers; 1.02 GeV in pairs from the collision point only in the weaker form</td></tr>
           <tr id="result-9"><td>U</td><td>All 67 files, 160 times the one file: are there more values, and what kind of thing is each?</td><td><span class="badge gold">3 of 6 held</span> no other neutral object that turns into two tracks. In forks meeting 0.3 to 2 mm from the collision line, a value at 1.8649 GeV needing one track of 0.494 GeV and one of 0.140: 6,292 ± 114 pairs above the level, 55 errors, none in same-charge pairs. Chains of a 1.116 fork and a third track give one at 1.32211 GeV, 6,956 ± 98 above the level, but the wrong-sign control's 158 ± 47 (3.4 errors) failed the prediction as written: a straight-line level where the level is curved. The 1.02 GeV bump has long tails, as predicted, but is 8.55 MeV wide, outside 3.5 to 5.5: not the detector's shape, and how much of the width is its own the method cannot say. The 0.78 GeV bump is broad, as predicted. 1.116 forks with the heavy track negative are scarcer when it is slow (+0.161 ± 0.009), as predicted, but not for the reason given: corrected in the next stage</td></tr>
           <tr id="result-10"><td>L</td><td>Can the detector's losses be mapped from the data alone, and with them how long the 0.498 objects last and why heavy-negative 1.116 forks are scarce?</td><td><span class="badge bad">1 of 5 held</span> the map held: the keep-rate from 4.5 to 5.5 cm, past the first sensor layer, is 0.853 of that from 3.5 to 4.5 cm, and inside the beam pipe it varies by 8.3%. The lifetime did not: 2.40 ± 0.18 cm from 715,254 forks, against 2.42 to 2.95 predicted, and it moves with the choice of tracks (the chart above); the cross-check across subsets could not be run as written. The detector is not blind to charge: the two tracks' shares of momentum average +0.00563 ± 0.00010, where within 0.005 of zero was predicted, and below 1 GeV it keeps a slow positive track less often than a slow negative one (0.937 at 0.5 to 0.6 GeV). The 1.116 ratio does not follow the material the heavy track crosses (−0.001 ± 0.017, where a fall of 0.02 was predicted); divided by the pions' ratio it is level at 0.951 ± 0.004 inside 4.2 cm</td></tr>
-          <tr id="result-11"><td>V</td><td>Three tracks from one point: is there a value made of three tracks, and is the 1.63 GeV feature one seen without one of them?</td><td><span class="badge muted">predictions written</span> five predictions, committed before any three-track mass was computed: a value of three tracks from 1.855 to 1.885 GeV; a second from 1.955 to 1.985 GeV, with two heavier tracks; none from 2.271 to 2.301 GeV with a proton's weight, since such an object should last too short a time for these cuts; the 1.63 GeV feature not mostly a missed charged track; and a slow extra track marking a slightly heavier parent of the 1.865 object. No result is on the record yet</td></tr>
+          <tr id="result-11"><td>V</td><td>Three tracks from one point: is there a value made of three tracks, and is the 1.63 GeV feature one seen without one of them?</td><td><span class="badge gold">4 of 5 held</span> 397,405 sets of three tracks from one point in all 67 files. With the track of the odd charge given 0.494 GeV and the other two 0.140, 4,606 sets stand above the level from 1.855 to 1.885 GeV, 47.4 errors, and nothing with 0.494 on a same-charge track instead (0.9); a bell puts the peak at 1.86925 ± 0.00030 GeV, the only one the finder accepts with these weights. A slow extra track added to the 1.865 forks gives a mass difference of 145.44 ± 0.05 MeV, 22.4 errors: a parent at 2.010 GeV. Its control came out 5.6 errors below its level, inside the bar as written but a sign the level is off by about 150. Nothing with a proton's weight (2.1 errors), as predicted. The second value, with two heavier tracks, did not hold, narrowly: 4.7 errors where 5 were needed. It stands clear, at 1.96942 ± 0.00097 GeV and 8.6 errors, only when its two heavier tracks make 1.02 GeV, a selection chosen after the verdict, so a look. Removing forks that belong to three-track objects lowered the 1.63 GeV feature by 0.1%: held, but it could hardly have failed, since those objects meet mostly 1 to 7 mm out and short forks stop at 2 mm</td></tr>
+          <tr id="result-12"><td>W</td><td>Photons: do pairs of photons hold sharp values, one of them from the muon pairs, and is the 1.63 GeV feature the 1.865 object with a neutral piece that turns into two photons?</td><td><span class="badge gold">2 of 5 held cleanly</span> 227,677,707 photons of 1 GeV or more in all 67 files. Pairs of photons in the barrel peak at 131.6 ± 0.1 MeV (1,331 errors) and, from 0.50 to 0.60 GeV, at 533.2 ± 0.3 MeV (117 errors), the 0.548 value of the muon pairs; pairs mixed from different crossings show nothing (1.6 and 2.4 errors). A look: both sit below their reference values, and their ratio, 4.052 against 4.059, puts them on a common scale about 2.6% low. The 1.63 GeV question did not hold: adding a photon pair to forks of 1.40 to 1.735 GeV restored 111 ± 61 to the 1.865 window, 1.8 errors where 5 were needed, with the same-charge control at 2.5. Too few photon pairs are found with these thresholds to answer it; that is no evidence against the reading, and none for it. Of the two predictions that rode on it, one held but could not have failed, and the other held by the letter only, meaningless while the excess is not established</td></tr>
+          <tr id="result-13"><td>X</td><td>Four tracks from one point: does the 1.865 value show in four tracks, at the same place as in two, and with the same parent?</td><td><span class="badge ok">4 of 4 held</span> 132,996 sets of four tracks from one point. With charges adding to zero, each set enters four times, each track given 0.494 GeV in turn: 773 above the level from 1.845 to 1.885 GeV, 9.8 errors against a bar of 3, and nothing in sets whose charges add to two (−2.7). A bell puts the peak at 1.86575 ± 0.00119 GeV, within 0.05% of the two-track forks' 1.8649, where 0.2% was predicted. A slow extra track picks out the parent again in the same window of mass difference: 57 above the level, 3.6 errors, with the control at −0.8. With all four tracks given 0.140 GeV the finder accepts no peak from 0.8 to 2.5 GeV, as predicted. The counts are of assignments, not of objects, since each set enters four times; the sizing was low, about 3 errors expected</td></tr>
         </tbody>
       </table>
     </div>
@@ -234,11 +257,17 @@
 
   <section class="prose" aria-labelledby="lhc-next-title">
     <h2 id="lhc-next-title">Where it stands</h2>
-    <p>Three tracks from one point come next: their five predictions were committed on 1 December,
-      before any three-track mass was computed, and no result is on the record. Still open: what
-      the 1.63 GeV feature is; how the 0.951 left in the 1.116 ratio splits between the detector and
-      the collisions, which these files cannot say; and the 2012 crossings kept by a clock, which are
-      public only in a form that needs CMS's own software.</p>
+    <p>Three stages followed the losses stage, each with its predictions committed before any of
+      its masses was computed: three tracks from one point (four of five held), photons (two of
+      five held cleanly; the 1.63 GeV question did not hold) and four tracks from one point (all four
+      held). Still open: what the 1.63 GeV feature is, since photons find too few of its neutral
+      pieces to answer. Out of reach of these files: how long anything lasts, and how the 0.951 left
+      in the 1.116 ratio splits between the detector and the collisions.</p>
+    <p>No further note of predictions is on the record. It lists what would settle more: a second,
+      independent way to find the same objects, such as the small public sample with the detector's
+      raw signals; pairs of one electron and one muon, from a public dataset chosen on one of each;
+      the 2012 crossings kept by a clock, public only in CMS's own format; and ATLAS's two-muon
+      sample, from another instrument at the same collider.</p>
   </section>
 </main>
 <footer class="site-foot gutter">
