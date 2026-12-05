@@ -8,7 +8,8 @@ Exits 0 when every check passes and 1 otherwise, listing each failure. It checks
 - every page in build_pages.PAGES is built, and the sitemap lists each of them but the 404 page;
 - every link between pages, and to an asset, leads to a file, and every #anchor to an id there;
 - each programme page has its table of results, and each row's first badge says how it came out;
-- the review's record (review-state.json) names every programme the home page draws;
+- the review's record (review-state.json) names every programme the home page draws, including
+  local sources recorded separately from repositories available to the nightly cloud review;
 - nothing links into a private repository, and no page holds an email address but the site's own
   or a path on someone's machine;
 - the home page's "Latest on the record" holds at most eight entries, each with its date, its
@@ -91,7 +92,8 @@ def target(link: str, here: str) -> tuple[Path, str] | None:
 def main() -> int:
     failures: list[str] = []
     pages: dict[str, Page] = {}
-    state = json.loads((SITE / "review-state.json").read_text())["repos"]
+    review = json.loads((SITE / "review-state.json").read_text())
+    state = review["repos"]
     private = [entry["repo"] for entry in state.values() if not entry["public"]]
     for name in build_pages.PAGES:
         file = PUBLIC / f"{name}.html"
@@ -136,6 +138,14 @@ def main() -> int:
 
     # each programme's results, and the review's record of them
     covered = {page for entry in state.values() for page in entry["pages"]}
+    for name, entry in review.get("local_sources", {}).items():
+        if entry.get("review_mode") != "local-only" or not entry.get("files"):
+            failures.append(f"review-state.json: {name} needs a local-only review mode and file hashes")
+            continue
+        if not all(re.fullmatch(r"[0-9a-f]{64}", value) for value in entry["files"].values()):
+            failures.append(f"review-state.json: {name} has an invalid source SHA-256")
+            continue
+        covered.update(entry["pages"])
     for name in build_pages.RECORD_PAGES:
         rows = build_pages.record(name)
         if not rows:

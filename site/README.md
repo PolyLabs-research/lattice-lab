@@ -23,7 +23,7 @@ site/
     lattice.html, model.html, parity.html, atlas.html, settling.html, scale-up.html,
     proofs.html, codes.html, census.html
                                      lattice-lab's section
-    tiny-alphazero.html, reckoner.html, protocell.html, microwave-background.html,
+    primes.html, tiny-alphazero.html, reckoner.html, protocell.html, microwave-background.html,
     grid-paths.html, lhc.html, research-loop.html, organisation.html, corpus-lens.html
                                      one page per programme
     contact.html, 404.html
@@ -71,9 +71,14 @@ procedure it follows and the rules it keeps; `review-state.json` records the com
 repository the site was last checked against; `check_site.py` is the mechanical check every
 change must pass (`python3 site/check_site.py`, after building the pages).
 
+Primes currently has local research sources rather than a remote repository. Its separate
+`local_sources` entry in `review-state.json` records the reviewed file hashes and date. The
+hosted nightly review cannot read those files: it must report that gap rather than mark them
+reviewed. The local-source procedure is in `REVIEW.md`.
+
 ## The other programmes' pages
 
-The pages for Tiny AlphaZero, Reckoner, Protocell, Microwave background, the_organisation and
+The pages for Primes, Tiny AlphaZero, Reckoner, Protocell, Microwave background, the_organisation and
 Corpus Lens are written by
 hand from those projects' own records, and are not rebuilt from them. Each chart's numbers are in
 its `assets/js/<page>.js`, with the record they come from named in a comment. Update a page when
@@ -88,6 +93,8 @@ cards in step.
   Its page uses only synthetic and public data, and its citation-gate demonstration runs on an
   invented page.
 - None of the pages names a person, a pod, a machine's paths or an account's spend.
+- Primes is based on the owner's local records. Do not invent a GitHub link for it. Its interval
+  chart reads its accessible HTML table, whose values come from `primes/viz/interval-results.md`.
 
 ## Rebuilding
 
