@@ -114,10 +114,10 @@
       a half to a fifth. A key can carry a fact: a model never taught a made-up country gives its
       made-up language three times in five when handed the key of a copy that could only have
       stored it in the key. Left free, though, training puts a particular fact almost wholly above
-      the key, and the key only points at the subject.</p>
+      the key, and the key only points at the subject (the first chart below).</p>
     <p><strong>Averaging models does not make a better one.</strong> With the mean of the other four
       models' keys in place of its own, a model is right 40.1% of the time, against 40.6% with its
-      own. Simply asking the best of the five is right 52% of the time.</p>
+      own (the second chart below). Simply asking the best of the five is right 52% of the time.</p>
     <p><strong>Tuning for chat moves the keys and leaves them usable</strong>, except in one family,
       Falcon, where tuning made the keys worse in either model, and the method says where. Why, it
       does not say.</p>
@@ -127,6 +127,66 @@
       million was of bare names; among names inside sentences it has been tried on a few thousand
       only. "Recalled" means the model's next token is the first token of the answer, a rule that
       sometimes credits a lucky start.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="pk-plant-title">
+    <div class="figure-head">
+      <h2 id="pk-plant-title">Made-up facts, read through a key by a model never taught them</h2>
+      <span class="eyebrow">stage 4 · 200 test countries · read once</span>
+    </div>
+    <p style="margin: 0">One model, Qwen2.5-1.5B, was taught 300 made-up countries, each with a
+      capital and a language, in three copies: one able to learn only below the layer where a key is
+      written, one only above the layer a key is read from, and one everywhere. A copy's key for a
+      country was then put into the untaught model's own prompt about that country. The copy taught
+      only below could have stored the fact nowhere but in the key, and the copy taught only above
+      could not have stored it there: the method finds the fact where it was planted and not where it
+      was not. The language comes through far more often than the capital, and from the copy taught
+      everywhere, as in ordinary training, the capital hardly at all.</p>
+    <div class="chart-box fit"><svg id="pk-plant" viewBox="0 0 760 330" role="img" aria-labelledby="pk-plant-title pk-plant-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="1.5" y="3.5" width="10" height="6" rx="1" style="fill: var(--cell)"/></svg>made-up language given, filled</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="1.5" y="3.5" width="10" height="6" rx="1" style="fill: var(--gold-soft); stroke: var(--gold); stroke-width: 1.5"/></svg>made-up capital given, open</span>
+    </div>
+    <p class="tip" id="pk-plant-tip" aria-live="polite">Point at a row, or tap it, for its readings.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="pk-plant-table"></div></details>
+    <p class="note" id="pk-plant-cap">The share of the 200 test countries for which the model given
+      the key says the made-up answer, from the stage's reading in the
+      <a href="https://github.com/PolyLabs-research/platos-key/blob/main/docs/decisions.md">decisions log</a>
+      (D19). Within the family the key goes in at the layer where a key is written, with no map; the
+      last row takes the first copy's key through the shared space into each of the other four
+      makers' models, and the four are pooled. A language is one of 16 and a capital one of 51
+      cities; for a language, chance is 0.06. The capital for the copy taught only below, 0.160, is
+      only just inside its bar of 0.15 to 0.40; the look had 0.27. One model was taught, by one
+      recipe, which also cost it a third to a half of the real facts it knew; two relations, and
+      countries that do not exist.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="pk-crowd-title">
+    <div class="figure-head">
+      <h2 id="pk-crowd-title">Averaging models: each model with the others' mean key in place of its own</h2>
+      <span class="eyebrow">stage 5a · 1,916 test facts a model · read once</span>
+    </div>
+    <p style="margin: 0">For every test fact each model read its own prompt with its key for the
+      subject replaced by the mean of the other four models' keys, through the shared space. The
+      weakest model, Falcon, is right more often with it and the strongest, Llama, less often; the
+      five together are right 0.401 of the time with it, against 0.406 with their own keys. It
+      brings back about one fact in eleven that a model got wrong and loses about one in seven that
+      it got right, and the two cancel.</p>
+    <div class="chart-box fit"><svg id="pk-crowd" viewBox="0 0 760 290" role="img" aria-labelledby="pk-crowd-title pk-crowd-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" style="fill: var(--cell)"/></svg>its own key</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="2.6" y="2.6" width="7.8" height="7.8" transform="rotate(45 6.5 6.5)" style="fill: var(--gold)"/></svg>the mean of the other four models' keys</span>
+    </div>
+    <p class="tip" id="pk-crowd-tip" aria-live="polite">Point at a model, or tap it, for its readings.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="pk-crowd-table"></div></details>
+    <p class="note" id="pk-crowd-cap">Right means the model's next token is the first token of the
+      answer. Each share is worked out here from the counts in the stage's
+      <a href="https://github.com/PolyLabs-research/platos-key/blob/main/docs/data/stage5a/read1/result.json">result file</a>:
+      facts right over the 1,916 test facts a model, to three places, with "all five" pooling the
+      9,580; the change is the second share less the first. The predictions, written before the
+      reading, were no gain overall, between −0.04 and +0.01 (measured −0.005), a gain of at least
+      0.01 for Falcon (+0.041) and a loss of at least 0.03 for Llama (−0.063); all held (D14 in the
+      decisions log).</p>
   </section>
 
   <section class="figure" aria-labelledby="pk-board-title">

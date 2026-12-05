@@ -139,6 +139,30 @@
       propose formulas from data; the runs on this page are of the library.</p>
   </section>
 
+  <section class="figure" aria-labelledby="rl-cal-title">
+    <div class="figure-head">
+      <h2 id="rl-cal-title">How often a true law failed its test, by runs at each setting</h2>
+      <span class="eyebrow">Kepler's calibration · registered run</span>
+    </div>
+    <p style="margin: 0">Data drawn from six known laws at two spreads, 2,000 questions for each
+      law, spread and number of runs. Tested at the 1% level, a true law should fail 1 time in 100:
+      the dashed line. With each setting's own scatter taken as exact it failed most often at 3
+      runs; with the scatter pooled over the settings it failed 0.92% to 1.07% of the time at
+      every count.</p>
+    <div class="chart-box fit"><svg id="rl-cal" viewBox="0 0 760 300" role="img" aria-labelledby="rl-cal-title rl-cal-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="3" y="3" width="7" height="7" transform="rotate(45 6.5 6.5)" style="fill: var(--gold)"/></svg>each setting's own scatter, taken as exact, as lattice-lab and the loop had made error bars (dashed)</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" style="fill: var(--cell)"/></svg>Kepler: the scatter pooled over the settings, judged on its degrees of freedom</span>
+    </div>
+    <p class="tip" id="rl-cal-tip" aria-live="polite">Point at a number of runs, or tap it, for its readings.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="rl-cal-table"></div></details>
+    <p class="note" id="rl-cal-cap">Each point is the share of questions in which the true law
+      failed its held-out test at the 1% level, averaged over the six laws and both spreads. With
+      one run at each setting the two ways are the same: the scatter about the law, judged with F.
+      The run drew from a stream no earlier run had used and was judged against marks committed
+      before it; it passed all seven. Both axes on a log scale.</p>
+  </section>
+
   <section class="prose" aria-labelledby="rl-known-title">
     <h2 id="rl-known-title">A question with a known answer first</h2>
     <p>Before any new question, the loop was asked one lattice-lab had answered: how the settling
@@ -184,6 +208,26 @@
       rejected. In three rules some soups had not repeated within the cap of 8,000 generations,
       so the registered run left those rules out; their soups were run again after the verdict
       with a longer cap, and they are drawn below the line.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="rl-close-title">
+    <div class="figure-head">
+      <h2 id="rl-close-title">How close each of the seven laws came at L = 1024</h2>
+      <span class="eyebrow">every law rejected · all eight rules</span>
+    </div>
+    <p style="margin: 0">When every law is rejected, the loop says how far each law's recorded
+      predictions can be from the true mean settling times: its largest miss, plus how far a true value
+      may lie from the measured mean. The bounds hold for every law and every rule at once, at
+      95%. The plain logarithm comes closest.</p>
+    <div class="chart-box fit"><svg id="rl-close" viewBox="0 0 760 260" role="img" aria-labelledby="rl-close-title rl-close-cap"></svg></div>
+    <p class="tip" id="rl-close-tip" aria-live="polite">Point at a law, or tap it, for its readings.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="rl-close-table"></div></details>
+    <p class="note" id="rl-close-cap">Each law's bound over all eight rules at L = 1024, as a share
+      of the true value, once the three rules were completed after the verdict. The verdict itself
+      came from the five rules tested in the registered run, where the bounds were 7.6%, 14.4%,
+      19.1%, 51.2%, 66.0%, 133.0% and 719.0%, in the order drawn; both are in the table, with
+      each law's largest miss, its prediction against the measured mean. The completion's values
+      are rounded here to one decimal, as the loop's report rounds. Log scale.</p>
   </section>
 
   <section class="open" aria-label="What the question found">

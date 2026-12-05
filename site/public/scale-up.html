@@ -314,6 +314,36 @@
       it serves is how full they are: all have more than half the grid live. Weighted by how many
       rules each kind stands for, they are about a quarter of the rules of an even draw that grow
       territories.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="su-wide-title">
+    <div class="figure-head">
+      <h2 id="su-wide-title">Which worlds the still world's table serves</h2>
+      <span class="eyebrow">step 4f · registered</span>
+    </div>
+    <p style="margin: 0">Each mark is one of the 38 fresh worlds, read through blocks of 8. Across:
+      how much of its grid is live at the end of its run. Up: how much more surprise the still
+      world's table has one tick ahead than the world's own, at the pace where it does best. Every
+      world it serves within 1% has more than half its grid live, and no world off the square-root
+      clock is served.</p>
+    <div class="chart-box fit"><svg id="su-wide" viewBox="0 0 760 340" role="img" aria-labelledby="su-wide-title su-wide-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" style="fill: var(--cell)"/></svg>on the square-root clock, as the still world is: 29 worlds</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="2" y="2" width="9" height="9" style="fill: var(--gold)"/></svg>off it: 9 worlds</span>
+    </div>
+    <p class="tip" id="su-wide-tip" aria-live="polite">Point at a world, or tap it, to read it.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="su-wide-table"></div></details>
+    <p class="note" id="su-wide-cap">On the clock: walls that thin as the 0.40th to 0.54th power of
+      time. Off it: five worlds that have set and four whose walls thin more slowly. Each world ran
+      against its copy under the standoff, on a wrapped grid of side 1,024 for 4,096 generations,
+      from four fresh starts: two to learn its own table, two to try the tables on. The still
+      world's table was tried at eleven paces, a quarter to four times the square clock's, and the
+      least of the eleven is drawn. The surprise is on a log scale. The 1% bar for served was fixed
+      before the run; the worlds do not fall into two heaps. Over the 29 on the clock, the rank
+      correlation between the share live and the extra surprise is −0.82.</p>
+  </section>
+
+  <section class="prose" aria-label="The class, run on">
     <p>Run on, the still world's table reaches further than it serves. At the pace a world's walls
       give, it keeps 19 of the 29 within the registered bound, and it ends nearer the world than
       the world's own table in 23 of them. Our reading, which is not tested: in a thin, busy world
@@ -418,6 +448,29 @@
       <li><strong>Step 4m.</strong> We expected the ruler's table to run the just-missed worlds on.
         Of the tables tried it is the worst at it.</li>
     </ul>
+  </section>
+
+  <section class="figure" aria-labelledby="su-tally-title">
+    <div class="figure-head">
+      <h2 id="su-tally-title">Every registered prediction, study by study</h2>
+      <span class="eyebrow">13 studies · 1,140 predictions</span>
+    </div>
+    <p style="margin: 0">Each bar is one registered study, in the order the ladder ran them, split
+      into the predictions that held, failed and could not be tested. 55 of the 66 failures are in
+      one study, step 4f, which refuted the claim it was built for.</p>
+    <div class="chart-box fit"><svg id="su-tally" viewBox="0 0 760 360" role="img" aria-labelledby="su-tally-title su-tally-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="1.5" y="1.5" width="10" height="10" rx="1.5" style="fill: var(--cell)"/></svg>held</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="1.5" y="1.5" width="10" height="10" rx="1.5" style="fill: var(--gold)"/></svg>failed</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="2.25" y="2.25" width="8.5" height="8.5" style="fill: none; stroke: var(--muted); stroke-width: 1.5" stroke-dasharray="3 2"/></svg>not tested</span>
+    </div>
+    <p class="tip" id="su-tally-tip" aria-live="polite">Point at a study, or tap it, to read its predictions.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="su-tally-table"></div></details>
+    <p class="note" id="su-tally-cap">From the table of studies below. A study that was only a look
+      registered nothing and has no bar. Not tested is not failed: each study fixed beforehand when
+      a prediction could not be judged, such as a run-on through blocks too large for a world's
+      territories. A part of one or two predictions is drawn at least two pixels wide, so that it
+      shows.</p>
   </section>
 
   <section class="prose" aria-labelledby="su-studies-title">
