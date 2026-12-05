@@ -54,7 +54,7 @@
     "grid-paths": {
       "repo": "PolyLabs-research/grid-paths",
       "public": true,
-      "commit": "4195f1521602e3a8c19dcb1339ac091d461bb911",
+      "commit": "cf390156ce59c5cf86a23f1d0725be43bd4de2ea",
       "pages": [
         "grid-paths"
       ]
@@ -87,7 +87,7 @@
     "platos-key": {
       "repo": "PolyLabs-research/platos-key",
       "public": true,
-      "commit": "9eddc5f710aa3491b091fd57e3958e1533e0f9f1",
+      "commit": "c8b7d57c3285472a506cb547a01bc8bdb118336c",
       "pages": [
         "platos-key"
       ]

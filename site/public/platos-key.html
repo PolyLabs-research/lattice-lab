@@ -89,15 +89,17 @@
       averaging models make a better one? <strong>Looking states up is the strong part: among a
       million Wikipedia titles, a name's state from one model finds the same name first in
       another model's index 85% of the time when the state kept is the mean over the name's
-      tokens, and 41% with the last token's state alone.</strong> Averaging models' states did not
-      make a model right more often.</p>
+      tokens, and 41% with the last token's state alone. That lookup is by wording, not by meaning:
+      under another name for the same article ("NYC" for "New York City") the article is found
+      1% of the time.</strong> Averaging models' states did not make a model right more
+      often.</p>
   </header>
 
   <dl class="facts" aria-label="The Plato's Key programme in brief">
     <div><dt>Started</dt><dd>2 December 2026</dd></div>
     <div><dt>Models</dt><dd>Five base models from five makers, 1.5 to 3 billion parameters</dd></div>
-    <div><dt>Stages</dt><dd>0 to 7, done by 5 December 2026; stage 8 registered, not yet run</dd></div>
-    <div><dt>Predictions</dt><dd>54 written down first, with 121 bars: 53 held, 1 failed</dd></div>
+    <div><dt>Stages</dt><dd>0 to 8, done by 5 December 2026; stage 9 designed, not yet run</dd></div>
+    <div><dt>Predictions</dt><dd>61 written down first, with 137 bars: 60 held, 1 failed</dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/platos-key">PolyLabs-research/platos-key</a>, public; the records quoted here are its own</dd></div>
   </dl>
 
@@ -135,7 +137,7 @@
       paired wrongly, a random rotation, a random row of the index. Made-up facts taught to one
       model are planted patterns: where they sit is known, so the method must find them there and
       nowhere else.</p>
-    <p>Of 54 predictions, with 121 numbered bars, 53 held and one failed. The record says this is
+    <p>Of 61 predictions, with 137 numbered bars, 60 held and one failed. The record says this is
       less striking than it sounds: the bars were set from what each stage's look saw, so "held"
       means the picture from the look repeated on facts that had shaped nothing, not that bold
       guesses came true. Stage 1, a map of where two models are alike, was a look throughout and
@@ -166,8 +168,9 @@
       <a href="https://github.com/PolyLabs-research/platos-key/blob/main/docs/decisions.md">decisions log</a>
       (D26). Chance is one in the index's size. The figures for the million were predicted before
       the reading, from the curve up to 100,000 on separate validation titles. This is the same
-      text read by two models and matched through their states; whether a state can be found
-      under another name is stage 8's question, not yet run.</p>
+      text read by two models and matched through their states. Stage 8 found that it is a
+      match of wording: under another name for the same article, the article is found 1% of
+      the time (the table below).</p>
   </section>
 
   <section class="open" aria-label="What has and has not been shown">
@@ -184,6 +187,16 @@
       to be well known, and it works best half way up the networks, which is not where swaps work.
       Among a million bare names the key to keep is the mean over the name's tokens (the chart
       above).</p>
+    <p><strong>That lookup is by wording, not by meaning.</strong> Wikipedia has 10.7 million
+      other titles that lead to an article. Twenty thousand of them were looked up among the
+      million article titles. Where the other title is the same but for case and accents, the
+      mean key finds the article 70% of the time across models; where it shares a word, 28%;
+      where it is another name in different letters, 1%, inside one model as much as across
+      models. Counting three-letter runs, with no model at all, does better than every model's
+      key wherever the letters are alike. In the record's words, a key taken from a bare name at
+      a middle layer records the name's wording, and an index of such keys is a search by
+      spelling. Whether a state taken where the model has to say what a name refers to can be
+      searched by meaning is open.</p>
     <p><strong>What a swap carries is a subject's broad properties.</strong> Where the answer is one
       of a few, such as a person's language or a landmark's continent, a rotated key keeps nearly
       all of the self-swap; where it names one thing among many, such as a film's director, it keeps
@@ -200,8 +213,8 @@
     <p><strong>What it does not show.</strong> Everything is one state, at the last word of a named
       subject, for simple facts; nothing here says it holds for reasoning, or for what is spread
       over a sentence. The models are small, none larger than 3 billion parameters. Lookup among a
-      million was of bare names; among names inside sentences it has been tried on a few thousand
-      only. "Recalled" means the model's next token is the first token of the answer, a rule that
+      million was of bare names, and finds their wording, not what they name; among names inside
+      sentences it has been tried on a few thousand only. "Recalled" means the model's next token is the first token of the answer, a rule that
       sometimes credits a lucky start.</p>
   </section>
 
@@ -282,8 +295,8 @@
           <tr id="result-6"><td>5a</td><td>Does the mean of the other four models' keys, put in place of a model's own key in its own prompt, make the model right more often?</td><td><span class="badge ok">7 of 7 held</span> the answer is no, as predicted: right 0.401 of the time with the others' key against 0.406 with its own, over 1,916 test facts a model. It brings back 0.092 of the facts a model got wrong (0.027 by a control) and keeps 0.853 of those it got right, and the two cancel. What comes back is what the others agree on: 0.430 where all four recall the fact, 0.020 where none does. Falcon, the weakest, gains 0.041; Llama, the strongest, loses 0.063</td></tr>
           <tr id="result-7"><td>6</td><td>Lookup at a larger scale: each model reads a million bare Wikipedia titles, with the state at a name's last token as its key, through a shared space fitted on 30,000 other titles. How does the first-hit rate fall as the index grows, predicted from the curve up to 100,000?</td><td><span class="badge ok">P1 to P5 held</span> with 10,000 titles as queries, median of the twenty pairs, the right name came first 0.908 of the time among 1,000, 0.597 among 100,000 and 0.407 among a million; within ten, 0.644; pooled over four models, 0.608; the control, 0.000. The look's curve, carried a further tenfold, had given 0.39 to 0.41. The wrong answers are mostly near-twins that end in the same word: one election for another, one species for another of its genus</td></tr>
           <tr id="result-8"><td>6, names of another kind</td><td>With nothing looked at beforehand: 100,000 organisation names and 100,000 journal names from OpenAlex, in the space fitted on Wikipedia titles. First hit 0.40 to 0.75 each, and within ten 0.65 or more each (P6)?</td><td><span class="badge bad">failed, by 0.0004</span> organisations were found within ten 0.6496 of the time against a floor of 0.65, so P6 fails. Its other three numbers were inside their bars: first hit, organisations 0.451 and journals 0.540; journals within ten, 0.789. It is the one failure among the 54 predictions, and the only one made with no look at all. Organisation names, which end in a handful of words such as "University", are harder to look up than titles: 0.451 against 0.597 among 100,000</td></tr>
-          <tr id="result-9"><td>7</td><td>A richer key: the mean of the states of all a name's tokens, in place of the last token's state. Among the same million titles, and the OpenAlex names?</td><td><span class="badge ok">7 of 7 held</span> the right name came first 0.851 of the time among a million (bar 0.77 to 0.89), within ten 0.951, at the worst pair of models 0.799, and with an index pooled over four models 0.958, just inside its ceiling of 0.96; the last token's key gave stage 6's 0.407 again. Among 100,000: organisations 0.923, journals 0.830. Of the misses, 0.31 share the query's last word, where the last token's key had 0.56. It is the same text read by two models; whether a state can be found under another name is not tested here</td></tr>
-          <tr id="result-10"><td>8</td><td>Lookup by another name: 20,000 other titles of the test articles (Wikipedia's redirects, other titles that lead to an article), looked up among the million titles with stage 7's keys, beside lookup by the letters alone</td><td><span class="badge muted">predictions written, not yet run</span> the predictions were committed and pushed on 5 December 2026, after a look among 100,000 validation titles; the reading among the million has not been run</td></tr>
+          <tr id="result-9"><td>7</td><td>A richer key: the mean of the states of all a name's tokens, in place of the last token's state. Among the same million titles, and the OpenAlex names?</td><td><span class="badge ok">7 of 7 held</span> the right name came first 0.851 of the time among a million (bar 0.77 to 0.89), within ten 0.951, at the worst pair of models 0.799, and with an index pooled over four models 0.958, just inside its ceiling of 0.96; the last token's key gave stage 6's 0.407 again. Among 100,000: organisations 0.923, journals 0.830. Of the misses, 0.31 share the query's last word, where the last token's key had 0.56. It is the same text read by two models; whether a state can be found under another name is not tested here (stage 8 found it cannot)</td></tr>
+          <tr id="result-10"><td>8</td><td>Lookup by another name: 20,000 other titles of the test articles (Wikipedia's redirects, other titles that lead to an article), looked up among the million titles with stage 7's keys, beside lookup by the letters alone</td><td><span class="badge ok">7 of 7 held</span> the lookup is by wording. Where the other title is another name in different letters, the right article came first 0.011 of the time across models, 0.013 within one model and 0.013 with an index pooled over four; within ten, 0.040 within one model; letters alone, 0.004. Where it is the same name but for case and accents the mean key found it 0.701 of the time across models and 0.865 within one; where it shares a word, 0.281 and 0.409. Where the letters are alike, counting three-letter runs with no model beat the mean key within one model by 0.13 to 0.21. On names the same but for case and accents, the mean key beat the last token's by 0.373 across models; the control gave 0.0001</td></tr>
         </tbody>
       </table>
     </div>
@@ -291,20 +304,26 @@
 
   <section class="prose" aria-labelledby="pk-next-title">
     <h2 id="pk-next-title">Where it stands</h2>
-    <p>Stages 0 to 7 are done and told in one plain
+    <p>Stages 0 to 8 are done and told in one plain
       <a href="https://github.com/PolyLabs-research/platos-key/blob/main/docs/account.md">account</a>,
       with each stage's design, look, predictions and reading in the
       <a href="https://github.com/PolyLabs-research/platos-key/blob/main/docs/decisions.md">decisions log</a>
       and its predictions and bars in
       <a href="https://github.com/PolyLabs-research/platos-key/tree/main/docs/predictions">docs/predictions</a>.
       A planned stage 5b, writing the mean of other models' keys into a model's weights, was
-      dropped once stage 5a showed nothing to gain. Stage 8 asks whether a state can be found by
-      its meaning, under a name's other names; its predictions are pushed and its reading has not
-      been run. After it, the plan has states at any position in ordinary text, and
+      dropped once stage 5a showed nothing to gain. Stage 8 asked whether a state can be found by
+      its meaning, under a name's other names, and found that lookup among bare names is by
+      wording. Stage 9, designed on 5 December and not yet run, takes the state where the model
+      is about to say what a name refers to: the name inside a short prompt that asks what it is,
+      the state at the prompt's last token, inside one model first. It is a look on validation
+      names, so whatever it shows, a claim would still need predictions and one reading of names
+      not used there. After it, the plan has states at any position in ordinary text, and
       OpenAlex's organisations as a third source of facts.</p>
     <p>The record names two uses. One is looking things up inside models: a compact shared index
-      that any model can be added to, where a hit says what a state is about but needs a swap as a
-      second check that the state can be used. The other is finding where a model fails: a fact
+      that any model can be added to, where a hit says that two states came from the same words,
+      not that they mean the same (stage 8) nor that the state can be used, so a hit that matters
+      needs a swap as a second check. Corrected on 5 December: this said a hit tells what a state
+      is about. The other is finding where a model fails: a fact
       that comes back with another model's key was lost in forming the key, and one that does not
       was lost further up, or was never there; the same test compares a model before and after
       tuning. In its own words, it is not a cheap way to a more accurate model.</p>
