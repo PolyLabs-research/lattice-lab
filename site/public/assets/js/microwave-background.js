@@ -192,8 +192,8 @@ numbersTable("hp-hist-table", ["A−, from", "to", "simulated skies"],
     .concat([["the real sky", "", String(HP_REAL)], ["95% of simulated skies below", "", String(HP_Q95)]]));
 numbersTable("hp-r1-table", ["Spots taken away", "p, every sky alike", "p, the real sky alone", "The real sky's A−"],
   HP_R1.map(r => [String(r.k), String(r.fair), String(r.alone), String(r.a)]));
-numbersTable("hp-ranks-table", ["Rank", "l, b", "The real sky", "Simulated median", "Simulated skies stronger"],
-  HP_RANKS.map(r => [String(r.rank), `${r.lb[0]}°, ${r.lb[1]}°`, minus(r.real), minus(r.median), (100 * r.stronger).toFixed(1) + "%"]));
+numbersTable("hp-ranks-table", ["Rank, at l, b", "Real sky", "Median", "Skies stronger"],
+  HP_RANKS.map(r => [`${r.rank}, at ${r.lb[0]}°, ${r.lb[1]}°`, minus(r.real), minus(r.median), (100 * r.stronger).toFixed(1) + "%"]));
 
 function drawHawking() { drawHist(); drawR1(); drawRanks(); }
 drawHawking();

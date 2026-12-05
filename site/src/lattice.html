@@ -50,6 +50,58 @@
       check yourself, and a record of every step an agent took.</p>
   </section>
 
+  <section class="figure" aria-labelledby="lt-spread-title">
+    <div class="figure-head">
+      <h2 id="lt-spread-title">One registered test: laws from small grids, tried on grids sixteen times as wide</h2>
+      <span class="eyebrow">zooming out · 124 of 124 held</span>
+    </div>
+    <p style="margin: 0">How much a world's live fraction varies from one start to the next,
+      against the side of its grid. On sides 32 to 256 the spread fell as one over the side, as it
+      would if the world were many independent patches. That law was written to the ledger, with a
+      prediction and the range it would accept at each side from 512 to 4,096, before any grid
+      that size was run. The eight drawn here held, and so did every other prediction of the test.</p>
+    <div class="chart-box fit"><svg id="lt-spread" viewBox="0 0 760 330" role="img" aria-labelledby="lt-spread-title lt-spread-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" style="fill: var(--cell)"/></svg>Life against HighLife, under the standoff: circles, solid line</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="3" y="3" width="7" height="7" transform="rotate(45 6.5 6.5)" style="fill: var(--gold)"/></svg>a soup of five species, under the random draw: diamonds, dashed line</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="4" y="1" width="5" height="11" rx="1" style="fill: var(--cell-soft); stroke: var(--cell); stroke-width: 1"/></svg>the range a prediction would accept</span>
+    </div>
+    <p class="tip" id="lt-spread-tip" aria-live="polite">Point at a side, or tap it, for its readings.</p>
+    <details class="numbers" style="min-width: 0"><summary>The numbers in this chart</summary><div id="lt-spread-table"></div></details>
+    <p class="note" id="lt-spread-cap">The spread is the standard deviation, over the starts, of
+      the share of cells alive at the end of a run: 32 starts at each side up to 1,024, and 16 at
+      2,048 and 4,096. Both axes are logarithmic. The lines are the registered laws, 0.536047 / side
+      for Life against HighLife and 0.257311 / side for the soup, their amplitudes fitted on sides
+      32 to 256. A bar is the range a prediction would accept: 3.29 combined standard errors either
+      side, in logarithms, the 99.9% level. The bars are longer at 2,048 and 4,096, where there were
+      fewer starts. At those four sides the two worlds' bars and marks are drawn a few pixels apart
+      so that both can be seen.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="lt-tests-title">
+    <div class="figure-head">
+      <h2 id="lt-tests-title">Every registered test, by the day it was registered</h2>
+      <span class="eyebrow">one mark for each row of the table below</span>
+    </div>
+    <p style="margin: 0">The tests fall in two stretches of work: from 17 October to 3 November the
+      parity laws, the atlas, the agents with the cubes and ninth powers, and the quantum codes; and
+      from 23 to 30 November the ladder that zooms out. Every line of work with more than one test has had a
+      miss.</p>
+    <div class="chart-box fit"><svg id="lt-tests" viewBox="0 0 760 400" role="img" aria-labelledby="lt-tests-title lt-tests-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" style="fill: var(--cell)"/></svg>held</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="3.2" y="3.2" width="6.6" height="6.6" transform="rotate(45 6.5 6.5)" style="fill: var(--gold-soft); stroke: var(--gold); stroke-width: 1.5"/></svg>held, but a part failed</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="3" y="3" width="7" height="7" transform="rotate(45 6.5 6.5)" style="fill: var(--gold)"/></svg>did not hold</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4" style="fill: var(--paper); stroke: var(--muted); stroke-width: 1.5"/></svg>running</span>
+    </div>
+    <p class="tip" id="lt-tests-tip" aria-live="polite">Point at a mark, or tap it, to see which test it is.</p>
+    <details class="numbers" style="min-width: 0"><summary>The numbers in this chart</summary><div id="lt-tests-table"></div></details>
+    <p class="note" id="lt-tests-cap">Each mark is set on the day, in UTC, that the first
+      prediction of its test was written to the test's ledger; the marks of one day are stacked,
+      earliest at the bottom. The axis leaves out 4 to 22 November, when no test was registered.
+      How each test came out is as its row in the table below records it.</p>
+  </section>
+
   <section class="figure" aria-labelledby="board-title">
     <div class="figure-head">
       <h2 id="board-title">Registered tests, misses included</h2>

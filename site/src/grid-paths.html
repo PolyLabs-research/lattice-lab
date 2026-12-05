@@ -93,6 +93,39 @@
       not drawn.</p>
   </section>
 
+  <section class="figure" aria-labelledby="gp-dir-title">
+    <div class="figure-head">
+      <h2 id="gp-dir-title">Off the square: toward 2 from either side</h2>
+      <span class="eyebrow">stages 3 and 3b · the square to 1 by 181</span>
+    </div>
+    <p style="margin: 0">Two worlds of the chart above, on grids of every proportion from the square,
+      at the left, to grids with 181 columns for each row, at the right. Gamma numbers of shape
+      0.354, whose hazard falls, read above 2 in every direction measured; bell-curve numbers, whose
+      hazard rises, read below it. As the grid thins both move toward 2, and neither crosses it: the
+      hazard rule holds off the square too. On a thin strip the limit of every kind with enough
+      moments is 2, proved in 2004, but the approach is slow: at 1 by 181 the bell-curve world reads 1.9431. The rings are solved
+      worlds, which read 2 off the square as on it.</p>
+    <div class="chart-box fit"><svg id="gp-dir" viewBox="0 0 760 340" role="img" aria-labelledby="gp-dir-title gp-dir-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--cell); stroke-width: 2"/><path d="M6.5 1.5 L11.5 10 L1.5 10 Z" style="fill: var(--cell)"/></svg>gamma, shape 0.354: the hazard falls</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--gold); stroke-width: 2" stroke-dasharray="3 2"/><path d="M6.5 11.5 L11.5 3 L1.5 3 Z" style="fill: var(--gold)"/></svg>bell curve: the hazard rises</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.2" style="fill: none; stroke: var(--ink); stroke-width: 1.8"/></svg>solved worlds: no memory</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--ink); stroke-width: 1.4" stroke-dasharray="3 2"/></svg>2</span>
+    </div>
+    <p class="tip" id="gp-dir-tip" aria-live="polite">Point at a proportion, or tap it, for its readings.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="gp-dir-table"></div></details>
+    <p class="note" id="gp-dir-cap">Each limit is read with the power of the approach held at −2/3,
+      as the write-ups of stages 3 and 3b give it
+      (<a href="https://github.com/PolyLabs-research/grid-paths/blob/main/docs/stage-3.md">docs/stage-3.md</a>,
+      <a href="https://github.com/PolyLabs-research/grid-paths/blob/main/docs/stage-3b.md">docs/stage-3b.md</a>),
+      to four decimals; its errors, 0.0010 to 0.0032, are too small to draw. The proportions step by a
+      factor of √2, rounded as the record rounds them. At 1 by 4 and 1 by 32 the loop gave no limit
+      for the bell-curve world, so by the rule those two were left out of the verdicts; the hollow marks there
+      are the sharper reading alone, which the record gives in brackets. Gamma numbers were run to
+      1 by 32 only. Uniform numbers, run beside the bell curve, are not drawn: from 1 by 16 on they
+      read the same as the bell curve within their errors.</p>
+  </section>
+
   <section class="open" aria-label="What has and has not been shown">
     <p><strong>The hazard rule.</strong> A hazard that falls belongs to a kind with a fat upper
       tail, one that rises to a kind with a thin one, and a level hazard to the two solved kinds,
@@ -134,6 +167,43 @@
       and the bound; the results that came after them, from the skewness form on, have not been
       searched for. One independent agent derived the stage 4 argument a second time, with the same
       numbers. No specialist has reviewed any of it.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="gp-pred-title">
+    <div class="figure-head">
+      <h2 id="gp-pred-title">How far from 2: 33 limits given before they were measured</h2>
+      <span class="eyebrow">stages 4 and 11 to 14 · registered</span>
+    </div>
+    <p style="margin: 0">Each row is a fresh world whose limit a formula gave before its grids were
+      run: stage 4's first-order formula, with nothing fitted, then the parts of the law added in
+      stages 11 to 14. The mark is the measured limit minus the formula's, with the measured limit's
+      error either side; a mark on the dashed line is on the formula. Thirty held, the furthest of
+      them 0.0052 off. The three that failed are all on the square and all read above their formula.
+      Read after the verdicts, and not registered, they share one pattern: on the square, at a given
+      skewness, heavier far tails read higher.</p>
+    <div class="chart-box fit"><svg id="gp-pred" viewBox="0 0 760 700" role="img" aria-labelledby="gp-pred-title gp-pred-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--cell); stroke-width: 2"/><circle cx="6.5" cy="6.5" r="4" style="fill: var(--cell)"/></svg>held</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="0" y1="6.5" x2="13" y2="6.5" style="stroke: var(--gold); stroke-width: 2"/><rect x="3" y="3" width="7" height="7" transform="rotate(45 6.5 6.5)" style="fill: var(--gold)"/></svg>failed</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><line x1="6.5" y1="0" x2="6.5" y2="13" style="stroke: var(--ink); stroke-width: 1.4" stroke-dasharray="3 2"/></svg>on the formula</span>
+    </div>
+    <p class="tip" id="gp-pred-tip" aria-live="polite">Point at a row, or tap it, for its reading.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="gp-pred-table"></div></details>
+    <p class="note" id="gp-pred-cap">Each prediction was judged by its test's own rule, fixed before
+      the run: for stage 4, within 0.006 of the formula; for stages 11 to 14, within three of the
+      test's errors, which combine the limit's error with the formula's own and, as registered, were
+      widened by the excess scatter seen beforehand. The bars show the limit's error alone, so they
+      are narrower than the tests'. Stage 4's formula is for the square, and for its four oblong
+      worlds it was multiplied by the direction factor. The numbers are the stage write-ups'
+      (<a href="https://github.com/PolyLabs-research/grid-paths/blob/main/docs/stage-4.md">stage 4</a>,
+      <a href="https://github.com/PolyLabs-research/grid-paths/blob/main/docs/stage-11.md">11</a>,
+      <a href="https://github.com/PolyLabs-research/grid-paths/blob/main/docs/stage-12.md">12</a>,
+      <a href="https://github.com/PolyLabs-research/grid-paths/blob/main/docs/stage-13.md">13</a> and
+      <a href="https://github.com/PolyLabs-research/grid-paths/blob/main/docs/stage-14.md">14</a>),
+      to four decimals; the limit's errors for stages 11 to 14 are rounded to four decimals from the
+      studies' records. Stages 11 to 14 also registered controls, rival formulas that had to miss,
+      and every one did; they are in the write-ups, not drawn. Stage 13's predictions of how fast the tail
+      term fades are not limits and are not drawn; both failed.</p>
   </section>
 
   <section class="figure" aria-labelledby="gp-board-title">
