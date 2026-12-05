@@ -260,6 +260,7 @@ a.card:hover { border-color: var(--cell); color: var(--ink); }
 .figure {
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 22px; display: grid; gap: 18px; min-width: 0;
+  grid-template-columns: minmax(0, 1fr);   /* a wide table scrolls in its own box, not the page */
 }
 .figure-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; }
 .figure-head h2, .figure-head h3 { font-size: var(--step-1); }
