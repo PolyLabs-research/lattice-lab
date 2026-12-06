@@ -1,0 +1,133 @@
+<main class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Primes · Research note · <time datetime="2026-12-06">6 December 2026</time></div>
+    <h1>Faster elliptic-curve factorisation for small semiprimes</h1>
+    <p class="lede">On two fresh sets of 65–72-bit semiprimes, we cut the CPU time for complete
+      factorisation by <strong>28.56% and 28.50%</strong> against a tuned YAFU solver. Both
+      programs tried the same elliptic curves in the same order. The saving came from a shorter
+      way to multiply numbers of this size.</p>
+  </header>
+
+  <section class="prose" aria-labelledby="comparison">
+    <h2 id="comparison">What did the stopwatch measure?</h2>
+    <p>A semiprime is the product of two primes. We gave each solver only the product and timed
+      it until it returned the complete prime factorisation. Our starting point was YAFU, an
+      independent factoring project. We let the comparison choose among its curve routines and
+      preliminary factor tests, and direct factorisation with FLINT. Development used 1,536
+      separate products. We fixed the settings before generating either evaluation set.</p>
+    <p>For the primary test, both sides chose YAFU’s Edwards elliptic-curve method with the
+      same curve schedule and no preliminary test. The method tries arithmetic on a curve
+      modulo the product. A greatest common divisor can expose one prime factor, allowing
+      exact division to recover the other. Both solvers found a divisor on the curves for all
+      4,096 primary products. The timer included checking the cofactors. Afterwards we checked
+      every answer against independently certified prime labels.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="times">
+    <h2 id="times">Complete factoring time in microseconds per integer</h2>
+    <div class="table-box" role="region" aria-label="Primary factoring times" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Factor sizes or source</th><th scope="col" class="num">A · YAFU</th><th scope="col" class="num">A · PolyLabs</th><th scope="col" class="num">B · YAFU</th><th scope="col" class="num">B · PolyLabs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">24 × 44 bits</th><td class="num">25.63</td><td class="num">18.77</td><td class="num">25.11</td><td class="num">18.47</td></tr>
+          <tr><th scope="row">34 × 34 bits</th><td class="num">59.85</td><td class="num">42.45</td><td class="num">60.77</td><td class="num">43.07</td></tr>
+          <tr><th scope="row">36 × 36 bits</th><td class="num">85.76</td><td class="num">60.40</td><td class="num">88.81</td><td class="num">62.49</td></tr>
+          <tr><th scope="row">Prime-pair archive, above 64 bits</th><td class="num">49.11</td><td class="num">34.95</td><td class="num">48.87</td><td class="num">34.82</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Each row contains 512 fresh products in each cohort. Look at the first two rows. Both have
+      exactly the same mix of 67- and 68-bit products. Finding two similarly sized factors took
+      more than twice as long as finding the unequal pair, for both solvers.</p>
+    <p class="note">The primary result gives each row equal weight in the geometric mean of the
+      four time ratios. The paired 95% intervals for CPU time saved were 28.48–28.64% in A and
+      28.42–28.57% in B. A separate timing pass through the Python entry point, including selection
+      of the solver by input size, saved 28.42% and 28.47% on these same integers.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="arithmetic">
+    <h2 id="arithmetic">Where the arithmetic gets shorter</h2>
+    <p>YAFU already processes eight curves on one integer at a time. It stores each modular
+      value in two base-2<sup>52</sup> digits. That format accommodates a 104-bit modulus.
+      We kept the format and used the fact that our particular modulus was smaller.</p>
+    <p>Let <i>N</i> be the odd number being factored. Even when the code adds or subtracts
+      before multiplying, the raw product <i>T</i> is below 2<i>N</i><sup>2</sup>.
+      For <i>N</i> &lt; 2<sup>77</sup> and the existing Montgomery radix <i>R</i> = 2<sup>104</sup>,
+      this gives <i>T</i>/<i>R</i> &lt; 2<sup>51</sup>. In other words, the part of the raw product
+      above its lowest 104 bits fits in one 52-bit digit. The specialised routine can omit work
+      on higher digits while still reducing the result exactly modulo <i>N</i>.</p>
+    <p>We tested 36,864 arithmetic results against exact integer calculations, including inputs
+      near the width limits. On 720 further comparisons the stock and specialised routines,
+      following identical curves, returned the same divisor or both reported a miss.
+      <a href="https://github.com/bbuhrow/yafu/blob/cf5c785b7f92b78b38024a5073f1ea8ce73f1b1f/factor/gmp-ecm/tinyecm_edw.c">YAFU source at the revision tested</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="pretest">
+    <h2 id="pretest">A test can find factors and still cost time</h2>
+    <p>The original idea came from looking at primes in different bases. Since 210 is the
+      product of 2, 3, 5 and 7, its residue classes give a convenient way to group candidate
+      exponents in Pollard’s <i>p</i> − 1 method. Our preliminary test pairs exponents of the
+      form 210<i>k</i> − <i>r</i> and 210<i>k</i> + <i>r</i>, so one modular calculation can
+      detect a factor from either side.</p>
+    <p>It found a factor in <strong>348 of 1,024</strong> larger unequal-factor products and
+      <strong>89 of 1,024</strong> larger balanced products in A and B. But every input paid
+      for the attempt. With the faster curves available, the time it saved on hits failed to
+      cover its cost across those cohorts.</p>
+    <p>That observation suggested removing the pretest. Before making more products, we fixed
+      the curves, the comparisons and the decision rule. Cohorts C and D each contained 1,024
+      products with 28-bit and 48-bit factors and 1,024 with 38-bit and 39-bit factors.
+      The products spanned 75–77 bits.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="follow-up">
+    <h2 id="follow-up">What removing the pretest bought on fresh integers</h2>
+    <div class="table-box" role="region" aria-label="Larger-product CPU savings with confidence intervals" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Comparison for the specialised solver without the pretest</th><th scope="col">C · CPU time saved [95% interval]</th><th scope="col">D · CPU time saved [95% interval]</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tuned YAFU</th><td>28.62% [26.59, 30.65]</td><td>29.39% [28.54, 30.27]</td></tr>
+          <tr><th scope="row">Stock arithmetic, identical curves</th><td>27.74% [26.31, 28.98]</td><td>28.90% [28.29, 29.34]</td></tr>
+          <tr><th scope="row">Our solver with the pretest</th><td>6.19% [4.35, 7.96]</td><td>5.71% [3.95, 7.39]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The last row isolates the price of the pretest. All three comparisons met the decision
+      rule in both cohorts, so the released solver skips the pretest for this size band.
+      The benefit of removing it varied by factor shape. For the balanced products alone in
+      cohort D, the saving was 1.12%, with an interval from −1.21% to 3.28%.</p>
+    <a href="assets/factoring/factorisation-performance.png" aria-label="Open the full-size factoring performance figure">
+      <img src="assets/factoring/factorisation-performance.png" width="1575" height="1190"
+           style="display:block;width:100%;height:auto" loading="lazy"
+           alt="CPU savings for each primary group cluster between 26% and 30%. The larger-input follow-up shows about 28–29% savings against stock arithmetic and about 6% from removing the pretest.">
+    </a>
+  </section>
+
+  <section class="prose" aria-labelledby="scope">
+    <h2 id="scope">What the measurements cover</h2>
+    <p>The timed workload was one semiprime at a time in a warmed process on a single pinned
+      core of an AMD Ryzen AI Max+ 395 with AVX-512 IFMA instructions. Both builds used
+      the same native compiler flags. Python was 3.12.3 and FLINT was 3.6.0. Across all
+      measured sizes the audit replayed both solvers on 16,384 distinct held-out products.
+      Through 64 bits both selections retained YAFU’s word-size solver. Above 77 bits the
+      implementation delegates to FLINT. Measuring other processors, larger numbers and other
+      kinds of composite would be separate experiments.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="data">
+    <h2 id="data">Recalculate the results</h2>
+    <p>The CSV gives the CPU time per complete factorisation for each block of 32 integers,
+      each method and each of seven randomised rounds. The calculation takes the median round
+      time for each block, then averages the blocks within each group. To get the intervals,
+      it resamples the same blocks for both methods within each group 10,000 times. The
+      intervals describe variation across these inputs on this machine.</p>
+    <p>Save both downloads in one directory. With Python 3 and NumPy installed, run
+      <code>python3 recalculate.py timings.csv</code> to reproduce the cohort savings and
+      intervals from the measurements. The CSV includes the smaller controls and the repeat
+      through the Python entry point.</p>
+    <ul>
+      <li><a href="assets/factoring/timings.csv" download>Download the block timings (CSV)</a></li>
+      <li><a href="assets/factoring/recalculate.py" download>Download the analysis script (Python)</a></li>
+      <li><a href="https://www.ams.org/journals/mcom/1987-48-177/S0025-5718-1987-0866113-7/S0025-5718-1987-0866113-7.pdf">Background on Pollard’s methods and elliptic-curve factorisation</a></li>
+    </ul>
+  </section>
+</main>
