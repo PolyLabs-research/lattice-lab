@@ -97,6 +97,9 @@ cards in step.
 - None of the pages names a person, a pod, a machine's paths or an account's spend.
 - Primes is based on the owner's local records. Do not invent a GitHub link for it. Its interval
   chart reads its accessible HTML table, whose values come from `primes/viz/interval-results.md`.
+  The integer factorisation article has its own dated local-source entry. To regenerate its public
+  timings CSV and figure, run `python3 site/build_factoring_evidence.py /path/to/factoring/accelerated`.
+  Readers can recalculate the savings and intervals with the published CSV and Python script.
 
 ## Rebuilding
 

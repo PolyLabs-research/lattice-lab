@@ -14,11 +14,12 @@
   </header>
 
   <dl class="facts" aria-label="The primes programme in brief">
-    <div><dt>Records reviewed</dt><dd>5 December 2026</dd></div>
+    <div><dt>Gap and analytic records reviewed</dt><dd>5 December 2026</dd></div>
     <div><dt>Complete table</dt><dd>455,052,511 primes below 10¹⁰</dd></div>
     <div><dt>Prime-pair products</dt><dd>1,000,000,000 rows, checked by exact arithmetic</dd></div>
     <div><dt>Fresh forecasts</dt><dd>Separate windows near 10¹¹, 10¹² and 10¹³</dd></div>
-    <div><dt>Source</dt><dd>Local research records, not yet published; named below</dd></div>
+    <div><dt>Factorisation study</dt><dd><a href="prime-factorisation.html">6 December 2026 · 65–77-bit semiprimes</a></dd></div>
+    <div><dt>Sources</dt><dd>Local gap and analytic records are named below. The factorisation article includes downloadable measurements.</dd></div>
   </dl>
 
   <section class="prose" aria-labelledby="primes-data-title">
@@ -116,6 +117,8 @@
           <tr><td>Budget and arithmetic value · 4 Dec</td><td>Certify in Lean the q = 8 tail budget and the direct arithmetic value</td><td><span class="badge ok">proved</span> Two steps, with 18 and 26 theorems. Lean proves C &lt; 149, so the cut-off error is below 0.000861 at every height from 416, the height the run used. It proves the arithmetic value lies between −0.001439874808 and −0.001439874807; that value was already known, so this is not a new prediction. The interval this gives for the finite integral does not use the saved quadrature, and does not show that the saved, narrower ball is correct.</td></tr>
           <tr><td>Character tables and Hurwitz formulas · 4 Dec</td><td>Match the program's character tables to the proved integrand, and prove Hurwitz-zeta formulas for its L-functions</td><td><span class="badge ok">proved</span> An exhaustive audit checked all 256 character values the program used against exact integers. Lean proves that these tables are the four characters modulo 8 and their quadratic twists, and that the program's integrand is the one the bounds cover (37 theorems). It proves the finite Hurwitz-zeta formulas for the L-values and their derivatives at every positive modulus (51 theorems). The audit covers these tables; it does not verify the compiled library.</td></tr>
           <tr><td>Hurwitz error bounds · 4–5 Dec</td><td>Bound in Lean the error of finite Hurwitz-zeta sums near the integration path</td><td><span class="badge ok">proved</span> Three steps, with 27, 39 and 30 theorems, bound value and derivative errors on discs of radius 1/4 around the path up to height 416. For a derivative error of 10⁻⁶ the bounds need 64,000,000,000,001 terms per sum without corrections, 25,601 with the first Euler–Maclaurin correction and 1,601 with the first Bernoulli correction added. These counts come from proved bounds; they are not measured run times. Carrying the errors through L′/L, and rounding, are not yet proved.</td></tr>
+          <tr><td>Factorisation arithmetic · 6 Dec</td><td><a href="prime-factorisation.html#times">Compare complete factoring time on identical Edwards curves</a></td><td><span class="badge ok">replicated</span> Width-specific arithmetic saved 28.56% and 28.50% across two held-out 65–72-bit workloads on one processor.</td></tr>
+          <tr><td>Factorisation pretest · 6 Dec</td><td><a href="prime-factorisation.html#follow-up">Repeat the comparison with the base-210 pretest removed</a></td><td><span class="badge ok">replicated</span> Omitting the pretest saved 6.19% and 5.71% against the same solver with it enabled, averaged across two factor shapes in each fresh 75–77-bit cohort.</td></tr>
         </tbody>
       </table>
     </div>

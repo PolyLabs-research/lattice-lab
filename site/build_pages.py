@@ -107,6 +107,12 @@ PAGES = {
         "certified L-function benchmarks. What passed, and what remains open.",
         "primes",
     ),
+    "prime-factorisation": (
+        "Faster elliptic-curve factorisation for small semiprimes",
+        "Width-specific arithmetic saved 28.5% of factoring CPU time on two held-out workloads of "
+        "65–72-bit semiprimes. Read the method and download the measurements.",
+        "primes",
+    ),
     "tiny-alphazero": (
         "Tiny AlphaZero: a 6.5M-parameter chess network",
         "A 6.5M-parameter chess network trained by self-play on one small computer: 25 registered "
@@ -206,6 +212,10 @@ NAV = [
 
 # A programme's own pages, shown as a second row on each of them.
 SUBNAV = {
+    "primes": [
+        ("primes", "Programme"),
+        ("prime-factorisation", "Integer factorisation"),
+    ],
     "lattice": [
         ("lattice", "Overview"),
         ("model", "The model"),

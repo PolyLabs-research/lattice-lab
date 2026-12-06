@@ -186,6 +186,50 @@
         "outline/euler-maclaurin/attempt-11/manifest.json",
         "outline/euler-maclaurin-second/attempt-6/manifest.json"
       ]
+    },
+    "primes-factoring": {
+      "public": false,
+      "review_mode": "local-only",
+      "reviewed": "2026-12-06",
+      "pages": [
+        "prime-factorisation"
+      ],
+      "source_workspace": "Primes research",
+      "baseline_commits": {
+        "primes": "66d8bffae12142a33ae8146a2fad62fb13218080"
+      },
+      "note": "Owner-requested publication of the local factoring experiment. The page publishes selected block timings, a figure, and a standalone recalculation script. File hashes identify the underlying local study.",
+      "files": {
+        "primes/factoring/accelerated/README.md": "21a96efc6a57ec5378ea69d0674639542a4a6d6897ef988f4c3aa854725d9694",
+        "primes/factoring/accelerated/protocol.md": "db4b76f960d1a0e5367faece6dc6f55c983ed51199b39f75e6a970a065affc9d",
+        "primes/factoring/accelerated/extension-protocol.md": "52c929cb0dbc0f365e883571448059d86041d47d06f392df29d80cb4baef027c",
+        "primes/factoring/accelerated/radix52.h": "1054d1701f75d3861a82a0f34990253e23d747feda3db0bf11fdf11eddd971e5",
+        "primes/factoring/accelerated/paired.c": "05b07d9730b306cefe04f92883deeb323fac4860440f9345ecca49cb2eb6946c",
+        "primes/factoring/accelerated/study.py": "f8a94abe5420c5ca010bfa2cf1d940686a8519f1b1f78ee0c6ea66dbfe07d474",
+        "primes/factoring/accelerated/extension.py": "b3ebd014795edcb4c55b8faeea48449cb03a1c672132f644762b1ee8c5a157bb",
+        "primes/factoring/accelerated/public_timing.py": "58664b50b3183758a69be57e0c1518f76cb7e60eeb7c3d9eaab10cc5e50a99c0",
+        "primes/factoring/accelerated/verify.py": "7d119e385a14ce0855716633e5088838470d0d34132232ef50047355e2f48d60",
+        "primes/factoring/accelerated/check.py": "8b1019bd5f781ce6c43b914bb2e837cdfea08f157b4d0bd43e40fcdfc15737ec",
+        "primes/factoring/accelerated/results/selection.json": "6bad09114cdf9508dc7b25e55beae48393e9e1cb1952f4d8cfafdd683f045494",
+        "primes/factoring/accelerated/results/extension-selection.json": "233880328fd92281ab8f24c8b52ee5e8ba82043600ee2b94329cbbf580d3c53d",
+        "primes/factoring/accelerated/results/deployed.json": "b1e5119b8d20511b4eae6c3454837478f0e0ff2de47381e18fe0770a4f703bf7",
+        "primes/factoring/accelerated/results/audit.json": "130d0018299fb701e4af30e18e05758018a722ea46036714c109484d261c51ee",
+        "primes/factoring/accelerated/results/public-summary.json": "246cefd68280dfe2bd5e3d285fbc06987e4a3317334f2249b5beee2470c9e407",
+        "primes/factoring/accelerated/results/public-timings.json": "e705e2a7d6212be01eb782e97a0ff70a5940c67944f5333b3741a26418e7173f",
+        "primes/factoring/accelerated/results/factorisation-performance.png": "582cff1c1e672c0efa9abfb21d89c3ed28b2653515e8818c4513ab50cf7dd2b9",
+        "primes/factoring/accelerated/results/A-timings.json": "5cf1daa82a4ee58856b94d3b7d0959589d55e21c6684b94e48593e3b1fe159a5",
+        "primes/factoring/accelerated/results/A-summary.json": "0abb42d6a6ac9d3d81d16001c7e48cad71ec9f11a05918ffdc0e10b917e984cc",
+        "primes/factoring/accelerated/results/A-inputs.json": "2470a20970619452d1a1f3014f3b07a70412efee5b00eb58c4f2fd9c837bd867",
+        "primes/factoring/accelerated/results/B-timings.json": "9b663caccb79a91ce621afe8972b1fd9e3a83ba4335ef864a7166375069e37c4",
+        "primes/factoring/accelerated/results/B-summary.json": "56aa1531939d666acd3f052cfd5ec72e8bbedc434c7fb4298556c202e094ce6c",
+        "primes/factoring/accelerated/results/B-inputs.json": "d1633cb95786a8bd83671a612b792d74cbf1535ae2528f9fb5e0f9776c58e63b",
+        "primes/factoring/accelerated/results/C-timings.json": "7426a6d5fce7fa5b5cdb5b4369778c3157d614b654d912b809d2552872783be4",
+        "primes/factoring/accelerated/results/C-summary.json": "2fc972f225298d1cd61dc41e1d0e31014fcf8e82a62fef641b833b3b56f39258",
+        "primes/factoring/accelerated/results/C-inputs.json": "64e87acb081bf1270453bc324b689197074db48ff2af917760013a97a67d5043",
+        "primes/factoring/accelerated/results/D-timings.json": "8744c01b3d72c8635e343e9fe9d274f6ef2538bf7ae8a2a7734f1cdec946bda5",
+        "primes/factoring/accelerated/results/D-summary.json": "fb5ce27fd2e80f1a69e6cceadfc62ca0a3221ffd40643105f8c3dac8c2145ca9",
+        "primes/factoring/accelerated/results/D-inputs.json": "5b4731e8b2643887ba06442c04f6ff547c97894c27f4ce4615678402f192b502"
+      }
     }
   }
 }
