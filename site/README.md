@@ -26,6 +26,8 @@ site/
     primes.html, tiny-alphazero.html, reckoner.html, protocell.html, microwave-background.html,
     grid-paths.html, lhc.html, research-loop.html, organisation.html, corpus-lens.html
                                      one page per programme
+    protocell-chapter-2.html, protocell-chapter-3.html
+                                     Protocell's later chapters, a second row under its page
     contact.html, 404.html
     sitemap.xml, robots.txt, favicon.ico, apple-touch-icon.png
     assets/site.css, assets/lib.js (shared maths, SHA-256, charts), assets/fonts/

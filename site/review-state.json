@@ -38,9 +38,11 @@
     "protocell": {
       "repo": "PolyLabs-research/protocell",
       "public": true,
-      "commit": "889b52cb8ed39c2a66b38192ebb1fcc321a02cf0",
+      "commit": "820d067afe74f68bca7eea25c83000c0833dab85",
       "pages": [
-        "protocell"
+        "protocell",
+        "protocell-chapter-2",
+        "protocell-chapter-3"
       ]
     },
     "microwave-background": {
