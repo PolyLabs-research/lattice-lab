@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protocell chapter 2: a second system, wired six ways · PolyLabs Research</title>
+<meta name="description" content="A second system that senses the cell&#x27;s own reserve and damage, wired to the evolved swimmer six ways: the systems integrate, but the wiring does not rank as expected.">
+<link rel="canonical" href="https://polylabs-research.net/protocell-chapter-2">
+<meta property="og:url" content="https://polylabs-research.net/protocell-chapter-2">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="Protocell chapter 2: a second system, wired six ways">
+<meta property="og:description" content="A second system that senses the cell&#x27;s own reserve and damage, wired to the evolved swimmer six ways: the systems integrate, but the wiring does not rank as expected.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/protocell-chapter-2", "url": "https://polylabs-research.net/protocell-chapter-2", "name": "Protocell chapter 2: a second system, wired six ways", "description": "A second system that senses the cell's own reserve and damage, wired to the evolved swimmer six ways: the systems integrate, but the wiring does not rank as expected.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Protocell", "item": "https://polylabs-research.net/protocell"}, {"@type": "ListItem", "position": 3, "name": "Chapter 2", "item": "https://polylabs-research.net/protocell-chapter-2"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <a class="head-link" href="contact">Contact</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice">lattice-lab</a>
+      <a href="primes">Primes</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell" aria-current="true">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop">Research loop</a>
+      <a href="platos-key">Plato's Key</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
+  </div>
+  <div class="bar sub">
+    <nav class="nav subnav" aria-label="Protocell pages">
+      <a href="protocell">Chapter 1</a>
+      <a href="protocell-chapter-2" aria-current="page">Chapter 2</a>
+      <a href="protocell-chapter-3">Chapter 3</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Protocell · Chapter 2</div>
+    <h1>A second system: does the way it is wired decide how well the cell does?</h1>
+    <p class="lede">The first chapter ended with one system doing one job, and a rule of six numbers
+      doing it as well. The hypothesis is about systems interacting, so the cell was given a second
+      system, a keeper that senses its own reserve and damage, and a world in which the first
+      system cannot cope alone. How the two are wired is the experiment: six ways, from no links
+      at all to one network with no boundary, and a master over two complete swimmers.</p>
+  </header>
+
+  <dl class="facts" aria-label="Chapter 2 in brief">
+    <div><dt>Ran</dt><dd>29 November to 5 December 2026; closed 5 December</dd></div>
+    <div><dt>The world</dt><dd>Chapter 1's four worlds, where light above a threshold now burns and light a full cell cannot store harms too</dd></div>
+    <div><dt>The second system</dt><dd>A keeper of 4 neurons sensing the reserve and the damage, with no cilia: it acts only through the swimmer</dd></div>
+    <div><dt>The search</dt><dd>Five runs for each of six wirings, 400 generations each, every one starting from the same evolved generalist</dd></div>
+    <div><dt>The bar</dt><dd>In each world the better of two rules that read the body, B11 or B14</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/chapter2.md">docs/chapter2.md</a> and the decisions log, D95 to D109</dd></div>
+  </dl>
+
+  <section class="figure" aria-labelledby="c2-wire-title">
+    <div class="figure-head">
+      <h2 id="c2-wire-title">Six ways to wire a second system</h2>
+      <span class="eyebrow">stage 10b · what may cross</span>
+    </div>
+    <div class="wirings" id="c2-wirings"></div>
+    <p class="note">Only what may cross between the two systems changes. The swimmer is chapter 1's
+      cell, 16 wall neurons and 8 core neurons; the keeper adds 32 numbers. Every run starts as the
+      reference generalist from chapter 1 with the keeper silent and every link at zero, a cell
+      that lives the generalist's life exactly, in every wiring. The numbers searched are 167 for
+      apart, 175 for one wire, 96 for bolted on (the swimmer is held fixed), 231 for grown together,
+      271 for one network and 301 for the master.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="c2-q-title">
+    <h2 id="c2-q-title">The question, and the world it needed</h2>
+    <p>The programme's thesis has two parts. The systems should <strong>integrate</strong>: the
+      whole does what neither part does, and what each does depends on the other. And the
+      <strong>wiring</strong> should matter: systems grown together in one network should do
+      better than finished parts with connectors, and better than a master over complete
+      controllers, which the thesis calls daisy chaining, where the network does not learn the
+      relationships.</p>
+    <p>Stage 10a looked for a world where the right light depends on the cell's own state. Under
+      two harms together, light above a threshold and light a full cell cannot store, a rule that
+      reads the body beats the best rule that reads only the light by 0.16 to 0.23 at home, under
+      flickering clouds and when shaded. Under the travelling spot a level of light held by loops is
+      enough. Chapter 1's generalists survive none of their lives in three of the four worlds and
+      27% when shaded.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="c2-worlds-title">
+    <div class="figure-head">
+      <h2 id="c2-worlds-title">Each wiring's median cell, world by world</h2>
+      <span class="eyebrow">stage 10b · 30 runs · fresh starts</span>
+    </div>
+    <p style="margin: 0">The third best of each wiring's five champions, by mean fitness over the four
+      worlds, on 100 fresh starts in each. The line in each panel is that world's bar. Every wiring
+      but the master falls far short when the cell shades itself; the master falls short under
+      flickering clouds.</p>
+    <div class="chart-box fit"><svg id="c2-worlds" viewBox="0 0 760 420" role="img" aria-labelledby="c2-worlds-title c2-worlds-cap"></svg></div>
+    <p class="tip" id="c2-worlds-tip" aria-live="polite">Point at a dot, or tap it, for its reading.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="c2-worlds-table"></div></details>
+    <p class="note" id="c2-worlds-cap">Fitness on starts 51 to 150 of each world; each bar's setting was
+      chosen on starts 1 to 50. The bars: B11 at home (0.598) and when shaded (0.605), B14 under
+      flickering clouds (0.609) and under the spot (0.552). Under the full harm the reference
+      generalist, where every run began, scores 0.108 to 0.262.</p>
+  </section>
+
+  <section class="open" aria-label="What the result does and does not show">
+    <p><strong>The two systems integrate, in every wiring with a link.</strong> Told it is in a fixed
+      state, hungry or full, hurt or not, while its true body lives on, a linked cell holds
+      different light in the same world and loses most of its fitness. Cut the links between the
+      systems, or hold the senses of the body at their lifetime means, and every linked wiring falls
+      to 0.18 to 0.27, below the cell whose keeper cannot be heard (0.356). What crosses is more than
+      a switch: two levels in its place keep 0.16 to 0.74 of what the links are worth, where 0.9
+      would have counted as a switch. One network is the exception: its core senses the body itself,
+      so cutting the keeper's links costs it nothing.</p>
+    <p><strong>The wiring does not rank as the thesis expected.</strong> Grown together is level
+      with bolted on (+0.005, interval &minus;0.004 to +0.016) and ahead of one wire (+0.022). The
+      master does best, 0.019 ahead of grown together (interval 0.003 to 0.035), because only it
+      copes when the cell shades itself. Its two swimmers, tested alone, score 0.36 to 0.43 where
+      the generalist they started as scores 0.605: they specialised, so the master is not daisy
+      chaining finished parts. No champion of any wiring does the bar's job in all four worlds.</p>
+    <p><strong>Why the wirings through the core fail when shaded.</strong> A look at the shaded lives
+      found that the swimmer then steers by its lit side, at its wall. Told from the start that it
+      is badly hurt, grown together takes the same course to four digits of its light and burns in
+      about 21 minutes, as the generalist does. The master's light falls from 4.6 to 1.4 within half
+      an hour, because its mix acts on the beats. What decides is where the second system's signal
+      enters the first, not whether the parts were grown together.</p>
+    <p><strong>Away from training the order changes.</strong> In five worlds held back from every
+      search, none of them shaded, the master's lead is gone: it is level with grown together. Grown
+      together then beats bolted on, by 0.015 (interval 0.004 to 0.026), and one wire by 0.030. No
+      champion does the body rule's job in more than two of those five worlds, and none where the
+      economy is tighter or the light flickers.</p>
+    <p>Not shown: anything beyond five runs a wiring and one search, or that the master's lead in the
+      trained worlds is a property of masters. Designed by hand: what the keeper may sense, the six
+      wirings, the start from a finished generalist, and the search's per-part first steps, chosen
+      after two pilots.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="c2-held-title">
+    <div class="figure-head">
+      <h2 id="c2-held-title">In the worlds trained in, and the worlds never seen</h2>
+      <span class="eyebrow">stages 10b and 10e</span>
+    </div>
+    <p style="margin: 0">Each wiring's median champion, its mean fitness over the four trained worlds
+      and over five worlds held back from training, under the same harm. In the held-back worlds the
+      rules were chosen again on fresh starts, and the median champion is chosen again there by the
+      same rule.</p>
+    <div class="chart-box fit"><svg id="c2-held" viewBox="0 0 760 300" role="img" aria-labelledby="c2-held-title c2-held-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" style="fill: var(--cell)"/></svg>the four trained worlds</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="2" y="2" width="9" height="9" transform="rotate(45 6.5 6.5)" style="fill: var(--gold)"/></svg>the five held-back worlds</span>
+    </div>
+    <p class="tip" id="c2-held-tip" aria-live="polite">Point at a row, or tap it, for its readings.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="c2-held-table"></div></details>
+    <p class="note" id="c2-held-cap">The held-back worlds are fixed mouth, a tighter economy, sweep with
+      clouds, slow clouds and the slow spot. In the trained worlds the median champions are those of
+      stage 10b's test; in the held-back worlds they are chosen again by mean over the five, so the
+      master's is a different champion there. Its five champions spread from 0.435 to 0.516 in the
+      held-back worlds, grown together's from 0.507 to 0.522.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="c2-board-title">
+    <div class="figure-head">
+      <h2 id="c2-board-title">Stage by stage</h2>
+      <span class="eyebrow">29 November to 5 December 2026</span>
+    </div>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr id="result-1"><td>10a</td><td>Is there a world in which the right light depends on the cell's own state?</td><td><span class="badge ok">yes, under both harms</span> a rule that reads the body beats the best rule that reads only the light by 0.183 at home, 0.164 under flickering clouds and 0.232 when shaded; under the spot a level held is enough, 0.038 above the body rule. Under the threshold's harm alone the body adds nothing in any world. All four predictions of its last part held</td></tr>
+          <tr id="result-2"><td>10b pilot</td><td>Started from the generalist, do the searches put the second system to use?</td><td><span class="badge muted">not as first set up</span> both pilot runs climbed, grown together to 0.380 and apart to 0.345, and stalled far below the bar. Their champions avoided the burn by going less far into the light and starved under the spot; the keeper's senses of the body were worth 0.003 at home. Not a result</td></tr>
+          <tr id="result-3"><td>10b pilot 2</td><td>Does a larger first step for the keeper and its links, or a keeper that starts out sensing, mend that?</td><td><span class="badge muted">either mends it</span> 0.488, 0.499 and 0.512 against 0.380, and each survives every start at home. Cutting the keeper's senses drops each to 0.17 to 0.19. The thirty runs used the larger first step, which sets nothing by hand. Not a result; two of four predictions failed</td></tr>
+          <tr id="result-4"><td>10b</td><td>K: does a grown-together champion do the bar's job in all four worlds, in three of five runs?</td><td><span class="badge bad">no</span> no champion of any wiring does. Every wiring but the master's closes half the bar's gap or less when shaded; the master's median champion falls short under flickering clouds</td></tr>
+          <tr id="result-5"><td>10b</td><td>T: does grown together beat bolted on, one wire and the master?</td><td><span class="badge bad">no</span> level with bolted on, +0.005 (&minus;0.004 to +0.016); ahead of one wire, +0.022 (0.012 to 0.033); behind the master, &minus;0.019 (&minus;0.035 to &minus;0.003). Five of eight predictions failed, three of them that grown would beat bolted, that it would not beat one wire, and that it would beat the master</td></tr>
+          <tr id="result-6"><td>10b</td><td>Do the two systems integrate?</td><td><span class="badge ok">yes, every linked wiring</span> told a fixed state, a linked cell holds different light and loses most of its fitness; with its links cut or its senses held it falls to 0.18 to 0.27, below apart's 0.356. In all five grown champions what crosses is more than a switch. The master's two swimmers alone score 0.36 to 0.43: they specialised</td></tr>
+          <tr id="result-7"><td>look</td><td>Why do the wirings that speak to the core fail when the cell shades itself?</td><td><span class="badge muted">the wall steers</span> the swimmer steers by its lit side at its wall, and nothing said to its core turns it away in time: told from the start that it is badly hurt, grown together takes the same course to four digits and burns in about 21 minutes. The master's mix acts on the beats, and its light falls from 4.6 to 1.4 within half an hour</td></tr>
+          <tr id="result-8"><td>10c</td><td>Does a richer master do better: one that hears its swimmers, or one that mixes their beats by a pattern round the wall?</td><td><span class="badge bad">no</span> the one that hears scores 0.356, 0.170 below the master, and never came to use the body. The one that shapes its mix is level with the master, &minus;0.013 (&minus;0.030 to +0.004), and integrates as it does. Two of four predictions failed</td></tr>
+          <tr id="result-9"><td>10d</td><td>The master that hears again, its hearing links started small: does it come to use the body?</td><td><span class="badge gold">two of five runs</span> on the same seeds, two runs rose from 0.35 to about 0.50 and now use the body, where none did; its median beats stage 10c's by 0.024 (0.015 to 0.033). It stays below the master, &minus;0.146 (&minus;0.171 to &minus;0.122), and none of its champions copes when shaded. Two of four predictions failed</td></tr>
+          <tr id="result-10"><td>10e</td><td>In five worlds held back from training, does the order of the wirings hold?</td><td><span class="badge bad">not as it was</span> the master is level with grown together, &minus;0.009 (&minus;0.022 to +0.003); grown together beats bolted on, +0.015 (0.004 to 0.026), and one wire, +0.030; every linked wiring beats apart. No champion does the body rule's job in more than two of the five worlds, and none where the economy is tighter or the light flickers. Three of six predictions failed</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The bar from stage 10b on is the better of B11 and B14 in each world, each chosen on
+      that world's own starts. The record is the
+      <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/decisions.md">decisions
+      log</a>, D95 to D109, with each stage's plan in
+      <a href="https://github.com/PolyLabs-research/protocell/tree/main/docs/prereg">docs/prereg</a>;
+      the chapter is written up in
+      <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/chapter2.md">docs/chapter2.md</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="c2-next-title">
+    <h2 id="c2-next-title">Where it stands</h2>
+    <p>The chapter closed on 5 December 2026. It shows that two systems, evolved together in this
+      cell and world, integrate: behaviour depends on the cell's own state, and neither part does
+      the job alone. It does not show that the wiring ranks as the thesis expected. Grown together
+      is level with bolted on where the cells were trained, a little ahead of it where they were
+      not, and behind the master wherever the cell shades itself.</p>
+    <p>Every arm began from a finished swimmer. Bolted on and the master keep or copy it; grown
+      together had to change it. So grown together was grown onto a part, which is not the thesis
+      in its strong form. The next chapter grows both systems from random genomes together:
+      <a href="protocell-chapter-3">chapter 3</a>.</p>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Every number on this site comes from a programme's own records (its registered
+      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
+      test failed, the page says so, and a result counts because a check outside the work passed
+      it, not because the work says so.</p>
+    <div class="links">
+      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
+      <a href="./#method">How we work</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
+      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/protocell-chapter-2.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/lib.js"></script>
+<script src="assets/js/protocell-chapter-2.js"></script>
+</body>
+</html>

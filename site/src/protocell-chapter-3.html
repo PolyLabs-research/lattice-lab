@@ -1,0 +1,145 @@
+<main class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Protocell · Chapter 3</div>
+    <h1>Both systems grown from nothing: does growing them together do better?</h1>
+    <p class="lede">In chapter 2 every wiring was grown onto a finished swimmer, so grown together
+      was grown onto a part. Here the swimmer and its keeper start from random genomes and evolve
+      together, in three wirings, with the same world and the same number of generations the
+      parts-first cells had in all. This is the thesis in its strong form: systems that grow
+      together from the start should do better than finished parts with connectors, and better
+      than a master.</p>
+  </header>
+
+  <dl class="facts" aria-label="Chapter 3 in brief">
+    <div><dt>Ran</dt><dd>5 December 2026: stage 11</dd></div>
+    <div><dt>The wirings</dt><dd>Grown together, one network, and the master over two swimmers, each from random genomes</dd></div>
+    <div><dt>The world</dt><dd>As chapter 2's cells had it: 800 generations without harm, then both harms eased in, 1,200 generations in all</dd></div>
+    <div><dt>Compared with</dt><dd>Chapter 2's cells grown onto a finished swimmer, on the same starts</dd></div>
+    <div><dt>Status</dt><dd>On hold since 6 December 2026, nothing running</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/chapter3.md">docs/chapter3.md</a> and the decisions log, D110 to D114</dd></div>
+  </dl>
+
+  <section class="prose" aria-labelledby="c3-q-title">
+    <h2 id="c3-q-title">Two pilots, two schedules</h2>
+    <p>The first pilot eased both harms in straight after chapter 1's eased start, from generation
+      101. By generation 400 neither grown together nor the master worked: each survived half its
+      starts only when shaded, and both died on every start at home, grown together by burning and
+      the master by starving. They had learned neither to follow the light nor to keep out of
+      harmful light.</p>
+    <p>That schedule differed from the chapter 2 cells' history in two ways, not one: both systems
+      grew from nothing, and the harm came 700 generations earlier. The amended schedule is the one
+      chapter 2's cells had: no harm until generation 800, then the harm eased in over 100
+      generations, then full to 1,200. The one difference left is the thesis's own: the keeper and
+      its links are there and evolving from the first generation. On this schedule both pilot runs
+      work in all four worlds, and they stand as the first of each wiring's five runs.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="c3-runs-title">
+    <div class="figure-head">
+      <h2 id="c3-runs-title">Five runs from nothing, against the same wiring grown onto a finished swimmer</h2>
+      <span class="eyebrow">stage 11 · fresh starts</span>
+    </div>
+    <p style="margin: 0">Each dot is one run's champion, its mean fitness over the four trained worlds on
+      chapter 2's own test starts. The ringed dot is each wiring's median run. The diamond above
+      each row is chapter 2's median for the same wiring; the vertical line is chapter 2's bolted-on
+      cell.</p>
+    <div class="chart-box fit"><svg id="c3-runs" viewBox="0 0 760 280" role="img" aria-labelledby="c3-runs-title c3-runs-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" style="fill: var(--cell)"/></svg>a run from nothing</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.5" style="fill: none; stroke: var(--ink); stroke-width: 1.4"/><circle cx="6.5" cy="6.5" r="3" style="fill: var(--cell)"/></svg>its wiring's median run</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="3" y="3" width="7" height="7" transform="rotate(45 6.5 6.5)" style="fill: var(--gold)"/></svg>chapter 2's median, grown onto a finished swimmer</span>
+    </div>
+    <p class="tip" id="c3-runs-tip" aria-live="polite">Point at a dot, or tap it, for its reading.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="c3-runs-table"></div></details>
+    <p class="note" id="c3-runs-cap">Fitness on starts 51 to 150 of each trained world, the starts and
+      luck of chapter 2's test, so every comparison with a chapter 2 cell is paired by start. Runs
+      whose cell survives fewer than half its starts: three of grown together's, two of one
+      network's and one of the master's, which still survives 43%.</p>
+  </section>
+
+  <section class="open" aria-label="What the result does and does not show">
+    <p><strong>Growing both systems together from the start did not do better.</strong> At the same
+      budget and in the same world, every wiring grown from nothing scores below the same wiring
+      grown onto a finished swimmer: grown together by 0.151, one network by 0.036 and the master by
+      0.040, median against median. Grown together from nothing is 0.145 below chapter 2's bolted-on
+      cell (interval 0.130 to 0.161), so the first criterion fails.</p>
+    <p><strong>A master grown from nothing beats grown together,</strong> by 0.130 (interval 0.110 to
+      0.150), and one network beats grown together too, by 0.074. So the second criterion fails the
+      other way. The master grown from nothing is level with chapter 2's bolted-on cell (&minus;0.016,
+      interval &minus;0.034 to +0.002).</p>
+    <p><strong>What separates them is how often the search finds a working cell.</strong> A run gives
+      a cell that survives most of its starts in 2 of 5 runs of grown together, 3 of 5 of one network
+      and 4 of 5 of the master. The best runs of grown together, 0.453 and 0.488, come close to
+      chapter 2's grown-together median of 0.507. In the five held-back worlds the order is the
+      same.</p>
+    <p><strong>All three are integrated.</strong> Told any fixed state, or with their senses of the
+      body held at their means, their champions lose 0.10 to 0.25 on average.</p>
+    <p>Not shown: why grown together fails more often, whether another search would change the
+      order, or anything beyond five runs a wiring. The schedule, with 800 generations before any
+      harm, is chapter 2's cells' history, chosen after the first pilot failed.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="c3-master-title">
+    <div class="figure-head">
+      <h2 id="c3-master-title">The master grown from nothing builds its own part first</h2>
+      <span class="eyebrow">stage 11 · each swimmer alone</span>
+    </div>
+    <p style="margin: 0">Each master's two swimmers tested alone, without harm, in the four trained worlds.
+      In every run one becomes a swimmer that does the job on its own and the other only modifies
+      it. The line is chapter 1's reference generalist, tested alone in the same way.</p>
+    <div class="chart-box fit"><svg id="c3-master" viewBox="0 0 760 300" role="img" aria-labelledby="c3-master-title c3-master-cap"></svg></div>
+    <div class="legend">
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="1.5" y="3" width="10" height="7" style="fill: var(--cell)"/></svg>the better swimmer alone</span>
+      <span><svg viewBox="0 0 13 13" aria-hidden="true"><rect x="1.5" y="3" width="10" height="7" style="fill: var(--gold)"/></svg>its partner alone</span>
+    </div>
+    <p class="tip" id="c3-master-tip" aria-live="polite">Point at a bar, or tap it, for its reading.</p>
+    <details class="numbers"><summary>The numbers in this chart</summary><div id="c3-master-table"></div></details>
+    <p class="note" id="c3-master-cap">Mean fitness over the four worlds on starts 51 to 100, without
+      harm. That is close to what bolted on does by hand: a finished swimmer and a second part that
+      acts on it. The swimmers of grown together and one network, tested the same way, score 0.15 to
+      0.47: neither is a complete swimmer apart from the rest of its cell.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="c3-board-title">
+    <div class="figure-head">
+      <h2 id="c3-board-title">Stage by stage</h2>
+      <span class="eyebrow">5 December 2026</span>
+    </div>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>11 pilot</td><td>From random genomes, with the harm eased in from generation 101: do grown together and the master work by generation 400?</td><td><span class="badge muted">neither works</span> each survives half its starts only when shaded, and both die on every start at home: grown together burns there and starves under the spot, and the master starves at home and under flickering clouds. The prediction that grown together would work failed. Not a result</td></tr>
+          <tr><td>11 pilot 2</td><td>With the world chapter 2's cells had, no harm until generation 800: do both work by 1,200?</td><td><span class="badge muted">both work</span> in all four worlds: grown together 0.491 with 88% of its validation starts surviving, the master 0.525 with 90%. The prediction held. Not a result; both runs stand as the first of five</td></tr>
+          <tr><td>11</td><td>S1: does grown together from nothing beat chapter 2's bolted-on cell?</td><td><span class="badge bad">no</span> &minus;0.145 (&minus;0.161 to &minus;0.130). Every wiring from nothing is below its chapter 2 twin: grown together by 0.151, one network by 0.036, the master by 0.040</td></tr>
+          <tr><td>11</td><td>S2: does grown together from nothing beat a master from nothing?</td><td><span class="badge bad">no, the other way</span> the master beats it by 0.130 (0.110 to 0.150), and one network beats it by 0.074 (0.058 to 0.089). Four of six predictions failed, among them that grown together would beat the master and be level with one network</td></tr>
+          <tr><td>11</td><td>Are the systems grown from nothing integrated?</td><td><span class="badge ok">yes, all three</span> told any fixed state, or with their senses held at their means, their champions lose 0.10 to 0.25 on average</td></tr>
+          <tr><td>11</td><td>What does a master grown from nothing build?</td><td><span class="badge muted">a swimmer and a modifier</span> in every run one swimmer alone scores 0.44 to 0.60, against 0.605 for chapter 1's generalist, and the other 0.08 to 0.11. The record first gave 0.51 to 0.60 and corrected it on 6 December: one master's is 0.437</td></tr>
+          <tr><td>11</td><td>In the five held-back worlds, is the order the same?</td><td><span class="badge muted">the same order</span> medians: grown together 0.338, one network 0.419, the master 0.425; grown together is 0.164 below chapter 2's bolted-on cell there, and every wiring from nothing is below its chapter 2 twin</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">The record is the
+      <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/decisions.md">decisions
+      log</a>, D110 to D114, and the stage's plan,
+      <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/prereg/stage11.md">docs/prereg/stage11.md</a>;
+      the chapter so far is written up in
+      <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/chapter3.md">docs/chapter3.md</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="c3-next-title">
+    <h2 id="c3-next-title">Where it stands</h2>
+    <p>Across the three chapters, the weak sense of the hypothesis holds: the cells' behaviour
+      depends on their parts working together, and two systems evolved together integrate. The
+      strong sense does not: a rule of six numbers read from the evolved cells matches them
+      (<a href="protocell.html">chapter 1</a>), and the wiring the thesis favoured does not win.
+      Grown onto a finished swimmer it is level with bolted on
+      (<a href="protocell-chapter-2.html">chapter 2</a>); grown from nothing it falls furthest
+      behind, and the wiring that does best lets evolution build one part first.</p>
+    <p>The work has been on hold since 6 December 2026. The record names the questions it leaves:
+      what separates the grown-together runs that worked from those that failed, what the master's
+      second swimmer does, how often grown together finds a working cell, and whether another
+      search would change the order. Learning within a lifetime, and more than one cell, have not
+      been started.</p>
+  </section>
+</main>

@@ -125,6 +125,18 @@ PAGES = {
         "worlds, cells that beat the first simple rules, and the rule read from them.",
         "protocell",
     ),
+    "protocell-chapter-2": (
+        "Protocell chapter 2: a second system, wired six ways",
+        "A second system that senses the cell's own reserve and damage, wired to the evolved "
+        "swimmer six ways: the systems integrate, but the wiring does not rank as expected.",
+        "protocell",
+    ),
+    "protocell-chapter-3": (
+        "Protocell chapter 3: both systems grown from nothing",
+        "The swimmer and its second system grown together from random genomes, against the same "
+        "wirings grown onto a finished swimmer: building a part first did better.",
+        "protocell",
+    ),
     "microwave-background": (
         "Microwave background: testing a search for round imprints",
         "A search for round imprints in the Planck microwave background, built on simulated "
@@ -204,6 +216,11 @@ SUBNAV = {
         ("proofs", "Proofs"),
         ("codes", "Quantum codes"),
         ("census", "Code census"),
+    ],
+    "protocell": [
+        ("protocell", "Chapter 1"),
+        ("protocell-chapter-2", "Chapter 2"),
+        ("protocell-chapter-3", "Chapter 3"),
     ],
 }
 
@@ -409,6 +426,8 @@ RECORD_PAGES = [
     "lattice", "primes", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
     "research-loop", "platos-key", "organisation", "corpus-lens",
 ]
+# A programme's further pages whose tables of results join its own on the home page, after it.
+RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"]}
 # A row's first badge says how it came out: held, did not hold, held with a caveat, or open.
 VERDICTS = {"ok": "h", "bad": "m", "gold": "q", "muted": "o"}
 # The words for a count of each kind, where a page's table is not one of claims that held or not.
@@ -534,16 +553,17 @@ def fill_record(body: str) -> str:
     """The home page's cells and counts, written from the programme pages' own tables."""
     totals = dict.fromkeys("hmqo", 0)
     for page in RECORD_PAGES:
-        results = record(page)
-        cells = []
-        for i, r in enumerate(results, 1):
-            totals[r["verdict"]] += 1
-            cells.append(
-                f'<a class="c {r["verdict"]}" href="{page}.html#result-{i}" tabindex="-1"'
-                f' data-kind="{r["kind"]}" data-label="{html.escape(r["label"])}"'
-                f' data-claim="{html.escape(r["claim"])}"'
-                f' data-outcome="{html.escape(r["outcome"])}"></a>'
-            )
+        results, cells = [], []
+        for source in [page] + RECORD_MORE.get(page, []):
+            for i, r in enumerate(record(source), 1):
+                results.append(r)
+                totals[r["verdict"]] += 1
+                cells.append(
+                    f'<a class="c {r["verdict"]}" href="{source}.html#result-{i}" tabindex="-1"'
+                    f' data-kind="{r["kind"]}" data-label="{html.escape(r["label"])}"'
+                    f' data-claim="{html.escape(r["claim"])}"'
+                    f' data-outcome="{html.escape(r["outcome"])}"></a>'
+                )
         counted = tally(page, results)
         head, _, rest = counted.partition(":")
         body = body.replace(f"<!--strip:{page}-->", "".join(cells))
@@ -577,7 +597,7 @@ def build(page: str, html_links: bool = False) -> str:
         links = nav_links(SUBNAV[section], page, "", "      ")
         subnav = SUBNAV_ROW.format(label=f"{label} pages", links=links)
     body = (SRC / f"{page}.html").read_text().replace("<main class=", '<main id="main" class=', 1)
-    if page in RECORD_PAGES:
+    if page in RECORD_PAGES or any(page in more for more in RECORD_MORE.values()):
         body = number_rows(body)
     if page == "index":
         body = fill_record(body)
