@@ -1,0 +1,1394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting in prime bases, in 3D</title>
+<style>
+
+:root {
+  color-scheme: light;
+  --surface: #ffffff; --panel: rgba(255,255,255,.93); --ink: #191919; --ink2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,.10); --wash: rgba(11,11,11,.05);
+  --rows: #f47230; --held: #00b894; --focus: #257de0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface: #191919; --panel: rgba(25,25,25,.93); --ink: #efefef; --ink2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10); --wash: rgba(255,255,255,.07);
+    --rows: #e76624; --held: #00a888; --focus: #338ced;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #191919; --panel: rgba(25,25,25,.93); --ink: #efefef; --ink2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,.10); --wash: rgba(255,255,255,.07);
+  --rows: #e76624; --held: #00a888; --focus: #338ced;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--surface); color: var(--ink);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+#app { position: fixed; inset: 0; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: grab; }
+canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+#labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.lab { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 11px; line-height: 1.25; text-align: center;
+  color: var(--ink2); font-variant-numeric: tabular-nums; }
+.lab b { display: block; font-weight: 500; color: var(--ink); }
+.lab.title { font-size: 14px; font-weight: 600; color: var(--ink); }
+.lab.title b { font-weight: 600; }
+.lab.title span { display: block; font-size: 11px; font-weight: 400; color: var(--ink2); }
+.lab.tag { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 3px 7px; z-index: 2; }
+.lab.tip { font-size: 12px; color: var(--ink); background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+  padding: 4px 8px; z-index: 3; font-weight: 600; }
+.card { position: absolute; background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#panel { top: 12px; left: 12px; width: 300px; max-height: calc(100% - 24px); overflow: auto; }
+#panel summary { list-style: none; cursor: pointer; padding: 12px 14px 10px; }
+#panel summary::-webkit-details-marker { display: none; }
+h1 { font-size: 16px; margin: 0 0 4px; font-weight: 650; }
+.sub { margin: 0; color: var(--ink2); }
+.toggle { display: block; margin-top: 6px; font-size: 12px; color: var(--ink2); text-decoration: underline; }
+.toggle::after { content: 'Show the controls'; }
+details[open] .toggle::after { content: 'Hide the controls'; }
+.body { padding: 0 14px 12px; }
+fieldset { border: 0; border-top: 1px solid var(--border); margin: 0; padding: 8px 0 6px; min-width: 0; }
+legend { padding: 0; font-weight: 600; float: left; width: 100%; margin-bottom: 5px; }
+fieldset > :not(legend) { clear: both; }
+.row { display: flex; gap: 6px; align-items: center; margin: 5px 0; flex-wrap: wrap; }
+.row.three button { flex: 1; padding: 4px 2px; white-space: nowrap; }
+.row label { color: var(--ink2); flex: 1 1 auto; }
+input[type=text], select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+  border-radius: 6px; padding: 4px 6px; width: 118px; text-align: right; font-variant-numeric: tabular-nums; }
+select { text-align: left; }
+button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px;
+  padding: 4px 9px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--wash); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.seg { display: flex; border: 1px solid var(--axis); border-radius: 7px; overflow: hidden; width: 100%; }
+.seg label { flex: 1; text-align: center; padding: 5px 4px; cursor: pointer; color: var(--ink2); border-left: 1px solid var(--axis); }
+.seg label:first-of-type { border-left: 0; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg input:checked + label { background: var(--wash); color: var(--ink); font-weight: 600; }
+.seg input:focus-visible + label { outline: 2px solid var(--focus); outline-offset: -2px; }
+.note { color: var(--ink2); margin: 6px 0 0; }
+.check { display: flex; gap: 7px; align-items: flex-start; margin: 4px 0; }
+.check input { margin-top: 2px; }
+input[type=range] { width: 100%; margin: 2px 0 4px; accent-color: var(--focus); }
+#readout { top: 12px; right: 12px; width: 300px; padding: 12px 14px; }
+#roTitle { color: var(--ink2); }
+#roBig { font-size: 20px; font-weight: 650; margin: 2px 0 8px; overflow-wrap: anywhere; line-height: 1.2; }
+#roRows { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-variant-numeric: tabular-nums; }
+#roRows dt { color: var(--ink2); }
+#roRows dd { margin: 0; overflow-wrap: anywhere; }
+#roRows dd small { display: block; color: var(--ink2); font-size: 12px; }
+#roNote { color: var(--ink2); margin: 8px 0 0; }
+#legend { right: 12px; bottom: 12px; width: 300px; padding: 10px 14px; }
+#lgTitle { font-weight: 600; margin-bottom: 5px; }
+#lgRamp { height: 10px; border-radius: 3px; }
+#lgEnds { display: flex; flex-wrap: wrap; color: var(--ink2); font-size: 12px; margin-top: 3px; font-variant-numeric: tabular-nums; gap: 0 8px; }
+#lgEnds span:last-child { margin-left: auto; }
+.key { display: flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--ink2); }
+.key i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+#tableview { position: absolute; inset: 12px; display: flex; flex-direction: column; z-index: 10; padding: 12px 14px; background: var(--surface); }
+#tableview[hidden] { display: none; }
+.tvhead { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 8px; }
+.tvscroll { overflow: auto; flex: 1; border-top: 1px solid var(--border); }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 12px; }
+th, td { padding: 3px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+thead th { position: sticky; top: 0; background: var(--surface); }
+tbody th, thead th:first-child { position: sticky; left: 0; background: var(--surface); }
+thead th:first-child { z-index: 2; }
+th { font-weight: 600; }
+td.held { box-shadow: inset 0 0 0 2px var(--held); }
+#nogl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+#nogl[hidden] { display: none; }
+@media (max-width: 760px) {
+  #panel { right: 12px; width: auto; max-height: 62%; }
+  #readout { top: auto; bottom: 12px; left: 12px; right: 12px; width: auto; }
+  #roBig { font-size: 16px; }
+  #legend { display: none; }
+}
+/* added for the pages built from lib.js */
+#app[data-mode="two"] .only3, #app[data-mode="three"] .only2 { display: none; }
+#app.busy canvas, #app.busy #labels { opacity: .45; transition: opacity .2s; }
+#lgEnds.three { flex-wrap: nowrap; }
+#lgEnds.three span:nth-child(2) { margin: 0 auto; }
+#lgEnds.three span:last-child { margin-left: 0; }
+.row.wide label { flex: 1 1 100%; }
+.check.only-ratio { margin-top: 8px; }
+.progress { color: var(--ink); font-weight: 600; }
+#app:not([data-ratio="true"]) .only-ratio { display: none; }
+button[aria-pressed="true"] { background: var(--wash); font-weight: 600; }
+
+/* this page */
+#app .vf { display: none; }
+#app[data-view="cube"] .vf.v-cube, #app[data-view="table"] .vf.v-table, #app[data-view="carry"] .vf.v-carry,
+#app[data-view="tower"] .vf.v-tower, #app[data-view="period"] .vf.v-period { display: block; }
+#app[data-view="period"] .no-period { display: none; }
+#app[data-qmode="primes"] .only-mult { display: none; }
+#app:not([data-cmode="carries"]) .only-carries { display: none; }
+#app:not([data-layer="true"]) #tLayerVal { opacity: .5; }
+.seg.five label { padding: 5px 0; font-size: 11.5px; }
+.seg + .seg { margin-top: 5px; }
+.row select { width: 150px; }
+.row select.narrow { width: 90px; }
+.row select.wide { width: 200px; }
+.facts p { margin: 4px 0; }
+.facts h3 { font-size: 13px; margin: 10px 0 2px; font-weight: 650; }
+.facts h3:first-child { margin-top: 2px; }
+.facts .dim { color: var(--ink2); }
+.facts code { font: 12px ui-monospace, monospace; }
+.bars { display: grid; grid-template-columns: auto 1fr auto; gap: 1px 6px; font-size: 11px; line-height: 13px; align-items: center;
+  font-variant-numeric: tabular-nums; margin: 4px 0 2px; }
+.bars > span:nth-child(3n+1) { text-align: right; color: var(--ink2); }
+.bars > span:nth-child(3n) { text-align: right; }
+.bars .track { display: block; height: 8px; }
+.bars .track i { display: block; height: 8px; border-radius: 2px; min-width: 1px; }
+#lgKeys .key i.line { height: 2px; border-radius: 0; }
+#lgRampWrap[hidden] { display: none; }
+#roHint { color: var(--ink2); }
+svg.mini { display: block; width: 100%; height: 56px; margin-top: 6px; }
+.miniax { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="app" data-view="cube" data-qmode="primes">
+  <canvas id="gl" tabindex="0" aria-label="3D picture of numbers written in a chosen base. Drag to turn, scroll to zoom, click a cube to hold it, Escape lets go."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <details id="panel" class="card" open>
+    <summary>
+      <h1>Counting in prime bases</h1>
+      <p class="sub" id="sub"></p>
+      <span class="toggle"></span>
+    </summary>
+    <div class="body">
+      <fieldset>
+        <legend>Picture</legend>
+        <div class="seg five">
+          <input type="radio" name="view" id="vCube" value="cube" checked><label for="vCube">Cube</label>
+          <input type="radio" name="view" id="vTable" value="table"><label for="vTable">Tables</label>
+          <input type="radio" name="view" id="vCarry" value="carry"><label for="vCarry">Carries</label>
+          <input type="radio" name="view" id="vTower" value="tower"><label for="vTower">Clock</label>
+          <input type="radio" name="view" id="vPeriod" value="period"><label for="vPeriod">Fractions</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Base</legend>
+        <div class="row"><label for="base">Base</label><select id="base"></select></div>
+        <div class="row"><label for="baseIn">Or type any base, 2 to 1000</label><input id="baseIn" type="text" inputmode="numeric" autocomplete="off"></div>
+        <div class="row"><span style="flex:1;color:var(--ink2)">Step through every prime</span>
+          <button id="prevP" type="button" aria-label="Previous prime base">◀</button><button id="nextP" type="button" aria-label="Next prime base">▶</button></div>
+        <div class="row"><label for="cmp" id="cmpLabel">Side by side with</label><select id="cmp"></select></div>
+        <p class="note no-period" id="cmpNote"></p>
+      </fieldset>
+
+      <fieldset class="vf v-cube">
+        <legend>Cube</legend>
+        <div class="seg">
+          <input type="radio" name="cq" id="cqP" value="primes" checked><label for="cqP">Light the primes</label>
+          <input type="radio" name="cq" id="cqM" value="mult"><label for="cqM">Light multiples of</label>
+        </div>
+        <div class="row only-mult"><label for="cubeQ">Multiples of</label><select id="cubeQ"></select></div>
+        <div class="seg">
+          <input type="radio" name="cd" id="cd3" value="3" checked><label for="cd3">3 digits</label>
+          <input type="radio" name="cd" id="cd6" value="6"><label for="cd6">6 digits (cube of cubes)</label>
+        </div>
+        <div class="seg">
+          <input type="radio" name="cc" id="ccH" value="height" checked><label for="ccH">Colour by height</label>
+          <input type="radio" name="cc" id="ccL" value="last"><label for="ccL">By last digit</label>
+        </div>
+        <label class="check"><input type="checkbox" id="cubePath"><span>Draw the counting path 0, 1, 2, …</span></label>
+        <label class="check"><input type="checkbox" id="cubeFaint" checked><span>Show the other numbers as small dots</span></label>
+      </fieldset>
+
+      <fieldset class="vf v-table">
+        <legend>Last-digit table</legend>
+        <div class="seg">
+          <input type="radio" name="op" id="opAdd" value="add"><label for="opAdd">a + c</label>
+          <input type="radio" name="op" id="opMul" value="mul" checked><label for="opMul">a × c</label>
+          <input type="radio" name="op" id="opPow" value="pow"><label for="opPow">a to the power c</label>
+        </div>
+        <div class="seg">
+          <input type="radio" name="td" id="tdP" value="points" checked><label for="tdP">Points in a cube</label>
+          <input type="radio" name="td" id="tdC" value="cols"><label for="tdC">Columns</label>
+        </div>
+        <label class="check"><input type="checkbox" id="tLayerOn"><span>Only answers ending in <b id="tLayerVal">1</b></span></label>
+        <input type="range" id="tLayer" min="0" max="6" step="1" value="1" aria-label="Which last digit of the answer to show">
+      </fieldset>
+
+      <fieldset class="vf v-carry">
+        <legend>Carries</legend>
+        <div class="row"><label for="cShow">Light</label>
+          <select id="cShow" class="wide">
+            <option value="nocarry" selected>No carries in i + j + k</option>
+            <option value="modb">Pascal's pyramid: not a multiple of the base</option>
+            <option value="differ">Where those two disagree</option>
+            <option value="carries">Up to so many carries</option>
+          </select></div>
+        <div class="row"><label for="cM">Digits on each edge</label><select id="cM"></select></div>
+        <div class="only-carries"><div class="row"><span style="flex:1;color:var(--ink2)">Most carries shown</span><b id="cMaxVal">1</b></div>
+          <input type="range" id="cMax" min="0" max="4" step="1" value="1" aria-label="Most carries shown"></div>
+      </fieldset>
+
+      <fieldset class="vf v-tower">
+        <legend>Clock</legend>
+        <div class="row"><label for="tRows">Turns of the clock (rows)</label>
+          <select id="tRows" class="narrow"><option>50</option><option selected>100</option><option>200</option><option>400</option></select></div>
+        <div class="row"><label for="tRace">Count the race up to</label>
+          <select id="tRace"><option value="10000">10,000</option><option value="100000">100,000</option><option value="1000000" selected>1,000,000</option><option value="10000000">10,000,000</option></select></div>
+        <label class="check"><input type="checkbox" id="tFaint"><span>Show the other numbers as small dots</span></label>
+      </fieldset>
+
+      <fieldset class="vf v-period">
+        <legend>Fractions 1/q</legend>
+        <div class="row"><label for="pQ">Primes q up to</label>
+          <select id="pQ" class="narrow"><option selected>50</option><option>100</option><option>200</option></select></div>
+        <label class="check"><input type="checkbox" id="pDim" checked><span>Fade the bases that are not prime</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>What it shows</legend>
+        <div id="facts" class="facts"></div>
+      </fieldset>
+      <fieldset>
+        <legend>More</legend>
+        <div class="row"><button id="resetView" type="button">Reset the camera</button></div>
+        <p class="note">Drag to turn, scroll or pinch to zoom, right-drag (or shift-drag) to slide the view. Point at a cube to read it; click it to hold it, Escape lets go. Digits past 9 are written a, b, c, …</p>
+      </fieldset>
+    </div>
+  </details>
+  <aside id="readout" class="card" aria-live="polite">
+    <div id="roTitle"></div>
+    <div id="roBig"></div>
+    <dl id="roRows"></dl>
+    <p id="roNote"></p>
+  </aside>
+  <aside id="legend" class="card">
+    <div id="lgTitle"></div>
+    <div id="lgRampWrap"><div id="lgRamp"></div>
+      <div id="lgEnds"><span id="lgLo"></span><span id="lgMid"></span><span id="lgHi"></span></div></div>
+    <div id="lgKeys"></div>
+  </aside>
+  <div id="nogl" hidden>This page needs WebGL 2, which this browser did not provide.</div>
+</div>
+<script>
+// Shared by the prime pages built from viz/template-*.html (build_viz.py pastes it in).
+// Prime land, words and numbers, colours, WebGL boxes and lines, the orbit camera, labels.
+'use strict';
+
+// ───────────────────────── prime land: any tick, exactly ─────────────────────────
+// CP[k] is the prime at tick k * STEP (from the table); CP[0] is 2, at tick 1.
+// From the nearest checkpoint a sieve walks forward, one prime at a time.
+function makeLand(L) {
+  const STEP = L.step, MAX_TICK = L.maxTick, LIMIT = L.limit;
+  const CP = (() => {
+    const bin = atob(L.checkpoints), n = bin.length / 3, cp = new Float64Array(n + 1);
+    cp[0] = 2;
+    for (let k = 0, v = 0; k < n; k++) {
+      v += bin.charCodeAt(3 * k) + bin.charCodeAt(3 * k + 1) * 256 + bin.charCodeAt(3 * k + 2) * 65536;
+      cp[k + 1] = v;
+    }
+    return cp;
+  })();
+  const BASE = (() => {  // primes up to just past the square root of the table's limit
+    const N = Math.ceil(Math.sqrt(LIMIT)) + 200, s = new Uint8Array(N + 1), out = [];
+    for (let i = 2; i <= N; i++) if (!s[i]) { out.push(i); for (let j = i * i; j <= N; j += i) s[j] = 1; }
+    return out;
+  })();
+  const SEG = 1 << 15;
+  class Walker {  // stands on a known (prime, tick) and steps to the next prime
+    constructor(prime, tick, buf) {
+      this.prime = prime; this.tick = tick; this.buf = buf || new Uint8Array(SEG);
+      this.lo = prime === 2 ? 3 : prime + 2; this.pos = SEG; this.fresh = true;
+    }
+    fill() {  // sieve the odd numbers lo, lo + 2, ... (SEG of them)
+      if (!this.fresh) this.lo += 2 * SEG;
+      this.fresh = false;
+      const lo = this.lo, hi = lo + 2 * (SEG - 1), buf = this.buf;
+      buf.fill(0);
+      for (let i = 1; i < BASE.length; i++) {
+        const p = BASE[i], pp = p * p;
+        if (pp > hi) break;
+        let start = pp >= lo ? pp : lo + ((p - lo % p) % p);
+        if (start % 2 === 0) start += p;
+        for (let j = (start - lo) / 2; j < SEG; j += p) buf[j] = 1;
+      }
+      this.pos = 0;
+    }
+    next() {
+      for (;;) {
+        if (this.pos >= SEG) this.fill();
+        const buf = this.buf;
+        let pos = this.pos;
+        while (pos < SEG && buf[pos]) pos++;
+        if (pos < SEG) { this.prime = this.lo + 2 * pos; this.pos = pos + 1; this.tick++; return this.prime; }
+        this.pos = SEG;
+      }
+    }
+  }
+  function walkerAt(t) {  // a walker standing on the prime at tick t
+    const k = Math.min(Math.floor(t / STEP), CP.length - 1), w = new Walker(CP[k], k === 0 ? 1 : k * STEP);
+    while (w.tick < t) w.next();
+    return w;
+  }
+  const bufA = new Uint8Array(SEG), bufB = new Uint8Array(SEG);
+  function primesAtTicks(ticks) {  // ticks ascending; returns the prime at each
+    const out = new Float64Array(ticks.length);
+    let w = null;
+    for (let i = 0; i < ticks.length; i++) {
+      const t = ticks[i], k = Math.min(Math.floor(t / STEP), CP.length - 1), ct = k === 0 ? 1 : k * STEP;
+      if (!w || w.tick > t || w.tick < ct) w = new Walker(CP[k], ct, bufA);
+      while (w.tick < t) w.next();
+      out[i] = w.prime;
+    }
+    return out;
+  }
+  function tickOf(N) {  // the last tick at or below N, with the primes either side (N below the table's limit)
+    if (N < 2) return { tick: 0, below: null, above: 2 };
+    let lo = 0, hi = CP.length - 1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (CP[m] <= N) lo = m; else hi = m - 1; }
+    const w = new Walker(CP[lo], lo === 0 ? 1 : lo * STEP, bufB);
+    for (;;) {
+      const tick = w.tick, prime = w.prime;
+      w.next();
+      if (w.prime > N) return { tick, below: prime, above: w.prime };
+    }
+  }
+  return { STEP, MAX_TICK, LIMIT, CP, Walker, walkerAt, primesAtTicks, tickOf };
+}
+
+// ───────────────────────── words and numbers ─────────────────────────
+const fmt = n => n.toLocaleString('en-GB');
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup = e => String(e).split('').map(c => SUP[+c]).join('');
+const sig = (v, d) => String(Number(v.toPrecision(d)));
+function fmtApprox(x, digits = 3) {
+  if (x < 1e6) return fmt(Math.round(x));
+  if (x < 1e15) for (const [u, name] of [[1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million']]) if (x >= u) return sig(x / u, digits) + ' ' + name;
+  const e = Math.floor(Math.log10(x));
+  return sig(x / 10 ** e, digits) + ' × 10' + sup(e);
+}
+function fmtRatio(r) {  // "3.2 times as often", "a third as often"
+  if (!isFinite(r)) return 'never expected';
+  if (r === 0) return 'never';
+  if (r >= 0.995 && r <= 1.005) return 'exactly as often';
+  return r > 1 ? sig(r, 3) + ' times as often' : sig(r, 2) + ' as often';
+}
+function niceStep(span, n) {
+  const raw = span / n, e = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / e;
+  return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * e;
+}
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const $ = id => document.getElementById(id);
+
+// ───────────────────────── colours ─────────────────────────
+// Sequential: the blue ramp, light to dark (dark mode runs it the other way round, dark to light).
+// Diverging: red (rarer) and blue (commoner) arms of equal length round a grey midpoint; each arm runs near to far.
+const THEMES = {
+  light: { surface: '#ffffff', ink: '#191919', ink2: '#666666', grid: '#e7e7e7', axis: '#c2c2c2', held: '#00b894',
+    ramp: ['#84b9f3', '#6aabf1', '#519ced', '#338ced', '#257de0', '#2370cd', '#1b64be', '#1757ac', '#0f4a96', '#0e3d7e'],
+    neg: ['#f6b3b3', '#ef7a7a', '#d8393a', '#9e2526', '#6b1617'], mid: '#efefef', pos: ['#b6d5f8', '#6aabf1', '#257de0', '#1757ac', '#0e3d7e'] },
+  dark: { surface: '#191919', ink: '#efefef', ink2: '#9c9c9c', grid: '#303030', axis: '#474747', held: '#00a888',
+    ramp: ['#1757ac', '#1b64be', '#2370cd', '#257de0', '#338ced', '#519ced', '#6aabf1', '#84b9f3', '#9dc8f7', '#b6d5f8', '#cce3fd'],
+    neg: ['#6b2a2a', '#9a3333', '#d04444', '#eb6263', '#f6a3a3'], mid: '#383838', pos: ['#1e4f8f', '#2370cd', '#338ced', '#6aabf1', '#b6d5f8'] },
+};
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+const darkQuery = matchMedia('(prefers-color-scheme: dark)');
+function themeName() { const t = document.documentElement.dataset.theme; return t === 'dark' || t === 'light' ? t : darkQuery.matches ? 'dark' : 'light'; }
+let theme = null;
+function loadTheme() {
+  const t = THEMES[themeName()], div = [...t.neg].reverse().concat([t.mid], t.pos);
+  theme = { name: themeName(), surface: rgb(t.surface), ink: rgb(t.ink), grid: rgb(t.grid), axis: rgb(t.axis), held: rgb(t.held),
+    ramp: t.ramp.map(rgb), rampHex: t.ramp, div: div.map(rgb), divHex: div, neverHex: t.neg[t.neg.length - 1] };
+}
+function lerpStops(stops, t, out, o) {
+  const x = Math.min(1, Math.max(0, t)) * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x)), f = x - i, a = stops[i], b = stops[i + 1];
+  out[o] = a[0] + (b[0] - a[0]) * f; out[o + 1] = a[1] + (b[1] - a[1]) * f; out[o + 2] = a[2] + (b[2] - a[2]) * f;
+}
+const rampAt = (t, out, o) => lerpStops(theme.ramp, t, out, o);  // t in [0, 1]
+const divAt = (t, out, o) => lerpStops(theme.div, (t + 1) / 2, out, o);  // t in [-1, 1]: -1 far rarer, 0 as expected, 1 far commoner
+
+// ───────────────────────── WebGL: boxes and lines ─────────────────────────
+// One instance per box: centre xyz, half-size xyz, colour rgb, id. 10 floats.
+const BOX_FLOATS = 10;
+function makeRenderer(canvas) {
+  const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
+  if (!gl) return null;
+  const VS = `#version 300 es
+  precision highp float;
+  layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor;
+  layout(location=2) in vec3 aC; layout(location=3) in vec3 aH; layout(location=4) in vec3 aCol; layout(location=5) in float aId;
+  uniform mat4 uMVP; uniform vec3 uCS, uHS, uHeld; uniform float uHover, uPin;
+  out vec3 vCol;
+  void main() {
+    gl_Position = uMVP * vec4(aC * uCS + (aPos - 0.5) * 2.0 * aH * uHS, 1.0);
+    vec3 c = aCol;
+    if (aId == uPin) c = uHeld; else if (aId == uHover) c = mix(c, vec3(1.0), 0.45);
+    float shade = aNor.y > 0.5 ? 1.0 : (aNor.y < -0.5 ? 0.5 : (abs(aNor.x) > 0.5 ? 0.84 : 0.7));
+    vCol = c * shade;
+  }`;
+  const FS = `#version 300 es
+  precision mediump float; in vec3 vCol; out vec4 o; void main() { o = vec4(vCol, 1.0); }`;
+  const LVS = `#version 300 es
+  layout(location=0) in vec3 aPos; uniform mat4 uMVP; void main() { gl_Position = uMVP * vec4(aPos, 1.0); }`;
+  const LFS = `#version 300 es
+  precision mediump float; uniform vec3 uCol; out vec4 o; void main() { o = vec4(uCol, 1.0); }`;
+  function program(vs, fs) {
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
+    return { p, u };
+  }
+  const boxProg = program(VS, FS), lineProg = program(LVS, LFS);
+  const F = [  // unit cube: 6 faces, each (normal, 4 corners)
+    [[0, 1, 0], [0, 1, 0], [0, 1, 1], [1, 1, 1], [1, 1, 0]], [[0, -1, 0], [0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]],
+    [[1, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]], [[-1, 0, 0], [0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]],
+    [[0, 0, 1], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], [[0, 0, -1], [0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]]];
+  const v = [];
+  for (const [n, a, b, c, d] of F) for (const q of [a, b, c, a, c, d]) v.push(...q, ...n);
+  const cubeBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW);
+  const instBuf = gl.createBuffer(), boxVAO = gl.createVertexArray();
+  gl.bindVertexArray(boxVAO);
+  gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+  gl.bindBuffer(gl.ARRAY_BUFFER, instBuf);
+  let off = 0;
+  for (const [loc, size] of [[2, 3], [3, 3], [4, 3], [5, 1]]) {
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, BOX_FLOATS * 4, off); gl.vertexAttribDivisor(loc, 1); off += size * 4;
+  }
+  const lineBuf = gl.createBuffer(), lineVAO = gl.createVertexArray();
+  gl.bindVertexArray(lineVAO); gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
+  gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+  let count = 0;
+  return {
+    gl,
+    setBoxes(data, n) { count = n; gl.bindBuffer(gl.ARRAY_BUFFER, instBuf); gl.bufferData(gl.ARRAY_BUFFER, n ? data : new Float32Array(BOX_FLOATS), gl.DYNAMIC_DRAW); },
+    begin(W, H, surface) {
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      gl.viewport(0, 0, W, H); gl.clearColor(...surface, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    },
+    drawBoxes(mvp, o) {  // o: centreScale, halfScale (vec3), hover, pin (ids), held (rgb)
+      if (!count) return;
+      gl.useProgram(boxProg.p); const u = boxProg.u;
+      gl.uniformMatrix4fv(u.uMVP, false, mvp); gl.uniform3fv(u.uCS, o.centreScale); gl.uniform3fv(u.uHS, o.halfScale);
+      gl.uniform1f(u.uHover, o.hover); gl.uniform1f(u.uPin, o.pin); gl.uniform3fv(u.uHeld, o.held);
+      gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1, 1);
+      gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, count);
+      gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindVertexArray(null);
+    },
+    drawLines(mvp, verts, colour) {
+      if (!verts.length) return;
+      gl.useProgram(lineProg.p); gl.uniformMatrix4fv(lineProg.u.uMVP, false, mvp); gl.uniform3fv(lineProg.u.uCol, colour);
+      gl.bindVertexArray(lineVAO); gl.bindBuffer(gl.ARRAY_BUFFER, lineBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
+      gl.drawArrays(gl.LINES, 0, verts.length / 3); gl.bindVertexArray(null);
+    },
+  };
+}
+
+// ───────────────────────── camera ─────────────────────────
+// cam = { yaw, pitch, dist (a zoom factor: 1 fits the scene), tx, ty, tz }.
+const FOV = 32 * Math.PI / 180;
+const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm3 = a => { const l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; };
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function mul4(a, b) {
+  const o = new Float64Array(16);
+  for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+  return o;
+}
+function invert4(m) {
+  const [a00, a01, a02, a03, a10, a11, a12, a13, a20, a21, a22, a23, a30, a31, a32, a33] = m;
+  const b00 = a00 * a11 - a01 * a10, b01 = a00 * a12 - a02 * a10, b02 = a00 * a13 - a03 * a10, b03 = a01 * a12 - a02 * a11, b04 = a01 * a13 - a03 * a11, b05 = a02 * a13 - a03 * a12;
+  const b06 = a20 * a31 - a21 * a30, b07 = a20 * a32 - a22 * a30, b08 = a20 * a33 - a23 * a30, b09 = a21 * a32 - a22 * a31, b10 = a21 * a33 - a23 * a31, b11 = a22 * a33 - a23 * a32;
+  const det = 1 / (b00 * b11 - b01 * b10 + b02 * b09 + b03 * b08 - b04 * b07 + b05 * b06);
+  return [(a11 * b11 - a12 * b10 + a13 * b09) * det, (a02 * b10 - a01 * b11 - a03 * b09) * det, (a31 * b05 - a32 * b04 + a33 * b03) * det, (a22 * b04 - a21 * b05 - a23 * b03) * det,
+    (a12 * b08 - a10 * b11 - a13 * b07) * det, (a00 * b11 - a02 * b08 + a03 * b07) * det, (a32 * b02 - a30 * b05 - a33 * b01) * det, (a20 * b05 - a22 * b02 + a23 * b01) * det,
+    (a10 * b10 - a11 * b08 + a13 * b06) * det, (a01 * b08 - a00 * b10 - a03 * b06) * det, (a30 * b04 - a31 * b02 + a33 * b00) * det, (a21 * b02 - a20 * b04 - a23 * b00) * det,
+    (a11 * b07 - a10 * b09 - a12 * b06) * det, (a00 * b09 - a01 * b07 + a02 * b06) * det, (a31 * b01 - a30 * b03 - a32 * b00) * det, (a20 * b03 - a21 * b01 + a22 * b00) * det];
+}
+function computeView(canvas, cam, scale) {  // scale: how much room the scene needs (1 = a unit-ish box)
+  const W = canvas.clientWidth, H = canvas.clientHeight, aspect = W / H, tanV = Math.tan(0.5 * FOV), wide = W > 760;
+  const fit = cam.dist * scale * (wide ? 0.85 : 1.02) / Math.min(tanV * (wide ? 1 : 0.7), tanV * aspect * (wide ? Math.max(0.35, (W - 630) / W) : 1));
+  const cp = Math.cos(cam.pitch), t = [cam.tx, cam.ty, cam.tz];
+  const eye = [t[0] + fit * cp * Math.sin(cam.yaw), t[1] + fit * Math.sin(cam.pitch), t[2] + fit * cp * Math.cos(cam.yaw)];
+  const z = norm3([eye[0] - t[0], eye[1] - t[1], eye[2] - t[2]]), x = norm3(cross3([0, 1, 0], z)), y = cross3(z, x);
+  const V = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot3(x, eye), -dot3(y, eye), -dot3(z, eye), 1];
+  const f = 1 / tanV, near = 0.05, far = 60, nf = 1 / (near - far);
+  const P = [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) * nf, -1, 0, 0, 2 * far * near * nf, 0];
+  const mvp = mul4(P, V);
+  return { mvp, mvp32: new Float32Array(mvp), inv: invert4(mvp), eye, W, H, right: x, up: y, fit, tanV };
+}
+function project(view, p) {
+  const m = view.mvp, w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15];
+  if (w <= 1e-6) return null;
+  return [((m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w * 0.5 + 0.5) * view.W, (1 - ((m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w * 0.5 + 0.5)) * view.H];
+}
+function rayAt(view, mx, my) {
+  const nx = mx / view.W * 2 - 1, ny = 1 - my / view.H * 2, m = view.inv;
+  const un = z => { const w = m[3] * nx + m[7] * ny + m[11] * z + m[15]; return [(m[0] * nx + m[4] * ny + m[8] * z + m[12]) / w, (m[1] * nx + m[5] * ny + m[9] * z + m[13]) / w, (m[2] * nx + m[6] * ny + m[10] * z + m[14]) / w]; };
+  const o = un(-1), f = un(1);
+  return [o, norm3([f[0] - o[0], f[1] - o[1], f[2] - o[2]])];
+}
+function pickBoxes(view, mx, my, boxes, n) {  // boxes: [cx, cy, cz, hx, hy, hz] per item; returns the nearest hit's index or -1
+  const [o, d] = rayAt(view, mx, my), id = [1 / d[0], 1 / d[1], 1 / d[2]];
+  let best = Infinity, hit = -1;
+  for (let i = 0, j = 0; i < n; i++, j += 6) {
+    let t0 = -Infinity, t1 = Infinity;
+    for (let ax = 0; ax < 3; ax++) {
+      let a = (boxes[j + ax] - boxes[j + 3 + ax] - o[ax]) * id[ax], b = (boxes[j + ax] + boxes[j + 3 + ax] - o[ax]) * id[ax];
+      if (a > b) { const t = a; a = b; b = t; }
+      if (a > t0) t0 = a; if (b < t1) t1 = b;
+      if (t0 > t1) break;
+    }
+    if (t0 <= t1 && t1 > 0 && t0 < best) { best = t0; hit = i; }
+  }
+  return hit;
+}
+
+// ───────────────────────── pointer, touch and wheel on the canvas ─────────────────────────
+// h: { view() -> current view, changed() (redraw), hover(mx, my), click(mx, my, pointerType), dblclick() }
+function attachOrbit(canvas, cam, h) {
+  const pointers = new Map();
+  let drag = null, hoverXY = null, queued = false;
+  const rotate = (dx, dy) => { cam.yaw -= dx * 0.006; cam.pitch = Math.min(1.5, Math.max(0.03, cam.pitch + dy * 0.006)); };
+  const pan = (dx, dy) => {
+    const v = h.view(), k = v.fit * 2 * v.tanV / v.H;
+    for (const [axis, i] of [['tx', 0], ['ty', 1], ['tz', 2]]) cam[axis] += (-dx * v.right[i] + dy * v.up[i]) * k;
+  };
+  const zoom = f => { cam.dist = Math.min(4, Math.max(0.12, cam.dist * f)); };
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]);
+    drag = { moved: 0, pan: e.button === 2 || e.shiftKey, multi: pointers.size > 1 };
+    canvas.style.cursor = 'grabbing';
+  });
+  canvas.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    if (pointers.has(e.pointerId) && drag) {
+      const prev = pointers.get(e.pointerId), dx = e.clientX - prev[0], dy = e.clientY - prev[1];
+      if (pointers.size === 2) {
+        const other = [...pointers.entries()].find(([id]) => id !== e.pointerId)[1];
+        const d0 = Math.hypot(prev[0] - other[0], prev[1] - other[1]), d1 = Math.hypot(e.clientX - other[0], e.clientY - other[1]);
+        if (d1 > 0) zoom(d0 / d1);
+        pan(dx / 2, dy / 2);
+      } else if (drag.pan) pan(dx, dy); else rotate(dx, dy);
+      drag.moved += Math.abs(dx) + Math.abs(dy);
+      pointers.set(e.pointerId, [e.clientX, e.clientY]);
+      h.changed();
+      return;
+    }
+    hoverXY = [e.clientX - r.left, e.clientY - r.top];
+    if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; if (hoverXY) h.hover(hoverXY[0], hoverXY[1]); }); }
+  });
+  function release(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (drag && !drag.multi && drag.moved < 6 && e.type === 'pointerup') { const r = canvas.getBoundingClientRect(); h.click(e.clientX - r.left, e.clientY - r.top, e.pointerType); }
+    if (pointers.size === 0) { drag = null; canvas.style.cursor = 'grab'; }
+  }
+  canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('pointerleave', () => { hoverXY = null; h.hover(null); });
+  canvas.addEventListener('dblclick', () => h.dblclick && h.dblclick());
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.0012)); h.changed(); }, { passive: false });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+}
+
+// ───────────────────────── labels drawn over the scene ─────────────────────────
+function makeLabels(container) {
+  const pool = [];
+  let used = 0, placed = [];
+  return {
+    begin() { used = 0; placed = []; },
+    put(cls, pt, lines, align, force) {
+      if (!pt) return;
+      const w = Math.max(...lines.map(s => s.length)) * 6.4 + (cls === 'tick' ? 6 : 18), hgt = lines.length * 14 + (cls === 'tick' ? 4 : 10);
+      const x0 = align === 'right' ? pt[0] - w : align === 'left' ? pt[0] : pt[0] - w / 2, y0 = align === 'above' ? pt[1] - hgt : pt[1] - hgt / 2;
+      const box = [x0, y0, x0 + w, y0 + hgt];
+      if (!force && placed.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) return;
+      placed.push(box);
+      let e = pool[used];
+      if (!e) { e = document.createElement('div'); container.appendChild(e); pool.push(e); }
+      used++;
+      const key = cls + '|' + lines.join('|');
+      if (e._key !== key) { e._key = key; e.className = 'lab ' + cls; e.textContent = ''; lines.forEach((s, i) => e.appendChild(el(i === 0 && (lines.length > 1 || cls === 'title') ? 'b' : 'span', s))); }
+      const tx = align === 'right' ? '-100%' : align === 'left' ? '0' : '-50%', ty = align === 'above' ? '-100%' : '-50%';
+      e.style.transform = `translate(${pt[0].toFixed(1)}px, ${pt[1].toFixed(1)}px) translate(${tx}, ${ty})`;
+      e.style.display = '';
+    },
+    end() { for (let i = used; i < pool.length; i++) pool[i].style.display = 'none'; },
+  };
+}
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+</script>
+<script>
+'use strict';
+// ───────────────────────── numbers ─────────────────────────
+const MAXB = 1000;
+const isPrimeNum = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+const ALL_PRIMES = []; for (let n = 2; n <= MAXB; n++) if (isPrimeNum(n)) ALL_PRIMES.push(n);
+// The lists offer every prime up to 100, then the first prime past each multiple of 25 (with 257, 619 and 997);
+// every composite up to 36, then round, highly divisible and perfect-power bases up to 1000. Any base can be typed.
+const LIST_PRIMES = ALL_PRIMES.filter(p => p <= 100 || p === 257 || p === 619 || p === 997 || ALL_PRIMES.find(q => q > Math.floor((p - 1) / 25) * 25) === p);
+const LIST_OTHER = [];
+for (let n = 4; n <= 36; n++) if (!isPrimeNum(n)) LIST_OTHER.push(n);
+LIST_OTHER.push(40, 48, 60, 64, 72, 81, 90, 100, 120, 125, 128, 144, 180, 210, 216, 240, 243, 256, 300, 343, 360, 400, 420, 480, 500, 512, 540, 600, 625, 640, 700, 720, 729, 800, 840, 900, 960, 961, 1000);
+const DIG = '0123456789abcdefghijklmnopqrstuvwxyz', SUBS = '₀₁₂₃₄₅₆₇₈₉';
+const sym = (d, b) => b <= 36 ? DIG[d] : String(d);  // one digit; past base 36 a digit is written as its value
+function digitsOf(n, b) { const d = []; do { d.push(n % b); n = Math.floor(n / b); } while (n > 0); return d; }  // units first
+const joinDigits = (ds, b) => b <= 36 ? ds.map(d => DIG[d]).join('') : ds.join(',');
+const inBase = (n, b) => { const ds = digitsOf(n, b).reverse(); return b <= 36 ? joinDigits(ds, b) : '(' + ds.join(', ') + ')'; };
+const subscript = n => String(n).split('').map(c => SUBS[+c]).join('');
+const written = (n, b) => inBase(n, b) + subscript(b);
+const gcd = (a, b) => { while (b) { const t = a % b; a = b; b = t; } return a; };
+function primeFactors(n) { const f = []; for (let p = 2; p * p <= n; p++) if (n % p === 0) { f.push(p); while (n % p === 0) n /= p; } if (n > 1) f.push(n); return f; }
+function factorText(n) {
+  if (n < 2) return String(n);
+  const parts = [];
+  for (let p = 2; p * p <= n; p++) { let e = 0; while (n % p === 0) { n /= p; e++; } if (e) parts.push(e > 1 ? p + sup(e) : String(p)); }
+  if (n > 1) parts.push(String(n));
+  return parts.join(' × ');
+}
+function modpow(a, e, m) { let r = 1 % m; a %= m; while (e > 0) { if (e % 2) r = r * a % m; a = a * a % m; e = Math.floor(e / 2); } return r; }
+function order(b, q) { if (gcd(b, q) !== 1) return 0; let x = b % q, k = 1; while (x !== 1) { x = x * b % q; k++; } return k; }
+let SV = new Uint8Array(2);  // SV[n] is 0 exactly when n is prime
+function sieve(N) {
+  if (SV.length > N) return SV;
+  const s = new Uint8Array(N + 1); s[0] = 1; s[1] = 1;
+  for (let i = 2; i * i <= N; i++) if (!s[i]) for (let j = i * i; j <= N; j += i) s[j] = 1;
+  SV = s; return s;
+}
+const unitDigits = b => { const u = []; for (let d = 1; d < b; d++) if (gcd(d, b) === 1) u.push(d); return u; };
+const squareDigits = b => [...new Set(unitDigits(b).map(u => u * u % b))].sort((x, y) => x - y);
+const placeName = (k, b) => k === 0 ? 'units' : fmt(b ** k) + 's';
+const tri = b => b * (b + 1) * (b + 2) / 6;  // digit triples (x, y, z) with x + y + z < b
+const listText = a => a.length ? a.join(', ') : 'none';
+const listShort = (a, n = 16) => a.length <= n ? listText(a) : a.slice(0, n).join(', ') + `, … (${fmt(a.length)} in all)`;
+const pct = (x, d = 1) => (100 * x).toFixed(d) + '%';
+const ARTIN = 0.3739558136;
+function carriesOf(i, j, k, b) {  // total carried when adding i + j + k in base b, digit by digit
+  let c = 0, t = 0;
+  while (i || j || k || c) { const s = i % b + j % b + k % b + c; c = Math.floor(s / b); t += c; i = Math.floor(i / b); j = Math.floor(j / b); k = Math.floor(k / b); }
+  return t;
+}
+function multinomial(i, j, k) {  // (i + j + k)! / (i! j! k!), exactly
+  let r = 1n, n = 0n;
+  for (const m of [i, j, k]) for (let t = 1; t <= m; t++) { n++; r = r * n / BigInt(t); }
+  return r;
+}
+const bigText = v => { const s = v.toString(); return s.length <= 15 ? fmt(Number(s)) : s.length <= 30 ? s : s.slice(0, 10) + '…' + s.slice(-6) + ' (' + s.length + ' digits)'; };
+function carryDigitsAllowed(b) { const out = []; for (let m = 1; b ** m <= 170 && tri(b) ** m <= 220000; m++) out.push(m); return out.length ? out : [1]; }
+function repeatingDigits(b, q) {  // 1/q in base b: the digits before the repeat and the repeating block
+  const seen = new Map(), ds = [];
+  let r = 1 % q, pos = 0;
+  while (r !== 0 && !seen.has(r) && pos < 1000) { seen.set(r, pos); r *= b; ds.push(Math.floor(r / q)); r %= q; pos++; }
+  if (r === 0) return { pre: ds, rep: [] };
+  const at = seen.get(r);
+  return { pre: ds.slice(0, at), rep: ds.slice(at) };
+}
+function fracText(b, q) {
+  const r = repeatingDigits(b, q), J = a => joinDigits(a, b), sep = b > 36 ? ',' : '';
+  const cut = a => a.length > 30 ? J(a.slice(0, 30)) + sep + '…' : J(a);
+  if (!r.rep.length) return '0.' + (J(r.pre) || '0');
+  return '0.' + (r.pre.length ? J(r.pre) + sep : '') + '(' + cut(r.rep) + ')';
+}
+function ticksFor(count, pos, label) {  // values 0 .. count - 1, thinned out when there are many
+  const step = count <= 40 ? 1 : niceStep(count, 10), out = [];
+  for (let v = 0; v < count; v += step) out.push({ v: pos(v), t: label(v) });
+  return out;
+}
+
+// ───────────────────────── colours this page adds ─────────────────────────
+const EXTRA = { light: { orange: '#f47230', red: '#d8393a', faint: '#d0d0d0' }, dark: { orange: '#e76624', red: '#eb6263', faint: '#505050' } };
+const xhex = name => EXTRA[theme.name][name];
+const xc = name => rgb(xhex(name));
+const rampC = t => { const o = [0, 0, 0]; rampAt(t, o, 0); return o; };
+const rampHexAt = t => { const c = rampC(t); return '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''); };
+const fade = (c, k) => [0, 1, 2].map(i => c[i] + (theme.surface[i] - c[i]) * k);
+
+// ───────────────────────── state ─────────────────────────
+const state = {
+  view: 'cube', base: 7, cmp: 10,
+  cube: { show: 'primes', q: 'bm1', depth: 3, colour: 'height', path: false, faint: true },
+  table: { op: 'mul', draw: 'points', layerOn: false, layer: 1 },
+  carry: { show: 'nocarry', m: 0, maxc: 1 },
+  tower: { rows: 100, race: 1000000, faint: false },
+  period: { qmax: 50, dim: true },
+};
+const CAP = 260000;  // most cubes one picture draws
+
+// ───────────────────────── objects: one picture per base ─────────────────────────
+function makeObj(b) {
+  return { b, box: [], col: [], meta: [], lines: { grid: [], axis: [], path: [] }, marks: [], axes: null,
+    ext: { x0: -0.5, x1: 0.5, y0: 0, y1: 1, z0: -0.5, z1: 0.5 }, facts: {}, tooMany: 0 };
+}
+function put(o, x, y, z, hx, hy, hz, c, meta) { o.box.push(x, y, z, hx, hy, hz); o.col.push(c[0], c[1], c[2]); o.meta.push(meta); }
+function wire(arr, x0, y0, z0, x1, y1, z1) {
+  const c = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]];
+  for (const [p, q] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) arr.push(...c[p], ...c[q]);
+}
+// ── 1. the digit cube
+const CUBE_CELLS = 64000;  // past base 40 every last digit is drawn, but fewer values of the two upper digits
+const cubeK = b => Math.min(b, Math.max(1, Math.floor(Math.sqrt(CUBE_CELLS / b))));
+function cubeQ(b) { const k = state.cube.q; return k === 'bm1' ? Math.max(2, b - 1) : k === 'bp1' ? b + 1 : +k; }
+function cubeQOptions(b) {
+  const out = [];
+  if (b - 1 >= 2) out.push(['bm1', `${b - 1}, one less than the base`]);
+  out.push(['bp1', `${b + 1}, one more than the base`]);
+  for (const p of [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]) if (p !== b - 1 && p !== b + 1) out.push([String(p), b % p === 0 ? `${p}, which divides the base` : String(p)]);
+  return out;
+}
+function buildCube(b) {
+  const o = makeObj(b), st = state.cube, six = st.depth === 6 && b ** 6 <= 120000;
+  const q = st.show === 'mult' ? cubeQ(b) : 0, fc = xc('faint');
+  const K = six ? b : cubeK(b), L = six ? b ** 6 : Math.min(b ** 3, 1e7);
+  const maxN = six ? b ** 6 - 1 : (K - 1) * b * b + (K - 1) * b + b - 1;
+  sieve(Math.max(L, maxN + 1));
+  const drawn = six ? b ** 6 : b * K * K, faint = st.faint && drawn <= 70000;
+  let lit = 0, prev = null;
+  const show = (n, x, y, z, hx, hy, hz, tLast, tHeight) => {
+    if (st.path && !six) { if (prev) o.lines.path.push(...prev, x, y, z); prev = [x, y, z]; }
+    if (q ? n % q === 0 : SV[n] === 0) { lit++; put(o, x, y, z, hx, hy, hz, rampC(st.colour === 'last' ? tLast : tHeight), n); }
+    else if (faint) put(o, x, y, z, hx * 0.25, hy * 0.25, hz * 0.25, fc, n);
+  };
+  if (!six) {
+    const ux = 1 / b, uk = 1 / K, hx = 0.42 * ux, hk = 0.42 * uk;
+    for (let d2 = 0; d2 < K; d2++) for (let d1 = 0; d1 < K; d1++) for (let d0 = 0; d0 < b; d0++)
+      show(d0 + d1 * b + d2 * b * b, (d0 + 0.5) * ux - 0.5, (d2 + 0.5) * uk, (d1 + 0.5) * uk - 0.5, hx, hk, hk, d0 / (b - 1), K > 1 ? d2 / (K - 1) : 0);
+    if (b <= 40) for (let k = 1; k < b; k++) o.lines.grid.push(k * ux - 0.5, 0, -0.5, k * ux - 0.5, 0, 0.5);
+    if (K <= 40) for (let k = 1; k < K; k++) o.lines.grid.push(-0.5, 0, k * uk - 0.5, 0.5, 0, k * uk - 0.5);
+    const part = K < b ? `, 0 to ${sym(K - 1, b)} drawn` : '';
+    o.axes = {
+      x: { title: 'units digit', ticks: ticksFor(b, d => (d + 0.5) * ux - 0.5, d => sym(d, b)) },
+      z: { title: placeName(1, b) + ' digit' + part, ticks: ticksFor(K, d => (d + 0.5) * uk - 0.5, d => sym(d, b)) },
+      y: { title: placeName(2, b) + ' digit' + part, ticks: ticksFor(K, d => (d + 0.5) * uk, d => sym(d, b)) },
+    };
+  } else {
+    const u = 1 / (b * b + b - 1), h = 0.42 * u, d = new Array(6).fill(0);
+    for (let n = 0; n < drawn; n++) {
+      if (n > 0) { let i = 0; while (++d[i] === b) { d[i] = 0; i++; } }
+      show(n, (d[3] * (b + 1) + d[0] + 0.5) * u - 0.5, (d[5] * (b + 1) + d[2] + 0.5) * u, (d[4] * (b + 1) + d[1] + 0.5) * u - 0.5, h, h, h, d[0] / (b - 1), (d[5] * b + d[2]) / (b * b - 1));
+    }
+    const blk = k => (k * (b + 1) + b / 2) * u - 0.5, ticks = Array.from({ length: b }, (_, k) => ({ v: blk(k), t: sym(k, b) }));
+    o.axes = {
+      x: { title: `units digit inside, ${fmt(b ** 3)}s digit across`, ticks },
+      z: { title: `${placeName(1, b)} inside, ${fmt(b ** 4)}s across`, ticks },
+      y: { title: `${placeName(2, b)} inside, ${fmt(b ** 5)}s across`, ticks: ticks.map(t => ({ v: t.v + 0.5, t: t.t })) },
+    };
+  }
+  wire(o.lines.axis, -0.5, 0, -0.5, 0.5, 1, 0.5);
+  const perDigit = new Array(b).fill(0);  // last digits of every prime below L, drawn or not
+  let litAll = 0;
+  if (!q) for (let n = 2; n < L; n++) if (SV[n] === 0) { perDigit[n % b]++; litAll++; }
+  const coeffs = q ? Array.from({ length: six ? 6 : 3 }, (_, k) => modpow(b, k, q)) : null;
+  o.facts = { view: 'cube', b, depth: six ? 6 : 3, K, drawn, maxN, L, q, lit, litAll, perDigit, coeffs, faintOff: st.faint && !faint };
+  return o;
+}
+
+// ── 2. last-digit tables
+const TABLE_CELLS = 100000;  // past base 316 only the first rows a are drawn (every column c)
+const tableRows = b => Math.min(b, Math.floor(TABLE_CELLS / b));
+function buildTable(b) {
+  const o = makeObj(b), st = state.table, op = st.op, A = tableRows(b), u = 1 / b, ua = 1 / A, fc = xc('faint');
+  const hist = new Array(b).fill(0), grid = [];
+  for (let a = 0; a < b; a++) {
+    const row = new Uint16Array(b);
+    let pw = 1 % b;
+    for (let k = 0; k < b; k++) {
+      let c = k, r;
+      if (op === 'add') r = (a + k) % b;
+      else if (op === 'mul') r = a * k % b;
+      else { c = k + 1; pw = pw * a % b; r = pw; }
+      hist[r]++; row[k] = r;
+      if (a >= A) continue;
+      const x = (a + 0.5) * ua - 0.5, z = (k + 0.5) * u - 0.5, on = !st.layerOn || r === st.layer;
+      if (!on && b > 100) continue;  // one answer digit in a big base: leave the rest out, it would only be haze
+      const col = on ? rampC(r / (b - 1)) : fc, f = on ? 0.4 : 0.1, least = on ? (st.layerOn ? 0.006 : 0.0025) : 0;  // big bases: keep points visible
+      const wa = Math.max(f * ua, least), wc = Math.max(f * u, least);
+      if (st.draw === 'cols') { const top = (r + 1) * u; put(o, x, top / 2, z, wa, top / 2, wc, col, [a, c, r]); }
+      else put(o, x, (r + 0.5) * u, z, wa, Math.max(f * u, least), wc, col, [a, c, r]);
+    }
+    grid.push(row);
+  }
+  wire(o.lines.axis, -0.5, 0, -0.5, 0.5, 1, 0.5);
+  if (b <= 40) for (let k = 1; k < b; k++) o.lines.grid.push(k * u - 0.5, 0, -0.5, k * u - 0.5, 0, 0.5, -0.5, 0, k * u - 0.5, 0.5, 0, k * u - 0.5);
+  o.axes = {
+    x: { title: 'last digit of a' + (A < b ? `, 0 to ${sym(A - 1, b)} drawn` : ''), ticks: ticksFor(A, a => (a + 0.5) * ua - 0.5, a => sym(a, b)) },
+    z: { title: op === 'pow' ? 'power c' : 'last digit of c', ticks: ticksFor(b, k => (k + 0.5) * u - 0.5, k => op === 'pow' ? String(k + 1) : sym(k, b)) },
+    y: { title: 'last digit of the answer', ticks: ticksFor(b, d => (d + 0.5) * u, d => sym(d, b)) },
+  };
+  const F = { view: 'table', b, op, hist, A };  // the counts cover the whole table, drawn or not
+  if (op === 'mul') {
+    let zd = 0; for (let a = 1; a < b; a++) for (let c = 1; c < b; c++) if (grid[a][c] === 0) zd++;
+    F.zeroPairs = zd;
+    F.invertible = []; for (let a = 1; a < b; a++) if (grid[a].includes(1)) F.invertible.push(a);
+    F.latinRows = 0;
+    for (let a = 1; a < b; a++) { const seen = new Uint8Array(b); let ok = true; for (let c = 1; c < b && ok; c++) { const r = grid[a][c]; if (!r || seen[r]) ok = false; seen[r] = 1; } if (ok) F.latinRows++; }
+  }
+  if (op === 'pow') {
+    F.fermatMiss = []; for (let a = 1; a < b; a++) if (grid[a][b - 2] !== 1) F.fermatMiss.push(a);  // column k = b - 2 is the power b - 1
+    F.roots = [];
+    for (let a = 1; a < b; a++) { const seen = new Uint8Array(b); let n = 0; for (let k = 0; k < b - 1; k++) { const r = grid[a][k]; if (r && !seen[r]) { seen[r] = 1; n++; } } if (n === b - 1) F.roots.push(a); }
+  }
+  o.facts = F;
+  return o;
+}
+
+// ── 3. carries and Pascal's pyramid
+const CARRY_EDGE = 60;  // with one digit per edge, bases past 60 show only the corner i, j, k < 60
+function carryM(b) { const ok = carryDigitsAllowed(b), want = state.carry.m; return want ? Math.min(want, ok[ok.length - 1]) : ok[ok.length - 1]; }
+function buildCarry(b) {
+  const o = makeObj(b), st = state.carry, m = carryM(b), S = m === 1 ? Math.min(b, CARRY_EDGE) : b ** m, S2 = S * S, T = new (b > 255 ? Uint16Array : Uint8Array)(S * S2), u = 1 / S;  // remainders up to b - 1
+  T[0] = 1 % b;
+  const pts = [];  // [i, j, k, value mod b, carries] for every point shown
+  let nocarry = 0, modb = 0, carriedNot = 0, cleanDiv = 0, maxC = 0, example = null;
+  for (let i = 0; i < S; i++) for (let j = 0; i + j < S; j++) for (let k = 0; i + j + k < S; k++) {
+    const at = i * S2 + j * S + k;
+    if (at) T[at] = ((i ? T[at - S2] : 0) + (j ? T[at - S] : 0) + (k ? T[at - 1] : 0)) % b;
+    const v = T[at], c = carriesOf(i, j, k, b);
+    if (c > maxC) maxC = c;
+    if (!c) nocarry++;
+    if (v) modb++;
+    if (v && c) carriedNot++;
+    if (!v && !c) cleanDiv++;
+    if (!example && ((v !== 0) !== (c === 0))) example = [i, j, k, v, c];
+  }
+  const show = st.show, keep = (v, c) => show === 'nocarry' ? !c : show === 'modb' ? v !== 0 : show === 'differ' ? (v !== 0) !== (c === 0) : c <= st.maxc;
+  let count = 0;
+  for (let i = 0; i < S; i++) for (let j = 0; i + j < S; j++) for (let k = 0; i + j + k < S; k++) {
+    const v = T[i * S2 + j * S + k], c = carriesOf(i, j, k, b);
+    if (!keep(v, c)) continue;
+    count++;
+    if (count <= CAP) pts.push(i, j, k, v, c);
+  }
+  if (count > CAP) o.tooMany = count;
+  else {
+    const h = 0.46 * u, top = Math.max(1, st.maxc);
+    for (let p = 0; p < pts.length; p += 5) {
+      const i = pts[p], j = pts[p + 1], k = pts[p + 2], v = pts[p + 3], c = pts[p + 4];
+      const col = show === 'differ' ? (v ? xc('orange') : rampC(0.95))
+        : show === 'carries' ? rampC(c / top)
+        : show === 'nocarry' ? rampC(k / Math.max(1, S - 1))
+        : rampC(b > 2 ? (v - 1) / (b - 2) : 0.7);
+      put(o, (i + 0.5) * u - 0.5, (k + 0.5) * u, (j + 0.5) * u - 0.5, h, h, h, col, [i, j, k, v, c]);
+    }
+  }
+  wire(o.lines.axis, -0.5, 0, -0.5, 0.5, 1, 0.5);
+  o.lines.grid.push(0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, -0.5, 1, -0.5, -0.5, 1, -0.5, 0.5, 0, -0.5);  // the slanted face i + j + k = S
+  const ticks = [];
+  if (m === 1) { const stp = niceStep(S, 6); for (let v = 0; v <= S; v += stp) ticks.push({ v: v * u - 0.5, t: fmt(v) }); }
+  else { const step = b ** (m - 1); for (let t = 0; t <= b; t++) if (b <= 13 || t % 2 === 0 || t === b) ticks.push({ v: t * step * u - 0.5, t: fmt(t * step) }); }
+  o.axes = { x: { title: 'first number i', ticks }, z: { title: 'second number j', ticks }, y: { title: 'third number k', ticks: ticks.map(t => ({ v: t.v + 0.5, t: t.t })) } };
+  o.facts = { view: 'carry', b, m, S, windowed: m === 1 && b > CARRY_EDGE, show, nocarry, modb, carriedNot, cleanDiv, maxC, example, shown: count, pyramid: S * (S + 1) * (S + 2) / 6 };
+  return o;
+}
+
+// ── 4. the clock tower
+function buildTower(b) {
+  const o = makeObj(b), st = state.tower, H = st.rows, N = H * b, R0 = 0.42;
+  sieve(Math.max(N, st.race));
+  const sq = new Set(squareDigits(b)), cls = d => gcd(d, b) > 1 ? 'factor' : sq.has(d) ? 'square' : 'non';
+  const colOf = { square: rampC(0.75), non: xc('orange'), factor: xc('red') }, fc = xc('faint');
+  const hx = Math.min(0.36 * 2 * Math.PI * R0 / b, 0.04), hy = 0.42 / H, faint = st.faint && N <= 20000;
+  let shown = 0;
+  for (let n = 0; n < N; n++) {
+    const d = n % b, row = Math.floor(n / b), th = 2 * Math.PI * d / b, x = R0 * Math.sin(th), z = R0 * Math.cos(th), y = (row + 0.5) / H;
+    if (SV[n] === 0) { shown++; put(o, x, y, z, hx, hy, hx, colOf[cls(d)], n); }
+    else if (faint) put(o, x, y, z, hx * 0.3, hy * 0.6, hx * 0.3, fc, n);
+  }
+  const step = b <= 36 ? 1 : niceStep(b, 12);
+  for (let d = 0; d < b; d++) {
+    const th = 2 * Math.PI * d / b, th2 = 2 * Math.PI * (d + 1) / b;
+    for (const y of [0, 1]) o.lines.axis.push(R0 * Math.sin(th), y, R0 * Math.cos(th), R0 * Math.sin(th2), y, R0 * Math.cos(th2));
+    if (d % step === 0) {
+      o.lines.grid.push(0, 0, 0, 0.5 * Math.sin(th), 0, 0.5 * Math.cos(th));
+      o.marks.push({ p: [0.56 * Math.sin(th), 0, 0.56 * Math.cos(th)], t: sym(d, b), cls: 'tick' });
+    }
+  }
+  const yt = [], stp = niceStep(H, 4);
+  for (let r = 0; r <= H; r += stp) yt.push({ v: r / H, t: fmt(r * b) });
+  o.axes = { y: { title: 'counting up', ticks: yt } };
+  o.marks.push({ p: [0, 0, 0.72], t: 'last digit', cls: 'title' });
+  const race = new Array(b).fill(0);  // the race: primes up to the chosen limit, by last digit
+  for (let n = 2; n <= st.race; n++) if (SV[n] === 0) race[n % b]++;
+  o.facts = { view: 'tower', b, N, shown, race, limit: st.race, squares: [...sq], non: unitDigits(b).filter(d => !sq.has(d)), factors: primeFactors(b) };
+  return o;
+}
+
+// ── 5. repeating fractions, every base in the lists at once
+function fullShare(b) {  // share of primes 3 <= q <= 100,000 (not dividing b) for which 1/q repeats with the longest block, q - 1
+  const L = 100000; sieve(L);
+  let n = 0, full = 0;
+  for (let q = 3; q <= L; q++) {
+    if (SV[q] || b % q === 0) continue;
+    n++;
+    let m = q - 1, ok = true;
+    for (let p = 2; p * p <= m && ok; p++) if (m % p === 0) { if (modpow(b, (q - 1) / p, q) === 1) ok = false; while (m % p === 0) m /= p; }
+    if (ok && m > 1 && modpow(b, (q - 1) / m, q) === 1) ok = false;
+    if (ok) full++;
+  }
+  return { nAll: n, fullAll: full, share: full / n };
+}
+function periodBases() { const s = new Set([...LIST_PRIMES, ...LIST_OTHER]); for (const b of [state.base, state.cmp]) if (b) s.add(b); return [...s].sort((x, y) => x - y); }
+function buildPeriod() {
+  const o = makeObj(0), st = state.period, qs = [], bases = periodBases(); sieve(1000);
+  for (let q = 2; q <= st.qmax; q++) if (SV[q] === 0) qs.push(q);
+  const nb = bases.length, cx = 1 / nb, cz = 1 / qs.length, HM = 0.7, red = xc('red'), orange = xc('orange');
+  bases.forEach((b, ib) => qs.forEach((q, iq) => {
+    const k = order(b, q), x = (ib + 0.5) * cx - 0.5, z = (iq + 0.5) * cz - 0.5, dim = st.dim && !isPrimeNum(b) && b !== state.base && b !== state.cmp;
+    let col, hy;
+    if (!k) { col = red; hy = 0.006; }
+    else { const f = k / (q - 1); col = f === 1 ? orange : rampC(0.15 + 0.75 * f); hy = Math.max(0.006, f * HM / 2); }
+    if (dim) col = fade(col, 0.72);
+    put(o, x, hy, z, 0.4 * cx, hy, 0.4 * cz, col, [b, q, k]);
+  }));
+  o.ext = { x0: -0.5, x1: 0.5, y0: 0, y1: HM, z0: -0.5, z1: 0.5 };
+  wire(o.lines.grid, -0.5, 0, -0.5, 0.5, HM, 0.5);
+  [state.base, state.cmp].forEach((b, w) => { if (!b) return; const x0 = bases.indexOf(b) * cx - 0.5, x1 = x0 + cx; wire(o.lines.path, x0, 0, -0.5, x1, 0.002, 0.5); o.marks.push({ p: [x0 + cx / 2, HM + 0.05, w ? 0.5 : -0.5], t: 'base ' + b, cls: 'tag' }); });
+  o.axes = {
+    x: { title: 'base (the bases in the lists)', ticks: bases.map((b, i) => ({ v: (i + 0.5) * cx - 0.5, t: String(b) })) },
+    z: { title: 'prime q in 1/q', ticks: qs.map((q, i) => ({ v: (i + 0.5) * cz - 0.5, t: String(q) })) },
+    y: { title: 'repeat length ÷ (q − 1)', ticks: [0, 0.5, 1].map(f => ({ v: f * HM, t: String(f) })) },
+  };
+  const per = b => {
+    const ends = qs.filter(q => b % q === 0), full = qs.filter(q => b % q && order(b, q) === q - 1);
+    return { b, ends, full, nq: qs.length, ...fullShare(b) };
+  };
+  o.facts = { view: 'period', qmax: st.qmax, nb, A: per(state.base), B: state.cmp ? per(state.cmp) : null };
+  return o;
+}
+const BUILD = { cube: buildCube, table: buildTable, carry: buildCarry, tower: buildTower };
+
+// ───────────────────────── the scene: one or two objects packed for the GPU ─────────────────────────
+let scene = null, hover = -1, pin = -1;
+function buildScene() {  // two bases stand side by side as seen from the view's home camera
+  const objs = [], yaw = home().yaw, gap = state.view === 'tower' ? 0.7 : 0.84, right = [Math.cos(yaw), -Math.sin(yaw)];
+  if (state.view === 'period') objs.push({ o: buildPeriod(), dx: 0, dz: 0 });
+  else {
+    const bs = state.cmp ? [state.base, state.cmp] : [state.base];
+    bs.forEach((b, i) => { const s = bs.length > 1 ? (i ? gap : -gap) : 0; objs.push({ o: BUILD[state.view](b), dx: s * right[0], dz: s * right[1] }); });
+  }
+  let k = 0; for (const { o } of objs) k += o.meta.length;
+  const inst = new Float32Array(Math.max(1, k) * BOX_FLOATS), boxes = new Float32Array(k * 6), who = new Uint8Array(k), idx = new Uint32Array(k);
+  const lines = { grid: [], axis: [], path: [] };
+  let i = 0;
+  objs.forEach(({ o, dx, dz }, w) => {
+    for (let j = 0; j < o.meta.length; j++, i++) {
+      const s = j * 6, t = i * BOX_FLOATS;
+      for (let a = 0; a < 6; a++) boxes[i * 6 + a] = inst[t + a] = o.box[s + a] + (a === 0 ? dx : a === 2 ? dz : 0);
+      inst[t + 6] = o.col[j * 3]; inst[t + 7] = o.col[j * 3 + 1]; inst[t + 8] = o.col[j * 3 + 2]; inst[t + 9] = i;
+      who[i] = w; idx[i] = j;
+    }
+    for (const g of ['grid', 'axis', 'path']) { const src = o.lines[g]; for (let a = 0; a < src.length; a += 3) lines[g].push(src[a] + dx, src[a + 1], src[a + 2] + dz); }
+  });
+  scene = { objs, inst, boxes, who, idx, k, lines };
+  if (R) R.setBoxes(inst, k);
+  hover = -1; pin = -1;
+}
+
+// ───────────────────────── drawing ─────────────────────────
+const canvas = $('gl'), R = makeRenderer(canvas), labels = makeLabels($('labels'));
+if (!R) $('nogl').hidden = false;
+const HOMES = {
+  cube: { yaw: -0.62, pitch: 0.42, dist: 1, tx: 0, ty: 0.42, tz: 0 },
+  table: { yaw: -0.62, pitch: 0.42, dist: 1, tx: 0, ty: 0.42, tz: 0 },
+  carry: { yaw: 0.785, pitch: 0.55, dist: 1, tx: 0, ty: 0.32, tz: 0 },
+  tower: { yaw: 0.25, pitch: 0.32, dist: 1, tx: 0, ty: 0.45, tz: 0 },
+  period: { yaw: -0.3, pitch: 0.6, dist: 1, tx: 0, ty: 0.12, tz: 0 },
+};
+const home = () => (state.view === 'cube' && Math.max(state.base, state.cmp) > 40 && state.cube.depth === 3) ? { ...HOMES.cube, yaw: -0.08, pitch: 0.22 } : { ...HOMES[state.view] };
+const cam = { ...HOMES.cube };
+let view = null, raf = 0;
+const sceneScale = () => state.view === 'period' ? 1.25 : state.cmp ? 2.05 : 1.25;
+function invalidate() { if (!raf) raf = requestAnimationFrame(frame); }
+function frame() {
+  raf = 0;
+  if (!scene) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  view = computeView(canvas, cam, sceneScale());
+  R.begin(Math.round(canvas.clientWidth * dpr), Math.round(canvas.clientHeight * dpr), theme.surface);
+  R.drawBoxes(view.mvp32, { centreScale: [1, 1, 1], halfScale: [1, 1, 1], hover, pin, held: theme.held });
+  const ink = sceneLabels();
+  R.drawLines(view.mvp32, scene.lines.grid, theme.grid);
+  R.drawLines(view.mvp32, scene.lines.axis, theme.axis);
+  R.drawLines(view.mvp32, scene.lines.path, xc('orange'));
+  R.drawLines(view.mvp32, ink, theme.ink);
+}
+function sceneLabels() {
+  const ink = [];
+  labels.begin();
+  for (const id of new Set([pin, hover])) {  // outline what is held and what is pointed at
+    if (id < 0) continue;
+    const b = scene.boxes.subarray(id * 6, id * 6 + 6);
+    wire(ink, b[0] - b[3], b[1] - b[4], b[2] - b[5], b[0] + b[3], b[1] + b[4], b[2] + b[5]);
+  }
+  const sel = hover >= 0 ? hover : pin;
+  if (sel >= 0) {
+    const b = scene.boxes.subarray(sel * 6, sel * 6 + 6);
+    labels.put('tip', project(view, [b[0], b[1] + b[4], b[2]]), [tipText(sel)], 'above', true);
+  }
+  scene.objs.forEach(({ o, dx, dz }) => {
+    const e = o.ext, P = (x, y, z) => project(view, [x + dx, y, z + dz]);
+    const ey = [view.eye[0] - dx, view.eye[1], view.eye[2] - dz], cx = (e.x0 + e.x1) / 2, cz = (e.z0 + e.z1) / 2;
+    if (o.b) {  // the base's name, just above the top of its box on screen
+      let top = Infinity;
+      for (const x of [e.x0, e.x1]) for (const y of [e.y0, e.y1]) for (const z of [e.z0, e.z1]) { const p = P(x, y, z); if (p) top = Math.min(top, p[1]); }
+      const c = P(cx, e.y1, cz);
+      if (c && isFinite(top)) labels.put('title', [c[0], top - 6], ['base ' + o.b, isPrimeNum(o.b) ? 'a prime' : factorText(o.b)], 'above', true);
+    }
+    if (o.tooMany) labels.put('tag', P(cx, (e.y0 + e.y1) / 2, cz), [fmt(o.tooMany) + ' points: too many to draw', 'choose fewer digits'], 'centre', true);
+    for (const mk of o.marks) labels.put(mk.cls, P(mk.p[0], mk.p[1], mk.p[2]), [mk.t], 'centre', mk.cls !== 'tick');
+    const A = o.axes;
+    if (!A) return;
+    const zN = ey[2] > cz ? e.z1 : e.z0, zF = ey[2] > cz ? e.z0 : e.z1, xN = ey[0] > cx ? e.x1 : e.x0, xF = ey[0] > cx ? e.x0 : e.x1;
+    const sz = Math.sign(zN - cz), sx = Math.sign(xN - cx);
+    if (A.y) {
+      const c1 = [xN, zF], c2 = [xF, zN], p1 = P(c1[0], e.y0, c1[1]), p2 = P(c2[0], e.y0, c2[1]);
+      const c = p1 && p2 && p1[0] > p2[0] ? c2 : c1, top = P(c[0], e.y1, c[1]);
+      if (top) labels.put('title', [top[0] - 6, top[1] - 18], [A.y.title], 'left');
+      for (const t of A.y.ticks) { const pt = P(c[0], t.v, c[1]); if (pt) labels.put('tick', [pt[0] - 8, pt[1]], [t.t], 'right'); }
+    }
+    if (A.x) labels.put('title', P(cx, e.y0, zN + sz * 0.14), [A.x.title], 'centre');
+    if (A.z) labels.put('title', P(xN + sx * 0.14, e.y0, cz), [A.z.title], 'centre');
+    if (A.x) for (const t of A.x.ticks) labels.put('tick', P(t.v, e.y0, zN + sz * 0.045), [t.t], 'centre');
+    if (A.z) for (const t of A.z.ticks) labels.put('tick', P(xN + sx * 0.045, e.y0, t.v), [t.t], 'centre');
+  });
+  labels.end();
+  return ink;
+}
+
+// ───────────────────────── reading one cube ─────────────────────────
+function itemAt(id) { const w = scene.who[id], j = scene.idx[id], o = scene.objs[w].o; return { o, m: o.meta[j] }; }
+function tipText(id) {
+  const { o, m } = itemAt(id), b = o.b, s = d => sym(d, b);
+  switch (state.view) {
+    case 'cube': case 'tower': return `${fmt(m)} = ${written(m, b)}`;
+    case 'table': return state.table.op === 'pow' ? `${s(m[0])}^${m[1]} → ${s(m[2])}` : `${s(m[0])} ${state.table.op === 'add' ? '+' : '×'} ${s(m[1])} → ${s(m[2])}`;
+    case 'carry': return `(${m[0]}, ${m[1]}, ${m[2]})`;
+    case 'period': return `1/${m[1]} in base ${m[0]}`;
+  }
+  return '';
+}
+const row = (k, v, small) => { const dt = el('dt', k), dd = el('dd', v); if (small) dd.appendChild(el('small', small)); return [dt, dd]; };
+function showReadout() {
+  const id = hover >= 0 ? hover : pin, rows = $('roRows');
+  rows.textContent = '';
+  if (id < 0 || !scene) {
+    $('roTitle').textContent = pin >= 0 ? 'Held' : 'Point at a cube';
+    $('roBig').textContent = '';
+    $('roNote').textContent = 'Point at a cube to read it; click to hold it.';
+    return;
+  }
+  const { o, m } = itemAt(id), b = o.b, s = d => sym(d, b), out = [];
+  let title = '', big = '', note = '';
+  if (state.view === 'cube' || state.view === 'tower') {
+    const n = m, ds = digitsOf(n, b);
+    title = 'Number' + (id === pin ? ' (held)' : ''); big = `${fmt(n)}  =  ${written(n, b)}`;
+    out.push(row('In base ' + b, inBase(n, b), ds.map((d, k) => `${s(d)} ${placeName(k, b)}`).reverse().join(', ')));
+    out.push(row('Prime?', SV[n] === 0 ? 'yes' : 'no', SV[n] === 0 || n < 2 ? '' : factorText(n)));
+    out.push(row('Last digit', s(n % b)));
+    if (state.view === 'tower') {
+      const d = n % b, sq = squareDigits(b);
+      out.push(row('Row', fmt(Math.floor(n / b)), `numbers ${fmt(Math.floor(n / b) * b)} to ${fmt(Math.floor(n / b) * b + b - 1)}`));
+      out.push(row('Column', gcd(d, b) > 1 ? 'shares a factor with ' + b : sq.includes(d) ? 'a square last digit' : 'a non-square last digit'));
+    }
+    if (state.view === 'cube' && o.facts.q) {
+      const q = o.facts.q, cs = o.facts.coeffs, dd = ds.concat(new Array(cs.length).fill(0)).slice(0, cs.length);
+      const sum = dd.reduce((t, d, k) => t + d * cs[k], 0);
+      out.push(row('Remainder by ' + q, String(n % q), `${dd.map((d, k) => cs[k] === 1 ? d : `${cs[k]}·${d}`).join(' + ')} = ${sum}, remainder ${sum % q}`));
+    }
+  } else if (state.view === 'table') {
+    const [a, c, r] = m, op = state.table.op, full = op === 'add' ? a + c : op === 'mul' ? a * c : null;
+    title = 'Last digits' + (id === pin ? ' (held)' : '');
+    big = op === 'pow' ? `${s(a)} to the power ${c} ends in ${s(r)}` : `${s(a)} ${op === 'add' ? '+' : '×'} ${s(c)} ends in ${s(r)}`;
+    if (full != null) out.push(row('Whole answer', written(full, b), fmt(full) + ' in base 10'));
+    else { const v = BigInt(a) ** BigInt(c); out.push(row('Whole answer', v < 10n ** 15n ? written(Number(v), b) : '(long)', `${a}${sup(c)} = ${bigText(v)}`)); }
+    out.push(row('Last digit', s(r)));
+    note = 'Any numbers ending in these digits give an answer ending in the same digit.';
+  } else if (state.view === 'carry') {
+    const [i, j, k] = m, M = multinomial(i, j, k);
+    title = 'Point' + (id === pin ? ' (held)' : ''); big = `i, j, k = ${i}, ${j}, ${k}`;
+    out.push(row('In base ' + b, `${inBase(i, b)} + ${inBase(j, b)} + ${inBase(k, b)} = ${inBase(i + j + k, b)}`));
+    out.push(row('Carries', String(carriesOf(i, j, k, b))));
+    out.push(row('Pyramid entry', bigText(M), `(${i + j + k})! / (${i}! ${j}! ${k}!)`));
+    out.push(row('Remainder by ' + b, String(Number(M % BigInt(b)))));
+  } else if (state.view === 'period') {
+    const [bb, q, k] = m;
+    title = 'Fraction' + (id === pin ? ' (held)' : ''); big = `1/${q} in base ${bb}`;
+    out.push(row('Digits', fracText(bb, q), k ? 'the block in brackets repeats for ever' + (bb > 36 ? '; each digit written as its value' : '') : 'it ends: ' + q + ' divides ' + bb));
+    if (k) out.push(row('Repeat length', `${k} of at most ${q - 1}`, k === q - 1 ? 'the longest possible: a full-reptend prime for this base' : `${q - 1} = ${k} × ${(q - 1) / k}`));
+    out.push(row('Base ' + bb, isPrimeNum(bb) ? 'a prime' : factorText(bb)));
+  }
+  $('roTitle').textContent = title; $('roBig').textContent = big; $('roNote').textContent = note;
+  for (const [dt, dd] of out) rows.append(dt, dd);
+}
+
+// ───────────────────────── what the picture shows: words for the panel ─────────────────────────
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+function bars(rows) {  // rows: [label, value, colour]; past 40 rows they become one small chart
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  if (rows.length <= 40) return '<div class="bars">' + rows.map(([k, v, c]) => `<span>${esc(k)}</span><span class="track"><i style="width:${(100 * v / max).toFixed(1)}%;background:${c || 'var(--focus)'}"></i></span><span>${fmt(v)}</span>`).join('') + '</div>';
+  const W = 270, H = 56, bw = W / rows.length;
+  const rects = rows.map(([, v, c], i) => `<rect x="${(i * bw).toFixed(2)}" y="${(H - H * v / max).toFixed(2)}" width="${Math.max(bw * 0.9, 0.4).toFixed(2)}" height="${(H * v / max).toFixed(2)}" style="fill:${c || 'var(--focus)'}"/>`).join('');
+  return `<svg class="mini" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(rows.length + ' bars, tallest ' + max)}">${rects}</svg><div class="miniax"><span>${esc(rows[0][0])}</span><span>tallest ${fmt(max)}</span><span>${esc(rows[rows.length - 1][0])}</span></div>`;
+}
+function factsCube(F) {
+  const b = F.b, s = d => sym(d, b);
+  let h = '';
+  if (F.depth === 3 && F.K < b) h += `<p class="dim">Drawn: all ${b} last digits, but only ${s(0)} to ${s(F.K - 1)} of the two upper digits — ${fmt(F.drawn)} numbers, the largest ${fmt(F.maxN)}.</p>`;
+  if (!F.q) {
+    const shared = [], sharedUsed = [], coprimeUsed = [];
+    F.perDigit.forEach((v, d) => { if (gcd(d, b) > 1) { shared.push(d); if (v) sharedUsed.push(d); } else if (v) coprimeUsed.push(d); });
+    const nCop = b - shared.length, whole = F.L === b ** F.depth;
+    h += `<p>Below ${fmt(F.L)}${whole ? ` (every ${F.depth}-digit number)` : ''}: <b>${fmt(F.litAll)}</b> primes, ${fmt(F.lit)} of them drawn. `;
+    h += coprimeUsed.length === nCop ? `Every one of the ${fmt(nCop)} digits that share no factor with ${b} ends some of them.</p>` : `${fmt(coprimeUsed.length)} of the ${fmt(nCop)} digits that share no factor with ${b} end some of them.</p>`;
+    if (isPrimeNum(b)) h += `<p>That is every digit except <b>0</b>, about evenly. ${sharedUsed.length ? 'Just one prime ends in 0' : 'No prime ends in 0'}: ${b} itself, written <code>${esc(inBase(b, b))}</code>.</p>`;
+    else h += `<p>The other ${fmt(shared.length)} digits share a factor with ${b} (${esc(listShort(shared.map(s)))}). The only primes ending in them are the prime factors of ${b}: ${esc(listText(sharedUsed.map(s)))}.</p>`;
+    const fs = primeFactors(b);
+    h += `<p class="dim">Which numbers can you test from the last digit alone? Only multiples of numbers dividing the base: ${isPrimeNum(b) ? `in base ${b} that is just ${b}` : `in base ${b}, ${fs.join(' and ')} (and their products)`}.</p>`;
+    h += bars(F.perDigit.map((v, d) => ['ends in ' + s(d), v, gcd(d, b) > 1 ? xhex('red') : 'var(--focus)']));
+  } else {
+    const q = F.q, cs = F.coeffs, names = cs.map((c, k) => `d${subscript(k)}`);
+    const expr = cs.map((c, k) => c === 0 ? null : c === 1 ? names[k] : `${c}·${names[k]}`).filter(Boolean).join(' + ') || '0';
+    h += `<p>Drawn: <b>${fmt(F.lit)}</b> multiples of ${q} among ${fmt(F.drawn)} numbers.</p>`;
+    h += `<p>Writing the digits as d₀ (units), d₁, d₂${F.depth === 6 ? ', …' : ''}, a number is a multiple of ${q} exactly when <code>${esc(expr)}</code> leaves no remainder by ${q} (digit k is weighed by the remainder of ${b}ᵏ by ${q}: ${cs.join(', ')}). One flat equation, so the lit cubes lie on evenly spaced parallel planes.</p>`;
+    if (b % q === 0) h += `<p>${q} divides ${b}: only d₀ counts, so the multiples fill walls — the last-digit test. ${isPrimeNum(b) ? 'In a prime base only the base itself gets this test.' : ''}</p>`;
+    else if (q === b - 1) h += `<p>Every weight is 1: the digit-sum test ("casting out ${b - 1 === 9 ? 'nines' : (b - 1) + 's'}"). The planes cut the cube diagonally.</p>`;
+    else if (q === b + 1) h += '<p>The weights alternate 1, −1, 1 (written as ' + cs.join(', ') + '): the alternating-sum test.</p>';
+    else h += `<p class="dim">No short rule: the weights ${cs.join(', ')} tilt the planes.</p>`;
+  }
+  if (F.faintOff) h += '<p class="dim">The other numbers are not drawn here: too many.</p>';
+  return h;
+}
+function factsTable(F) {
+  const b = F.b, isP = isPrimeNum(b), s = d => sym(d, b);
+  let h = '';
+  if (F.A < b) h += `<p class="dim">Drawn: rows a = 0 to ${s(F.A - 1)} of ${b}, every column. The counts below cover the whole table.</p>`;
+  if (F.op === 'add') h += `<p>Every row and every column holds each digit once (a Latin square). True in every base: adding is fair to all digits.</p>`;
+  if (F.op === 'mul') {
+    h += `<p>Nonzero digits whose product ends in 0: <b>${fmt(F.zeroPairs)}</b> pairs. ${isP ? 'None — a prime cannot be split, so the floor holds only the 0 row and 0 column.' : `In base ${b} the floor also catches pairs like ${zeroPairExample(b)}.`}</p>`;
+    h += `<p>Rows (nonzero a) that use every nonzero digit exactly once: <b>${fmt(F.latinRows)} of ${fmt(b - 1)}</b>. Digits with a partner giving last digit 1 (you can “divide” by them): ${fmt(F.invertible.length)} of ${fmt(b - 1)}${F.invertible.length < b - 1 ? ': ' + esc(listShort(F.invertible.map(s))) : ''}.</p>`;
+    if (isP) h += `<p class="dim">So in base ${b} every nonzero layer holds exactly ${b - 1} cubes, one in each row and column.</p>`;
+  }
+  if (F.op === 'pow') {
+    h += `<p>At power ${b - 1}: ${F.fermatMiss.length ? `not every nonzero digit lands on 1 (${fmt(F.fermatMiss.length)} do not: ${esc(listShort(F.fermatMiss.map(s), 12))}).` : `<b>every nonzero digit lands on 1</b> — a flat row of 1s (Fermat's little theorem; it holds because ${b} is prime).`}</p>`;
+    h += `<p>Digits whose powers run through every nonzero last digit: <b>${F.roots.length ? esc(listShort(F.roots.map(s), 12)) : 'none'}</b>${isP ? ` (${fmt(F.roots.length)} of them; a prime base always has some)` : ''}.</p>`;
+  }
+  h += bars(F.hist.map((v, d) => ['ends in ' + s(d), v]));
+  return h;
+}
+function zeroPairExample(b) { for (let a = 2; a < b; a++) for (let c = a; c < b; c++) if (a * c % b === 0) return `${sym(a, b)} × ${sym(c, b)} = ${written(a * c, b)}`; return ''; }
+function factsCarry(F) {
+  const b = F.b, isP = isPrimeNum(b), t = tri(b), D = Math.log(t) / Math.log(b);
+  let h = `<p>Numbers 0 to ${fmt(F.S - 1)} on each edge${F.windowed ? ` — only the corner, as the base is ${b}` : ` (${F.m} digit${F.m > 1 ? 's' : ''} in base ${b})`}; ${fmt(F.pyramid)} points in the pyramid i + j + k &lt; ${fmt(F.S)}.</p>`;
+  if (F.m >= 2) h += `<p>No carries: <b>${fmt(F.nocarry)}</b> points = ${t}${sup(F.m)}. In each digit place ${t} of the digit triples add up to less than ${b}, so the shape is ${t} copies of itself at 1/${b} the size: dimension log ${t} / log ${b} = <b>${D.toFixed(3)}</b> (a solid is 3, a flat sheet 2).</p>`;
+  else h += `<p>No carries: <b>${fmt(F.nocarry)}</b> points — all of them, since i + j + k never reaches ${b}. The fractal needs two or more digits on each edge, which only bases up to 13 can show here.</p>`;
+  h += `<p>Pascal's pyramid entries not a multiple of ${b}: <b>${fmt(F.modb)}</b>.</p>`;
+  if (isP) h += `<p>${F.carriedNot + F.cleanDiv === 0 ? `<b>The two sets are the same point for point.</b>` : `<b>They differ at ${fmt(F.carriedNot + F.cleanDiv)} points.</b>`} In a prime base the power of ${b} that divides an entry is the number of carries (Kummer's theorem), so “no carries” and “not a multiple of ${b}” are one thing.</p>`;
+  else {
+    if (F.carriedNot + F.cleanDiv === 0) h += `<p><b>Here the two sets happen to agree</b>, but only because the numbers are small: ${b} is not prime, so Kummer's theorem does not apply${F.windowed ? '' : ', and with more digits on each edge they part'}.</p>`;
+    else h += `<p><b>The two sets differ at ${fmt(F.carriedNot + F.cleanDiv)} points</b>: ${fmt(F.carriedNot)} carry yet are not multiples of ${b}; ${fmt(F.cleanDiv)} need no carry yet are multiples. ${b} is not prime, so Kummer's theorem does not apply.</p>`;
+    if (F.example) { const [i, j, k, v, c] = F.example; h += `<p class="dim">First case: ${i} + ${j} + ${k} in base ${b} has ${c} carr${c === 1 ? 'y' : 'ies'}, and the entry ${bigText(multinomial(i, j, k))} leaves remainder ${v}.</p>`; }
+  }
+  if (F.show === 'carries') h += `<p class="dim">Most carries anywhere here: ${F.maxC}. Showing points with up to ${state.carry.maxc}.</p>`;
+  return h;
+}
+function factsTower(F) {
+  const b = F.b, s = d => sym(d, b), colour = d => gcd(d, b) > 1 ? xhex('red') : F.squares.includes(d) ? rampHexAt(0.75) : xhex('orange');
+  let h = `<p>Drawn: 0 to ${fmt(F.N - 1)}, ${fmt(F.shown)} primes. They stand in ${fmt(unitDigits(b).length)} of the ${b} columns${isPrimeNum(b) ? ' — all but column 0, which holds only ' + b + ' itself' : ''}.</p>`;
+  const avg = ds => ds.length ? ds.reduce((t, d) => t + F.race[d], 0) / ds.length : 0;
+  h += `<h3>The race up to ${fmt(F.limit)}</h3>`;
+  if (F.non.length) {
+    const a = avg(F.squares), c = avg(F.non);
+    h += `<p>Square last digits (${esc(listShort(F.squares.map(s), 10))}) average <b>${fmt(Math.round(a))}</b> primes; non-squares (${esc(listShort(F.non.map(s), 10))}) average <b>${fmt(Math.round(c))}</b>. ${c > a ? 'The non-squares are ahead' : c < a ? 'The squares are ahead here' : 'Level'} by ${fmt(Math.abs(Math.round(c - a)))} — ${pct(Math.abs(c - a) / ((a + c) / 2), 2)}.</p>`;
+    h += `<p class="dim">Each column gets the same share in the long run (Dirichlet), but non-squares usually lead (Chebyshev's bias). The lead can change hands, more often for bigger bases, where each column holds fewer primes.</p>`;
+  } else h += `<p class="dim">Every allowed last digit here is a square, so there is no square/non-square race in base ${b}.</p>`;
+  h += bars(F.race.map((v, d) => ['ends in ' + s(d), v, colour(d)]));
+  return h;
+}
+function factsPeriod(F) {
+  let h = `<p class="dim">${F.nb} bases across, those in the lists: every prime to 100, then about one every 25; composites for contrast.</p>`;
+  for (const P of [F.A, F.B]) {
+    if (!P) continue;
+    const b = P.b, isP = isPrimeNum(b), sqr = Number.isInteger(Math.sqrt(b));
+    h += `<h3>Base ${b} (${isP ? 'prime' : factorText(b)})</h3>`;
+    h += P.ends.length ? `<p>1/q ends instead of repeating for q = <b>${listText(P.ends)}</b>${isP ? ' — only the base itself' : ''}.</p>`
+      : `<p>No prime q up to ${F.qmax} divides ${b}, so every 1/q here repeats${isP ? ` (only 1/${b} itself ends)` : ''}.</p>`;
+    h += `<p>Full-reptend primes up to ${F.qmax} (block q − 1 long): ${P.full.length} of ${P.nq}${P.full.length ? ': ' + listShort(P.full, 20) : ''}.</p>`;
+    h += `<p>Share among the primes 3 to 100,000: <b>${pct(P.share, 2)}</b> of ${fmt(P.nAll)}.`;
+    if (sqr) h += ' A square base is a square remainder for every q, so it can never be full reptend.';
+    else if (isP) { const pred = b % 4 === 1 ? ARTIN * (1 + 1 / (b * b - b - 1)) : ARTIN; h += ` Artin's conjecture predicts ${pct(pred, 2)}${b % 4 === 1 ? ` (a little above 37.40% because ${b} leaves remainder 1 by 4)` : ''}; proved by Hooley if the generalised Riemann hypothesis holds.`; }
+    h += '</p>';
+  }
+  h += '<p class="dim">Every prime base has full-reptend primes, as a prime is never a perfect power. Perfect powers (4, 8, 9, 27, 64, 125, 625, …) have fewer or none.</p>';
+  return h;
+}
+const SUBTEXT = {
+  cube: 'Every number from 0 up, written with three digits in the base. The units digit runs left to right, the next digit front to back, the top digit upwards, like an odometer. Past base 40 only the first values of the two upper digits are drawn.',
+  table: 'The last digit of a sum, product or power depends only on the last digits going in. Each cube sits over (a, c) at the height of the answer’s last digit.',
+  carry: 'Add three numbers i + j + k digit by digit in the base. A point (i, j, k) is lit when no digit place carries. In a prime base that is exactly where Pascal’s pyramid is not a multiple of the base.',
+  tower: 'Count round a clock with one position per digit, one turn per row. The column is the last digit; the cubes are the primes.',
+  period: 'Write 1/q for each prime q in every base in the lists (2 to 1000). A bar’s height is the length of the repeating block, as a share of the longest it can be, q − 1.',
+};
+function renderFacts() {
+  const parts = scene.objs.map(({ o }) => {
+    const F = o.facts, head = scene.objs.length > 1 && F.view !== 'period' ? `<h3>Base ${o.b} (${isPrimeNum(o.b) ? 'prime' : factorText(o.b)})</h3>` : '';
+    return head + ({ cube: factsCube, table: factsTable, carry: factsCarry, tower: factsTower, period: factsPeriod })[F.view](F);
+  });
+  $('facts').innerHTML = parts.join('');
+  $('sub').textContent = SUBTEXT[state.view];
+}
+function renderLegend() {
+  const v = state.view, keys = [], ramp = (title, lo, hi, mid = '') => { $('lgTitle').textContent = title; $('lgLo').textContent = lo; $('lgMid').textContent = mid; $('lgHi').textContent = hi; $('lgRampWrap').hidden = false; };
+  $('lgRamp').style.background = `linear-gradient(90deg, ${theme.rampHex.join(', ')})`;
+  $('lgRampWrap').hidden = true;
+  if (v === 'cube') {
+    const st = state.cube; ramp(st.colour === 'last' ? 'Colour: last digit' : 'Colour: height (top digit)', '0', 'base − 1');
+    if (st.faint) keys.push([xhex('faint'), 'other numbers']);
+    if (st.path) keys.push([xhex('orange'), 'the counting path', true]);
+  } else if (v === 'table') ramp('Colour: last digit of the answer', '0', 'base − 1');
+  else if (v === 'carry') {
+    const s = state.carry.show;
+    if (s === 'differ') { $('lgTitle').textContent = 'Where they disagree'; keys.push([xhex('orange'), 'carries, yet not a multiple of the base'], [rampHexAt(0.95), 'no carries, yet a multiple of the base']); }
+    else if (s === 'carries') ramp('Colour: number of carries', '0', String(Math.max(1, state.carry.maxc)));
+    else if (s === 'nocarry') ramp('Colour: height, the third number k', '0', 'top');
+    else ramp('Colour: the entry’s remainder by the base', '1', 'base − 1');
+  } else if (v === 'tower') {
+    $('lgTitle').textContent = 'Primes by last digit';
+    keys.push([rampHexAt(0.75), 'a square last digit (some u × u ends in it)'], [xhex('orange'), 'a non-square last digit'], [xhex('red'), 'shares a factor with the base (only its prime factors)']);
+    if (state.tower.faint) keys.push([xhex('faint'), 'other numbers']);
+  } else {
+    ramp('Colour: repeat length ÷ (q − 1)', 'short', 'long');
+    keys.push([xhex('orange'), 'full reptend: the longest block, q − 1'], [xhex('red'), '1/q ends: q divides the base'], [xhex('orange'), 'outlined: your base' + (state.cmp ? 's' : ''), true]);
+    if (state.period.dim) keys.push([rgbHex(fade(rampC(0.6), 0.72)), 'faded: bases that are not prime']);
+  }
+  keys.push([getComputedStyle(document.documentElement).getPropertyValue('--held').trim() || '#00b894', 'what you are holding']);
+  const box = $('lgKeys'); box.textContent = '';
+  for (const [c, t, line] of keys) { const d = el('div', null, 'key'), i = el('i', null, line ? 'line' : ''); i.style.background = c; d.append(i, el('span', t)); box.appendChild(d); }
+}
+const rgbHex = c => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+
+// ───────────────────────── controls ─────────────────────────
+function fillBaseSelect(sel, withNone) {
+  const extra = [state.base, state.cmp].filter(b => b && !LIST_PRIMES.includes(b) && !LIST_OTHER.includes(b));
+  const prim = [...new Set([...LIST_PRIMES, ...extra.filter(isPrimeNum)])].sort((a, b) => a - b);
+  const oth = [...new Set([...LIST_OTHER, ...extra.filter(b => !isPrimeNum(b))])].sort((a, b) => a - b);
+  sel.textContent = '';
+  if (withNone) sel.appendChild(new Option('nothing (one base)', '0'));
+  const g1 = document.createElement('optgroup'), g2 = document.createElement('optgroup');
+  g1.label = 'Prime bases'; g2.label = 'Other bases, for contrast';
+  for (const b of prim) g1.appendChild(new Option(String(b), String(b)));
+  for (const b of oth) g2.appendChild(new Option(`${b} = ${factorText(b)}`, String(b)));
+  sel.append(g1, g2);
+}
+function syncControls() {
+  const check = (name, v) => { const r = document.querySelector(`input[name=${name}][value="${v}"]`); if (r) r.checked = true; };
+  check('view', state.view); check('cq', state.cube.show); check('cd', state.cube.depth); check('cc', state.cube.colour); check('op', state.table.op); check('td', state.table.draw);
+  $('cShow').value = state.carry.show; $('tRows').value = String(state.tower.rows); $('tRace').value = String(state.tower.race); $('pQ').value = String(state.period.qmax);
+  $('cubePath').checked = state.cube.path; $('cubeFaint').checked = state.cube.faint; $('tFaint').checked = state.tower.faint; $('pDim').checked = state.period.dim; $('tLayerOn').checked = state.table.layerOn;
+  fillBaseSelect($('base'), false); fillBaseSelect($('cmp'), true);
+  $('base').value = String(state.base); $('cmp').value = String(state.cmp); $('baseIn').value = String(state.base);
+  $('app').dataset.view = state.view; $('app').dataset.qmode = state.cube.show; $('app').dataset.cmode = state.carry.show;
+  $('app').dataset.layer = String(state.table.layerOn);
+  $('cmpLabel').textContent = state.view === 'period' ? 'Also outline base' : 'Side by side with';
+  const opts = cubeQOptions(state.base), qs = $('cubeQ'); qs.textContent = '';
+  for (const [v, t] of opts) qs.appendChild(new Option(t, v));
+  if (!opts.some(([v]) => v === state.cube.q)) state.cube.q = 'bm1';
+  qs.value = state.cube.q;
+  $('cd6').disabled = state.base ** 6 > 120000 && (!state.cmp || state.cmp ** 6 > 120000);
+  const tl = $('tLayer'); tl.max = String(state.base - 1); state.table.layer = Math.min(state.table.layer, state.base - 1); tl.value = String(state.table.layer); $('tLayerVal').textContent = sym(state.table.layer, state.base);
+  const ms = carryDigitsAllowed(state.base), cm = $('cM'); cm.textContent = '';
+  cm.appendChild(new Option(`as many as fit (${ms[ms.length - 1]})`, '0'));
+  for (const m of ms) cm.appendChild(new Option(String(m), String(m)));
+  if (state.carry.m && !ms.includes(state.carry.m)) state.carry.m = 0;
+  cm.value = String(state.carry.m);
+  const maxc = 2 * carryM(state.base); $('cMax').max = String(maxc); state.carry.maxc = Math.min(state.carry.maxc, maxc); $('cMax').value = String(state.carry.maxc); $('cMaxVal').textContent = String(state.carry.maxc);
+  const nb = [state.base, state.cmp].filter(Boolean);
+  $('cmpNote').textContent = state.view === 'cube' && state.cube.depth === 6 && nb.some(b => b ** 6 > 120000) ? '6 digits only for bases up to 7; bigger bases show 3.' : '';
+  $('prevP').disabled = state.base <= 2; $('nextP').disabled = state.base >= ALL_PRIMES[ALL_PRIMES.length - 1];
+}
+let pending = 0, lastHomeYaw = HOMES.cube.yaw;
+function rebuild(resetCam) {
+  syncControls();
+  $('app').classList.add('busy');
+  const ticket = ++pending;
+  setTimeout(() => {
+    if (ticket !== pending) return;
+    buildScene();
+    const h = home();
+    if (resetCam || h.yaw !== lastHomeYaw) Object.assign(cam, h);  // big cubes are looked at from the front
+    lastHomeYaw = h.yaw;
+    renderFacts(); renderLegend(); showReadout();
+    $('app').classList.remove('busy');
+    invalidate();
+  }, 16);
+}
+const radios = (name, fn) => { for (const r of document.querySelectorAll(`input[name=${name}]`)) r.onchange = () => { if (r.checked) fn(r.value); }; };
+radios('view', v => { state.view = v; rebuild(true); });
+$('base').onchange = e => { state.base = +e.target.value; rebuild(false); };
+$('cmp').onchange = e => { state.cmp = +e.target.value; rebuild(false); };
+$('prevP').onclick = () => { const p = [...ALL_PRIMES].reverse().find(p => p < state.base); if (p) { state.base = p; rebuild(false); } };
+$('nextP').onclick = () => { const p = ALL_PRIMES.find(p => p > state.base); if (p) { state.base = p; rebuild(false); } };
+$('baseIn').onchange = e => { const v = parseInt(String(e.target.value).replace(/[^0-9]/g, ''), 10); if (!v) { e.target.value = String(state.base); return; } state.base = Math.min(MAXB, Math.max(2, v)); rebuild(false); };
+radios('cq', v => { state.cube.show = v; rebuild(false); });
+$('cubeQ').onchange = e => { state.cube.q = e.target.value; rebuild(false); };
+radios('cd', v => { state.cube.depth = +v; rebuild(false); });
+radios('cc', v => { state.cube.colour = v; rebuild(false); });
+$('cubePath').onchange = e => { state.cube.path = e.target.checked; rebuild(false); };
+$('cubeFaint').onchange = e => { state.cube.faint = e.target.checked; rebuild(false); };
+radios('op', v => { state.table.op = v; rebuild(false); });
+radios('td', v => { state.table.draw = v; rebuild(false); });
+$('tLayerOn').onchange = e => { state.table.layerOn = e.target.checked; rebuild(false); };
+$('tLayer').oninput = e => { state.table.layer = +e.target.value; state.table.layerOn = true; $('tLayerOn').checked = true; rebuild(false); };
+$('cShow').onchange = e => { state.carry.show = e.target.value; rebuild(false); };
+$('cM').onchange = e => { state.carry.m = +e.target.value; rebuild(false); };
+$('cMax').oninput = e => { state.carry.maxc = +e.target.value; rebuild(false); };
+$('tRows').onchange = e => { state.tower.rows = +e.target.value; rebuild(false); };
+$('tRace').onchange = e => { state.tower.race = +e.target.value; rebuild(false); };
+$('tFaint').onchange = e => { state.tower.faint = e.target.checked; rebuild(false); };
+$('pQ').onchange = e => { state.period.qmax = +e.target.value; rebuild(false); };
+$('pDim').onchange = e => { state.period.dim = e.target.checked; rebuild(false); };
+$('resetView').onclick = () => { Object.assign(cam, home()); invalidate(); };
+
+function pickAt(mx, my) { if (!scene || !view || !scene.k) return -1; return pickBoxes(view, mx, my, scene.boxes, scene.k); }
+attachOrbit(canvas, cam, {
+  view: () => view,
+  changed: invalidate,
+  hover(mx, my) { const h = mx == null ? -1 : pickAt(mx, my); if (h === hover) return; hover = h; showReadout(); invalidate(); },
+  click(mx, my, type) { const h = pickAt(mx, my); pin = h >= 0 && h !== pin ? h : -1; if (type !== 'mouse') hover = -1; showReadout(); invalidate(); },
+});
+canvas.addEventListener('keydown', e => { if (e.key === 'Escape') { pin = -1; showReadout(); invalidate(); } });
+addEventListener('resize', invalidate);
+function retheme() { loadTheme(); rebuild(false); }
+darkQuery.addEventListener('change', retheme);
+new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+window.__viz = {
+  state, cam, rebuild, buildCube, buildTable, buildCarry, buildTower, buildPeriod, fullShare, carryDigitsAllowed, sieve, order, cubeK, tableRows, LIST_PRIMES, LIST_OTHER, ALL_PRIMES, fracText, inBase,
+  get scene() { return scene; }, get view() { return view; }, project: p => project(view, p), pickAt,
+  get hover() { return hover; }, set hover(v) { hover = v; showReadout(); invalidate(); },
+  get pin() { return pin; }, set pin(v) { pin = v; showReadout(); invalidate(); }, redraw: invalidate,
+  ready: false,
+};
+if (R) {
+  loadTheme();
+  if (innerWidth <= 760) $('panel').open = false;
+  syncControls();
+  buildScene(); renderFacts(); renderLegend(); showReadout(); invalidate();
+  window.__viz.ready = true;
+}
+</script>
+</body>
+</html>

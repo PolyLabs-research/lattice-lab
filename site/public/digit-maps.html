@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bases and digit maps: exact loops and a Kaprekar conjecture · PolyLabs Research</title>
+<meta name="description" content="Digit rules across every base from 2 to 1000: exact formulas for the happy rule&#x27;s fixed points and 2-loops, and a Kaprekar conjecture for even bases tested out of sample.">
+<link rel="canonical" href="https://polylabs-research.net/digit-maps">
+<meta property="og:url" content="https://polylabs-research.net/digit-maps">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="Bases and digit maps: exact loops and a Kaprekar conjecture">
+<meta property="og:description" content="Digit rules across every base from 2 to 1000: exact formulas for the happy rule&#x27;s fixed points and 2-loops, and a Kaprekar conjecture for even bases tested out of sample.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/digit-maps", "url": "https://polylabs-research.net/digit-maps", "name": "Bases and digit maps: exact loops and a Kaprekar conjecture", "description": "Digit rules across every base from 2 to 1000: exact formulas for the happy rule's fixed points and 2-loops, and a Kaprekar conjecture for even bases tested out of sample.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Primes", "item": "https://polylabs-research.net/primes"}, {"@type": "ListItem", "position": 3, "name": "Bases and digit maps", "item": "https://polylabs-research.net/digit-maps"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <a class="head-link" href="contact">Contact</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice">lattice-lab</a>
+      <a href="primes" aria-current="true">Primes</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop">Research loop</a>
+      <a href="platos-key">Plato's Key</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
+  </div>
+  <div class="bar sub">
+    <nav class="nav subnav" aria-label="Primes pages">
+      <a href="primes">Programme</a>
+      <a href="prime-factorisation">Integer factorisation</a>
+      <a href="digit-maps" aria-current="page">Bases and digit maps</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Primes · Research note · <time datetime="2026-12-07">7 December 2026</time></div>
+    <h1>Bases and digit maps</h1>
+    <p class="lede">Whether a number is prime does not depend on the base it is written in. Rules that
+      act on digits do. We took two such rules across every base from 2 to 1000, wrote our
+      predictions down before each run, and found where they hold exact arithmetic and where
+      they behave like chance. Two of the results are formulas; one is a conjecture that held on
+      4,500 bases it had not seen.</p>
+  </header>
+
+  <section class="prose" aria-labelledby="explore">
+    <h2 id="explore">Two explorers</h2>
+    <p>Both run in the browser, with every base from 2 to 1000 and two bases side by side. Point
+      at a cube to read it.</p>
+    <ul>
+      <li><a href="assets/digit-maps/prime-bases-3d.html">Counting in prime bases</a>: numbers
+        placed by their digits, last-digit arithmetic, carries and Pascal’s pyramid, primes on a
+        clock, and repeating fractions. With a <a href="assets/digit-maps/prime-bases-table.html">table
+        of primes among the plotted numbers</a> for every base.</li>
+      <li><a href="assets/digit-maps/digit-maps-3d.html">Digit maps</a>: the sum of squared digits,
+        the sum of cubed digits and Kaprekar’s routine, each base’s loops drawn as a cube, a
+        forest and an atlas of all bases.</li>
+    </ul>
+    <p>The primes table shows what does not change: from base 11 up, the share of primes among
+      the plotted numbers stays within 0.6 percentage points of what the size of the numbers
+      alone predicts. A prime base moves the primes around; it does not make more of them.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="happy">
+    <h2 id="happy">The sum of squared digits, exactly</h2>
+    <p>Replace a number by the sum of the squares of its digits, and repeat. In base 10, 7 goes
+      to 49, 97, 130, 10 and 1. Every number ends in a loop. For a two-digit number
+      <i>n</i> = <i>xb</i> + <i>y</i>, put ζ = <i>x</i> + <i>iy</i>: then <i>n</i> is the real part of
+      (<i>b</i> − <i>i</i>)ζ and the rule gives |ζ|², a norm. That is why sums of two squares
+      appear throughout.</p>
+    <p><b>Fixed points.</b> Besides 0 and 1 there are exactly τ(<i>b</i>² + 1) − 2 of them in an
+      even base and 2τ((<i>b</i>² + 1)/2) − 2 in an odd base, where τ counts divisors. This held in
+      all 999 bases. So a base has none exactly when <i>b</i>² + 1 is prime, and whether infinitely
+      many bases are like that is Landau’s open problem on primes of the form <i>n</i>² + 1.</p>
+    <p><b>Loops of length 2.</b> Each loop between two-digit numbers is a lattice point on one of the
+      circles <i>X</i>² + <i>Y</i>² = <i>b</i>²(<i>l</i>² − 3<i>k</i>²) + 8<i>bkl</i> + <i>k</i>² − 3<i>l</i>²,
+      where <i>k</i>:<i>l</i> is the ratio of the two numbers’ digit differences. Counting those points
+      from number theory alone, without the digit rule, reproduced every base’s loops in all 271
+      bases tested.</p>
+    <p><b>Not chance.</b> Against 19 random wirings per base that keep how many numbers lead into
+      each number, the real rule has more loops, shorter loops and paths about 40% shorter, over
+      451 bases. Three explanations we registered for this failed: neighbours landing next to
+      neighbours, short loops near the fixed-point circle, and two-step moves cancelling near
+      zero. The loops of length 2 turned out to be the arithmetic above. Loops of length 3, about
+      2.3 times as common as chance, remain unexplained: a local-density estimate did not settle,
+      and they form no families an exact formula could count.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="kaprekar">
+    <h2 id="kaprekar">Kaprekar’s routine in even bases</h2>
+    <p>Sort a number’s digits high to low and low to high, and subtract. Our data rediscovered the
+      known results: four-digit constants such as 6174 exist only in bases 5 and 10·4<sup>n</sup>
+      (Hasse and Prichett), five-digit ones in bases leaving remainder 3 on division by 6, except 9
+      (Prichett). In every odd base to 999 it confirmed the theorems of Chen, Ono, Schwartz and
+      Thakur (2026): after a few steps the four-digit routine is doubling on pairs of classes
+      modulo the base.</p>
+    <p>Their theorems cover odd bases. Writing an even base as 2<sup>v</sup>·<i>m</i> with <i>m</i> odd,
+      we derived that the routine ends in doubling modulo <i>m</i>, the odd part, on spreads of the
+      form 2<sup>v</sup> times an odd number; its loops there matched the doubling orbits in all 500
+      even bases. Every other loop passes through a collision of the two spreads. Those extra
+      loops appeared in only 21 even bases from 10 to 1000, which suggested a rule. We registered it
+      before testing further:</p>
+    <p><b>Conjecture.</b> An even base 2<sup>v</sup>·<i>m</i> (<i>m</i> odd, base at least
+      10) has a four-digit Kaprekar loop outside the doubling region exactly when <i>m</i> divides
+      2<sup>v</sup> − 1, or <i>m</i> is 3 or 5 and divides 2<sup>v</sup> + 1.</p>
+    <p>On every even base from 1,002 to 10,000 it held without exception: all 14 bases meeting the
+      condition have extra loops, and none of the other 4,486 has. It is not proved. Even-base
+      cycles are studied by Kay and Downes-Ward and by Galyavin, and the statement may already
+      follow from their work; we have not yet checked.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="digit-maps-results-title">
+    <div class="prose">
+      <h2 id="digit-maps-results-title">The record so far</h2>
+      <p>Each stage wrote its predictions down first, with a fingerprint, and reported failures and
+        amendments as they happened.</p>
+    </div>
+    <div class="table-box" role="region" aria-label="Bases and digit maps results" tabindex="0">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>What was checked or predicted</th><th>Outcome and limit</th></tr></thead>
+        <tbody>
+          <tr id="result-1"><td>Prime bases explorer · 5–6 Dec</td><td>Check every number the explorer states against a separate computation, bases 2–1000</td><td><span class="badge ok">checks passed</span> 11,735 numbers matched. The check found and we fixed one storage error above base 255 before publication.</td></tr>
+          <tr id="result-2"><td>Primes per base · 6 Dec</td><td>Compare the share of primes among the plotted numbers with what their size predicts</td><td><span class="badge ok">as expected</span> Within 0.6 points from base 11 up, prime bases and others alike. The base rearranges the primes; it does not change how many there are.</td></tr>
+          <tr id="result-3"><td>Squares, derived · 6 Dec</td><td>Fixed points are two-digit pairs; odd bases keep parity; cubes keep the remainder by gcd(6, b − 1)</td><td><span class="badge ok">held</span> In every base tested. One statement of ours was off by one: 142 of 1–999 are happy in base 10; the familiar 143 counts 1000.</td></tr>
+          <tr id="result-4"><td>Squares, fixed points · 6 Dec</td><td>Count them as τ(b² + 1) − 2 (even b) or 2τ((b² + 1)/2) − 2 (odd b)</td><td><span class="badge ok">held</span> In all 999 bases. None exactly when b² + 1 is prime.</td></tr>
+          <tr id="result-5"><td>Squares, random wiring · 6 Dec</td><td>The rule behaves like random wiring with the same in-degrees</td><td><span class="badge bad">did not hold</span> More and shorter loops, paths about 40% shorter, over 451 bases. Loose averages had hidden it.</td></tr>
+          <tr id="result-6"><td>Squares, why · 6 Dec</td><td>Three registered explanations: neighbour order, local loops near the circle, cancelling moves</td><td><span class="badge bad">all three failed</span> Neighbour order closed 1% of the gap; short loops are not local; moves do not cancel near zero, they hit exactly zero.</td></tr>
+          <tr id="result-7"><td>Squares, loops of length 2 · 6 Dec</td><td>Each is a lattice point on a circle set by the ratio of its digit differences</td><td><span class="badge ok">held</span> Counting the circles’ points alone gave every base’s loops in all 271 bases tested.</td></tr>
+          <tr id="result-8"><td>Squares, loops of length 3 · 7 Dec</td><td>Explain their excess by local densities, then by an exact form</td><td><span class="badge muted">open</span> The local-density product had not settled at the primes used, so its verdict depends on the cut-off; the loops form no families to count.</td></tr>
+          <tr id="result-9"><td>Kaprekar, known results · 7 Dec</td><td>Base 10; three digits derived; which bases have four- and five-digit constants</td><td><span class="badge gold">held with a caveat</span> Base 10 and the three-digit derivation held (its run length from base 4 up). Our guesses on the constants failed; the data rediscovered Hasse and Prichett’s and Prichett’s theorems instead.</td></tr>
+          <tr id="result-10"><td>Kaprekar, odd bases · 7 Dec</td><td>The four-digit theorems of Chen, Ono, Schwartz and Thakur</td><td><span class="badge ok">held</span> In every odd base to 999, with the loops counted independently from the doubling map.</td></tr>
+          <tr id="result-11"><td>Kaprekar, even bases · 7 Dec</td><td>Loops in the doubling region are doubling orbits modulo the odd part; others pass a collision</td><td><span class="badge gold">held after one correction</span> In all 500 even bases. Our spread rule had one corner wrong, (b/2, b/2); corrected, it holds for every pair.</td></tr>
+          <tr id="result-12"><td>Kaprekar, conjecture · 7 Dec</td><td>Extra loops exactly when the odd part divides 2^v − 1, or is 3 or 5 and divides 2^v + 1</td><td><span class="badge ok">held out of sample</span> On all 4,500 even bases from 1,002 to 10,000. Not proved; possibly known.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="digit-maps-next">
+    <h2 id="digit-maps-next">Where it stands</h2>
+    <p>Next: read the even-base literature to see whether the conjecture is known, then try to prove
+      it. For the sum of squared digits, the loops of length 3 and the shorter paths remain open.</p>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2606.20439">Chen, Ono, Schwartz and Thakur, four-digit Kaprekar dynamics in odd bases (2026)</a></li>
+      <li><a href="https://arxiv.org/abs/2408.12257">Kay and Downes-Ward, fixed points and cycles of the Kaprekar transformation</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Kaprekar%27s_routine">Kaprekar’s routine, with Hasse and Prichett’s and Prichett’s results</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Every number on this site comes from a programme's own records (its registered
+      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
+      test failed, the page says so, and a result counts because a check outside the work passed
+      it, not because the work says so.</p>
+    <div class="links">
+      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
+      <a href="./#method">How we work</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
+      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/digit-maps.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/lib.js"></script>
+</body>
+</html>
