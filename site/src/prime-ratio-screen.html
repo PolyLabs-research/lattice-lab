@@ -2,12 +2,55 @@
   <header class="prose">
     <div class="eyebrow">Primes · Research note · <time datetime="2026-12-07">7 December 2026</time></div>
     <h1>How many ratio checks pay before elliptic-curve factorisation?</h1>
-    <p class="lede">A quick square test can sometimes find both prime factors before the solver
-      starts its first elliptic curve. Increasing the list from 56 to 160 checks saved
-      <strong>0.390% of complete factoring CPU time</strong> on 391,680 fresh 60-bit products.
-      The simultaneous 95% interval was 0.355% to 0.424%. The longer list is now our default
-      for this experiment.</p>
+    <p class="lede">Eight new ratio checks found <strong>597 additional prime pairs</strong> before
+      the solver started an elliptic curve. Across 1,044,480 fresh 60-bit products, early
+      splits rose from 12,720 to 13,317. The complete solver used <strong>0.0497% less CPU time</strong>
+      than the previous 160-check version. The saving repeated in both samples, so this
+      60-bit research solver now uses 168 checks.</p>
   </header>
+
+  <section class="figure" aria-labelledby="eight-new-checks">
+    <h2 id="eight-new-checks">What did the next eight checks buy?</h2>
+    <p>We borrowed an idea from our work on prime-base multiplication tables, where several
+      rational alignments can describe the same row. Here we counted a product only once.
+      On an earlier set of 153,000 products, we chose each new check by how many pairs the
+      preceding checks had missed. We froze the eight choices before drawing either sample
+      below. The two samples share no prime with each other or with the earlier runs. The
+      solver receives only the product of two distinct 30-bit primes.
+      <a href="digit-maps.html#prime-base-strands">Related prime-base multiplication study</a>.</p>
+    <div class="table-box" role="region" aria-label="Early factor pairs and complete CPU savings in the two fresh samples" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Fresh sample</th><th scope="col" class="num">Pairs found early with 160</th><th scope="col" class="num">Pairs found early with 168</th><th scope="col" class="num">Extra pairs</th><th scope="col">Complete CPU saved [paired 95% interval]</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A · 522,240 products</th><td class="num">6,396</td><td class="num">6,686</td><td class="num">290</td><td>0.0486% [0.0346%, 0.0625%]</td></tr>
+          <tr><th scope="row">B · 522,240 products</th><td class="num">6,324</td><td class="num">6,631</td><td class="num">307</td><td>0.0508% [0.0390%, 0.0631%]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Early recoveries rose by <strong>4.69%</strong>, about one extra split per 1,750 products.
+      All 597 had escaped every check in the older 282-check catalogue. On a product that
+      both versions missed, the extra group cost 1.92 nanoseconds. On the pairs it caught,
+      it saved 18.46 microseconds per pair in A and 16.70 in B. Across all products the
+      complete solver saved 9.27 nanoseconds per call, calculated from the total CPU times.</p>
+    <p>We timed both versions on one warmed AMD Ryzen AI Max+ 395 core. We required a positive
+      lower confidence bound for CPU saved in each sample and recovery of every pair the old
+      version found early. Both conditions held. Both versions returned the correct prime
+      factors in all 25,067,520 timed calls. An independent replay checked the square tests
+      and recalculated both intervals. <a href="#extension-data">Download the measurements and replay</a>.</p>
+    <details>
+      <summary>One of the 597 pairs, worked from the product alone</summary>
+      <p>Take <i>N</i> = 703,550,948,336,926,103. The first even integer at or above the
+        square root of 3,780<i>N</i> is 51,569,589,728. Its square exceeds 3,780<i>N</i>
+        by exactly 25,738². The greatest common divisor of <i>N</i> and 51,569,589,728 − 25,738
+        gives <strong>736,708,057</strong>. Division gives the other prime, <strong>954,992,879</strong>.
+        The check works here because 35 times the smaller prime and 27 times the larger
+        differ by only 25,738.</p>
+    </details>
+    <p>One of the original 160 slots tests an alignment that cannot occur for primes of
+      these sizes. Moving the first new check into that slot alone would have kept every old
+      early split and caught 63 more pairs (34 in A and 29 in B). That count follows from the
+      recorded first hits. The CPU measurements above are for the full 168-check list.</p>
+  </section>
 
   <section class="prose" aria-labelledby="square-check">
     <h2 id="square-check">How can a ratio reveal a factor?</h2>
@@ -92,8 +135,8 @@
     <p>One check inside the 160 also has no feasible alignment. Removing it and adding the
       three above gives <strong>162 checks with the same direct-factor coverage as all
       282</strong> for these inputs. We verified a new example for each of the three and
-      compared the two screens on every saved product. This establishes coverage for 162.
-      The independent speed result is for 160.</p>
+      compared the two screens on every saved product. The 162-check result establishes
+      coverage of the original catalogue. The earlier timing comparison measured 160 against 56.</p>
     <details>
       <summary>Why one check can cover another</summary>
       <p>Write the primes as <i>p</i> &lt; <i>q</i>. Both have 30 bits, so <i>q</i> &lt; 2<i>p</i>.
@@ -112,7 +155,18 @@
 
   <section class="prose" aria-labelledby="data">
     <h2 id="data">Recalculate the result</h2>
-    <p>The timing files contain paired blocks of 102 products, with ten rounds for selection
+    <h3 id="extension-data">The 168-check comparison</h3>
+    <p>The download contains both check lists, the two samples of prime pairs, and CPU times
+      for every paired block of 102 products in twelve rounds. Unzip it and run
+      <code>python3 recalculate.py</code> with NumPy installed. It recounts the early splits,
+      checks the 597 additions against the old catalogue, and reconstructs the intervals
+      from 4,000 paired resamples of blocks and rounds.</p>
+    <ul>
+      <li><a href="assets/factoring/ratio-screen/extension-168.zip" download>Download the fresh samples, timings and replay script (ZIP)</a></li>
+      <li><a href="assets/factoring/ratio-screen/extension-168.json">Read the 168-check results and both check lists (JSON)</a></li>
+    </ul>
+    <h3>The original length comparison</h3>
+    <p>The original timing files contain paired blocks of 102 products, with ten rounds for selection
       and twelve for confirmation. The analysis resamples whole blocks and rounds 4,000 times,
       keeping each comparison paired. Confirmation intervals cover its three planned comparisons
       simultaneously. Download and unzip the evidence, then run <code>python3 recalculate.py</code>

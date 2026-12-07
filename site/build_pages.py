@@ -115,8 +115,8 @@ PAGES = {
     ),
     "prime-ratio-screen": (
         "How many ratio checks pay before elliptic-curve factorisation?",
-        "On 391,680 fresh 60-bit products, 160 checks saved 0.390% of complete factoring CPU time "
-        "over 56. Download the measurements and verify the catalogue coverage.",
+        "Eight new ratio checks found 597 more prime pairs before ECM on 1,044,480 fresh 60-bit "
+        "products and saved 0.0497% of complete CPU time over 160 checks.",
         "primes",
     ),
     "digit-maps": (
