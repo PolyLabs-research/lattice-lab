@@ -113,6 +113,12 @@ PAGES = {
         "65–72-bit semiprimes. Read the method and download the measurements.",
         "primes",
     ),
+    "digit-maps": (
+        "Bases and digit maps: exact loops and a Kaprekar conjecture",
+        "Digit rules across every base from 2 to 1000: exact formulas for the happy rule's fixed "
+        "points and 2-loops, and a Kaprekar conjecture for even bases tested out of sample.",
+        "primes",
+    ),
     "tiny-alphazero": (
         "Tiny AlphaZero: a 6.5M-parameter chess network",
         "A 6.5M-parameter chess network trained by self-play on one small computer: 25 registered "
@@ -215,6 +221,7 @@ SUBNAV = {
     "primes": [
         ("primes", "Programme"),
         ("prime-factorisation", "Integer factorisation"),
+        ("digit-maps", "Bases and digit maps"),
     ],
     "lattice": [
         ("lattice", "Overview"),
@@ -437,7 +444,7 @@ RECORD_PAGES = [
     "research-loop", "platos-key", "organisation", "corpus-lens",
 ]
 # A programme's further pages whose tables of results join its own on the home page, after it.
-RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"]}
+RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"], "primes": ["digit-maps"]}
 # A row's first badge says how it came out: held, did not hold, held with a caveat, or open.
 VERDICTS = {"ok": "h", "bad": "m", "gold": "q", "muted": "o"}
 # The words for a count of each kind, where a page's table is not one of claims that held or not.

@@ -32,6 +32,14 @@ partial segment files and successful prerequisite checks are not a completed ben
 If a remote is later published, verify its visibility and contents before moving the entry
 into `repos` and arranging access for the hosted review.
 
+## Local sources: Bases and digit maps
+
+Requested by the owner on 7 December 2026, under the same rules as Primes above: the entry
+`digit-maps` in `local_sources` lists the predictions, results and check reports in the owner's
+`Primes research/digit-maps` folder (not a repository) and the prime-bases explorer in
+`primes/viz` (uncommitted), with SHA-256 hashes, including the three explorers copied to
+`public/assets/digit-maps/`. When those hashes change, re-copy the explorers and re-read the results.
+
 ## What counts as progress
 
 - **Only what is on each repository's default branch (`main`).** Work on any other branch is not
