@@ -5,8 +5,9 @@
     <p class="lede">Whether a number is prime does not depend on the base it is written in. Rules that
       act on digits do. We took two such rules across every base from 2 to 1000, wrote our
       predictions down before each run, and found where they hold exact arithmetic and where
-      they behave like chance. Two of the results are formulas; one is a conjecture that held on
-      4,500 bases it had not seen.</p>
+      they behave like chance. Two of the results are formulas. A third, on Kaprekar’s routine in
+      even bases, held on 4,500 bases it had not seen, and turned out to be a theorem proved three
+      weeks earlier.</p>
   </header>
 
   <section class="prose" aria-labelledby="explore">
@@ -70,9 +71,14 @@
       10) has a four-digit Kaprekar loop outside the doubling region exactly when <i>m</i> divides
       2<sup>v</sup> − 1, or <i>m</i> is 3 or 5 and divides 2<sup>v</sup> + 1.</p>
     <p>On every even base from 1,002 to 10,000 it held without exception: all 14 bases meeting the
-      condition have extra loops, and none of the other 4,486 has. It is not proved. Even-base
-      cycles are studied by Kay and Downes-Ward and by Galyavin, and the statement may already
-      follow from their work; we have not yet checked.</p>
+      condition have extra loops, and none of the other 4,486 has.</p>
+    <p><b>It is not new.</b> Galyavin proved a complete classification of four-digit cycles in even bases
+      in November 2026, formalised in Lean, and it contains the conjecture, with the exact number and
+      lengths of the extra cycles. We read the registry’s summary, not the proof. Our counts and lengths
+      match his theorem in every even base from 10 to 10,000. Our own proof covers one half: when
+      <i>m</i> ≥ 3 divides 2<sup>v</sup> − 1, a loop of length <i>v</i> + 1 runs through the spreads
+      (2<sup>v</sup>, 0). What is ours here is the data, the region where doubling modulo the odd part
+      takes over, and that explicit loop.</p>
   </section>
 
   <section class="figure" aria-labelledby="digit-maps-results-title">
@@ -96,7 +102,8 @@
           <tr><td>Kaprekar, known results · 7 Dec</td><td>Base 10; three digits derived; which bases have four- and five-digit constants</td><td><span class="badge gold">held with a caveat</span> Base 10 and the three-digit derivation held (its run length from base 4 up). Our guesses on the constants failed; the data rediscovered Hasse and Prichett’s and Prichett’s theorems instead.</td></tr>
           <tr><td>Kaprekar, odd bases · 7 Dec</td><td>The four-digit theorems of Chen, Ono, Schwartz and Thakur</td><td><span class="badge ok">held</span> In every odd base to 999, with the loops counted independently from the doubling map.</td></tr>
           <tr><td>Kaprekar, even bases · 7 Dec</td><td>Loops in the doubling region are doubling orbits modulo the odd part; others pass a collision</td><td><span class="badge gold">held after one correction</span> In all 500 even bases. Our spread rule had one corner wrong, (b/2, b/2); corrected, it holds for every pair.</td></tr>
-          <tr><td>Kaprekar, conjecture · 7 Dec</td><td>Extra loops exactly when the odd part divides 2^v − 1, or is 3 or 5 and divides 2^v + 1</td><td><span class="badge ok">held out of sample</span> On all 4,500 even bases from 1,002 to 10,000. Not proved; possibly known.</td></tr>
+          <tr><td>Kaprekar, conjecture · 7 Dec</td><td>Extra loops exactly when the odd part divides 2^v − 1, or is 3 or 5 and divides 2^v + 1</td><td><span class="badge ok">held out of sample</span> On all 4,500 even bases from 1,002 to 10,000. Not new: see the next row.</td></tr>
+          <tr><td>Kaprekar, literature and proof · 7 Dec</td><td>Is the conjecture known? Prove what we can</td><td><span class="badge gold">known theorem</span> Galyavin (November 2026) proved it in Lean, within a full classification; our counts and lengths match it in every even base from 10 to 10,000. We proved the existence half directly: the extra loop runs through the spreads (2^v, 0) and has length v + 1.</td></tr>
         </tbody>
       </table>
     </div>
@@ -104,10 +111,13 @@
 
   <section class="prose" aria-labelledby="digit-maps-next">
     <h2 id="digit-maps-next">Where it stands</h2>
-    <p>Next: read the even-base literature to see whether the conjecture is known, then try to prove
-      it. For the sum of squared digits, the loops of length 3 and the shorter paths remain open.</p>
+    <p>Kaprekar’s routine in four digits is now classified in every even base, by Galyavin; in odd
+      bases, by Chen, Ono, Schwartz and Thakur. For the sum of squared digits, the loops of length 3
+      and the shorter paths remain open.</p>
     <ul>
       <li><a href="https://arxiv.org/abs/2606.20439">Chen, Ono, Schwartz and Thakur, four-digit Kaprekar dynamics in odd bases (2026)</a></li>
+      <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-21-000006&amp;version=1">Galyavin, cycles of the four-digit Kaprekar map in even bases (2026, Lean)</a></li>
+      <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-21-000001&amp;version=1">Galyavin, even bases with exactly one four-digit Kaprekar cycle (2026, Lean)</a></li>
       <li><a href="https://arxiv.org/abs/2408.12257">Kay and Downes-Ward, fixed points and cycles of the Kaprekar transformation</a></li>
       <li><a href="https://en.wikipedia.org/wiki/Kaprekar%27s_routine">Kaprekar’s routine, with Hasse and Prichett’s and Prichett’s results</a></li>
     </ul>

@@ -244,6 +244,9 @@
       },
       "note": "Owner-requested summary (7 December 2026) of local records: the prime-bases explorer in primes/viz (uncommitted) and the digit-maps folder (not a repository). File hashes identify the reviewed evidence, including the three published explorers. Hosted nightly review must report local sources unavailable and retain this date until they are actually reviewed.",
       "files": {
+        "digit-maps/check-kap-report.txt": "7b04a1f8933df318316a0c785f70b81cb0509a94cda7798c5e7a1b08b254d9cd",
+        "digit-maps/check-report.txt": "b922bd6b3692c414d45e0246d497700e0e51f234d0e25d0b7c1ec6c118c44151",
+        "digit-maps/digit-maps-3d.html": "f8ee55d67b6ae225320940361cf88d2c8d0ed208cd40c64e5192a305adaad3b2",
         "digit-maps/predictions-kaprekar1.md": "73a99f0df496aa3af45d7a94d04a3251f3e5a471118f7d2efa695bda9fdc2abb",
         "digit-maps/predictions-kaprekar2.md": "f4951b4b473431928302fc3e856ebf2366534533a0daca5ebe654d9489ce5959",
         "digit-maps/predictions-kaprekar3.md": "35fcd7d4ae5c3cace3d305e82faec7449e70d376cf9aca6bf39a757785535a71",
@@ -256,10 +259,12 @@
         "digit-maps/predictions-stage7.md": "1393cb3252af4e1418df6c87bb34b5028b80b75d6b0b68fc0ede043692ed66cd",
         "digit-maps/predictions-stage8.md": "128bb431a47216bbde198fa2b84dbaaf5cde57724decc9c368f5e6cb150f7bfd",
         "digit-maps/predictions.md": "0a6d844fd3d7f70e034a192fb234118380196a3c176711915342abf2135f6f7d",
+        "digit-maps/proof-kaprekar-extra.md": "8b8fa18c28b12e9e39dfa69e1aa6749ff0437626d253c71cb6838e72cd51f66f",
         "digit-maps/results-kaprekar1.md": "108c75cf6fa63acfc6f787f95568ed08300509e42ed241dbb45a229339bc2e8c",
         "digit-maps/results-kaprekar2.md": "762b8317c10f1da824ca1a00f26800d9c6df06ddce3044fdcef8a43290c53249",
         "digit-maps/results-kaprekar3.md": "9334b5220df9c40b46c1f223d5bed4ee1478c88c70c6a037a8648566680e3738",
         "digit-maps/results-kaprekar4.md": "bb00dd71e0bd41d884d6097f0cba9b9fe525635d86c5a36f0a28dd9002a72998",
+        "digit-maps/results-kaprekar5.md": "addf20cea4b4c8981f272a4c8fa8f075ea7756c794edaaeea8f7ad51f96f85e7",
         "digit-maps/results-stage2.md": "a5bbaed3c245f7b5f4256012805137460658e3f54775a06ec9cacaea4a1c06cd",
         "digit-maps/results-stage3.md": "27a797891b286f5f7259be7622346f3b95d9eb0df00738a914ed5f6d516ef391",
         "digit-maps/results-stage4.md": "85aea5317bee79f6f8df13b4889a17c074561a1172c57952247a34286199d33a",
@@ -268,13 +273,10 @@
         "digit-maps/results-stage7.md": "1b62935dd20f6912d8759ecbfcee64fa7172b98e12d87629e7838429afe5bb62",
         "digit-maps/results-stage8.md": "db864f3a071afdaadebbd2456269d8f65ccee7376cb0a9edc1b8c56355fe7b50",
         "digit-maps/results.md": "14372286b040c4a56e0de3b09a4d381e105411640006e867156a8fe8670dd676",
-        "digit-maps/check-report.txt": "b922bd6b3692c414d45e0246d497700e0e51f234d0e25d0b7c1ec6c118c44151",
-        "digit-maps/check-kap-report.txt": "7b04a1f8933df318316a0c785f70b81cb0509a94cda7798c5e7a1b08b254d9cd",
-        "digit-maps/digit-maps-3d.html": "bfc06f800b7885f1e3552757bd13db46f2c7c01955500a43454c74750eeb1a3c",
         "primes/viz/bases-check-report.txt": "682e143bf13d32df9fa8423439acd167a0f250fdce646032f9411b7faaca3bd5",
+        "primes/viz/bases-table.csv": "7d550d06efefc52bfae8b49876ce86c8c6783815070da68dc6eb9fb31259ee74",
         "primes/viz/prime-bases-3d.html": "e3ef608ea3be7b5dab0c770ccec4ebc8d24c12211ee0902995a80a7483de70d5",
-        "primes/viz/prime-bases-table.html": "ab43174a0837f6b92745520417465809301da1ab28e3405f8df9b15364356215",
-        "primes/viz/bases-table.csv": "7d550d06efefc52bfae8b49876ce86c8c6783815070da68dc6eb9fb31259ee74"
+        "primes/viz/prime-bases-table.html": "ab43174a0837f6b92745520417465809301da1ab28e3405f8df9b15364356215"
       }
     }
   }
