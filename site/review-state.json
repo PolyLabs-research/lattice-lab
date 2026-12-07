@@ -231,6 +231,39 @@
         "primes/factoring/accelerated/results/D-inputs.json": "5b4731e8b2643887ba06442c04f6ff547c97894c27f4ce4615678402f192b502"
       }
     },
+    "prime-ratio-screen": {
+      "public": false,
+      "review_mode": "local-only",
+      "reviewed": "2026-12-07",
+      "pages": [
+        "prime-ratio-screen"
+      ],
+      "source_workspace": "Primes research",
+      "baseline_commits": {
+        "primes": "66d8bffae12142a33ae8146a2fad62fb13218080"
+      },
+      "note": "Owner-requested publication of the 60-bit ratio-screen length comparison and the subsequent catalogue coverage audit. The downloadable block timings, schedules and replay script identify the evidence for the public note.",
+      "files": {
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/README.md": "0899758de60119b8a990d4e34be12311b1abe6741eb2c9b14fe48ab9b7bc05ea",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/protocol.md": "b76ee9faca5dbf18fd20f52c09ce8d004d0cf43bdb87accd8b783ef96727df6f",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/schedules.py": "047aca1d62f8621b8739e21dedaf3d453f2578543e8164c48296a0b8c177abb5",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/measure.py": "010ba9a0a716b11d05b6510ca4631b29527a697c9f6359355c2cfdfcb2ab6ea8",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/sweep.py": "a2ac6b2b2e3d92e28e8218549ad20f2a3decc664ab2cd9ab6ca9f36d0da4d68c",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/audit_sweep.py": "edac18cacbe59e720030e7333d33934ad706dc9a97a633bad118f68b73285565",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/catalogue_tail.py": "25e46fa77ea09fec0d606117468a0cad1cc9d68c59b212924cb71669bc762b25",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/freeze.json": "8a5a227c605f1bfdf1e1ea071a924a387133d4a2e6fd00c8a8c8e1520bc03905",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/choice.json": "0205df35a7189bb1a384ca65cb10ca9f1b21b13bc193edfc8167c1025d4b2902",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/discovery.json": "545c37721eecfd56fe93c44d22c318466b73c0a0170a4016b6daba55d074a4ac",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/discovery-timings.npz": "c56cf05fbfa2ccc7e007fbd483f47371880c32d5306387a78fcb8ec4a1a1fd61",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/confirmation.json": "f67052e23006a3a6e1355bd8bbf7b6c4832d37b96d33f9c8601d09fd7cb3cfdc",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/confirmation-timings.npz": "6dc22e5deffd852a95b3c1cdca85c92f311fae9bc23ac82a1354476b01d7701f",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/selected.json": "039a57be16f711efcb8a686a253eabb53a222f44fed00c700b19647fb380405f",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/catalogue-tail.json": "8398d1353d7fb00906eea32afdef06c4886283496ae3b5cce2b11dbbac059c7b",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/length-curve.png": "c08441d90bd0080cc5bcce76aa99648da850083d159c3103f3cd1e61bc8612d0",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/length_sweep/results/sample-73108802.json": "bdaf9f8070266574344ffded90b168bfa2a6eae431482dcf7b4263867d4eacd4",
+        "primes/factoring/factor-digits/ratio_length/native_ecm/next_ratios/results/development-evidence.json": "4d5805020e1dcfdabb9847030ce60edf79897fe1e36c24cac575ccf438d6394b"
+      }
+    },
     "digit-maps": {
       "public": false,
       "review_mode": "local-only",

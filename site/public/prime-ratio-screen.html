@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How many ratio checks pay before elliptic-curve factorisation? · PolyLabs Research</title>
+<meta name="description" content="On 391,680 fresh 60-bit products, 160 checks saved 0.390% of complete factoring CPU time over 56. Download the measurements and verify the catalogue coverage.">
+<link rel="canonical" href="https://polylabs-research.net/prime-ratio-screen">
+<meta property="og:url" content="https://polylabs-research.net/prime-ratio-screen">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="How many ratio checks pay before elliptic-curve factorisation?">
+<meta property="og:description" content="On 391,680 fresh 60-bit products, 160 checks saved 0.390% of complete factoring CPU time over 56. Download the measurements and verify the catalogue coverage.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-ratio-screen", "url": "https://polylabs-research.net/prime-ratio-screen", "name": "How many ratio checks pay before elliptic-curve factorisation?", "description": "On 391,680 fresh 60-bit products, 160 checks saved 0.390% of complete factoring CPU time over 56. Download the measurements and verify the catalogue coverage.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Primes", "item": "https://polylabs-research.net/primes"}, {"@type": "ListItem", "position": 3, "name": "60-bit ratio checks", "item": "https://polylabs-research.net/prime-ratio-screen"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <a class="head-link" href="contact">Contact</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice">lattice-lab</a>
+      <a href="primes" aria-current="true">Primes</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop">Research loop</a>
+      <a href="platos-key">Plato's Key</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
+  </div>
+  <div class="bar sub">
+    <nav class="nav subnav" aria-label="Primes pages">
+      <a href="primes">Programme</a>
+      <a href="prime-factorisation">Integer factorisation</a>
+      <a href="prime-ratio-screen" aria-current="page">60-bit ratio checks</a>
+      <a href="digit-maps">Bases and digit maps</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Primes · Research note · <time datetime="2026-12-07">7 December 2026</time></div>
+    <h1>How many ratio checks pay before elliptic-curve factorisation?</h1>
+    <p class="lede">A quick square test can sometimes find both prime factors before the solver
+      starts its first elliptic curve. Increasing the list from 56 to 160 checks saved
+      <strong>0.390% of complete factoring CPU time</strong> on 391,680 fresh 60-bit products.
+      The simultaneous 95% interval was 0.355% to 0.424%. The longer list is now our default
+      for this experiment.</p>
+  </header>
+
+  <section class="prose" aria-labelledby="square-check">
+    <h2 id="square-check">How can a ratio reveal a factor?</h2>
+    <p>Each input was the product of two distinct 30-bit primes. The solver saw only their
+      product, <i>N</i>. If small multiples of the two primes nearly agree, a known multiple
+      of <i>N</i> will be close to a square. A check tries a multiplier, finds the first square
+      at or above that multiple with the required even or odd root, then asks whether the
+      difference is itself a square. A greatest common divisor verifies any factor it finds.</p>
+    <details>
+      <summary>A check that worked on the 105th try</summary>
+      <p>For <i>N</i> = 709,200,859,058,527,531, the first 56 checks missed. Check 105
+        tried 2,280<i>N</i>. The first odd root whose square reaches that multiple is
+        40,211,664,461. Its square exceeds 2,280<i>N</i> by exactly 265,721².
+        The greatest common divisor of <i>N</i> and 40,211,664,461 − 265,721 is 670,189,979.
+        Dividing <i>N</i> gives the other prime, 1,058,208,689. Here 30 times the smaller
+        prime and 19 times the larger differ by just 265,721.</p>
+    </details>
+    <p>The native solver tests eight candidates at a time. When the list runs out, it runs
+      YAFU’s elliptic-curve method (ECM) using Edwards curves. FLINT finishes any factorisation still open.
+      Every extra check costs time on a miss. We timed the whole call, including verification
+      of both factors, to find out how many checks earned that time back.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="selection">
+    <h2 id="selection">Choosing the length on 153,000 products</h2>
+    <p>We extended the existing 56 checks in two orders. One favoured checks that had saved
+      the most elliptic-curve CPU time on previously uncovered products in the development set.
+      The other favoured checks that had found the most new pairs. We fixed both orders before
+      drawing either test sample. The first sample chose the length using the CPU-time order.</p>
+    <div class="table-box" role="region" aria-label="Screen length selection timings" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Checks</th><th scope="col" class="num">Pairs found before ECM</th><th scope="col" class="num">Complete CPU µs per product</th><th scope="col" class="num">CPU saved over 56</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">56</th><td class="num">1,071</td><td class="num">18.7063</td><td class="num">Reference</td></tr>
+          <tr><th scope="row">64</th><td class="num">1,178</td><td class="num">18.6936</td><td class="num">0.068%</td></tr>
+          <tr><th scope="row">96</th><td class="num">1,559</td><td class="num">18.6698</td><td class="num">0.196%</td></tr>
+          <tr><th scope="row">128</th><td class="num">1,842</td><td class="num">18.6416</td><td class="num">0.346%</td></tr>
+          <tr><th scope="row">160</th><td class="num">1,941</td><td class="num">18.6350</td><td class="num">0.382%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>160 was fastest of the five lengths. The last 32 checks caught 99 more pairs than 128
+      and saved another 0.036% of complete CPU time on this sample. We recorded the choice
+      before generating the confirmation products.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="confirmation">
+    <h2 id="confirmation">What held up on 391,680 new products?</h2>
+    <div class="table-box" role="region" aria-label="Independent confirmation timings and simultaneous intervals" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Screen before ECM</th><th scope="col" class="num">Pairs found before ECM</th><th scope="col" class="num">Complete CPU µs per product</th><th scope="col">CPU saved over 56 [simultaneous 95% interval]</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">56 checks</th><td class="num">2,626</td><td class="num">18.6784</td><td>Reference</td></tr>
+          <tr><th scope="row">160, ranked by CPU time</th><td class="num">4,770</td><td class="num">18.6056</td><td>0.390% [0.355%, 0.424%]</td></tr>
+          <tr><th scope="row">160, ranked by hit count</th><td class="num">4,770</td><td class="num">18.6063</td><td>0.386% [0.352%, 0.420%]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>All three solvers returned both correct primes for every product. At 160, the rankings
+      contained the same checks in different orders and caught the same 2,144 extra pairs.
+      Switching from CPU-time order to hit-count order gave an estimated saving of −0.0037%,
+      with an interval from −0.0146% to +0.0076%. The timing could resolve the benefit of
+      the longer list, while either order was consistent with being slightly faster.</p>
+    <a href="assets/factoring/ratio-screen/length-curve.png" aria-label="Open the full-size ratio screen timing figure">
+      <img src="assets/factoring/ratio-screen/length-curve.png" width="1490" height="603" loading="lazy"
+           style="display:block;width:100%;height:auto"
+           alt="CPU savings rise from 0.068% at 64 checks to 0.382% at 160 during selection. The independent sample gives about 0.39% for both rankings.">
+    </a>
+    <p class="note">Both samples used independently drawn primes, with no selection for the gap
+      and no prime shared between samples. Timings cover one product at a time in a warmed process
+      on one AMD Ryzen AI Max+ 395 core with AVX-512. Both panels in the figure use the
+      56-check solver as their baseline.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="coverage">
+    <h2 id="coverage">How much of the 282-check catalogue is left?</h2>
+    <p>After timing, we examined the 122 checks outside the selected list. For primes of
+      these sizes, 106 cannot line up with the two factors. Thirteen test alignments that an
+      earlier check already covers. Only three can find an extra pair, near factor ratios of
+      17 to 9, 29 to 16 and 31 to 16. Together they added five pairs in the selection sample
+      and eight in confirmation, or <strong>13 out of 544,680 products</strong>.</p>
+    <p>One check inside the 160 also has no feasible alignment. Removing it and adding the
+      three above gives <strong>162 checks with the same direct-factor coverage as all
+      282</strong> for these inputs. We verified a new example for each of the three and
+      compared the two screens on every saved product. This establishes coverage for 162.
+      The independent speed result is for 160.</p>
+    <details>
+      <summary>Why one check can cover another</summary>
+      <p>Write the primes as <i>p</i> &lt; <i>q</i>. Both have 30 bits, so <i>q</i> &lt; 2<i>p</i>.
+        For a multiplier 4<i>uv</i>, a factor-producing square has midpoint
+        <i>s</i> = <i>up</i> + <i>vq</i>. It is the first midpoint of its parity exactly when
+        (<i>up</i> − <i>vq</i>)² &lt; 4(<i>s</i> − 1). Outside <i>v</i> ≤ <i>u</i> ≤ 2<i>v</i>,
+        the absolute difference is at least <i>p</i>, too large for this catalogue.</p>
+      <p>For the same reduced ratio <i>a</i> to <i>b</i>, put <i>u</i> = <i>ga</i> and
+        <i>v</i> = <i>gb</i>. Dividing the test by <i>g</i>² gives the upper bound
+        4((<i>ap</i> + <i>bq</i>)/<i>g</i> − 1/<i>g</i>²), which decreases as the integer
+        scale <i>g</i> increases. Keeping the smallest available scale for each feasible
+        alignment therefore preserves every direct recovery. The download checks this
+        condition across the catalogue.</p>
+    </details>
+  </section>
+
+  <section class="prose" aria-labelledby="data">
+    <h2 id="data">Recalculate the result</h2>
+    <p>The timing files contain paired blocks of 102 products, with ten rounds for selection
+      and twelve for confirmation. The analysis resamples whole blocks and rounds 4,000 times,
+      keeping each comparison paired. Confirmation intervals cover its three planned comparisons
+      simultaneously. Download and unzip the evidence, then run <code>python3 recalculate.py</code>
+      with NumPy installed to reproduce the timings, check the catalogue and replay the worked example.</p>
+    <ul>
+      <li><a href="assets/factoring/ratio-screen/timings-and-replay.zip" download>Download both timing files, schedules and recalculation script (ZIP)</a></li>
+      <li><a href="assets/factoring/ratio-screen/ratio-screen.json">Read the results and check lists (JSON)</a></li>
+      <li><a href="prime-factorisation">Earlier experiment on elliptic-curve arithmetic for 65–77-bit products</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Every number on this site comes from a programme's own records (its registered
+      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
+      test failed, the page says so, and a result counts because a check outside the work passed
+      it, not because the work says so.</p>
+    <div class="links">
+      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
+      <a href="./#method">How we work</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
+      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/prime-ratio-screen.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/lib.js"></script>
+</body>
+</html>

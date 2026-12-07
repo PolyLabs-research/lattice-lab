@@ -100,6 +100,9 @@ cards in step.
   The integer factorisation article has its own dated local-source entry. To regenerate its public
   timings CSV and figure, run `python3 site/build_factoring_evidence.py /path/to/factoring/accelerated`.
   Readers can recalculate the savings and intervals with the published CSV and Python script.
+  The 60-bit ratio-screen note has a separate local-source entry. To rebuild its public figure,
+  results JSON and downloadable timing bundle, run
+  `python3 site/build_ratio_screen_evidence.py /path/to/length_sweep`.
 
 ## Rebuilding
 
