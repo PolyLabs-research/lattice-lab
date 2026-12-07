@@ -1,0 +1,12 @@
+set A: 5647 primes, mean R_later/m -0.1235; F5 explains 0.891, FE explains 0.945, slope on FE 1.086
+set B: 300 primes, mean R_later/m -0.1234; F5 explains 0.861, FE explains 0.928, slope on FE 1.092
+P1 FE on A: 0.945 (>= 0.94), slope 1.086 (in [0.97, 1.10]) -> HELD
+P2 best single sorting of the leftover: under F5 0.0480 (mod 90), under FE 0.0394 (mod 90); drop 18% (>= a third) -> FAILED
+P3 after FE, some sorting N <= 210 explains >= 2%: best 0.0394 (mod 90) -> HELD (strands remain)
+   control, leftover shuffled across primes (20 times): best sorting -0.0003 on average, max 0.0013
+   top sortings of the FE leftover: mod 90: 0.0394, mod 45: 0.0394, mod 126: 0.0368, mod 63: 0.0368, mod 18: 0.0328, mod 9: 0.0328, mod 36: 0.0317, mod 54: 0.0296
+P4 FE on B (500k-1M): 0.928 (>= 0.92); leftover spread B/A 1.08 (0.7-1.3) -> HELD
+P5 lens, b mod 8 on the leftover: -0.0082 (< 0.01) -> HELD
+P6 neighbours: corr with gap to next 0.000, to previous 0.012 (|.| < 0.05) -> HELD
+P7 classical strands: b mod 3 0.0019, b mod 4 -0.0005 (< 0.01 each) -> HELD
+Look: leftover spread per m, A 0.0538 (wobble spread 0.2293); B 0.0580

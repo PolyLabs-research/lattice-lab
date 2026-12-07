@@ -103,6 +103,9 @@ cards in step.
   The 60-bit ratio-screen note has a separate local-source entry. To rebuild its public figure,
   results JSON and downloadable timing bundle, run
   `python3 site/build_ratio_screen_evidence.py /path/to/length_sweep`.
+  For the prime-base remainder strand, regenerate the public CSV, predictions, scores and
+  reference table with `python3 site/build_prime_base_evidence.py /path/to/digit-maps`
+  in an environment with NumPy.
 
 ## Rebuilding
 

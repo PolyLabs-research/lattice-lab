@@ -1,0 +1,33 @@
+# Stage L1 — predictions: what is the leftover of the wobble?
+
+Written 2026-12-07 after building the primes table (`primes_table.py`: every prime below 10⁶ with size, remainders mod
+every prime power ≤ 211, gaps to neighbours, lens settings) and developing an extended formula on the W1 primes
+(seen), before computing any fresh prime.
+
+## Formulas
+
+- F5: the W3 formula (fractions q ≤ 5, numerators ≤ 60·q, 6 rows a side): 90% on fresh primes in W3.
+- FE: extended (q ≤ 8, k ≤ 120, 10 rows a side, `data/nearfrac-Q8-k120-i10.pkl`): on the W1 primes 96.2%,
+  slope 1.049 (Q = 8 alone 94.6%, k ≤ 120 alone 93.9%, slope 1.054).
+
+Leftover ℓ = R_later/m − FE(b), centred (the mean is not derived). "Share explained" = 1 − Var(y − F)/Var(y).
+"Sorting by N" = mean of ℓ per class b mod N fitted on every other prime, R² on the rest (out of sample).
+
+## Data (new)
+
+A: every prime in 30,000–100,000 not used in W2 or W3 (about 5,300). B: 300 primes from 500,000–1,000,000
+(seed 20261209). R_later by `rlater_c` (agrees with all earlier values to 6·10⁻¹¹).
+
+## Predictions
+
+- **P1 (more of the same)** On A, FE explains ≥ 94%, with slope of measured on predicted in [0.97, 1.10]. (70%)
+- **P2 (strands shrink)** On A, the best single sorting of the leftover (N = 3 … 210) explains at least a third less
+  under FE than under F5. (60%)
+- **P3 (your hypothesis, strong form)** On A, after FE, some single sorting N ≤ 210 still explains ≥ 2% of the
+  leftover out of sample. (40%; if it holds, strands remain that the fractions do not produce)
+- **P4 (size)** On B, FE explains ≥ 92%, and the leftover's spread (per m) is within 30% of A's. (60%)
+- **P5 (the lens)** On A, sorting the leftover by b mod 8 explains < 1%. (65%)
+- **P6 (neighbours)** On A, |correlation| of the leftover with the gap to the next prime and to the previous prime
+  < 0.05 each. (85%)
+- **P7 (classical strands)** On A, sorting by b mod 3 and by b mod 4 (Chebyshev's prime races) each explain < 1%. (75%)
+- Control for P3: the same best-sorting search on the leftover shuffled across primes (20 shuffles).

@@ -275,8 +275,21 @@
       "baseline_commits": {
         "primes": "66d8bffae12142a33ae8146a2fad62fb13218080"
       },
-      "note": "Owner-requested summary (7 December 2026) of local records: the prime-bases explorer in primes/viz (uncommitted) and the digit-maps folder (not a repository). File hashes identify the reviewed evidence, including the three published explorers. Hosted nightly review must report local sources unavailable and retain this date until they are actually reviewed.",
+      "note": "Owner-requested summary on 7 December 2026 of the prime-bases explorer, digit maps and the prime-base rounding experiment. File hashes identify the local sources of the three explorers, the frozen predictions, the prime table and the per-base measurements. Hosted nightly review must report local sources unavailable and retain this date until they are actually reviewed.",
       "files": {
+        "digit-maps/data/leftover1-residuals.npz": "3806107a32d9feafe7be58fdc5041bd6f6a0e5829207c641b44166c66e508ed8",
+        "digit-maps/data/leftover1-score.txt": "ef4ba2b9f8a60fa7b279107c2bc499619ec9f315cb8e5e4a2a3995ce140f8858",
+        "digit-maps/data/leftover1.json": "36d8363760a4053b1f79abfe107904b4a6fa5c909a5d0a1638ceab815bb51550",
+        "digit-maps/data/nearfrac-Q8-k120-i10.pkl": "13312570100a70f072b9ccaaa8f0c3343eb97c37a02482c83c8493437331af95",
+        "digit-maps/data/primes-table.json": "e53b9094b602149fd1d2affe263a38937fd6bf08113c8f6f7326783e53e146d3",
+        "digit-maps/data/primes-table.npz": "d4d2245f47559a5a68bd1dca98c27256c4fabf1a786e1442616c680d3f895ea0",
+        "digit-maps/nearfrac.py": "ba741e5d586b23246fca5443fa1f00aecdb60db885abfb08bbb44d81347e3d7d",
+        "digit-maps/predictions-leftover1.md": "56ce2c1a9d9c360e3e9c5b8e406b92c9dc4e5d73633212dd0ad8b2c1f489e0c6",
+        "digit-maps/primes_table.py": "88da516cfc8ab34c6ae0921f315afcd09c7fc44ebdbc7cbb0571f74451d09e24",
+        "digit-maps/results-leftover1.md": "f22113405f95602ca8c85b07e00c5e235d5a00b5135bbfedb446bae4d44731d8",
+        "digit-maps/results-wobble2.md": "c8b61f3db9fdbb537b4aa6eb5b17f10cd1986d3b82d8066396e4d6037988ffe5",
+        "digit-maps/rlater.c": "6a673d6c1091c77799f3eafdbe86ca929ccbff1aa4b92bd3e44c487645a9204c",
+        "digit-maps/score_leftover1.py": "39f1039203d71834d70da68dd7dc152b7935a5fac084e334544f57022cc946fe",
         "digit-maps/check-kap-report.txt": "7b04a1f8933df318316a0c785f70b81cb0509a94cda7798c5e7a1b08b254d9cd",
         "digit-maps/check-report.txt": "b922bd6b3692c414d45e0246d497700e0e51f234d0e25d0b7c1ec6c118c44151",
         "digit-maps/digit-maps-3d.html": "f8ee55d67b6ae225320940361cf88d2c8d0ed208cd40c64e5192a305adaad3b2",

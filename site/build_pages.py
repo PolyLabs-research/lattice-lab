@@ -120,9 +120,9 @@ PAGES = {
         "primes",
     ),
     "digit-maps": (
-        "Bases and digit maps: exact loops and a Kaprekar conjecture",
-        "Digit rules across every base from 2 to 1000: exact formulas for the happy rule's fixed "
-        "points and 2-loops, and a Kaprekar conjecture for even bases tested out of sample.",
+        "Bases and digit maps",
+        "Rounding in prime-base multiplication tables leaves a mod-9 strand. Read the measurements, "
+        "explore digit maps across 999 bases and check the results for Kaprekar cycles.",
         "primes",
     ),
     "tiny-alphazero": (
