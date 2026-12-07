@@ -113,6 +113,12 @@ PAGES = {
         "65–72-bit semiprimes. Read the method and download the measurements.",
         "primes",
     ),
+    "prime-ratio-screen": (
+        "How many ratio checks pay before elliptic-curve factorisation?",
+        "On 391,680 fresh 60-bit products, 160 checks saved 0.390% of complete factoring CPU time "
+        "over 56. Download the measurements and verify the catalogue coverage.",
+        "primes",
+    ),
     "digit-maps": (
         "Bases and digit maps: exact loops and a Kaprekar conjecture",
         "Digit rules across every base from 2 to 1000: exact formulas for the happy rule's fixed "
@@ -221,6 +227,7 @@ SUBNAV = {
     "primes": [
         ("primes", "Programme"),
         ("prime-factorisation", "Integer factorisation"),
+        ("prime-ratio-screen", "60-bit ratio checks"),
         ("digit-maps", "Bases and digit maps"),
     ],
     "lattice": [
