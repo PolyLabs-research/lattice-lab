@@ -8,7 +8,69 @@
       they behave like chance. Two of the results are formulas. A third, on Kaprekar’s routine in
       even bases, held on 4,500 bases it had not seen, and turned out to be a theorem proved three
       weeks earlier.</p>
+    <p>In the multiplication table of a prime base, a different pattern appears. A formula explains
+      most of the variation in a rounding error, and the base’s remainder on division by 9
+      still predicts a small part of what it misses. <a href="#prime-base-strands">The prime-base measurements</a>.</p>
   </header>
+
+  <section class="figure" aria-labelledby="prime-base-strands">
+    <div class="prose">
+      <h2 id="prime-base-strands">A remainder strand in prime-base multiplication tables</h2>
+      <p>Pick a prime base <i>b</i> and multiply two digits. Plot the two digits and the last
+        digit of their product on three axes. In the corner where all three coordinates are
+        less than <i>m</i> = ⌈<i>b</i>/8⌉, the exact count differs from a smooth area estimate.
+        We measured the part of that difference caused by rounding after a row of products
+        first wraps around the base. Its variation from one prime base to the next, after
+        dividing by <i>m</i>, is the “wobble” measured here.</p>
+      <p>The formula adds contributions from rows close to simple fractions. Each contribution
+        depends on a remainder of the base. With denominators up to 8, integer parts up to
+        120 and ten nearby rows on each side of an interior fraction, the extended formula
+        explained <strong>94.5% of the variance</strong> across 5,647 previously unused prime bases
+        from 30,000 to 100,000. On a separate sample of 300 primes from 500,000 to 1,000,000,
+        it explained <strong>92.8%</strong>. The overall mean is estimated separately.</p>
+      <p>What connects bases where the formula errs in the same direction? We grouped every
+        other prime in the first sample by its remainder, then used those group means to predict
+        the errors on the intervening primes. Among moduli from 3 to 210, 9 alone explained
+        <strong>3.3% of the remaining variance</strong>. The largest share, 3.9%, came from
+        moduli 45 and 90. Repeating the entire search on 20 shuffles gave a maximum of 0.13%.
+        We had predicted that the strongest grouping would shrink by a third when the formula
+        was extended. It shrank by 18%, from 4.8% to 3.9%.</p>
+    </div>
+    <div class="table-box" role="region" aria-label="Mean rounding error by remainder modulo 9" tabindex="0">
+      <table>
+        <caption>All 5,647 bases in the first sample, grouped by their remainder modulo 9.
+          Positive errors mean the formula underestimated the wobble relative to its mean.</caption>
+        <thead><tr><th scope="col">Remainder of the base</th><th scope="col" class="num">Prime bases</th><th scope="col" class="num">Mean centred error, in units of <i>m</i></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td class="num">931</td><td class="num">−0.0136</td></tr>
+          <tr><th scope="row">2</th><td class="num">948</td><td class="num">−0.0018</td></tr>
+          <tr><th scope="row">4</th><td class="num">965</td><td class="num">+0.0047</td></tr>
+          <tr><th scope="row">5</th><td class="num">934</td><td class="num">−0.0061</td></tr>
+          <tr><th scope="row">7</th><td class="num">930</td><td class="num">+0.0004</td></tr>
+          <tr><th scope="row">8</th><td class="num">939</td><td class="num">+0.0162</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="prose">
+      <p><strong>Why 9?</strong> After scoring, we found that the errors followed the formula’s
+        own band-9 term as if its contribution were about 16% too small. These rows lie near
+        <i>b</i>/9, close to the edge of the counting box at <i>b</i>/8. The next test is to
+        count exactly the runs that this edge cuts short, then check on fresh primes whether
+        the mod-9 strand shrinks. The additional signal at moduli 45 and 63 also remains open.</p>
+      <h3 id="strand-data">Check the measurements</h3>
+      <p>The CSV gives one row per tested prime, with the measured wobble divided by <i>m</i>,
+        the centred error for each formula and the two prime gaps. Within each sample,
+        the share explained is 1 − variance of the error / variance of the measurement.
+        The full reference table covers all 78,498 primes below a million. Its 61 prime-power
+        remainder columns determine the remainder for every modulus up to 211.</p>
+      <ul>
+        <li><a href="assets/digit-maps/strand-measurements.csv" download>Measurements and residuals for both samples (CSV)</a></li>
+        <li><a href="assets/digit-maps/strand-predictions.txt">Seven predictions recorded before the run</a></li>
+        <li><a href="assets/digit-maps/strand-scores.txt">Recorded scores and shuffled controls</a></li>
+        <li><a href="assets/digit-maps/primes-table.npz" download>Full prime table with remainders and neighbouring gaps (NumPy)</a></li>
+      </ul>
+    </div>
+  </section>
 
   <section class="prose" aria-labelledby="explore">
     <h2 id="explore">Two explorers</h2>
@@ -104,6 +166,13 @@
           <tr><td>Kaprekar, even bases · 7 Dec</td><td>Loops in the doubling region are doubling orbits modulo the odd part; others pass a collision</td><td><span class="badge gold">held after one correction</span> In all 500 even bases. Our spread rule had one corner wrong, (b/2, b/2); corrected, it holds for every pair.</td></tr>
           <tr><td>Kaprekar, conjecture · 7 Dec</td><td>Extra loops exactly when the odd part divides 2^v − 1, or is 3 or 5 and divides 2^v + 1</td><td><span class="badge ok">held out of sample</span> On all 4,500 even bases from 1,002 to 10,000. Not new: see the next row.</td></tr>
           <tr><td>Kaprekar, literature and proof · 7 Dec</td><td>Is the conjecture known? Prove what we can</td><td><span class="badge gold">known theorem</span> Galyavin (November 2026) proved it in Lean, within a full classification; our counts and lengths match it in every even base from 10 to 10,000. We proved the existence half directly: the extra loop runs through the spreads (2^v, 0) and has length v + 1.</td></tr>
+          <tr><td>Prime-base wobble · P1</td><td>Explain at least 94% on fresh bases, with a slope from 0.97 to 1.10</td><td><span class="badge ok">held</span> 94.5% of the variance across 5,647 primes. The slope was 1.086.</td></tr>
+          <tr><td>Remainder strands · P2</td><td>The strongest grouping of the errors shrinks by at least a third</td><td><span class="badge bad">did not hold</span> The share fell from 4.8% to 3.9%, a reduction of 18%.</td></tr>
+          <tr><td>Remainder strands · P3</td><td>At least one modulus up to 210 explains 2% of the remaining variance on the held-out half</td><td><span class="badge ok">held</span> Moduli 45 and 90 each explained 3.9%. The highest score across 20 shuffles was 0.13%.</td></tr>
+          <tr><td>Larger prime bases · P4</td><td>Explain at least 92%, with residual spread within 30% of the first sample</td><td><span class="badge ok">held</span> 92.8% on 300 primes from 500,000 to 1,000,000. The spread ratio was 1.08.</td></tr>
+          <tr><td>Eight-way grid · P5</td><td>The base modulo 8 explains less than 1% of the remaining variance</td><td><span class="badge ok">held</span> The held-out score was −0.82%, below the mean-only baseline.</td></tr>
+          <tr><td>Neighbouring primes · P6</td><td>Both prime gaps have an absolute correlation below 0.05 with the error</td><td><span class="badge ok">held</span> The correlation was 0.000 for the gap to the next prime and 0.012 for the gap to the previous one.</td></tr>
+          <tr><td>Prime-race classes · P7</td><td>The base modulo 3 or 4 explains less than 1% of the remaining variance</td><td><span class="badge ok">held</span> The respective scores were 0.19% and −0.05%.</td></tr>
         </tbody>
       </table>
     </div>
@@ -113,7 +182,8 @@
     <h2 id="digit-maps-next">Where it stands</h2>
     <p>Kaprekar’s routine in four digits is now classified in every even base, by Galyavin; in odd
       bases, by Chen, Ono, Schwartz and Thakur. For the sum of squared digits, the loops of length 3
-      and the shorter paths remain open.</p>
+      and the shorter paths remain open. In the multiplication table, the next calculation is the
+      <a href="#prime-base-strands">exact rounding contribution from the rows near <i>b</i>/9</a>.</p>
     <ul>
       <li><a href="https://arxiv.org/abs/2606.20439">Chen, Ono, Schwartz and Thakur, four-digit Kaprekar dynamics in odd bases (2026)</a></li>
       <li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-21-000006&amp;version=1">Galyavin, cycles of the four-digit Kaprekar map in even bases (2026, Lean)</a></li>
