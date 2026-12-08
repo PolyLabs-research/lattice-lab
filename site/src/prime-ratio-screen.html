@@ -7,6 +7,8 @@
       splits rose from 12,720 to 13,317. The complete solver used <strong>0.0497% less CPU time</strong>
       than the previous 160-check version. The saving repeated in both samples, so this
       60-bit research solver now uses 168 checks.</p>
+    <p>On 8 December we tested the same catalogue on larger products with the PARI/GP
+      factoriser. <a href="#pari92">The 92-bit follow-up</a>.</p>
   </header>
 
   <section class="figure" aria-labelledby="eight-new-checks">
@@ -50,6 +52,45 @@
       these sizes. Moving the first new check into that slot alone would have kept every old
       early split and caught 63 more pairs (34 in A and 29 in B). That count follows from the
       recorded first hits. The CPU measurements above are for the full 168-check list.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="pari92">
+    <h2 id="pari92">Can the screen pay for itself at 92 bits?</h2>
+    <p>On <strong>16,777,216 fresh products</strong> of two 46-bit primes, the screen found
+      <strong>876 factor pairs</strong>, about 52 per million. The original and faster
+      implementations agreed on every product. With so few early recoveries, the cost of
+      checking all the other products determines whether the screen helps.</p>
+    <p>At this width the approximate midpoint is at most one step of two units from the
+      required integer. An exact square comparison chooses the correct step. On one Ryzen
+      AI Max+ 395 core, the revised screen took <strong>56.01 nanoseconds per miss</strong>
+      immediately after a complete PARI factorisation (simultaneous 95% interval 53.56–58.40).
+      That cleared the 65.55 ns budget fixed from an earlier sample.</p>
+    <p>The recovered pairs saved an average of 1.275 milliseconds each. Charging the check
+      on every miss gives an estimated saving of 10.55 ns per ordinary product (4.49–16.75 ns),
+      assuming PARI then takes the same time to finish. Screening saved 0.412 µs per product
+      in a 32,768-product sample. A separate complete-call test on 4,096 known misses
+      favoured plain PARI.</p>
+    <p>To check whether call order explained the reversal, we tried both orders on the same
+      2,048 misses. Grouping and interleaving gave similar timings. When each method handled
+      1,024 consecutive misses, screening saved 0.102 µs per miss on average, with a 95%
+      interval from 0.158 µs slower to 0.409 µs faster.</p>
+    <p>We then repeated the original interleaved test on all 4,096 misses in two fresh
+      processes. The inputs, seeds, call order and solver stayed the same.</p>
+    <div class="table-box" role="region" aria-label="Complete PARI calls on the same 4,096 missed products" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Timing run</th><th scope="col">Screened call per miss</th><th scope="col">95% interval within the run</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Original</th><td>1.897 µs slower</td><td>1.781 to 2.009 µs slower</td></tr>
+          <tr><th scope="row">First repeat</th><td>0.803 µs faster</td><td>0.660 to 0.950 µs faster</td></tr>
+          <tr><th scope="row">Second repeat</th><td>2.183 µs slower</td><td>2.074 to 2.294 µs slower</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Each run gives a precise answer for that process. The direction changes between
+      processes, even with identical inputs and timing code. The checking step cleared its
+      cost target. A repeatable saving for complete factorisations is still open.</p>
+    <p><a href="assets/factoring/ratio-screen/pari92.json">Read the measurements and uncertainty intervals (JSON)</a>
+      · <a href="assets/factoring/ratio-screen/pari92.zip" download>Download paired timings and replay code (ZIP)</a>.</p>
   </section>
 
   <section class="prose" aria-labelledby="square-check">

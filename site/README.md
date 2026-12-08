@@ -109,6 +109,11 @@ cards in step.
   reference table with `python3 site/build_prime_base_evidence.py /path/to/digit-maps`
   in an environment with NumPy.
 
+  The 92-bit PARI follow-up uses `python3 site/build_pari92_evidence.py /path/to/midpoint92`.
+  Its public ZIP contains the paired CPU clocks for the fresh recovery study, the matched
+  call-order experiment and the identical-function controls. Extract the archive and run
+  `python3 recalculate.py` with NumPy to check the measurements.
+
 ## Rebuilding
 
 ```bash

@@ -57,10 +57,10 @@ def timing_archive(path, sha):
     return content
 
 
-def write_bundle(name, downloads):
+def write_bundle(name, downloads, date=(2026, 12, 7)):
     with ZipFile(OUT / name, "w") as archive:
         for filename, content in sorted(downloads.items()):
-            entry = ZipInfo(filename, date_time=(2026,12,7,0,0,0))
+            entry = ZipInfo(filename, date_time=(*date, 0, 0, 0))
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, content, compress_type=ZIP_STORED if filename.endswith(".npz") else ZIP_DEFLATED)
 
