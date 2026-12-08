@@ -1,0 +1,305 @@
+{
+  "title": "92-bit ratio screen and complete PARI calls",
+  "date": "2026-12-08",
+  "workload": "Uniformly sampled balanced 92-bit products of two distinct 46-bit primes",
+  "hardware": "One AMD Ryzen AI Max+ 395 core",
+  "solver": "PARI 2.15.4, one thread",
+  "units": "Thread CPU nanoseconds unless the field specifies milliseconds. Positive savings favor screening.",
+  "target_ns_per_miss": 65.5524,
+  "screen": {
+    "ordinary": 16777216,
+    "hits": 876,
+    "sampled_misses": 262138,
+    "post_pairs": 8192,
+    "point": {
+      "consecutive_miss_ns": 44.49129847637502,
+      "post_pari_miss_ns": 56.009307861328125,
+      "consecutive_net_ns": 22.065117446711696,
+      "post_pari_net_ns": 10.547709459286125,
+      "gross_ns": 66.55409286916256,
+      "break_even_ns": 66.55756808398017,
+      "first_integration_miss_ns": 58.11733291879336
+    },
+    "simultaneous_95": {
+      "consecutive_miss_ns": [
+        44.020302410003595,
+        44.967722035156655
+      ],
+      "post_pari_miss_ns": [
+        53.560920524597165,
+        58.40268249511719
+      ],
+      "consecutive_net_ns": [
+        16.477825935279082,
+        27.722407984173003
+      ],
+      "post_pari_net_ns": [
+        4.488992043485586,
+        16.748051605400256
+      ]
+    },
+    "cohorts": {
+      "A": {
+        "consecutive_miss_ns": 44.79094631367461,
+        "post_pari_miss_ns": 56.0240478515625,
+        "consecutive_net_ns": 22.01929964434747,
+        "post_pari_net_ns": 10.786785966993193,
+        "gross_ns": 66.80790191888809,
+        "break_even_ns": 66.81139835165457,
+        "first_integration_miss_ns": 58.894894585590364
+      },
+      "B": {
+        "consecutive_miss_ns": 44.19164606667276,
+        "post_pari_miss_ns": 55.99456787109375,
+        "consecutive_net_ns": 22.110939892682012,
+        "post_pari_net_ns": 10.308632955093344,
+        "gross_ns": 66.30028381943703,
+        "break_even_ns": 66.30373787682679,
+        "first_integration_miss_ns": 57.3397593869848
+      }
+    },
+    "mean_saved_ms_per_hit": 1.2746488490296806,
+    "direct_products": 32768,
+    "direct_hits": 2,
+    "direct_baseline_ms": 1.2827097274932862,
+    "direct_screened_ms": 1.282297552581787,
+    "direct_net_ns": 412.17491149902344,
+    "direct_95": [
+      292.15026779174804,
+      555.966798400879
+    ]
+  },
+  "interleaved": {
+    "misses": 4096,
+    "calls": 73728,
+    "contrasts": [
+      "mean_plain_minus_screened_ns",
+      "identical_plain_labels_difference_ns"
+    ],
+    "mean_ns": [
+      -1896.6323445637993,
+      -56.9661051432314
+    ],
+    "simultaneous_95_ns": [
+      [
+        -2008.7590967814083,
+        -1781.4584401448546
+      ],
+      [
+        -182.28031056722233,
+        64.51517791747855
+      ]
+    ],
+    "cohort_ns": [
+      [
+        -1877.182657877602,
+        -71.73282877604146
+      ],
+      [
+        -1916.0820312499995,
+        -42.19938151042135
+      ]
+    ]
+  },
+  "matched_order": {
+    "distinct_misses": 2048,
+    "crossed_calls": 245760,
+    "continuous_calls": 32768,
+    "saved_ns": {
+      "grouped_two": -149.530192057292,
+      "interleaved_two": -168.22619628906028,
+      "grouped_three": -18.932169596352395,
+      "interleaved_three": -131.52972412109506,
+      "order_effect_two": -18.696004231768285,
+      "order_effect_three": -112.59755452474266,
+      "order_by_label_count": -93.90155029297438,
+      "identical_plain_grouped": 11.822021484373096,
+      "identical_plain_interleaved": -47.87219238281091,
+      "continuous_misses": 101.65966796875
+    },
+    "intervals_ns": {
+      "grouped_two": [
+        -447.6245960053951,
+        123.58984069824179
+      ],
+      "interleaved_two": [
+        -366.2913049607016,
+        18.17665681385115
+      ],
+      "grouped_three": [
+        -291.33543098086125,
+        262.99489055815366
+      ],
+      "interleaved_three": [
+        -279.00354425339634,
+        21.723861040385433
+      ],
+      "order_effect_two": [
+        -336.84933093842795,
+        322.8697765532013
+      ],
+      "order_effect_three": [
+        -387.9699696132137,
+        164.32994886125337
+      ],
+      "order_by_label_count": [
+        -504.22079751151443,
+        296.12183474585544
+      ],
+      "identical_plain_grouped": [
+        -357.9166732788116,
+        370.7995905558257
+      ],
+      "identical_plain_interleaved": [
+        -166.3026036580365,
+        63.93235677083467
+      ],
+      "continuous_misses": [
+        -157.93374938964843,
+        408.53258361816427
+      ]
+    },
+    "per_process_ns": [
+      {
+        "grouped_two": -192.41878255208377,
+        "interleaved_two": 96.5673014322955,
+        "grouped_three": -233.82914225260168,
+        "interleaved_three": 170.01900227864155,
+        "order_effect_two": 288.98608398437926,
+        "order_effect_three": 403.84814453124324,
+        "order_by_label_count": 114.86206054686397,
+        "identical_plain_grouped": 340.96752929687443,
+        "identical_plain_interleaved": -8.725992838539923,
+        "continuous_misses": 555.020751953125
+      },
+      {
+        "grouped_two": -106.64160156250023,
+        "interleaved_two": -433.01969401041606,
+        "grouped_three": 195.9648030598969,
+        "interleaved_three": -433.07845052083167,
+        "order_effect_two": -326.37809244791583,
+        "order_effect_three": -629.0432535807286,
+        "order_by_label_count": -302.6651611328127,
+        "identical_plain_grouped": -317.32348632812824,
+        "identical_plain_interleaved": -87.0183919270819,
+        "continuous_misses": -351.701416015625
+      }
+    ],
+    "per_cohort_ns": {
+      "A": {
+        "grouped_two": -67.5734863281221,
+        "interleaved_two": -102.04329427082871,
+        "grouped_three": 111.05277506510583,
+        "interleaved_three": -37.76395670573231,
+        "order_effect_two": -34.46980794270661,
+        "order_effect_three": -148.81673177083815,
+        "order_by_label_count": -114.34692382813154,
+        "identical_plain_grouped": -282.22713216146064,
+        "identical_plain_interleaved": -17.08325195312119,
+        "continuous_misses": 308.6954345703125
+      },
+      "B": {
+        "grouped_two": -231.4868977864619,
+        "interleaved_two": -234.40909830729186,
+        "grouped_three": -148.91711425781062,
+        "interleaved_three": -225.2954915364578,
+        "order_effect_two": -2.9222005208299606,
+        "order_effect_three": -76.37837727864718,
+        "order_by_label_count": -73.45617675781722,
+        "identical_plain_grouped": 305.87117513020684,
+        "identical_plain_interleaved": -78.66113281250063,
+        "continuous_misses": -105.3760986328125
+      }
+    }
+  },
+  "unchanged_harness_repeats": {
+    "inputs": 4096,
+    "additional_calls": 147456,
+    "runs": {
+      "original": {
+        "mean_ns": [
+          -1896.6323445637993,
+          -56.9661051432314
+        ],
+        "simultaneous_95_ns": [
+          [
+            -2008.7590967814083,
+            -1781.4584401448546
+          ],
+          [
+            -182.28031056722233,
+            64.51517791747855
+          ]
+        ]
+      },
+      "repeat_1": {
+        "mean_ns": [
+          802.7309163411419,
+          -164.13850911458383
+        ],
+        "simultaneous_95_ns": [
+          [
+            659.9836283365842,
+            949.9146563212034
+          ],
+          [
+            -293.3520507812492,
+            -43.21747029622475
+          ]
+        ]
+      },
+      "repeat_2": {
+        "mean_ns": [
+          -2183.471638997397,
+          78.69645182291859
+        ],
+        "simultaneous_95_ns": [
+          [
+            -2293.7546859741215,
+            -2074.298190561931
+          ],
+          [
+            -17.238396708170573,
+            174.37358296712407
+          ]
+        ]
+      }
+    },
+    "change_from_original_ns": [
+      2699.363260904943,
+      -286.83929443359597
+    ],
+    "change_simultaneous_95_ns": [
+      [
+        2519.841221872959,
+        2869.4649752298897
+      ],
+      [
+        -434.31144638061477,
+        -140.73429031372783
+      ]
+    ]
+  },
+  "evidence_sha256": {
+    "crossover/audit.json": "4d83066ec2e87f800e885682f403e27d551be08cddb34e9350bc12b98c17ab3c",
+    "crossover/clocks-0-A.npz": "c578630d7dd419d3d1544bb9e5d295af2160f3fb5d1b9bbcf5573f9a5ae9c86a",
+    "crossover/clocks-0-B.npz": "1bd1b6d96e561e5fd863f1b49eed6cb7d8eee24daa84e8315b8511e9c7ed4d70",
+    "crossover/clocks-1-A.npz": "0a2876a100e8907a733b4cc8d766b9b51c50571ff3f7b816bec8ca959af0cf09",
+    "crossover/clocks-1-B.npz": "30cbcbee3b704a279d734b3d00e3f9c6a4b0e65c55cea4e01b2e75c6f0da1ee1",
+    "interleaved/audit.json": "b925718720b502f898bb66fcf055c15d2ad2bc3f6ce481d83b978078ec102d38",
+    "interleaved/direct-control-A.npz": "fd5e27d6972ddeff81410074cc24a24a1bc3366e73b3f75d99dafecf589b40d7",
+    "interleaved/direct-control-B.npz": "1b2cf4f447d997c8e30d3341440a6e85ca2cf35ba6d6bffd377fdd3127e25772",
+    "recalculate.py": "aae9d1e154f7d8d60112534c18869ee6427153f82982baba8d2c70d177911744",
+    "repeats/audit.json": "57428a53707d1cc0b603bbe822aec187fcc69422aaf065e6a2984c70c37b4f4e",
+    "repeats/run-1/direct-control-A.npz": "6523759c53fc5ed816dd3d0ab66deac5fea5d638b9bfdb552e6acb8e737299af",
+    "repeats/run-1/direct-control-B.npz": "2fbd05a5c050a332b83327102c5aed5fd0ed94fdf9b200c6f8df1433811a7793",
+    "repeats/run-2/direct-control-A.npz": "ebf4d2871115d12fa9133e3d2e6a4ea3f83cf2752e7627f7575692eaa4248153",
+    "repeats/run-2/direct-control-B.npz": "3bf9a8165eb5e05711fef60d0bf4796b285e027a4be4efc050378588f9a3c64c",
+    "screen/arithmetic.json": "be490c8db10e5b454868cab090984d8992bd6645878e5dd3e0c7072c5efb2c0b",
+    "screen/audit.json": "90043271bf89b4658842100edad5092cb7d764bd14dea6646cedc9c10c414954",
+    "screen/clocks-A.npz": "70fbb97f514bd250ced51809cbff283ec1c181f6394541a9a669171067379c2c",
+    "screen/clocks-B.npz": "afbb65d0ee0c75990ddc63974e0c39165e9459a373fceb4e042aad9095ce25f8",
+    "screen/natural-A.json": "ebc31d09c0b7745b99f5d4246e1e6377f9c70ffa741c5ff1f03d696246064f5f",
+    "screen/natural-B.json": "fc156988f3469bd3d622b9d6c35a4a493ccb97bc85d26b377ca486a13b48c217"
+  }
+}

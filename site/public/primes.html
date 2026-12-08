@@ -208,6 +208,7 @@
           <tr id="result-18"><td>Ratio screen · 7 Dec</td><td><a href="prime-ratio-screen#confirmation">Time 160 checks against 56 on new 60-bit products</a></td><td><span class="badge ok">confirmed</span> Complete factoring used 0.390% less CPU time on 391,680 products (simultaneous 95% interval 0.355% to 0.424%). Both rankings found the same 2,144 extra pairs before ECM.</td></tr>
           <tr id="result-19"><td>Ratio catalogue · 7 Dec</td><td><a href="prime-ratio-screen#coverage">Which of the 282 checks can find a new pair?</a></td><td><span class="badge ok">coverage verified</span> For 60-bit products of two distinct 30-bit primes, 162 checks cover every alignment in the original catalogue. The earlier speed comparison tested 160 against 56.</td></tr>
           <tr id="result-20"><td>Eight further ratio checks · 7 Dec</td><td><a href="prime-ratio-screen#eight-new-checks">Do eight new checks save complete factoring time over 160?</a></td><td><span class="badge ok">confirmed twice</span> They found 597 additional pairs on 1,044,480 fresh products. Complete CPU time fell by 0.0486% and 0.0508% in the two samples.</td></tr>
+          <tr id="result-21"><td>92-bit ratio screen · 8 Dec</td><td><a href="prime-ratio-screen#pari92">Does the check fit the time budget of a faster solver?</a></td><td><span class="badge gold">cost target met</span> A miss cost 56.01 ns against a 65.55 ns budget. The screen matched all 876 recoveries in 16,777,216 fresh products. Repeating the same complete-call test changed which method was faster.</td></tr>
         </tbody>
       </table>
     </div>
@@ -263,6 +264,9 @@
       168 ratio checks before elliptic-curve factorisation. Choosing each extra check by
       the products earlier checks missed increased early recoveries by 4.69% and saved
       0.0497% of complete CPU time on one processor. <a href="prime-ratio-screen#extension-data">Measurements and a reproducible check</a>.</p>
+    <p>At 92 bits the screen found about 52 factor pairs per million products. Its measured
+      cost fits the budget for PARI on the tested processor. How that translates to complete
+      factoring time is still under investigation. <a href="prime-ratio-screen#pari92">92-bit results and controls</a>.</p>
     <p>In multiplication tables built from known prime bases, the base modulo 9 predicts
       a small part of the rounding error left by our formula. The idea we used in factoring
       was to count a product once when several ratios could cover it. Each check the solver
