@@ -21,4 +21,9 @@
     <p>These are constructed request streams on one AMD Ryzen AI Max+ 395 core, with seven interleaved observations per method in each pass. The budget covers cache bookkeeping, live row arrays and construction workspace. Common input prime lists, the outgoing answer and allocator internals sit outside it. The result measures the cost of locating known-family divisors within the specified ranges.</p>
     <p><a href="assets/factoring/cunningham/exact-size.png">Timing chart for both row layouts</a> · <a href="assets/factoring/cunningham/summary.csv" download>Download the measured totals, including the 60 KiB follow-up (CSV)</a></p>
   </section>
+  <section class="prose" aria-labelledby="free-space"><h2 id="free-space">Choosing a builder before the row count is known</h2>
+    <p>We tested a rule using only the candidate count and the memory still free when a range arrives. If all eight ranges fit at their largest possible size, reserve normally. Otherwise, save the calculated spacings only when there is room for both the temporary array and one final row per candidate. When that upper bound exceeds the free space, switch to the bitmap.</p>
+    <p>On eight fresh ranges between 2,660,000 and 2,980,000, a 60 KiB cache answered the long cyclic stream in 12.06–12.12 ms across the 15 bases. The earlier rule, which always saved spacings once full reservation failed, took more than 26 ms. The new rule cut elapsed time by 54.6% in both passes. It made 104 normal reservations, saved spacings 15 times and used the bitmap once. All 13,429 labelled hits agreed with the reference. Savings were 16.3% for shuffled arrivals and 14.6–14.8% for bursts. At 64 and 192 KiB the two rules finished within 0.5% on the long streams.</p>
+    <p><a href="assets/factoring/cunningham/free-space.csv" download>Download the fresh-range timings and build counts (CSV)</a></p>
+  </section>
 </main>
