@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eight prime ranges in 64 KiB · PolyLabs Research</title>
+<meta name="description" content="How exact allocation reduced table builds in a Cunningham divisor search across 15 bases.">
+<link rel="canonical" href="https://polylabs-research.net/cunningham-tables">
+<meta property="og:url" content="https://polylabs-research.net/cunningham-tables">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="Eight prime ranges in 64 KiB">
+<meta property="og:description" content="How exact allocation reduced table builds in a Cunningham divisor search across 15 bases.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/cunningham-tables", "url": "https://polylabs-research.net/cunningham-tables", "name": "Eight prime ranges in 64 KiB", "description": "How exact allocation reduced table builds in a Cunningham divisor search across 15 bases.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Primes", "item": "https://polylabs-research.net/primes"}, {"@type": "ListItem", "position": 3, "name": "Cunningham tables", "item": "https://polylabs-research.net/cunningham-tables"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <a class="head-link" href="contact">Contact</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice">lattice-lab</a>
+      <a href="primes" aria-current="true">Primes</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop">Research loop</a>
+      <a href="platos-key">Plato's Key</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
+  </div>
+  <div class="bar sub">
+    <nav class="nav subnav" aria-label="Primes pages">
+      <a href="primes">Programme</a>
+      <a href="prime-factorisation">Integer factorisation</a>
+      <a href="prime-ratio-screen">60-bit ratio checks</a>
+      <a href="cunningham-tables" aria-current="page">Cunningham tables</a>
+      <a href="prime-discriminants">Cubic discriminants</a>
+      <a href="digit-maps">Bases and digit maps</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Primes · Research note · <time datetime="2026-12-11">11 December 2026</time></div>
+    <h1>Eight prime ranges in 64 KiB</h1>
+    <p class="lede">A repeating pattern tells us which of two Cunningham factors a prime divides. Storing that pattern choice in two bits, then allocating rows only for eligible primes, let us keep eight ranges in memory and answer each request as it arrived.</p>
+  </header>
+  <section class="prose" aria-labelledby="question"><h2 id="question">What the table remembers</h2>
+    <p>We search a specified range of primes for divisors of two known polynomial factors in a Cunningham family. For each eligible prime, divisor hits recur at particular steps. The first hit tells us which of two patterns assigns those steps to the two factors. Both patterns are shared across a base, so each row needs only a prime, a step spacing and its pattern choice. Two spare bits in the spacing give an eight-byte row.</p>
+    <p>The search visits several prime ranges in turn. If a table is evicted before its range comes round again, the search must calculate its rows again. Reserving space for every candidate wastes room on primes that cannot produce a hit.</p>
+  </section>
+  <section class="figure" aria-labelledby="measurement"><h2 id="measurement">Counting the cost of building each table</h2>
+    <p>We tested 15 square-free bases from 2 through 24. Each received 64 requests of 2,048 steps, cycling through eight prime ranges between 2,340,000 and 2,660,000. The memory budget was per base. Times sum the 15 per-base medians and include screening, temporary storage allocation, searches and teardown.</p>
+    <div class="table-scroll"><table><caption>Eight-byte rows at 64 KiB, two timing passes</caption><thead><tr><th>How space was allocated</th><th>Table builds</th><th>Peak charged bytes</th><th>Elapsed time</th></tr></thead><tbody>
+    <tr><td>Reserve a row for every candidate</td><td>232</td><td>65,536</td><td>41.73–41.92 ms</td></tr>
+    <tr><td>Mark eligible candidates with one bit each</td><td>120</td><td>58,513</td><td>12.37–12.39 ms</td></tr>
+    <tr><td>Temporarily save each calculated spacing</td><td>120</td><td>63,732</td><td>12.12–12.16 ms</td></tr></tbody></table></div>
+    <p>The bitmap saved 70.3–70.5% on the cyclic stream. Both exact-size builders reached the minimum of 120 builds, one per range per base. Every method returned the same 20,072 labelled hits. On shuffled requests the bitmap saved 39.5%. When requests already came in bursts of four for each range it saved 23.6–23.7%.</p>
+  </section>
+  <section class="prose" aria-labelledby="boundary"><h2 id="boundary">Four KiB changed the choice</h2>
+    <p>After seeing the workspace peaks we tried a 60 KiB budget. The bitmap still took 12.37–12.44 ms. The temporary array of spacings caused repeated eviction for base 2, taking the total to 176 builds and 26.51 ms. At 192 KiB, simple reservation already retained all eight ranges and forcing the bitmap added about 3.7% to elapsed time.</p>
+    <p>These are constructed request streams on one AMD Ryzen AI Max+ 395 core, with seven interleaved observations per method in each pass. The budget covers cache bookkeeping, live row arrays and construction workspace. Common input prime lists, the outgoing answer and allocator internals sit outside it. The result measures the cost of locating known-family divisors within the specified ranges.</p>
+    <p><a href="assets/factoring/cunningham/exact-size.png">Timing chart for both row layouts</a> · <a href="assets/factoring/cunningham/summary.csv" download>Download the measured totals, including the 60 KiB follow-up (CSV)</a></p>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Every number on this site comes from a programme's own records (its registered
+      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
+      test failed, the page says so, and a result counts because a check outside the work passed
+      it, not because the work says so.</p>
+    <div class="links">
+      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
+      <a href="./#method">How we work</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
+      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/cunningham-tables.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/lib.js"></script>
+</body>
+</html>

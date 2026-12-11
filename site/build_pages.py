@@ -107,6 +107,11 @@ PAGES = {
         "certified L-function benchmarks. What passed, and what remains open.",
         "primes",
     ),
+    "cunningham-tables": (
+        "Eight prime ranges in 64 KiB",
+        "How exact allocation reduced table builds in a Cunningham divisor search across 15 bases.",
+        "primes",
+    ),
     "prime-discriminants": (
         "Two prime divisors that survive a square correction",
         "A proof for a cubic family, a 600-field confirmation and a replay of the small-prime search.",
@@ -233,6 +238,7 @@ SUBNAV = {
         ("primes", "Programme"),
         ("prime-factorisation", "Integer factorisation"),
         ("prime-ratio-screen", "60-bit ratio checks"),
+        ("cunningham-tables", "Cunningham tables"),
         ("prime-discriminants", "Cubic discriminants"),
         ("digit-maps", "Bases and digit maps"),
     ],
