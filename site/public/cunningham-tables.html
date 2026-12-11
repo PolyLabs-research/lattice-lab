@@ -96,7 +96,7 @@
   </section>
   <section class="figure" aria-labelledby="measurement"><h2 id="measurement">Counting the cost of building each table</h2>
     <p>We tested 15 square-free bases from 2 through 24. Each received 64 requests of 2,048 steps, cycling through eight prime ranges between 2,340,000 and 2,660,000. The memory budget was per base. Times sum the 15 per-base medians and include screening, temporary storage allocation, searches and teardown.</p>
-    <div class="table-scroll"><table><caption>Eight-byte rows at 64 KiB, two timing passes</caption><thead><tr><th>How space was allocated</th><th>Table builds</th><th>Peak charged bytes</th><th>Elapsed time</th></tr></thead><tbody>
+    <div class="table-box" role="region" aria-label="Memory and elapsed time by allocation method" tabindex="0"><table><caption>Eight-byte rows at 64 KiB, two timing passes</caption><thead><tr><th>How space was allocated</th><th>Table builds</th><th>Peak charged bytes</th><th>Elapsed time</th></tr></thead><tbody>
     <tr><td>Reserve a row for every candidate</td><td>232</td><td>65,536</td><td>41.73–41.92 ms</td></tr>
     <tr><td>Mark eligible candidates with one bit each</td><td>120</td><td>58,513</td><td>12.37–12.39 ms</td></tr>
     <tr><td>Temporarily save each calculated spacing</td><td>120</td><td>63,732</td><td>12.12–12.16 ms</td></tr></tbody></table></div>
