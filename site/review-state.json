@@ -369,6 +369,25 @@
         "primes/viz/prime-bases-3d.html": "e3ef608ea3be7b5dab0c770ccec4ebc8d24c12211ee0902995a80a7483de70d5",
         "primes/viz/prime-bases-table.html": "ab43174a0837f6b92745520417465809301da1ab28e3405f8df9b15364356215"
       }
+    },
+    "prime-discriminants": {
+      "public": false,
+      "review_mode": "local-only",
+      "reviewed": "2026-12-11",
+      "pages": [
+        "prime-discriminants"
+      ],
+      "source_workspace": "Primes research",
+      "files": {
+        "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/README.md": "70667fb5192206c23e68ce3c1285374c4734c37d4f5bcdc6b79a176ff378fb72",
+        "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/complete-mask-plan.md": "70299676085a3d423ef63f626d58f00c0b908b26735b305d688c2f85973f0d43",
+        "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/mask-results.json": "b9034f8d538062603a03998a5270f26674bbac80046bee9e68dfbd79fe7a1801",
+        "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/confirmation-fields.json": "406f5134600ae76bcde2fcadee74570bea5c9d21a991b834565c1e0811caf6a4",
+        "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/results.json": "be2b3a77516b3835fdab6c1a69888cc56dfecd389587e26ffd0d0a775ae6e5b3",
+        "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/split-results.json": "6b1fbf159910a01b8590c67dff682b76636a8cc4e9a8754ed42454b0699c7860",
+        "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/component-results.json": "c7b9b65b8418bf41826215c7bf1fa68d3e2745d84f63a0ffadea8dc7e237d5c2",
+        "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/bounded-comparison.json": "0f8c54f989b17df0b1a8f011b82bb2c98d7686f512b08309c88805f54df21a33"
+      }
     }
   }
 }
