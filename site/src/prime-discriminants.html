@@ -1,0 +1,39 @@
+<main class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Primes · Research note · <time datetime="2026-12-11">11 December 2026</time></div>
+    <h1>Two prime divisors that a square correction cannot erase</h1>
+    <p class="lede">For a family of integers from the Bases project, we can say where two of their prime divisors lie before we know either divisor. One prime leaves remainder 1 on division by 9. A different prime leaves remainder 1 or 4 on division by 5. Both occur an odd number of times in the prime factorisation.</p>
+    <p>At base 2 the integer is 8,979 = 3 × 41 × 73. Here 73 leaves remainder 1 modulo 9, and 41 leaves remainder 1 modulo 5. The rule holds for every base of at least 2 that satisfies the construction below. It also explains why recovering the base gives us a proper divisor, one strictly between 1 and the integer itself.</p>
+  </header>
+
+  <section class="prose" aria-labelledby="family">
+    <h2 id="family">How the base leaves its signature</h2>
+    <p>The Bases project studies a family of cubic equations. Each associated number field has a signed integer called its discriminant. Write <i>D</i> for its absolute value and <i>t</i> for the cube of the base <i>b</i>. The two quantities that matter here are <i>H</i> = <i>t</i>² − 3<i>t</i> + 1 and <i>P</i> = <i>t</i>² + <i>t</i> + 1. Compatibility means that multiplying <i>D</i> by an integer square gives <i>HP</i>/3 when <i>b</i> leaves 1 modulo 3, and 3<i>HP</i> otherwise.</p>
+    <p>A prime other than 3 dividing <i>P</i> makes nine the smallest positive power to which one can raise <i>b</i> to obtain remainder 1 modulo that prime. The prime must therefore be 1 modulo 9. For a prime other than 5 dividing <i>H</i>, the identity (2<i>t</i> − 3)² = 4<i>H</i> + 5 makes 5 a square modulo the prime. Quadratic reciprocity puts it in class 1 or 4 modulo 5.</p>
+    <p>Why must a divisor from each class survive? Each component lies strictly between consecutive squares. A square times 3 for <i>P</i>, or a square times 5 for <i>H</i>, would give a finite rational point on one of two elliptic curves. Each curve has only its point at infinity. So each component contains a prime outside its exception with an odd exponent. The components share no prime. Dividing out a square preserves the oddness of both exponents. Once we recover the base, the greatest common divisor of <i>D</i> and <i>H</i> therefore splits <i>D</i>. <a href="https://github.com/JohnCremona/ecdata/blob/master/allcurves/allcurves.00000-09999#L6935">First curve record</a> · <a href="https://github.com/JohnCremona/ecdata/blob/master/allcurves/allcurves.00000-09999#L15864">Second curve record</a>.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="measurement">
+    <h2 id="measurement">A shorter list on 600 fresh fields</h2>
+    <p>We fixed the candidate lists before computing the discriminants for every base from 1,801 through 2,400 in PARI/GP. We searched from 5 through 16,381. We kept 5 itself, since it can divide <i>H</i>. The shortest complete list keeps a prime when at least one possible base makes <i>H</i> or <i>P</i> divisible by it.</p>
+    <div class="table-box" role="region" aria-label="Small-prime search on the confirmation fields" tabindex="0"><table>
+      <thead><tr><th scope="col">Primes tried, in increasing order</th><th scope="col" class="num">List size</th><th scope="col" class="num">Fields with a hit</th><th scope="col" class="num">µs per field</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Every prime in the window</th><td class="num">1,898</td><td class="num">560</td><td class="num">4.03</td></tr>
+        <tr><th scope="row">Remainder classes, including 5</th><td class="num">1,096</td><td class="num">560</td><td class="num">2.38</td></tr>
+        <tr><th scope="row">Primes dividing a possible component</th><td class="num">881</td><td class="num">560</td><td class="num">1.96</td></tr>
+        <tr><th scope="row">First 881 ordinary primes starting at 5</th><td class="num">881</td><td class="num">549</td><td class="num">2.49</td></tr>
+      </tbody>
+    </table></div>
+    <p>A hit is the first prime occurring to an odd exponent. Times include searches that exhausted their list. We took the median of nine batch timings on one CPU core, with the lists in memory. Constructing the exact list from the common prime list took about 8 ms. A separate full pass recovered identical prime powers and the same remaining integer on all 600 fields. These timings cover the small-divisor search on compatible inputs. An incoming integer of unknown origin needs its own justification for skipping primes.</p>
+  </section>
+  <section class="prose" aria-labelledby="stopping">
+    <h2 id="stopping">When can we rule out this family?</h2>
+    <p>A general theorem gives a finite upper bound on the square correction, but even at base 2 that bound is far too large to enumerate. We instead tested whether a candidate contradicts a required remainder, a possible division of its primes between the components, or a property of the associated elliptic curves. Such a contradiction excludes every correction size. Some of these tests use the factorisation of the candidate. <a href="https://arxiv.org/pdf/1301.7168#page=4">Explicit bound, Theorem 2.2</a>.</p>
+    <p>Among all 10,135 negative odd fundamental discriminants of magnitude at most 50,000, these checks excluded 10,118. One was a confirmed match, −8,979. The other 16 remained open after a search through corrections of 2³². Remainder checks alone also excluded 32 of 44 integers made by perturbing earlier challenge cases. Those checks ran before factorisation.</p>
+  </section>
+  <section class="prose" aria-labelledby="data">
+    <h2 id="data">Check the result</h2>
+    <p>The archive contains the 600 signed field discriminants, the recorded timing batches and a Python 3 replay. Extract it and run <code>python3 replay_tl2.py</code>. It reconstructs the prime list, checks the square correction for every field, compares the complete small-prime decompositions and recalculates the medians from the recorded times. <a href="assets/factoring/tl2/confirmation.zip" download>Download the inputs and replay</a> · <a href="assets/factoring/tl2/mask-results.json">Timing record</a>.</p>
+  </section>
+</main>

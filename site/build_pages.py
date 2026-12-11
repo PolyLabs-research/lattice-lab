@@ -107,6 +107,11 @@ PAGES = {
         "certified L-function benchmarks. What passed, and what remains open.",
         "primes",
     ),
+    "prime-discriminants": (
+        "Two prime divisors that survive a square correction",
+        "A proof for a cubic family, a 600-field confirmation and a replay of the small-prime search.",
+        "primes",
+    ),
     "prime-factorisation": (
         "Faster elliptic-curve factorisation for small semiprimes",
         "Width-specific arithmetic saved 28.5% of factoring CPU time on two held-out workloads of "
@@ -228,6 +233,7 @@ SUBNAV = {
         ("primes", "Programme"),
         ("prime-factorisation", "Integer factorisation"),
         ("prime-ratio-screen", "60-bit ratio checks"),
+        ("prime-discriminants", "Cubic discriminants"),
         ("digit-maps", "Bases and digit maps"),
     ],
     "lattice": [
