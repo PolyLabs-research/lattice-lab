@@ -195,6 +195,12 @@ PAGES = {
         "written first, and a lookup that finds one name among a million.",
         "platos-key",
     ),
+    "geometry-atlas": (
+        "Geometry atlas: the slowest vibration of shapes built from mirrors",
+        "Datasets for every area of mathematics grounded in shapes built from mirrors, a theorem "
+        "on their slowest vibration, and the exponent law, proved for 373 shapes.",
+        "geometry-atlas",
+    ),
     "organisation": (
         "the_organisation: a company of AI agents",
         "An open-source company of AI agents with gates between phases and a person who pays and "
@@ -228,6 +234,7 @@ NAV = [
     ("lhc", "LHC"),
     ("research-loop", "Research loop"),
     ("platos-key", "Plato's Key"),
+    ("geometry-atlas", "Geometry atlas"),
     ("organisation", "the_organisation"),
     ("corpus-lens", "Corpus Lens"),
 ]
@@ -460,7 +467,7 @@ def structured(page: str) -> str:
 # home page draws one cell for each row of each table, so it cannot say more than the pages do.
 RECORD_PAGES = [
     "lattice", "primes", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
-    "research-loop", "platos-key", "organisation", "corpus-lens",
+    "research-loop", "platos-key", "geometry-atlas", "organisation", "corpus-lens",
 ]
 # A programme's further pages whose tables of results join its own on the home page, after it.
 RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"], "primes": ["digit-maps"]}

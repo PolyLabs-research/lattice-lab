@@ -1,13 +1,13 @@
 <main class="wrap gutter">
   <section class="hero home" aria-labelledby="hero-title">
     <div class="hero-text">
-      <div class="eyebrow">Twelve programmes on what small systems can do</div>
+      <div class="eyebrow">Thirteen programmes on what small systems can do</div>
       <h1 id="hero-title">Don't take our word for it. Run the check.</h1>
       <p class="lede">We ask what minimal systems can actually do: a cellular automaton's laws, a
         chess network of 6.5 million parameters, algebra learnt by search, one evolved cell, a
         search of the microwave sky tested before it is run, an open problem in a grid of random
         numbers, the structure of prime gaps, muons in public LHC data, a loop that asks data for its law, whether one small
-        language model can use another's internal state, and a company of AI agents. A claim counts here only when something outside the work has checked it. One of those checks is running right here.</p>
+        language model can use another's internal state, how shapes built from mirrors vibrate, and a company of AI agents. A claim counts here only when something outside the work has checked it. One of those checks is running right here.</p>
       <div class="cta">
         <a class="primary" href="#record">The record so far</a>
         <a href="#method">How we work</a>
@@ -196,6 +196,22 @@
         <div class="go"><a href="platos-key.html">The programme →</a><a href="platos-key.html#pk-chart-title">See lookup among a million →</a></div>
       </article>
       <article class="tile">
+        <div class="tag">Geometry · symmetry and vibration</div>
+        <h3><a href="geometry-atlas.html">Geometry atlas</a></h3>
+        <p class="about">A route through all 63 areas of mathematics, with a dataset at each stop
+          grounded in shapes built from mirrors and predictions written down first. Along the way:
+          put a spring on every edge of such a shape, and its slowest vibration draws the shape
+          again. A note proves it for every such shape of an irreducible group of mirrors, for any
+          strengths of spring, and the exponent law, which gives that vibration's degree as a
+          polynomial in the corners' coordinates, is proved for all 373 shapes of the catalogue.
+          Above the slowest vibration, the laws found hold in some families of shapes and fail in
+          others.</p>
+        <div class="strip" role="group" aria-label="<!--label:geometry-atlas-->"><!--strip:geometry-atlas--></div>
+        <p class="tally"><!--tally:geometry-atlas--></p>
+        <p class="judge"><b>Judged by</b> exact arithmetic, Lean's kernel and a second proof checker, and judge scripts reading predictions committed before the code</p>
+        <div class="go"><a href="geometry-atlas.html">The programme →</a><a href="assets/geometry-atlas/galois-twins.html">See the Galois twins →</a></div>
+      </article>
+      <article class="tile">
         <div class="tag">Multi-agent AI · governance</div>
         <h3><a href="organisation.html">the_organisation</a></h3>
         <p class="about">An open-source company of AI agents, with gates between phases and a
@@ -220,12 +236,19 @@
 
   <section class="aside-split" aria-labelledby="latest-title">
     <div>
-      <div class="eyebrow">To 11 December 2026</div>
+      <div class="eyebrow">To 14 December 2026</div>
       <h2 id="latest-title">Latest on the record</h2>
       <p>Each entry names the record it comes from. A correction is a new entry, not an edit to
         an old one.</p>
     </div>
     <ol class="ledger">
+      <li><span class="when">14 Dec</span><div class="what">
+        <p><a href="geometry-atlas.html">A symmetric shape's slowest vibration draws the shape again.</a>
+          A note proves it for every Wythoffian polytope of an irreducible reflection group, for any
+          strengths of spring. The exponent law, which gives that vibration's degree as a polynomial
+          in the corners' coordinates, is proved for all 373 shapes of the catalogue.</p>
+        <div class="receipt"><span class="badge ok">proved: exact certificates, partly in Lean</span><a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/exponent-law.md">The exponent law and its proof</a></div>
+      </div></li>
       <li><span class="when">11 Dec</span><div class="what"><p><a href="cunningham-tables.html">Eight prime ranges in 64 KiB.</a> Allocating only eligible rows cut table builds from 232 to 120 across 15 Cunningham bases.</p><div class="receipt"><span class="badge ok">checked on fresh requests</span><a href="cunningham-tables.html#measurement">Timing and memory measurements</a></div></div></li>
       <li><span class="when">11 Dec</span><div class="what">
         <p><a href="prime-discriminants.html">Two prime divisors survive a square correction.</a> The proof restricts the primes to try on a cubic family. A list of 881 candidates reproduced the full small-prime results on 600 fresh fields.</p>
@@ -264,13 +287,6 @@
           paths 40% shorter. For Kaprekar’s routine in even bases, a conjecture on when extra loops
           appear held on all 4,500 even bases from 1,002 to 10,000. Not proved.</p>
         <div class="receipt"><span class="badge ok">held out of sample</span><a href="digit-maps.html#digit-maps-results-title">The record and the two explorers</a></div>
-      </div></li>
-      <li><span class="when">6 Dec</span><div class="what">
-        <p><a href="prime-factorisation.html">Faster elliptic-curve factorisation</a>. On two fresh
-          sets of 65–72-bit semiprimes, shortening the modular arithmetic saved 28.56% and 28.50%
-          of complete factoring CPU time against tuned YAFU on identical curves. On larger products,
-          a base-210 pretest found factors but cost time overall.</p>
-        <div class="receipt"><span class="badge ok">replicated on fresh inputs</span><a href="prime-factorisation.html#data">Measurements and analysis script</a></div>
       </div></li>
       </ol>
   </section>
@@ -317,6 +333,7 @@
           <tr><td><a href="lhc.html">LHC from the data</a></td><td>A peak finder not told where the known peaks are, or a count in a window fixed beforehand, against controls that could go against the usual reading: same-charge pairs, pairs mixed from different events, chains of the wrong sign</td><td>A note of predictions before each look, with what would count against each; a ledger holds each note's hash and time</td></tr>
           <tr><td><a href="research-loop.html">Research loop and Kepler</a></td><td>Held-out measurements the fit never saw, tested against predictions in a hash-chained ledger; self-checks on synthetic laws and real tables whose answer is known</td><td>Each law's predictions and everything its test needs, by the loop itself; the pass marks of every self-check and benchmark run; the expectations for each real question</td></tr>
           <tr><td><a href="platos-key.html">Plato's Key</a></td><td>Facts kept back for testing and read once, against scrambled controls (facts paired wrongly, a random rotation) and made-up facts taught to one model, where they are known to sit</td><td>Each stage's predictions and numbered bars, committed and pushed before its test facts are read</td></tr>
+          <tr><td><a href="geometry-atlas.html">Geometry atlas</a></td><td>Judge scripts that read each stop's results against its committed numbers, exact arithmetic in number fields, and Lean 4, whose kernel and a second checker accept each proof on the standard axioms</td><td>Each stop's and each study's predictions, with the numbers expected, committed before the code that tests them</td></tr>
           <tr><td><a href="organisation.html">the_organisation</a></td><td>Gates that read the checks themselves, a record of commands no model writes, and a person for money</td><td>Its research questions have no runs yet; its status table says what has run for real</td></tr>
           <tr><td><a href="corpus-lens.html">Corpus Lens</a></td><td>The server's own search for the quote on its page</td><td>The benchmark's thresholds, and an answer key committed before the run</td></tr>
         </tbody>

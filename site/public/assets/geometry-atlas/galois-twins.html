@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galois twins: what the other roots draw</title>
+<style>
+.viz-root{--page:#f9f9f9;--surface:#ffffff;--text:#191919;--text2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;--k1:#257de0;--k2:#f47230;--wash:rgba(37,125,224,.10)}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .viz-root{--page:#0b0b0b;--surface:#191919;--text:#efefef;--text2:#9c9c9c;--grid:#303030;--axis:#474747;--k1:#338ced;--k2:#e76624;--wash:rgba(51,140,237,.16)}}
+:root[data-theme="dark"] .viz-root{--page:#0b0b0b;--surface:#191919;--text:#efefef;--text2:#9c9c9c;--grid:#303030;--axis:#474747;--k1:#338ced;--k2:#e76624;--wash:rgba(51,140,237,.16)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1260px;margin:0 auto;padding:26px 18px 60px}
+h1{font-size:26px;line-height:1.25;margin:0 0 6px;font-weight:650}
+h2{font-size:19px;margin:0 0 4px;font-weight:620}
+p{margin:0 0 10px}
+.lede{color:var(--text2);max-width:940px;margin-bottom:16px}
+.sub{color:var(--text2);font-size:13.5px;margin:0 0 10px;max-width:960px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.card{background:var(--surface);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+button{font:inherit;color:inherit}
+.btn{background:transparent;border:1px solid var(--axis);border-radius:999px;padding:3px 11px;font-size:13px;cursor:pointer}
+.btn:hover{background:var(--wash)}
+.btn[aria-pressed="true"]{border-color:var(--k1);background:var(--wash);font-weight:600}
+.theme{border-radius:8px;background:var(--surface);white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.views.four{grid-template-columns:repeat(2,1fr)}
+@media (max-width:760px){.views.four{grid-template-columns:1fr}}
+.view canvas{width:100%;height:340px;display:block;border:1px solid var(--grid);border-radius:10px;cursor:grab;touch-action:none;background:var(--surface)}
+.view canvas:focus{outline:2px solid var(--k1);outline-offset:2px}
+.cap{font-size:13.5px;color:var(--text2);margin:6px 2px 0}
+.cap b{color:var(--text)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--text2);margin:8px 0 4px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.swsq{display:inline-block;width:12px;height:12px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--grid)}
+th{color:var(--text2);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ok{font-weight:600}
+</style>
+</head>
+<body class="viz-root">
+<main>
+<div class="top">
+  <div>
+    <h1>Galois twins: what the other roots draw</h1>
+    <p class="lede">The slowest vibration of a snub's network draws the snub itself, at a number θ₂ such as 1 + √7. That number is
+    a root of a whole-number polynomial, and its partner roots (here 1 − √7) are vibrations of the same network too. Each draws the
+    network again. Only θ₂ gives the convex shape. The others are star twins, the way −√5 turns the icosahedron into the great
+    icosahedron.</p>
+  </div>
+  <button class="btn theme" id="theme" type="button">Dark mode</button>
+</div>
+
+<div class="card">
+  <div class="filters" id="pick" role="group" aria-label="Choose a shape"></div>
+  <p class="sub">Drag any view to turn them all, or use the arrow keys on a focused view. Every drawing is placed with the same
+  corner at the top.</p>
+  <div class="legend"><span><i class="swsq" style="background:var(--k1)"></i>triangles</span>
+    <span><i class="swsq" style="background:var(--k2)"></i>squares or pentagons (pentagrams when they wind twice)</span>
+    <span>lines: the network's edges</span></div>
+  <div class="views" id="views"></div>
+  <p class="sub" id="note" style="margin-top:10px"></p>
+</div>
+
+<div class="card">
+  <h2>The numbers behind the pictures</h2>
+  <table id="tbl"><thead><tr><th>Shape</th><th>Root</th><th>Value</th><th>Representation</th><th>Squares, pentagons</th>
+  <th>Corner figures</th><th>Convex</th><th>Corners on the hull</th><th>Edges on the hull</th></tr></thead><tbody></tbody></table>
+  <p class="sub" style="margin-top:8px">"Winds twice" means the polygon goes round its centre twice, like a pentagram. The corner
+  figure is the ring of a corner's neighbours, in the order they have on the convex shape.</p>
+</div>
+
+<div class="card">
+  <h2>What was checked</h2>
+  <table id="checks"><thead><tr><th>Check</th><th>Statement</th><th>Result</th></tr></thead><tbody></tbody></table>
+  <p class="sub" style="margin-top:8px">Predictions were written before the code (docs/symmetry/galois-predictions.md), and the report
+  is docs/symmetry/galois-report.md. The data comes from scripts/galois_checks.py.</p>
+</div>
+</main>
+<script>
+const D = {"shapes":[{"name":"icosahedron","E":[[0,1],[0,2],[0,3],[0,4],[0,5],[1,2],[1,6],[1,7],[1,3],[2,5],[2,8],[2,6],[3,9],[3,7],[3,4],[4,5],[4,10],[4,9],[5,10],[5,8],[6,11],[6,8],[6,7],[7,9],[7,11],[8,11],[8,10],[9,11],[9,10],[10,11]],"F":[[11,9,10],[11,7,9],[10,8,11],[9,4,10],[2,1,6],[6,1,7],[11,6,7],[8,2,6],[8,6,11],[2,0,1],[5,2,8],[10,5,8],[10,4,5],[4,0,5],[5,0,2],[7,1,3],[7,3,9],[9,3,4],[1,0,3],[3,0,4]],"twins":[{"theta":2.2360679775,"form":"√5","rep":"same","X":[[0.0,1.0,-0.0],[0.89443,0.44721,0.0],[0.27639,0.44721,-0.85065],[0.27639,0.44721,0.85065],[-0.72361,0.44721,0.52573],[-0.72361,0.44721,-0.52573],[0.72361,-0.44721,-0.52573],[0.72361,-0.44721,0.52573],[-0.27639,-0.44721,-0.85065],[-0.27639,-0.44721,0.85065],[-0.89443,-0.44721,-0.0],[-0.0,-1.0,0.0]],"faces_winding":{"3":1.0},"vf_winding":1.0,"convex":true,"extreme":12,"hull_edges":30,"edges":30,"vertices":12},{"theta":-2.2360679775,"form":"−√5","rep":"same","X":[[0.0,1.0,-0.0],[0.89443,-0.44721,-0.0],[-0.72361,-0.44721,-0.52573],[-0.72361,-0.44721,0.52573],[0.27639,-0.44721,-0.85065],[0.27639,-0.44721,0.85065],[-0.27639,0.44721,0.85065],[-0.27639,0.44721,-0.85065],[0.72361,0.44721,-0.52573],[0.72361,0.44721,0.52573],[-0.89443,0.44721,0.0],[-0.0,-1.0,0.0]],"faces_winding":{"3":1.0},"vf_winding":2.0,"convex":false,"extreme":12,"hull_edges":0,"edges":30,"vertices":12}]},{"name":"snub cube","E":[[0,1],[0,2],[0,3],[0,4],[0,5],[1,6],[1,7],[1,8],[1,3],[2,6],[2,5],[2,9],[2,10],[3,11],[3,8],[3,4],[4,5],[4,12],[4,11],[5,13],[5,9],[6,10],[6,14],[6,7],[7,15],[7,14],[7,8],[8,16],[8,15],[9,10],[9,17],[9,13],[10,18],[10,14],[11,16],[11,19],[11,12],[12,13],[12,19],[12,20],[13,20],[13,17],[14,21],[14,18],[15,21],[15,22],[15,16],[16,22],[16,19],[17,18],[17,20],[17,23],[18,23],[18,21],[19,20],[19,22],[20,23],[21,23],[21,22],[22,23]],"F":[[20,17,23],[20,13,17],[13,9,17],[13,5,9],[18,10,14],[23,17,18],[10,6,14],[14,6,7],[23,18,21],[18,14,21],[20,12,13],[19,12,20],[16,11,19],[19,11,12],[11,3,4],[3,0,4],[11,4,12],[4,0,5],[9,2,10],[5,2,9],[10,2,6],[5,0,2],[8,1,3],[7,1,8],[1,0,3],[6,1,7],[23,21,22],[22,16,19],[15,8,16],[22,15,16],[15,7,8],[21,15,22],[16,8,3,11],[17,9,10,18],[13,12,4,5],[6,2,0,1],[23,22,19,20],[21,14,7,15]],"twins":[{"theta":3.6457513111,"form":"1 + √7","rep":"same","X":[[-0.0,1.0,0.0],[0.76138,0.6483,-0.0],[-0.16246,0.6483,-0.74385],[0.31454,0.79661,0.51622],[-0.32323,0.7966,0.51082],[-0.59023,0.75593,-0.28319],[0.59892,0.29661,-0.74385],[0.97699,0.08136,-0.19715],[0.88535,0.18898,0.42478],[-0.67318,0.27034,-0.68829],[0.07222,0.04068,-0.99656],[-0.17676,0.27034,0.9464],[-0.72597,0.08136,0.68289],[-0.99297,0.04068,-0.11111],[0.5354,-0.33728,-0.77433],[0.7808,-0.5,0.37462],[0.39405,-0.33729,0.85496],[-0.7808,-0.5,-0.37462],[-0.03541,-0.72966,-0.68289],[-0.30381,-0.3517,0.88544],[-0.84994,-0.45932,0.25811],[0.33922,-0.91864,-0.20255],[0.25102,-0.83728,0.48574],[-0.29512,-0.94491,-0.14159]],"faces_winding":{"3":1.0,"4":1.0},"vf_winding":1.0,"convex":true,"extreme":24,"hull_edges":60,"edges":60,"vertices":24},{"theta":-1.6457513111,"form":"1 − √7","rep":"same","X":[[-0.0,1.0,-0.0],[0.99983,0.01836,-0.0],[-0.96377,0.01836,-0.26609],[-0.74755,-0.46327,0.47597],[0.4049,-0.46327,-0.78831],[0.30659,-0.75593,0.57842],[0.03606,-0.96327,-0.26609],[-0.4741,0.58531,0.65775],[-0.45988,-0.18898,-0.86764],[0.66345,0.39633,-0.63463],[0.58003,0.29265,0.76021],[0.28543,0.39633,0.87261],[-0.51083,0.58531,-0.62965],[-0.60915,0.29266,0.73708],[-0.20133,0.67062,-0.71396],[0.40558,-0.5,0.76519],[0.57309,0.67062,-0.47099],[-0.40557,-0.5,-0.76518],[-0.48899,-0.60367,0.62965],[-0.18935,-0.98163,-0.02313],[0.94888,-0.20734,0.23799],[0.67835,-0.41469,-0.60653],[-0.98494,0.17062,0.0281],[0.15329,0.94491,0.28921]],"faces_winding":{"3":1.0,"4":1.0},"vf_winding":2.0,"convex":false,"extreme":24,"hull_edges":0,"edges":60,"vertices":24}]},{"name":"snub dodecahedron","E":[[0,1],[0,2],[0,3],[0,4],[0,5],[1,6],[1,7],[1,8],[1,3],[2,9],[2,5],[2,10],[2,11],[3,12],[3,8],[3,4],[4,5],[4,13],[4,12],[5,14],[5,10],[6,9],[6,15],[6,16],[6,7],[7,17],[7,16],[7,8],[8,18],[8,17],[9,11],[9,19],[9,15],[10,11],[10,20],[10,14],[11,21],[11,19],[12,22],[12,23],[12,13],[13,24],[13,23],[13,25],[14,24],[14,26],[14,20],[15,27],[15,19],[15,16],[16,28],[16,27],[17,29],[17,30],[17,18],[18,22],[18,30],[18,31],[19,32],[19,21],[20,33],[20,26],[20,34],[21,33],[21,35],[21,32],[22,31],[22,36],[22,23],[23,25],[23,36],[24,25],[24,37],[24,26],[25,38],[25,37],[26,34],[26,37],[27,39],[27,40],[27,28],[28,29],[28,40],[28,41],[29,41],[29,42],[29,30],[30,31],[30,42],[31,43],[31,36],[32,39],[32,35],[32,44],[33,34],[33,45],[33,35],[34,46],[34,45],[35,44],[35,45],[36,47],[36,43],[37,48],[37,38],[38,47],[38,49],[38,48],[39,44],[39,50],[39,40],[40,41],[40,50],[41,51],[41,42],[42,52],[42,51],[43,52],[43,53],[43,47],[44,54],[44,50],[45,55],[45,46],[46,48],[46,56],[46,55],[47,53],[47,49],[48,49],[48,56],[49,56],[49,53],[50,57],[50,54],[51,57],[51,58],[51,52],[52,58],[52,53],[53,58],[54,55],[54,59],[54,57],[55,56],[55,59],[56,59],[57,59],[57,58],[58,59]],"F":[[24,14,26],[34,33,45],[21,19,32],[42,29,30],[27,15,16],[15,6,16],[5,0,2],[5,2,10],[4,0,5],[14,5,10],[10,2,11],[21,11,19],[46,34,45],[26,20,34],[26,14,20],[34,20,33],[14,10,20],[39,27,40],[50,39,40],[44,32,39],[44,39,50],[12,4,13],[25,13,24],[12,3,4],[8,1,3],[1,0,3],[3,0,4],[43,36,47],[59,57,58],[53,47,49],[58,52,53],[52,43,53],[53,43,47],[6,1,7],[7,1,8],[16,6,7],[27,16,28],[40,27,28],[11,2,9],[9,6,15],[19,9,15],[11,9,19],[46,45,55],[49,38,48],[47,38,49],[35,32,44],[45,33,35],[33,21,35],[35,21,32],[22,12,23],[23,12,13],[36,22,23],[23,13,25],[17,8,18],[30,17,18],[17,7,8],[29,17,30],[30,18,31],[43,31,36],[31,18,22],[31,22,36],[59,54,57],[54,50,57],[54,44,50],[55,54,59],[57,51,58],[51,42,52],[58,51,52],[48,46,56],[56,46,55],[49,48,56],[56,55,59],[38,25,37],[25,24,37],[38,37,48],[37,24,26],[51,41,42],[40,28,41],[41,28,29],[41,29,42],[32,19,15,27,39],[33,20,10,11,21],[24,13,4,5,14],[18,8,3,12,22],[9,2,0,1,6],[47,36,23,25,38],[28,16,7,17,29],[52,42,30,31,43],[55,45,35,44,54],[58,53,49,56,59],[48,37,26,34,46],[57,50,40,41,51]],"twins":[{"theta":4.4878890334,"form":"φ + √(6 + √5)","rep":"same","X":[[0.0,1.0,0.0],[0.51706,0.85594,-0.0],[-0.21232,0.85594,-0.47146],[0.22168,0.93187,0.28718],[-0.14463,0.93187,0.33271],[-0.38179,0.91225,-0.14842],[0.62431,0.62286,-0.47146],[0.78388,0.61517,-0.0842],[0.69067,0.67148,0.26849],[0.17353,0.62286,-0.76285],[-0.55205,0.72285,-0.41561],[-0.19255,0.58342,-0.78901],[-0.06826,0.72285,0.68763],[-0.42071,0.61517,0.66676],[-0.80445,0.58342,-0.11172],[0.52788,0.39982,-0.74932],[0.7995,0.30152,-0.51951],[0.88643,0.30901,0.34459],[0.69059,0.30152,0.65739],[0.03145,0.33327,-0.9423],[-0.88643,0.30901,-0.34459],[-0.30475,0.08342,-0.94877],[0.22155,0.33327,0.91643],[-0.18422,0.43187,0.88292],[-0.8285,0.39982,0.39209],[-0.66249,0.27441,0.697],[-0.96149,0.27441,0.01516],[0.74027,-0.08617,-0.66676],[0.91169,-0.19848,-0.35975],[0.96542,-0.19384,0.17429],[0.84764,-0.0075,0.53052],[0.45301,0.04693,0.89026],[-0.06296,-0.19384,-0.97901],[-0.73359,-0.08617,-0.67411],[-0.92663,-0.10768,-0.36022],[-0.41002,-0.26228,-0.87355],[0.10316,-0.0075,0.99464],[-0.86906,0.04693,0.49246],[-0.6707,-0.26228,0.6938],[0.37511,-0.45307,-0.80871],[0.70809,-0.43651,-0.55504],[0.8783,-0.47574,-0.0475],[0.80865,-0.49726,0.31436],[0.17013,-0.4092,0.89644],[0.02563,-0.5713,-0.82034],[-0.76444,-0.4092,-0.49817],[-0.81266,-0.5713,-0.11491],[-0.19751,-0.43651,0.87775],[-0.77708,-0.47574,0.41208],[-0.5039,-0.58617,0.63442],[0.27244,-0.74552,-0.60825],[0.54785,-0.80902,0.21297],[0.38993,-0.74552,0.54051],[0.01494,-0.69385,0.71997],[-0.05955,-0.9092,-0.41208],[-0.54785,-0.80902,-0.21297],[-0.63112,-0.76228,0.14359],[0.17341,-0.97575,-0.13359],[0.20839,-0.9365,0.28201],[-0.1909,-0.9788,-0.07421]],"faces_winding":{"3":1.0,"5":1.0},"vf_winding":1.0,"convex":true,"extreme":60,"hull_edges":150,"edges":150,"vertices":60},{"theta":-1.2518210559,"form":"φ − √(6 + √5)","rep":"same","X":[[0.0,1.0,0.0],[0.94913,0.31487,0.0],[-0.94067,0.31487,0.12643],[-0.80035,-0.48466,-0.35289],[0.63276,-0.48466,0.60391],[0.15913,-0.91225,-0.37745],[0.59505,-0.79368,0.12644],[-0.69497,0.55565,-0.45636],[-0.28787,-0.67148,0.68282],[-0.57291,-0.79368,0.20457],[0.73382,0.44797,0.51071],[0.85751,-0.13621,-0.4961],[-0.29213,0.44797,-0.84497],[0.14124,0.55565,0.81933],[-0.62512,-0.13621,-0.76855],[0.32965,0.771,-0.54487],[-0.7558,0.14569,0.63839],[0.36946,0.30901,-0.87636],[0.53709,0.14569,0.83084],[-0.12436,0.83755,0.53202],[-0.36946,0.30901,0.87636],[-0.16933,-0.63621,-0.7527],[0.53446,0.83755,-0.11339],[-0.14243,-0.98466,0.10079],[-0.63617,0.771,-0.0289],[0.26115,-0.44523,-0.85648],[0.89522,-0.44523,-0.01863],[0.44535,-0.36104,-0.81933],[0.27104,-0.35431,0.89499],[0.96649,-0.25337,-0.04118],[-0.98325,-0.16333,0.08092],[-0.30516,-0.49414,-0.81406],[-0.28924,-0.25337,0.92311],[-0.92764,-0.36104,0.09552],[0.38622,0.10768,-0.9161],[0.6957,0.70949,-0.1123],[-0.46644,-0.16333,0.86934],[0.12388,-0.49414,0.86051],[0.18657,0.70949,-0.67957],[0.06286,-0.99414,0.08794],[-0.46525,0.88372,-0.05078],[-0.53009,0.02853,-0.84746],[-0.33704,0.49726,0.79946],[0.76013,-0.03801,-0.64865],[-0.10279,0.40047,-0.91052],[0.61811,-0.03801,0.78517],[-0.6997,0.40047,-0.59163],[-0.26311,0.88372,0.38705],[-0.86184,0.02853,0.50637],[0.50637,-0.86104,-0.04676],[0.33325,0.5747,0.74744],[0.22834,-0.80902,-0.54162],[0.74042,0.5747,0.34856],[-0.65726,-0.75337,0.02111],[-0.67388,-0.53801,-0.50637],[-0.22834,-0.80902,0.54162],[0.96176,0.20949,-0.17645],[0.76191,-0.47146,0.44408],[-0.92104,0.38372,-0.06663],[0.07956,0.9788,-0.18873]],"faces_winding":{"3":1.0,"5":1.0},"vf_winding":2.0,"convex":false,"extreme":60,"hull_edges":0,"edges":150,"vertices":60},{"theta":1.3220515822,"form":"φ̄ + √(6 − √5)","rep":"other","X":[[0.0,1.0,-0.0],[0.83824,0.54529,0.0],[0.63105,0.54529,-0.55176],[0.22362,0.0173,0.97452],[-0.97058,0.0173,0.24016],[-0.72234,0.19688,-0.66292],[0.11298,0.82631,-0.55176],[0.27248,-0.38715,-0.88083],[0.49912,-0.73556,0.45807],[0.44824,0.82631,0.34101],[0.25126,-0.80415,-0.5387],[0.85711,-0.49814,0.13117],[-0.07116,-0.80415,0.59014],[-0.71328,-0.38715,-0.58425],[-0.8667,-0.49814,-0.02611],[-0.75254,0.44685,0.48375],[-0.65706,-0.33886,-0.67338],[-0.43306,-0.80901,-0.39743],[-0.24143,-0.33886,0.90933],[-0.25602,-0.22787,0.93943],[0.43306,-0.80902,0.39743],[0.05862,-0.99814,-0.01657],[0.6813,-0.22787,0.69562],[0.68486,-0.4827,-0.54586],[-0.88136,0.44684,-0.15341],[0.29524,0.31087,-0.90343],[-0.22645,0.31087,0.92308],[-0.64303,-0.49514,0.58425],[0.14144,-0.83886,-0.52565],[-0.22102,-0.07814,-0.97213],[-0.88168,0.47015,-0.03986],[-0.18487,0.8543,0.48579],[-0.9499,-0.07814,0.30262],[0.74476,-0.49513,-0.4474],[0.66964,0.417,0.61456],[-0.31846,-0.0203,-0.94772],[0.71331,0.47015,-0.51975],[0.34599,0.8543,0.38789],[0.95411,-0.0203,-0.29875],[-0.32369,0.3543,0.87732],[0.74173,-0.27802,0.61036],[0.96637,0.08115,-0.24402],[-0.08526,0.99328,-0.07825],[-0.51591,0.75586,-0.40311],[-0.41626,0.78871,-0.45239],[0.14176,0.75586,-0.6392],[-0.20783,0.78871,0.57857],[0.27766,-0.27802,-0.91957],[0.31586,0.08114,0.94533],[0.02664,-0.99513,0.09481],[0.83953,0.53099,0.11503],[0.7007,0.30902,0.64306],[-0.67708,0.53099,0.50951],[-0.81108,-0.57814,-0.08892],[0.20221,0.25586,-0.94533],[-0.7007,0.30901,-0.64306],[-0.70132,-0.5203,0.48726],[0.90592,-0.41885,0.06211],[-0.18359,-0.77802,0.60081],[-0.36117,-0.8716,-0.33146]],"faces_winding":{"3":1.0,"5":2.0},"vf_winding":1.0,"convex":false,"extreme":60,"hull_edges":0,"edges":150,"vertices":60},{"theta":-2.5581195597,"form":"φ̄ − √(6 − √5)","rep":"other","X":[[0.0,1.0,0.0],[0.69799,-0.71611,0.0],[-0.24112,-0.71611,-0.65501],[-0.75863,-0.46451,0.45683],[0.4308,-0.46451,-0.77372],[-0.12903,-0.19688,0.9719],[-0.67251,0.34451,-0.65501],[-0.44355,0.21633,0.86975],[0.08915,0.73556,-0.67156],[0.84701,0.34451,0.40482],[0.73151,0.63333,-0.25253],[-0.83267,0.05093,0.55142],[0.72274,0.63333,0.27664],[-0.93712,0.21633,0.27388],[-0.59112,0.05093,-0.80497],[-0.32376,-0.61767,0.7167],[0.94266,-0.10835,-0.31567],[0.07736,-0.80902,-0.58267],[0.19877,-0.10835,0.97403],[-0.0967,0.05706,-0.99367],[-0.07736,-0.80902,0.58267],[0.88936,-0.44907,0.0858],[-0.82638,0.05706,-0.56021],[0.24249,-0.96451,-0.10449],[0.71639,-0.61767,0.32445],[0.28484,0.85994,-0.42351],[0.27064,0.85994,0.43272],[-0.19225,0.94235,-0.27388],[-0.77937,-0.60835,0.14995],[0.62073,0.52535,0.58198],[-0.66299,0.70067,-0.26365],[0.81438,-0.40709,-0.4136],[-0.33259,0.52535,0.78319],[-0.33276,0.94235,0.03523],[0.11961,-0.417,-0.901],[-0.68038,-0.42691,-0.59567],[0.13562,0.70067,0.70048],[-0.85985,-0.40709,-0.3081],[0.10945,-0.42691,0.89764],[-0.17797,-0.90709,-0.38146],[0.83025,-0.16919,0.53109],[-0.20766,0.36607,-0.90712],[-0.01523,-0.99328,0.11472],[-0.92829,-0.30865,0.20739],[0.91649,0.38211,-0.1185],[0.60001,-0.30865,0.73805],[-0.76652,0.38211,0.51619],[0.35088,-0.16919,-0.92101],[0.8183,0.36607,-0.44315],[-0.87413,0.44235,-0.20052],[-0.76662,0.63983,0.05392],[-0.12516,0.30901,0.94278],[0.41404,0.63983,-0.64745],[0.65976,0.02535,0.75105],[-0.38691,-0.80865,0.44315],[0.12516,0.30901,-0.94278],[0.29776,-0.92691,0.22842],[0.77926,-0.13393,-0.61221],[-0.65024,-0.66919,-0.35969],[-0.06451,0.8716,0.48595]],"faces_winding":{"3":1.0,"5":2.0},"vf_winding":2.0,"convex":false,"extreme":60,"hull_edges":0,"edges":150,"vertices":60}]}],"verdicts":{"G1":true,"G2":true,"G3":true,"G4":true,"G5":"True","G6":true}};
+const $ = id => document.getElementById(id);
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+function h(tag, attrs, parent, text) { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+const NOTE = {
+  "icosahedron": "Two roots, ±√5. The second is the classical great icosahedron: the same 12 corners, but every edge joins corners that are not neighbours on the outside, and each corner's ring of neighbours is a pentagram.",
+  "snub cube": "Two roots, 1 ± √7. The twin keeps all 24 corners on the outside and keeps its squares and triangles, but no edge lies on the outside and each corner's ring of neighbours winds twice: the snub cube's own great icosahedron.",
+  "snub dodecahedron": "Four roots, set out by two switches. Left to right: the other root with the same √5 makes each corner's ring wind twice. Top to bottom: changing √5 to −√5 turns a 72° turn into a 144° one, so the pentagons become pentagrams. The bottom right does both."
+};
+let cur = 0, R = mulM(rotX(-0.35), rotY(0.4)), dirty = true;
+let spin = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+function rotY(a) { const c = Math.cos(a), s = Math.sin(a); return [[c, 0, s], [0, 1, 0], [-s, 0, c]]; }
+function rotX(a) { const c = Math.cos(a), s = Math.sin(a); return [[1, 0, 0], [0, c, -s], [0, s, c]]; }
+function mulM(A, B) { return A.map(r => [0, 1, 2].map(j => r[0] * B[0][j] + r[1] * B[1][j] + r[2] * B[2][j])); }
+const rep = r => r === "same" ? "same as θ₂" : "conjugate (√5 → −√5)";
+const winds = w => Math.round(w) === 1 ? "wind once" : `wind ${Math.round(w) === 2 ? "twice" : Math.round(w) + " times"}`;
+
+function render(cv, s, tw) {
+  const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, hh = cv.clientHeight;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(hh * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); }
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, hh);
+  const sc = Math.min(w, hh) * 0.42, cx = w / 2, cy = hh / 2;
+  const Q = tw.X.map(p => { const x = R[0][0] * p[0] + R[0][1] * p[1] + R[0][2] * p[2], y = R[1][0] * p[0] + R[1][1] * p[1] + R[1][2] * p[2],
+    z = R[2][0] * p[0] + R[2][1] * p[1] + R[2][2] * p[2]; const f = 1 / (1 - 0.18 * z); return [cx + sc * x * f, cy - sc * y * f, z]; });
+  const k1 = css("--k1"), k2 = css("--k2"), txt = css("--text");
+  const faces = s.F.map(f => ({f, z: f.reduce((a, i) => a + Q[i][2], 0) / f.length})).sort((a, b) => a.z - b.z);
+  for (const {f, z} of faces) { ctx.beginPath(); f.forEach((i, j) => j ? ctx.lineTo(Q[i][0], Q[i][1]) : ctx.moveTo(Q[i][0], Q[i][1])); ctx.closePath();
+    ctx.globalAlpha = 0.10 + 0.16 * (z + 1) / 2; ctx.fillStyle = f.length === 3 ? k1 : k2; ctx.fill("evenodd");
+    if (f.length > 3) { ctx.globalAlpha = 0.55 + 0.4 * (z + 1) / 2; ctx.strokeStyle = k2; ctx.lineWidth = 1.6; ctx.stroke(); } }
+  const order = s.E.map((e, i) => i).sort((a, b) => (Q[s.E[a][0]][2] + Q[s.E[a][1]][2]) - (Q[s.E[b][0]][2] + Q[s.E[b][1]][2]));
+  ctx.lineCap = "round"; ctx.strokeStyle = txt;
+  for (const i of order) { const [a, b] = s.E[i], f = ((Q[a][2] + Q[b][2]) / 2 + 1) / 2;
+    ctx.globalAlpha = 0.12 + 0.5 * f; ctx.lineWidth = 0.6 + 0.9 * f; ctx.beginPath(); ctx.moveTo(Q[a][0], Q[a][1]); ctx.lineTo(Q[b][0], Q[b][1]); ctx.stroke(); }
+  ctx.fillStyle = txt; Q.forEach(q => { ctx.globalAlpha = 0.2 + 0.6 * (q[2] + 1) / 2; ctx.beginPath(); ctx.arc(q[0], q[1], 1.8, 0, 2 * Math.PI); ctx.fill(); });
+  ctx.globalAlpha = 1;
+}
+
+function build() {
+  const s = D.shapes[cur], V = $("views"); V.innerHTML = ""; V.classList.toggle("four", s.twins.length === 4);
+  s.twins.forEach((tw, k) => { const box = h("div", {class: "view"}, V);
+    const cv = h("canvas", {tabindex: "0", "aria-label": `${s.name} drawn from ${tw.form}`}, box); cv.dataset.k = k;
+    const big = Object.keys(tw.faces_winding).filter(x => x !== "3");
+    const nm = big[0] === "4" ? "squares" : "pentagons";
+    const faceTxt = !big.length ? "triangles only" : Math.round(tw.faces_winding[big[0]]) === 2 ? `${nm} become ${big[0] === "4" ? "star squares" : "pentagrams"}` : `${nm} stay ${nm}`;
+    h("div", {class: "cap"}, box).innerHTML = `<b>from ${tw.form} = ${tw.theta.toFixed(4)}</b>${k === 0 ? " (θ₂)" : ""}<br>${tw.convex ? "convex: the snub itself" : "a star twin"}; ${faceTxt}; corner rings ${winds(tw.vf_winding)}`;
+    attach(cv); });
+  $("note").textContent = NOTE[s.name]; dirty = true;
+}
+function attach(cv) { let drag = null;
+  cv.addEventListener("pointerdown", e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+  cv.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; drag = [e.clientX, e.clientY];
+    R = mulM(rotX(dy * 0.009), mulM(rotY(dx * 0.009), R)); dirty = true; });
+  cv.addEventListener("pointerup", () => { drag = null; cv.style.cursor = "grab"; });
+  cv.addEventListener("keydown", e => { const a = 0.08; if (e.key === "ArrowLeft") R = mulM(rotY(-a), R); else if (e.key === "ArrowRight") R = mulM(rotY(a), R);
+    else if (e.key === "ArrowUp") R = mulM(rotX(-a), R); else if (e.key === "ArrowDown") R = mulM(rotX(a), R); else return; e.preventDefault(); dirty = true; }); }
+function frame() { if (spin) { R = mulM(rotY(0.004), R); dirty = true; }
+  if (dirty) { const s = D.shapes[cur]; [...$("views").querySelectorAll("canvas")].forEach(cv => render(cv, s, s.twins[+cv.dataset.k])); dirty = false; }
+  requestAnimationFrame(frame); }
+
+D.shapes.forEach((s, i) => { const b = h("button", {class: "btn", type: "button", "aria-pressed": String(i === cur)}, $("pick"), s.name);
+  b.addEventListener("click", () => { cur = i; [...$("pick").children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); build(); }); });
+const sp = h("button", {class: "btn", type: "button", "aria-pressed": String(spin)}, $("pick"), "Turn slowly");
+sp.addEventListener("click", () => { spin = !spin; sp.setAttribute("aria-pressed", String(spin)); });
+
+D.shapes.forEach(s => s.twins.forEach((tw, k) => { const tr = h("tr", {}, $("tbl").tBodies[0]);
+  const big = Object.keys(tw.faces_winding).filter(x => x !== "3");
+  [[s.name], [tw.form + (k === 0 ? " (θ₂)" : "")], [tw.theta.toFixed(6), 1], [rep(tw.rep)], [big.length ? winds(tw.faces_winding[big[0]]) : "-"],
+   [winds(tw.vf_winding)], [tw.convex ? "yes" : "no"], [`${tw.extreme} of ${tw.vertices}`, 1], [`${tw.hull_edges} of ${tw.edges}`, 1]]
+    .forEach(([v, n]) => h("td", n ? {class: "n"} : {}, tr, String(v))); }));
+const CHECKS = [["G1", "Every partner root is a vibration of the network with multiplicity exactly d (7 networks)"],
+  ["G2", "Only θ₂'s drawing is convex (7 networks)"], ["G3", "The icosahedron's −√5 drawing is the great icosahedron"],
+  ["G4", "The snub dodecahedron's two drawings on the conjugate representation have pentagrams"],
+  ["G5", "Galois acts on the edge lengths: each ratio is exact in Q(θ₂) and its partners are measured in the twins"],
+  ["G6", "Control: θ₂'s drawings have every polygon winding once"]];
+CHECKS.forEach(([c, st]) => { const tr = h("tr", {}, $("checks").tBodies[0]); h("td", {}, tr, c); h("td", {}, tr, st);
+  h("td", {class: "ok"}, tr, D.verdicts[c] ? "held" : "FAILED"); });
+
+const th = $("theme"); th.addEventListener("click", () => { const r = document.documentElement, dark = r.dataset.theme === "dark" ||
+  (!r.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches); r.dataset.theme = dark ? "light" : "dark";
+  th.textContent = dark ? "Dark mode" : "Light mode"; dirty = true; });
+window.addEventListener("resize", () => { dirty = true; });
+build(); frame();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<main class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Geometry atlas</div>
+    <h1>What does a symmetric shape's slowest vibration draw?</h1>
+    <p class="lede">Put a point among mirrors that meet at fixed angles, as in a kaleidoscope, and
+      collect all its reflections. Their convex hull is a Wythoffian polytope: the cube, the
+      truncated icosahedron and the 600-cell are three of them. Put a spring along every edge, of
+      one strength for each kind of edge, and let the corners move. This programme began as a set
+      of datasets, one for each area of mathematics and all grounded in these shapes, and found
+      along the way that the slowest way the corners can vibrate draws the shape again.
+      <strong>A note proves it for every Wythoffian polytope of an irreducible reflection group,
+      for any strengths of spring: read as positions, the slowest vibrations place the corners at a
+      second shape of the same kind, with the same edges and faces in other proportions. One step
+      further, the exponent law is proved for all 373 shapes of the catalogue: written as a
+      polynomial in the corners' coordinates, the slowest vibration has exactly the degree that
+      one of the group's exponents sets.</strong> Six stages on the faster vibrations found laws
+      that hold in some families of shapes and fail in others.</p>
+  </header>
+
+  <dl class="facts" aria-label="The geometry atlas programme in brief">
+    <div><dt>Started</dt><dd>10 December 2026</dd></div>
+    <div><dt>The atlas</dt><dd>A route through the 63 areas of the Mathematics Subject Classification, walked in 61 stops by 12 December 2026</dd></div>
+    <div><dt>Shapes</dt><dd>The catalogue's 373 Wythoffian polytopes of dimensions 3 to 8, all with at most 5,000 corners</dd></div>
+    <div><dt>Write-up</dt><dd>A note, released as note-v1.0 on 14 December 2026; a preprint</dd></div>
+    <div><dt>Lean</dt><dd>26 theorems, no placeholder proofs, accepted by Lean's kernel and a second checker</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/geometry-atlas">PolyLabs-research/geometry-atlas</a>, public; the records quoted here are its own</dd></div>
+  </dl>
+
+  <section class="prose" aria-labelledby="ga-words-title">
+    <h2 id="ga-words-title">The words used</h2>
+    <p>A <strong>reflection group</strong> is the set of motions made by a few mirrors through
+      one point, meeting at angles such as 90°, 60°, 45° and 36°. Its <strong>diagram</strong> has
+      one node for each mirror. A shape is named by its group and its <strong>ringed
+      nodes</strong>, the mirrors its starting point is off; the edges come in one
+      <strong>kind</strong> for each ringed node. The group is <strong>irreducible</strong> when it
+      is not two smaller groups acting side by side. A prism is the product of a polygon's group
+      and a line's, so it falls outside.</p>
+    <p>With a spring on every edge, the corners' movements have frequencies, the eigenvalues of
+      the network's Laplace matrix. The <strong>slowest vibration</strong> is the eigenspace of the
+      smallest one above zero, <strong>λ₂</strong>. A shape is <strong>θ₂-spectral</strong>, in
+      Winter's term, when those vibrations are exactly its own coordinates. A spectral drawing
+      can be convex or not: the <strong>Galois twins</strong> are the drawings made by the other
+      roots of the polynomial that λ₂ solves.</p>
+    <p>Every finite reflection group in dimension <i>d</i> has <i>d</i>
+      <strong>exponents</strong>: one less than the degrees of its basic invariant polynomials. For
+      the cube's group in three dimensions they are 1, 3 and 5; for the 600-cell's, 1, 11, 19 and
+      29. Each vibration can be written as a polynomial in the corners' coordinates, and its
+      <strong>degree</strong> is the lowest that does it. Above λ₂ the frequencies form a
+      <strong>ladder</strong>, one rung for each distinct frequency, and each rung carries a
+      <strong>representation</strong> of the group, a way the group can act. The polynomial
+      degrees at which a representation can first appear are its <strong>fake
+      degrees</strong>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="ga-how-title">
+    <h2 id="ga-how-title">How it was worked</h2>
+    <p>Every stop and every study writes its predictions, with the numbers expected, and commits
+      them before the code that tests them exists. A judge script then reads the results against
+      those numbers. A prediction that fails stays in the report as a failure, and a changed test
+      is registered as an amendment before it runs. Stop 59 checked this for the whole atlas: in
+      all 58 stops before it the predictions were committed before the build, and all 58 judges,
+      run again on the committed data, gave the same verdicts byte for byte.</p>
+    <p>Where a claim is exact, so is the check: eigenvalues, facets and certificates in exact
+      arithmetic over the rationals and over fields such as ℚ(√2) and ℚ(√5). Some steps are
+      proved in Lean 4 with its library mathlib: each statement registered before any proof, no
+      placeholder proofs, only the three standard axioms, and every proof accepted by Lean's
+      kernel and by the independent checker nanoda. Tampered copies, a wrong proof and a stray
+      axiom, were planted to show the checks catch them.</p>
+    <p>Everything taken from memory was looked up afterwards. Of 1,148 such items, a source
+      check confirmed 647, confirmed 242 in part and did not find 259; one was wrong, a formula at
+      its smallest case. Before the main theorem was claimed, the literature was read for it: the
+      cases already known are named below.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="ga-law-title">
+    <div class="figure-head">
+      <h2 id="ga-law-title">The exponent law, group by group</h2>
+      <span class="eyebrow">373 shapes · exact certificates</span>
+    </div>
+    <p style="margin: 0">Each row is a reflection group with its exponents. Each column is r′, the
+      number of kinds of ringed node, where two nodes swapped by a flip of the diagram that keeps
+      the rings count as one kind. A cell gives the degree of the
+      slowest vibration and, in brackets, how many shapes have it. The degree climbs the exponents
+      as r′ grows: in the 600-cell's group H<sub>4</sub>, whose exponents are 1, 11, 19 and 29, it
+      is 1 for each of the four shapes with one kind and 11 for each of the six with two. Where a
+      flip of the diagram keeps the ringed nodes, only the exponents whose invariants the flip
+      keeps count, and the degree skips ahead: the omnitruncated 24-cell, in F<sub>4</sub>, has
+      degree 7, not 5.</p>
+    <div class="table-box" role="region" aria-label="Degree of the slowest vibration by group and number of kinds of ringed node" tabindex="0">
+      <table style="min-width: 760px">
+        <thead><tr><th scope="col">Group</th><th scope="col">Exponents</th><th scope="col" class="num">Shapes</th><th scope="col" class="num">r′ = 1</th><th scope="col" class="num">r′ = 2</th><th scope="col" class="num">r′ = 3</th><th scope="col" class="num">r′ = 4</th><th scope="col" class="num">r′ = 5</th></tr></thead>
+        <tbody>
+          <tr><td>A<sub>3</sub></td><td>1, 2, 3</td><td class="num">2</td><td class="num">1 (1)</td><td class="num">2 (1)</td><td class="num">·</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>A<sub>4</sub></td><td>1, 2, 3, 4</td><td class="num">9</td><td class="num">1 (4)</td><td class="num">2 (2), 3 (1)</td><td class="num">3 (2)</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>A<sub>5</sub></td><td>1, 2, 3, 4, 5</td><td class="num">19</td><td class="num">1 (5)</td><td class="num">2 (4), 3 (3)</td><td class="num">3 (4), 5 (1)</td><td class="num">4 (2)</td><td class="num">·</td></tr>
+          <tr><td>A<sub>6</sub></td><td>1, 2, 3, 4, 5, 6</td><td class="num">34</td><td class="num">1 (6)</td><td class="num">2 (6), 3 (3)</td><td class="num">3 (10)</td><td class="num">4 (6)</td><td class="num">5 (3)</td></tr>
+          <tr><td>A<sub>7</sub></td><td>1, 2, 3, 4, 5, 6, 7</td><td class="num">48</td><td class="num">1 (7)</td><td class="num">2 (9), 3 (4)</td><td class="num">3 (16)</td><td class="num">4 (12)</td><td class="num">·</td></tr>
+          <tr><td>A<sub>8</sub></td><td>1, 2, 3, 4, 5, 6, 7, 8</td><td class="num">43</td><td class="num">1 (8)</td><td class="num">2 (12), 3 (1)</td><td class="num">3 (20)</td><td class="num">4 (2)</td><td class="num">·</td></tr>
+          <tr><td>B<sub>3</sub></td><td>1, 3, 5</td><td class="num">7</td><td class="num">1 (3)</td><td class="num">3 (3)</td><td class="num">5 (1)</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>B<sub>4</sub></td><td>1, 3, 5, 7</td><td class="num">12</td><td class="num">1 (3)</td><td class="num">3 (5)</td><td class="num">5 (3)</td><td class="num">7 (1)</td><td class="num">·</td></tr>
+          <tr><td>B<sub>5</sub></td><td>1, 3, 5, 7, 9</td><td class="num">31</td><td class="num">1 (5)</td><td class="num">3 (10)</td><td class="num">5 (10)</td><td class="num">7 (5)</td><td class="num">9 (1)</td></tr>
+          <tr><td>B<sub>6</sub></td><td>1, 3, 5, 7, 9, 11</td><td class="num">37</td><td class="num">1 (6)</td><td class="num">3 (15)</td><td class="num">5 (16)</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>B<sub>7</sub></td><td>1, 3, 5, 7, 9, 11, 13</td><td class="num">24</td><td class="num">1 (7)</td><td class="num">3 (16)</td><td class="num">5 (1)</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>B<sub>8</sub></td><td>1, 3, 5, 7, 9, 11, 13, 15</td><td class="num">16</td><td class="num">1 (8)</td><td class="num">3 (7)</td><td class="num">5 (1)</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>D<sub>5</sub></td><td>1, 3, 4, 5, 7</td><td class="num">8</td><td class="num">1 (1)</td><td class="num">3 (3)</td><td class="num">4 (3)</td><td class="num">5 (1)</td><td class="num">·</td></tr>
+          <tr><td>D<sub>6</sub></td><td>1, 3, 5, 5, 7, 9</td><td class="num">12</td><td class="num">1 (1)</td><td class="num">3 (4)</td><td class="num">5 (6)</td><td class="num">5 (1)</td><td class="num">·</td></tr>
+          <tr><td>D<sub>7</sub></td><td>1, 3, 5, 6, 7, 9, 11</td><td class="num">7</td><td class="num">1 (1)</td><td class="num">3 (5)</td><td class="num">5 (1)</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>D<sub>8</sub></td><td>1, 3, 5, 7, 7, 9, 11, 13</td><td class="num">4</td><td class="num">1 (1)</td><td class="num">3 (3)</td><td class="num">·</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>E<sub>6</sub></td><td>1, 4, 5, 7, 8, 11</td><td class="num">21</td><td class="num">1 (6)</td><td class="num">4 (6), 5 (2)</td><td class="num">5 (7)</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>E<sub>7</sub></td><td>1, 5, 7, 9, 11, 13, 17</td><td class="num">11</td><td class="num">1 (6)</td><td class="num">5 (5)</td><td class="num">·</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>E<sub>8</sub></td><td>1, 7, 11, 13, 17, 19, 23, 29</td><td class="num">2</td><td class="num">1 (2)</td><td class="num">·</td><td class="num">·</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>F<sub>4</sub></td><td>1, 5, 7, 11</td><td class="num">9</td><td class="num">1 (4)</td><td class="num">5 (2), 7 (1)</td><td class="num">7 (2)</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>H<sub>3</sub></td><td>1, 5, 9</td><td class="num">7</td><td class="num">1 (3)</td><td class="num">5 (3)</td><td class="num">9 (1)</td><td class="num">·</td><td class="num">·</td></tr>
+          <tr><td>H<sub>4</sub></td><td>1, 11, 19, 29</td><td class="num">10</td><td class="num">1 (4)</td><td class="num">11 (6)</td><td class="num">·</td><td class="num">·</td><td class="num">·</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Counted here from the
+      <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/data/symmetry/exponent_law_certificates.json">exponent law's certificates</a>:
+      each shape's group, its r′ and the last exponent the proof uses, which is its degree. Each
+      shape is listed under the largest group that builds it, so D<sub>4</sub> has no row of its
+      own. The catalogue stops at 5,000 corners, which leaves out the shapes of H<sub>4</sub> with
+      three or four kinds of ringed node, among others. In type A a flip-symmetric set of rings
+      keeps only the odd exponents, so its degree is 3 or 5 where the column's other shapes have 2
+      or 3. The law itself, its proof and what each part rests on are in
+      <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/exponent-law.md">exponent-law.md</a>.</p>
+  </section>
+
+  <section class="open" aria-label="What has and has not been shown">
+    <p><strong>The slowest vibration draws the shape again (Theorem A).</strong> For every
+      Wythoffian polytope of a finite irreducible reflection group in dimension <i>d</i>, and any
+      positive strengths of spring, one for each kind of edge, λ₂ has multiplicity exactly
+      <i>d</i>. Its vibrations, read as positions, are the corners of a second Wythoffian polytope
+      with the same ringed nodes, and the same edges and faces. So every such shape has the same
+      edges and faces as a θ₂-spectral one. That answers yes to a question Winter asked in his
+      2021 thesis (Question 3.20) for these shapes. Some cases were known before: the regular
+      polytopes, the shapes whose edges are all alike, and the shapes with every node ringed
+      (Ivrissimtzis and Peyerimhoff, 2013, and with Lange and Liu, 2024).</p>
+    <p><strong>The uniform shapes, up to dimension 4.</strong> Exact certificates for the snub
+      cube, the snub dodecahedron and the snub 24-cell, with the classification of convex uniform
+      polytopes, extend the answer to every irreducible convex uniform polytope of dimension at
+      most 4. None of the uniform snubs is itself θ₂-spectral.</p>
+    <p><strong>Winter's Question 3.19 has the answer no.</strong> He asked whether θ₂-spectral
+      polytopes are exactly those his theorem covers, whose Izmestiev matrix is constant on edges.
+      The grand antiprism's slowest drawing is θ₂-spectral, has the grand antiprism's faces, and its
+      Izmestiev matrix takes two values on edges, in the ratio 1.569; three more examples from the
+      rotation groups of A<sub>4</sub>, B<sub>4</sub> and F<sub>4</sub> do the same, all
+      certified in exact arithmetic.</p>
+    <p><strong>The exponent law.</strong> For every shape of the catalogue, the slowest
+      vibration's degree is exactly the r′-th exponent whose invariant the shape's symmetries keep,
+      with its energy in exactly those degrees. In types A, B and D it holds for every position of
+      the corners, with every one of those degrees present for all but a thin set of spring
+      strengths; the step that needs the corners in general position rests there on Vandermonde
+      matrices, proved in Lean. In E<sub>6</sub> to E<sub>8</sub>, F<sub>4</sub>, H<sub>3</sub>
+      and H<sub>4</sub> it is certified exactly at the catalogue's shapes and, when the ringed
+      nodes have no symmetry, holds for all positions of the corners outside a thin algebraic
+      set.
+      The rest of the proof is on paper: Theorem A, Solomon's 1963 theorem on invariant
+      polynomials, averaging over the group and Schur's orthogonality.</p>
+    <p><strong>Above the slowest vibration the laws are partial.</strong> In type A, Springer
+      theory (a theorem of Garsia and Procesi) gives exactly how often each representation occurs
+      at each degree, in all 155 shapes. Beyond type A it matches only for some shapes, and each mismatch proves, by a theorem
+      of Carrell, that a map in the cohomology of the flag variety is not onto: such classes were
+      found in E<sub>6</sub>, E<sub>7</sub>, E<sub>8</sub> and type D. What orders the rungs is
+      mostly polynomial degree, as harmonic degree orders the sphere's vibrations; the group's own
+      yardstick, the reflection Casimir, orders rung 2 exactly in types A and E<sub>6</sub> and
+      fails often elsewhere: always in H<sub>3</sub> and H<sub>4</sub>, where Galois twins tie
+      with the coordinates, and in most shapes of types B and F<sub>4</sub>, whose mirrors come
+      in two kinds.</p>
+    <p><strong>What it does not show.</strong> The note is a preprint, and no journal has
+      refereed it. It was reviewed by an independent AI agent, given only the note and the papers it
+      cites, which found no error in the proofs' mathematics and a false remark, a sign error and
+      some overclaiming, each addressed in the note. Theorem A rests on its proof as written and on
+      computation over the catalogue; Lean covers some of its steps, not all. The exponent law in
+      the exceptional types is certified at the catalogue's shapes, not for every shape of those
+      groups. The atlas's datasets for the 61 areas rest on facts of which 259 were not found in a
+      source.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="ga-explore-title">
+    <h2 id="ga-explore-title">Two views to turn in your browser</h2>
+    <ul>
+      <li><a href="assets/geometry-atlas/slowest-drawing.html">The slowest vibration draws the
+        shape</a>: 34 shapes, each beside the drawing its slowest vibration makes, rotatable, with
+        a slider between the two. Convex copies for the catalogue's shapes and for shapes without
+        mirrors, flat drawings for products, creased ones for Catalan solids, and the convex twin
+        for star networks.</li>
+      <li><a href="assets/geometry-atlas/galois-twins.html">Galois twins</a>: the icosahedron, the
+        snub cube and the snub dodecahedron drawn by each root of the polynomial their λ₂ solves.
+        Only one drawing of each is convex; the icosahedron's twin is the great icosahedron, and
+        two of the snub dodecahedron's four have pentagrams for faces.</li>
+    </ul>
+    <p>Both are copies of pages in the repository, made by its scripts from its data; nothing in
+      them is drawn by hand.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="ga-board-title">
+    <div class="figure-head">
+      <h2 id="ga-board-title">Study by study</h2>
+      <span class="eyebrow">10 to 14 December 2026</span>
+    </div>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td>The atlas</td><td>A route through the 63 areas of the Mathematics Subject Classification from geometry outwards, and a dataset for each area grounded in the shapes, each stop with predictions committed first and judged by script: do the predictions hold?</td><td><span class="badge gold">382 of 407 held</span> in stops 1 to 58, as summed here from the ledger stop 59 built; the 25 that failed are kept. All 58 judges, run again on the committed data, gave the same verdicts byte for byte. Stops 59 to 61 turned on the atlas itself and held 5 of 6, 5 of 6 and 2 of 5. A source check of 1,148 items taken from memory confirmed 647, confirmed 242 in part and did not find 259; one was wrong</td></tr>
+          <tr><td>Sharing</td><td>Do the most symmetric shapes share more numbers across the atlas's areas than less symmetric shapes of a similar size?</td><td><span class="badge bad">0 of 2 held</span> no: in tables that asked both kinds the same questions, the 23 regular shapes' mean lift was −0.0028 against +0.0086 for the 166 others (one-sided permutation p = 0.57). The atlas's pattern of hubs came from which questions were asked of which shapes</td></tr>
+          <tr><td>Agreement</td><td>Which shapes make three of the atlas's areas agree: control, elasticity and the mechanics of springs?</td><td><span class="badge gold">3 of 5 held</span> the first guess, that this happens for the shapes with a single ringed node and no others, failed in 18 shapes. What held, both ways, in all 373: control and elasticity agree, and the corners' coordinates are a vibration, exactly when the ringed nodes form one orbit under the diagram's symmetries that keep them (92 shapes, 69 of them not regular)</td></tr>
+          <tr><td>Vibrations</td><td>When does a framework of springs under tension vibrate no more slowly than the plain network, at λ₂?</td><td><span class="badge ok">3 of 3 held</span> in the simple shapes, with <i>d</i> edges at every corner, except the simplices: 83 simple shapes, 6 of them simplices. Symmetric movements see the springs as plain links, and a simple corner sets a floor that the symmetric tension reaches; in simplices and in the 117 shapes that are not simple the slowest vibration falls below λ₂. Left open: why λ₂ is always a symmetric vibration</td></tr>
+          <tr><td>Beyond</td><td>Why is λ₂ always symmetric, and what happens outside the catalogue?</td><td><span class="badge gold">17 of 18 held</span> the slowest symmetric vibration draws a convex copy of the shape, only one symmetric network matrix vanishes on that drawing, and Izmestiev's theorem then makes every other vibration faster. Mirrors are not needed; Catalan solids hold; non-convex links fail. The one failure is a control whose design did not fit 7 of its 16 shapes, kept</td></tr>
+          <tr><td>Open shapes</td><td>Why do the 10 shapes the argument did not reach hold anyway?</td><td><span class="badge gold">7 of 7 held, two only in part</span> equal springs starve nothing; the only rival seen is a bottleneck, clusters of corners moving against each other once the edges between them are weakened. The grand antiprism fails only when its ring-joining edges fall below 0.146 of the others. One check held only because no case arose to test it, and half of another</td></tr>
+          <tr><td>Drawing page</td><td>A page of each shape beside its slowest drawing: do its numbers agree with the earlier data, and do star networks draw their convex twins?</td><td><span class="badge ok">3 of 3 held</span> 34 shapes; the five star networks draw their convex twins with all edges equal, spread below 10⁻¹⁵</td></tr>
+          <tr><td>Convexity</td><td>Why does the slowest symmetric drawing stay convex without mirrors?</td><td><span class="badge gold">7 of 10 held</span> for orbits of rotation groups, a Perron–Frobenius argument for cones, with its lemma checked on all 23 groups to rank 8. Three failures kept: eight starved trials landed on a chamber wall, a condition on Catalan solids was too strong, and one prediction rested on a bug in another check, since fixed and rerun</td></tr>
+          <tr><td>Dimensions 5 to 8</td><td>Does the argument's last step hold for the 317 shapes of dimensions 5 to 8?</td><td><span class="badge gold">4 of 4 held, after an amendment</span> Izmestiev's matrix of every slowest drawing is λ₂I − L, with one positive eigenvalue and corank <i>d</i>. The first run's count of a repeated eigenvalue failed in 247 of 634 cases, a fault of the counting; a rerun registered first avoided counting</td></tr>
+          <tr><td>Review</td><td>An independent AI agent reviewed the draft note: do the checks of its claims hold?</td><td><span class="badge gold">4 of 4 held, one after a fix</span> no error in the proofs' mathematics; a false remark, a sign error and some overclaiming, each addressed in the note. Izmestiev's matrix in closed form matched the one from all facets in 224 cases (worst 2.5·10⁻¹³), and the exact criterion matched the one-orbit rule in all 373 shapes. One check's first run failed on a bug in the check, kept</td></tr>
+          <tr><td>Grand antiprism</td><td>Exact certificate: is the grand antiprism's slowest drawing θ₂-spectral, with the grand antiprism's faces and two different values of Izmestiev's matrix on edges?</td><td><span class="badge ok">6 of 6 held</span> θ₂ = (b + √Δ)/2 in a quartic number field, of multiplicity exactly 4; all 320 facets verified exactly; two edge values, in the ratio 1.569. Winter's Question 3.19 has the answer no</td></tr>
+          <tr><td>Rotation groups</td><td>The same certificate for the orbit polytopes of the rotation groups of A<sub>4</sub>, B<sub>4</sub> and F<sub>4</sub></td><td><span class="badge ok">18 of 18 held</span> θ₂ = 3 + √13 and the roots of two quartics, each of multiplicity exactly 4; the ratios of edge values are exactly 2, 2.1082… and exactly 2</td></tr>
+          <tr><td>Factor 2</td><td>Why is the factor 2 in those ratios exact?</td><td><span class="badge ok">4 of 4 held</span> Izmestiev's per-corner total on edges of one type factors as a product of one number per mirror, checked to 6·10⁻¹⁵ at 80 random points and exactly at the certified ones; the diagram's flip makes two types' totals equal, and a corner has two edges of one type but one of the other</td></tr>
+          <tr><td>Snubs</td><td>Winter's Question 3.20 for every irreducible convex uniform polytope of dimension at most 4, snubs included</td><td><span class="badge ok">4 of 4 held</span> exact certificates for the snub cube (θ₂ = 1 + √7), the snub dodecahedron (φ + √(6 + √5)) and the snub 24-cell (2 + 2√7) complete the classification's list; none of the uniform snubs is itself θ₂-spectral</td></tr>
+          <tr><td>Every rank</td><td>Izmestiev's matrix in closed form for the rotation groups' orbit polytopes in every rank <i>d</i> ≥ 3</td><td><span class="badge gold">3 of 4 held</span> checked to 1.4·10⁻¹⁴ at 44 points of 11 groups of rank 4 to 6, and it gives explicit springs that make every such polytope the slowest drawing of its graph. The control, which expected the formula to fail in rank 3, failed: it holds there too</td></tr>
+          <tr><td>Face structure</td><td>Which edges and facets do these orbit polytopes have, at every point inside the chamber?</td><td><span class="badge gold">2 of 3 held</span> both hypotheses the note needed are proved, and the key inequality was checked exactly over whole groups of up to 3,840 elements. The registered floating-point count of facets failed twice near the chamber's walls, a limit of the hull software, kept</td></tr>
+          <tr><td>Lean</td><td>Lean 4 as a second check of the note's proofs: 13 statements registered before any proof</td><td><span class="badge ok">5 of 5 held</span> only the three standard axioms; Lean's kernel and nanoda accept the proofs and everything they rest on, 32,213 declarations; tampered copies are caught. No error was found in the note; two divisions it left unjustified are now justified</td></tr>
+          <tr><td>Snub leads</td><td>Two patterns noticed in the stored data: why do they hold?</td><td><span class="badge ok">11 of 11 held</span> for every snub polyhedron θ₂ = 2 − 4D + √(9 − 8D), with D the determinant of the mirrors' Gram matrix, and the snub 24-cell's θ₂ is exactly twice the snub cube's</td></tr>
+          <tr><td>Star theorem</td><td>The snub formula for every number of leaves, proved in Lean</td><td><span class="badge ok">5 of 5 held</span> nine statements registered first, then proved; writing them caught an error in the earlier derivation, which changed no result</td></tr>
+          <tr><td>Galois twins</td><td>What do the other roots of the polynomial that θ₂ solves draw?</td><td><span class="badge ok">6 of 6 held</span> each is an eigenvalue of the same graph, with the same multiplicity, and draws it again; only θ₂'s drawing is convex. The icosahedron's −√5 twin is the great icosahedron; the snub cube's 1 − √7 twin keeps its faces while every corner's figure winds twice; of the snub dodecahedron's four, two have pentagrams for faces</td></tr>
+          <tr><td>Ladder 1</td><td>Written as polynomials in the corners' coordinates, does the slowest vibration have the degree the group's exponents predict, and is the next rung made of quadrics alone?</td><td><span class="badge gold">3 of 4 held</span> the degree held in 372 of 372 shapes, with the energy in exactly the predicted degrees; the next rung failed in 23 type-A shapes, where the quadrics hold a second copy of the coordinates. 46 of the 92 one-orbit shapes have their whole ladder in order</td></tr>
+          <tr><td>Ladder 2</td><td>Does each representation take exactly its first fake degrees, and spread over all of them?</td><td><span class="badge bad">1 of 3 held</span> every copy sits at a fake degree and never early, in 2,438 of 2,438 tests, but one representation test in ten has copies later than the first; the vibrations use all their copies' degrees 98% of the time. Proved: the 16-cell's, 24-cell's and 600-cell's whole ladders follow the McKay graph</td></tr>
+          <tr><td>Ladder 3</td><td>In type A, does Springer theory give each representation's every degree?</td><td><span class="badge ok">2 of 2 held</span> in all 155 type-A shapes and all 1,459 pairs of shape and representation, a representation occurs in degree <i>k</i> exactly as often as <i>q</i><sup><i>k</i></sup> in a cocharge Kostka–Foulkes polynomial (Garsia and Procesi). This predicts all 124 late copies of stage 2</td></tr>
+          <tr><td>Ladder 4</td><td>Beyond type A, do the degrees match the Springer fibre's cohomology where its component group acts trivially?</td><td><span class="badge bad">1 of 2 held</span> type A matched in all 155 shapes, as the control; types D and E failed in 21 of 56. By Carrell's theorem each mismatch proves a map in cohomology is not onto, with such classes in E<sub>6</sub>, E<sub>7</sub>, E<sub>8</sub> and type D. 70 of 127 type-B shapes match neither of the two candidates</td></tr>
+          <tr><td>Ladder 5</td><td>Are the 89 vibrations purer than expected a coincidence of the uniform shape?</td><td><span class="badge bad">both failed, narrowly</span> 86 of the 89 mix as soon as the corners move or the springs change. The exceptions are structure: in E<sub>6</sub> with rings 1, 2 and 5, one vibration is an eigenvector of every edge operator at once, and in F<sub>4</sub> with rings 1 and 3 two representations share a frequency under every weighting</td></tr>
+          <tr><td>Ladder 6</td><td>What sets the order of the rungs?</td><td><span class="badge gold">2 of 3 held</span> the coordinate representation has the smallest reflection Casimir, h, in all 15 groups, and a trace formula gives each representation's mean frequency exactly. The Casimir rule for rung 2 failed in 93 of 261 shapes, never in types A and E<sub>6</sub> (128 shapes). Polynomial degree orders the rungs best: median Kendall τ 0.977</td></tr>
+          <tr><td>Exponent law</td><td>Prove stage 1's degree law for every shape of the catalogue</td><td><span class="badge ok">4 of 4 held</span> proved: the degree is exactly the r′-th exponent whose invariant the shape's symmetries keep, with the energy in exactly those degrees, in all 373 shapes. On paper from Theorem A and Solomon's theorem; the general-position step by Vandermonde matrices in Lean for types A, B and D, and by exact certificates over ℚ, ℚ(√2) and ℚ(√5) for the rest, with Sturm counts where a common factor appeared (7 cases)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="ga-next-title">
+    <h2 id="ga-next-title">Where it stands</h2>
+    <p>The atlas's 61 stops were done by 12 December 2026, each with its
+      <a href="https://github.com/PolyLabs-research/geometry-atlas/tree/main/docs">predictions and report</a>,
+      and the study of the shapes' vibrations that grew out of them by 14 December. The note,
+      <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/wythoff-theta2.pdf">Wythoffian polytopes and the second eigenspace of their edge graphs</a>,
+      is a preprint, <a href="https://github.com/PolyLabs-research/geometry-atlas/releases/tag/note-v1.0">released as note-v1.0</a>;
+      the exponent law came after it and is written up on its own. The Lean proofs are in
+      <a href="https://github.com/PolyLabs-research/geometry-atlas/tree/main/lean">lean/</a>, and
+      every report says how to run its checks again.</p>
+    <p>The record names two next steps for the ladder. One is an estimate of each rung's
+      frequency from its degree, in the way Funk and Hecke's formula gives the sphere's, exact for
+      the shapes whose corners form designs; it would say why degree sets the order and when it
+      does not. The other is a full test, in type A, of whether the order follows the dominance
+      order of partitions. Why the Casimir rule fails half the time in type D was not
+      examined.</p>
+  </section>
+</main>
