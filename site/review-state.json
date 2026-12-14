@@ -97,7 +97,7 @@
     "geometry-atlas": {
       "repo": "PolyLabs-research/geometry-atlas",
       "public": true,
-      "commit": "67105c4cf5377492064511dacc083620794ef997",
+      "commit": "2f8c38c4db20d6dd9cde313b44bf7ea18d15e73f",
       "pages": [
         "geometry-atlas"
       ],

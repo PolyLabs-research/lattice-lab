@@ -314,7 +314,7 @@ function select(i) {
   else { const k = s.kinds; say = k === 1 ? "One kind of edge: the drawing is the shape itself, scaled." : `The drawing is the same shape with other edge lengths: ${k} kinds of edge, longest to shortest ${fmt(Math.max(...s.kind_lengths_drawing) / Math.min(...s.kind_lengths_drawing), 3)} in the drawing.`;
     say2 = s.izm_ratio_shape !== null ? `Izmestiev's edge weights: max/min ${fmt(s.izm_ratio_shape, 3)} on the shape, ${fmt(s.izm_ratio_drawing, 6)} on the drawing. Equal weights on the drawing are what make it the slowest.` : ""; }
   $("say").textContent = say; $("say2").textContent = say2;
-  const capB = $("capB"); capB.textContent = ""; h("b", {}, capB, "Its slowest drawing"); capB.append(": " + (STATUS[s.status] || s.status));
+  const capB = document.getElementById("capB"); capB.textContent = ""; h("b", {}, capB, "Its slowest drawing"); capB.appendChild(document.createTextNode(": " + (STATUS[s.status] || s.status)));
   const kv = $("kv"); kv.innerHTML = "";
   const rows = [["Corners, edges", `${s.corners}, ${s.edges}`], ["Kinds of edge", s.kinds], ["lambda_2 (slowest rate)", fmt(s.lambda_2, 5)],
     ["Copies of the pattern", `${s.mult} (dimension ${s.dim})`], ["Symmetric pattern slowest?", s.P ? "yes" : "no"],
