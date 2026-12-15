@@ -264,6 +264,8 @@
           <tr><td>One level for every copy</td><td>A rule for every count, beyond the proved families</td><td><span class="badge ok">3 of 3 held</span> each copy of a representation is a pair of tableaux (Liu and Shoji); moving one block's letters to the front of the alphabet and counting how many sit in the outside tableau gives each copy its level. Found on <i>n</i> &le; 7, the rule gave all 694,421 coefficients for <i>n</i> = 8 to 10 out of sample, so it accounts for every case where the count of ways to fit failed</td></tr>
           <tr><td>The first block</td><td>Prove the rule where the special vector lies in the first Jordan block</td><td><span class="badge ok">4 of 4 held</span> without degrees, the rule is proved for every orbit whose special vector lies in one Jordan block; for hooks the whole first block is proved in every degree, including the smallest case where the count of ways to fit failed. At the top orbit of every shape the module is the bottom of a smaller shape with one row added, so the rule there becomes an identity about tableaux alone, checked up to <i>n</i> = 12. On a new table at <i>n</i> = 11 the whole rule held on all 752 orbits, out of sample</td></tr>
           <tr><td>The duality, explained</td><td>The duality of the graded pieces, in terms of tableaux</td><td><span class="badge ok">2 of 2 held</span> exchanging a copy's two tableaux gives the copy the duality pairs it with: its level becomes the shape minus the old level, and its degree moves by exactly the predicted amount, for every copy up to <i>n</i> = 11 (15,972,594 copies)</td></tr>
+          <tr><td>Every orbit of a hook</td><td>Prove the rule at the orbits that need a reflection or a join, for hooks</td><td><span class="badge ok">proved; 5 of 5 checks held</span> for every hook, a shape with one long column, the rule holds at every orbit in every degree, the orbits that need a reflection or a join included; the proofs rest on Kato's theorem and on Achar and Henderson's formula. For hooks it is also proved that exchanging a copy's two tableaux gives the copy the duality pairs it with. With stage 20's proof of the first block, all 47,710 cases for hooks where the count of ways to fit failed, up to <i>n</i> = 10, are now explained by proofs. The proofs' steps held in every case checked, among them all 4,651,122 hook copies up to <i>n</i> = 11</td></tr>
+          <tr><td>The top and the first block</td><td>Prove the rule at the top orbit of every shape, and on the first block of shapes with two long columns</td><td><span class="badge ok">proved; 11 of 11 checks held</span> the rule holds at the top orbit of every shape, in every degree: the identity about tableaux there is a two-alphabet form of Jing's theorem, and its proof turns on an identity between tableaux that does not involve degrees at all. With it the whole first block is proved for every shape with at most two long columns, and part of it for every other shape. As for hooks, the proofs rest on Kato's theorem and on Achar and Henderson's formula. Among the checks, the identity at the top orbit held on all 30 shapes with two long columns at <i>n</i> = 13 (30,194,607 copies of the top orbit). Of the 179,348 cases up to <i>n</i> = 10 where the count of ways to fit failed, 102,955 are now explained by proofs</td></tr>
         </tbody>
       </table>
     </div>
@@ -288,12 +290,17 @@
       in both directions, and its whole structure for two-row Jordan types and for the family
       (<i>a</i>, 1, 1), where a representation can occur twice. For every other Jordan type, a rule found
       from the data gave every count out of sample up to <i>n</i> = 11: each copy of a representation is a pair
-      of tableaux, its level is read from its letters, and parts of the rule are proved. The third note,
+      of tableaux, and its level is read from its letters. Using Kato's theorem, the rule is proved at every
+      orbit of every hook, at the top orbit of every Jordan type, and on the whole first block of every Jordan
+      type with at most two long columns. The third note,
       <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">Shoji's modules of one Jordan type</a>,
       is a draft.</p>
-    <p>The records name what is open. For the lattice: a proof of the rule for every orbit, which at the top orbit comes down to an
-      identity about tableaux, checked up to <i>n</i> = 12; the law itself beyond (<i>a</i>, 1, 1); a proof
-      that exchanging the two tableaux gives the duality beyond two rows; and, for half orbits, a proof of the rule and of generation by the top
+    <p>The records name what is open. For the lattice: a proof of the rule at the remaining orbits, which hold
+      76,393 of the 179,348 cases up to <i>n</i> = 10 where the count of ways to fit failed: 71,966 at the later
+      blocks and joins of shapes with two or more long columns, and 4,427 in the first block of shapes with three or
+      more; the law itself beyond (<i>a</i>, 1, 1); a proof, beyond hooks, that exchanging a copy's two tableaux
+      gives the copy the duality pairs it with, and, beyond two rows and (<i>a</i>, 1, 1), the duality of the graded
+      pieces themselves; and, for half orbits, a proof of the rule and of generation by the top
       degree for odd <i>n</i>, and a description below the top degree for even <i>n</i>. For the
       ladder, stage 7 found why degree orders the rungs; a bound on how far a representation's
       lowest frequency can fall outside its degree's band is still missing.</p>
