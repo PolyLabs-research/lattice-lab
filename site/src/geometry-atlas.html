@@ -202,7 +202,7 @@
   <section class="figure" aria-labelledby="ga-board-title">
     <div class="figure-head">
       <h2 id="ga-board-title">Study by study</h2>
-      <span class="eyebrow">10 to 14 December 2026</span>
+      <span class="eyebrow">10 to 15 December 2026</span>
     </div>
     <div class="table-box">
       <table class="stack">
@@ -259,6 +259,11 @@
           <tr><td>Beyond two rows</td><td>How the modules divide a representation that occurs twice</td><td><span class="badge ok">5 of 5 held</span> in all 45 shapes computed up to <i>n</i> = 8, every copy has its own place, so the whole law holds there. The law turns out to be equivalent to one inequality on dimensions, and its necessary conditions hold for all 135 shapes up to <i>n</i> = 10</td></tr>
           <tr><td>The family (<i>a</i>, 1, 1)</td><td>A rule for how many copies each module holds</td><td><span class="badge ok">5 of 5 held</span> the count is the smaller of the multiplicity and the number of ways a harmonic of the length-3 column fits the representation. Found on <i>a</i> &le; 4, it held on 11,100 of 11,100 cases out of sample</td></tr>
           <tr><td>(<i>a</i>, 1, 1), proved</td><td>Prove the rule for every <i>a</i></td><td><span class="badge ok">proved; 4 of 4 checks held</span> so the lattice law holds for every (<i>a</i>, 1, 1), the first family beyond two rows, without Kato's theorem. In each degree every module reduces to spans of one small polynomial per triple of coordinates</td></tr>
+          <tr><td>The frontier</td><td>Does the count of ways to fit extend to every Jordan type?</td><td><span class="badge gold">2 of 3 held</span> it extends to every Jordan type and is always an upper bound (1,072,340 of 1,072,340 cases up to <i>n</i> = 10), but taking the smaller of it and the multiplicity is exact only for two rows and (<i>a</i>, 1, 1): elsewhere it agrees in 82.9% of cases, and it first fails at <i>n</i> = 5</td></tr>
+          <tr><td>Where the count fails</td><td>Why do some ways to fit not give copies?</td><td><span class="badge bad">1 of 2 held</span> a model of each degree holds for every Jordan type computed (7,163 of 7,163), but the losses cannot be counted one kind of column at a time: of 783 losses, 250 happen inside one kind of column and 533 between kinds</td></tr>
+          <tr><td>One level for every copy</td><td>A rule for every count, beyond the proved families</td><td><span class="badge ok">3 of 3 held</span> each copy of a representation is a pair of tableaux (Liu and Shoji); moving one block's letters to the front of the alphabet and counting how many sit in the outside tableau gives each copy its level. Found on <i>n</i> &le; 7, the rule gave all 694,421 coefficients for <i>n</i> = 8 to 10 out of sample, so it accounts for every case where the count of ways to fit failed</td></tr>
+          <tr><td>The first block</td><td>Prove the rule where the special vector lies in the first Jordan block</td><td><span class="badge ok">4 of 4 held</span> without degrees, the rule is proved for every orbit whose special vector lies in one Jordan block; for hooks the whole first block is proved in every degree, including the smallest case where the count of ways to fit failed. At the top orbit of every shape the module is the bottom of a smaller shape with one row added, so the rule there becomes an identity about tableaux alone, checked up to <i>n</i> = 12. On a new table at <i>n</i> = 11 the whole rule held on all 752 orbits, out of sample</td></tr>
+          <tr><td>The duality, explained</td><td>The duality of the graded pieces, in terms of tableaux</td><td><span class="badge ok">2 of 2 held</span> exchanging a copy's two tableaux gives the copy the duality pairs it with: its level becomes the shape minus the old level, and its degree moves by exactly the predicted amount, for every copy up to <i>n</i> = 11 (15,972,594 copies)</td></tr>
         </tbody>
       </table>
     </div>
@@ -281,12 +286,14 @@
       is a draft, revised after an independent review that found no error in its proofs. In type D
       the half orbits led to a lattice of Shoji's modules of one Jordan type. Its order law is proved
       in both directions, and its whole structure for two-row Jordan types and for the family
-      (<i>a</i>, 1, 1), where a representation can occur twice; the third note,
+      (<i>a</i>, 1, 1), where a representation can occur twice. For every other Jordan type, a rule found
+      from the data gave every count out of sample up to <i>n</i> = 11: each copy of a representation is a pair
+      of tableaux, its level is read from its letters, and parts of the rule are proved. The third note,
       <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">Shoji's modules of one Jordan type</a>,
       is a draft.</p>
-    <p>The records name what is open. For the lattice: the law for shapes with several columns of length two or more, where the
-      count of ways to fit needs Littlewood&ndash;Richardson coefficients; a proof of the duality under
-      the swap beyond two rows; and, for half orbits, a proof of the rule and of generation by the top
+    <p>The records name what is open. For the lattice: a proof of the rule for every orbit, which at the top orbit comes down to an
+      identity about tableaux, checked up to <i>n</i> = 12; the law itself beyond (<i>a</i>, 1, 1); a proof
+      that exchanging the two tableaux gives the duality beyond two rows; and, for half orbits, a proof of the rule and of generation by the top
       degree for odd <i>n</i>, and a description below the top degree for even <i>n</i>. For the
       ladder, stage 7 found why degree orders the rungs; a bound on how far a representation's
       lowest frequency can fall outside its degree's band is still missing.</p>
