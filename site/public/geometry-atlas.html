@@ -332,6 +332,10 @@
           <tr id="result-45"><td>Two rows</td><td>For two-row Jordan types, does each module come down to a set of labels?</td><td><span class="badge ok">2 of 2 held</span> yes: the bottom module holds each representation at most once in each degree (proved), so each module is a set of these labels; all 3,563 labels have a level, in all 36 two-row shapes up to <i>n</i> = 12</td></tr>
           <tr id="result-46"><td>Level formula</td><td>A formula for each label's level</td><td><span class="badge ok">2 of 2 held</span> a label lies in a module exactly when three inequalities in their rows hold. Registered before the computed levels were read, it matched all 3,227 labels of the 23 shapes not used to find it, and all 336 labels of the 13 shapes that were</td></tr>
           <tr id="result-47"><td>Two rows, proved</td><td>Prove the formula for every <i>n</i></td><td><span class="badge ok">proved; 3 of 3 checks held</span> so the lattice law holds for every two-row Jordan type, without Kato's theorem: products of one derivative per column bound what each module can hold, and Specht polynomials built from the right derivatives show that it holds it. The construction was run in 2,980 cases</td></tr>
+          <tr id="result-48"><td>Swap twist, two rows</td><td>Prove the duality of the graded pieces for two rows</td><td><span class="badge ok">proved; 4 of 4 checks held</span> each representation's place in the lattice has a closed form, and the duality is one explicit involution on representations. Checked on 1,384,061 representations up to <i>n</i> = 40; a control without the twist failed, as predicted</td></tr>
+          <tr id="result-49"><td>Beyond two rows</td><td>How the modules divide a representation that occurs twice</td><td><span class="badge ok">5 of 5 held</span> in all 45 shapes computed up to <i>n</i> = 8, every copy has its own place, so the whole law holds there. The law turns out to be equivalent to one inequality on dimensions, and its necessary conditions hold for all 135 shapes up to <i>n</i> = 10</td></tr>
+          <tr id="result-50"><td>The family (<i>a</i>, 1, 1)</td><td>A rule for how many copies each module holds</td><td><span class="badge ok">5 of 5 held</span> the count is the smaller of the multiplicity and the number of ways a harmonic of the length-3 column fits the representation. Found on <i>a</i> &le; 4, it held on 11,100 of 11,100 cases out of sample</td></tr>
+          <tr id="result-51"><td>(<i>a</i>, 1, 1), proved</td><td>Prove the rule for every <i>a</i></td><td><span class="badge ok">proved; 4 of 4 checks held</span> so the lattice law holds for every (<i>a</i>, 1, 1), the first family beyond two rows, without Kato's theorem. In each degree every module reduces to spans of one small polynomial per triple of coordinates</td></tr>
         </tbody>
       </table>
     </div>
@@ -353,12 +357,13 @@
       <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/typeb-shoji.pdf">Orbit harmonics for the hyperoctahedral group and Shoji's modules</a>,
       is a draft, revised after an independent review that found no error in its proofs. In type D
       the half orbits led to a lattice of Shoji's modules of one Jordan type. Its order law is proved
-      in both directions, and its whole structure for two-row Jordan types; the third note,
+      in both directions, and its whole structure for two-row Jordan types and for the family
+      (<i>a</i>, 1, 1), where a representation can occur twice; the third note,
       <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">Shoji's modules of one Jordan type</a>,
       is a draft.</p>
-    <p>The records name what is open. For the lattice: the law beyond two rows, where a
-      representation can occur more than once and labels alone no longer decide; a proof of the
-      duality under the swap; and, for half orbits, a proof of the rule and of generation by the top
+    <p>The records name what is open. For the lattice: the law for shapes with several columns of length two or more, where the
+      count of ways to fit needs Littlewood&ndash;Richardson coefficients; a proof of the duality under
+      the swap beyond two rows; and, for half orbits, a proof of the rule and of generation by the top
       degree for odd <i>n</i>, and a description below the top degree for even <i>n</i>. For the
       ladder, stage 7 found why degree orders the rungs; a bound on how far a representation's
       lowest frequency can fall outside its degree's band is still missing.</p>
