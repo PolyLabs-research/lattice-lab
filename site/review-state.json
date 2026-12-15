@@ -97,11 +97,11 @@
     "geometry-atlas": {
       "repo": "PolyLabs-research/geometry-atlas",
       "public": true,
-      "commit": "2f8c38c4db20d6dd9cde313b44bf7ea18d15e73f",
+      "commit": "7aaf991b3b34069ef1383d4d43e208a7ebf0bad6",
       "pages": [
         "geometry-atlas"
       ],
-      "note": "Added on the owner's request of 14 December 2026. The two explorers in public/assets/geometry-atlas/ are copies of docs/symmetry/galois-twins.html and slowest-drawing.html at this commit; when those change, copy them again."
+      "note": "Added on the owner's request of 14 December 2026; brought up to date on the owner's request of 15 December 2026. The three explorers in public/assets/geometry-atlas/ are copies of docs/symmetry/galois-twins.html, slowest-drawing.html and shoji-modules.html at this commit; when those change, copy them again."
     },
     "organisation": {
       "repo": "PolyLabs-research/the_organisation",

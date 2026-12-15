@@ -21,7 +21,7 @@
     <div><dt>Started</dt><dd>10 December 2026</dd></div>
     <div><dt>The atlas</dt><dd>A route through the 63 areas of the Mathematics Subject Classification, walked in 61 stops by 12 December 2026</dd></div>
     <div><dt>Shapes</dt><dd>The catalogue's 373 Wythoffian polytopes of dimensions 3 to 8, all with at most 5,000 corners</dd></div>
-    <div><dt>Write-up</dt><dd>A note, released as note-v1.0 on 14 December 2026; a preprint</dd></div>
+    <div><dt>Write-up</dt><dd>Three notes: the first released as note-v1.0 on 14 December 2026, a preprint; drafts of a second, on type B (14 December, revised after a review), and a third, on Shoji's modules of one Jordan type (15 December)</dd></div>
     <div><dt>Lean</dt><dd>26 theorems, no placeholder proofs, accepted by Lean's kernel and a second checker</dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/geometry-atlas">PolyLabs-research/geometry-atlas</a>, public; the records quoted here are its own</dd></div>
   </dl>
@@ -178,7 +178,7 @@
   </section>
 
   <section class="prose" aria-labelledby="ga-explore-title">
-    <h2 id="ga-explore-title">Two views to turn in your browser</h2>
+    <h2 id="ga-explore-title">Three views to open in your browser</h2>
     <ul>
       <li><a href="assets/geometry-atlas/slowest-drawing.html">The slowest vibration draws the
         shape</a>: 34 shapes, each beside the drawing its slowest vibration makes, rotatable, with
@@ -189,9 +189,14 @@
         snub cube and the snub dodecahedron drawn by each root of the polynomial their λ₂ solves.
         Only one drawing of each is convex; the icosahedron's twin is the great icosahedron, and
         two of the snub dodecahedron's four have pentagrams for faces.</li>
+      <li><a href="assets/geometry-atlas/shoji-modules.html">Shoji's modules from the corners of a
+        polytope</a>: how counting the functions on a polytope's corners, degree by degree, leads to
+        Shoji's modules in type B, to half orbits in type D and to the lattice of one Jordan type,
+        with a picker for seven corner sets and what is proved beside what is computed.</li>
     </ul>
-    <p>Both are copies of pages in the repository, made by its scripts from its data; nothing in
-      them is drawn by hand.</p>
+    <p>The first two are copies of pages made by the repository's scripts from its data; nothing in
+      them is drawn by hand. The third is a written explainer, a copy of a page in the repository,
+      whose numbers come from its records.</p>
   </section>
 
   <section class="figure" aria-labelledby="ga-board-title">
@@ -230,6 +235,26 @@
           <tr><td>Ladder 5</td><td>Are the 89 vibrations purer than expected a coincidence of the uniform shape?</td><td><span class="badge bad">both failed, narrowly</span> 86 of the 89 mix as soon as the corners move or the springs change. The exceptions are structure: in E<sub>6</sub> with rings 1, 2 and 5, one vibration is an eigenvector of every edge operator at once, and in F<sub>4</sub> with rings 1 and 3 two representations share a frequency under every weighting</td></tr>
           <tr><td>Ladder 6</td><td>What sets the order of the rungs?</td><td><span class="badge gold">2 of 3 held</span> the coordinate representation has the smallest reflection Casimir, h, in all 15 groups, and a trace formula gives each representation's mean frequency exactly. The Casimir rule for rung 2 failed in 93 of 261 shapes, never in types A and E<sub>6</sub> (128 shapes). Polynomial degree orders the rungs best: median Kendall τ 0.977</td></tr>
           <tr><td>Exponent law</td><td>Prove stage 1's degree law for every shape of the catalogue</td><td><span class="badge ok">4 of 4 held</span> proved: the degree is exactly the r′-th exponent whose invariant the shape's symmetries keep, with the energy in exactly those degrees, in all 373 shapes. On paper from Theorem A and Solomon's theorem; the general-position step by Vandermonde matrices in Lean for types A, B and D, and by exact certificates over ℚ, ℚ(√2) and ℚ(√5) for the rest, with Sturm counts where a common factor appeared (7 cases)</td></tr>
+          <tr><td>Ladder 7</td><td>Why does polynomial degree order the rungs, and how well?</td><td><span class="badge gold">5 of 7 held</span> on every uniform shape the degree-<i>k</i> harmonics vibrate on average at exactly the sphere's Funk–Hecke value at the edge angle, and λ₂ reaches that value in exactly the 92 one-orbit shapes (373 of 373 checked); the vertex figure's distance from a spherical design sets the scatter, and none of 4,747 pairs of separated degrees is inverted. Two predictions failed as worded, kept: 15 cases are exact beyond the design strength, all at special angles, and two vertex figures are accidental 2-designs</td></tr>
+          <tr><td>Every shape</td><td>Does the exponent law hold without the catalogue's limits: all 482 exceptional ring sets, and types A, B and D to rank 9?</td><td><span class="badge bad">2 of 5 held</span> at equal ring values and unit weights it held in E<sub>6</sub>, F<sub>4</sub>, H<sub>3</sub>, H<sub>4</sub> and all but three E<sub>7</sub> and E<sub>8</sub> ring sets. On E<sub>7</sub>'s 3A<sub>1</sub> face the gradients follow F<sub>4</sub>'s degrees, 2, 6, 8 and 12, instead, and 14 shapes, among them an E<sub>8</sub> polytope with 181,440 corners, turn out to be θ₂-spectral themselves. In types A, B and D, 17 of 3,020 shapes have an accidental zero</td></tr>
+          <tr><td>Oddities</td><td>Do the two shapes whose vibrations stayed pure, F<sub>4</sub> with rings 1 and 3 and E<sub>6</sub> with rings 1, 2 and 5, have symmetries beyond their groups?</td><td><span class="badge bad">1 of 3 held</span> no: their graphs' symmetry groups are exactly W(F<sub>4</sub>), of order 1,152, and W(E<sub>6</sub>), of order 51,840; only the control held</td></tr>
+          <tr><td>Exotic fibres</td><td>Is each type-B shape's graded ring of functions on its corners the cohomology of one of Kato's exotic Springer fibres, as type A's are of ordinary ones?</td><td><span class="badge gold">6 of 7 held</span> Hilbert series in all 127 type-B shapes, including the 70 that match no ordinary fibre, and full characters in all 87 with <i>n</i> ≤ 6; each shape matches exactly one orbit, given by a block rule read off its coordinates, which held out of sample on B<sub>7</sub> and B<sub>8</sub> (40 of 40). The failure was a test that named representations by fake degrees, which collide; it was replaced, and the replacement held</td></tr>
+          <tr><td>Type B proof 1</td><td>A proof when no coordinate is zero, and a reduction for zero coordinates</td><td><span class="badge gold">2 of 3 held, one incomplete</span> with no zero coordinate the ring is the square-free sign monomials times the Garsia–Procesi ring of the squares, matching 43 of 43 shapes and every exotic row up to <i>n</i> = 9; the check at <i>n</i> = 10 was not reached here and was completed in the next part</td></tr>
+          <tr><td>Type B proof 2</td><td>The same identity at <i>n</i> = 10, and for every <i>n</i></td><td><span class="badge ok">all 3 held</span> at <i>n</i> = 10 by modular arithmetic (42 of 42 rows); for every <i>n</i> it is Liu and Shoji's Lemma 3.4, which rests on Achar and Henderson; with zero coordinates, 56 of 56 ring sets match the block rule's row, the largest with 23,040 corners</td></tr>
+          <tr><td>Type B proof 3</td><td>Are the corners' rings Shoji's modules?</td><td><span class="badge ok">4 of 4 held</span> yes: a product of roots generates all the harmonics, so the ring is Shoji's module for every shape and every <i>n</i>, using Kato's theorem when a coordinate is zero; checked by exact closures in 116 of 116 ring sets with <i>n</i> ≤ 6</td></tr>
+          <tr><td>Type B proof 4</td><td>What holds without Kato's theorem?</td><td><span class="badge ok">2 of 2 held</span> every shape with one nonzero block, for every <i>n</i> (27 of 27 checked), and the extreme pieces of every shape (111 of 111)</td></tr>
+          <tr><td>Half orbits</td><td>Type D: when the product of the signs is fixed, what is the ring of the half orbit?</td><td><span class="badge bad">1 of 2 held</span> it splits over pairs of complementary sign patterns, which matches the catalogue in 31 of 31 shapes; the guess that it is the type-B ring divided by <i>x</i><sub>1</sub>⋯<i>x</i><sub><i>n</i></sub> failed in all 28 tested. With a zero coordinate a D<sub><i>n</i></sub> orbit is a B<sub><i>n</i></sub> orbit</td></tr>
+          <tr><td>Odd half orbits</td><td>Which half orbits are Shoji's modules?</td><td><span class="badge ok">2 of 2 held</span> for odd <i>n</i> the ring is a W(B<sub><i>n</i></sub>)-module and the odd demicubes are Shoji's modules; 18 of 27 odd half orbits have an exotic row's character, always that of an orbit with λ′ + μ′ = ν. For even <i>n</i> the induced rows match exactly when ν is not very even (14 of 20)</td></tr>
+          <tr><td>Top degree</td><td>A rule for the top degree of a half orbit's ring</td><td><span class="badge gold">3 of 5 held</span> among the orbits with λ′ + μ′ = ν, those with |μ′| as large as possible but at most ⌊<i>n</i>/2⌋ give the top degree and top piece of all 55 odd half orbits, 28 of them out of sample at <i>n</i> = 7 and 9, and the top degree and dimension of all 40 even ones. Two statements about even <i>n</i> failed, kept: below the top some rings are not restricted Shoji modules, and one very even shape has a mixed top</td></tr>
+          <tr><td>Generated by the top</td><td>Are the odd half orbits' rings generated by their top degree?</td><td><span class="badge ok">1 of 1 held</span> yes, in 55 of 55; with one maximiser the ring is then Shoji's module itself, without Kato's theorem (31 cases). Read after the run: with ties the character is the inclusion–exclusion of exotic rows over joins (24 of 24)</td></tr>
+          <tr><td>Join rule</td><td>The join rule out of sample, and as subspaces</td><td><span class="badge ok">3 of 3 held</span> on 32 new half orbits at <i>n</i> = 9 and 11, including the first four-way ties; the harmonics of two tied modules meet exactly in their join's (42 of 42 pairs); every ring generated by its top degree, 87 odd half orbits in all</td></tr>
+          <tr><td>Lattice law</td><td>For Shoji's modules of one Jordan type: does inclusion follow the order, are intersections joins, and do sums obey inclusion–exclusion?</td><td><span class="badge ok">3 of 3 held</span> in all 81 shapes ν with <i>n</i> ≤ 11 and at most 840 arrangements: 11,248 inclusion tests, 808 incomparable pairs and 182 sets of three or four</td></tr>
+          <tr><td>Order law, up</td><td>Prove that going up the lattice gives quotients</td><td><span class="badge ok">proved; 3 of 3 checks held</span> for every <i>n</i>, by an explicit identity: one derivative for each coordinate that moves, then an alternating sum, gives the next module's product of roots. Checked on 25,418 covers up to <i>n</i> = 16, on 21 local identities and on 122 covers in full</td></tr>
+          <tr><td>Graded pieces</td><td>What does each level of the lattice hold?</td><td><span class="badge ok">3 of 3 held</span> each module's character is its exotic row, checked directly without Kato's theorem on 333 orbits; swapping (λ′; μ′) for (μ′; λ′) turns each level's piece into its sign twist, with the tops aligned, in 338 of 338</td></tr>
+          <tr><td>Order law, down</td><td>Prove the converse</td><td><span class="badge ok">proved; 1 of 1 check held</span> a module lies inside another only where the lattice says so, for every <i>n</i>: at the top degree in the squares each module holds only the Specht modules its orbit allows. With the previous proof, the order law holds in both directions</td></tr>
+          <tr><td>Two rows</td><td>For two-row Jordan types, does each module come down to a set of labels?</td><td><span class="badge ok">2 of 2 held</span> yes: the bottom module holds each representation at most once in each degree (proved), so each module is a set of these labels; all 3,563 labels have a level, in all 36 two-row shapes up to <i>n</i> = 12</td></tr>
+          <tr><td>Level formula</td><td>A formula for each label's level</td><td><span class="badge ok">2 of 2 held</span> a label lies in a module exactly when three inequalities in their rows hold. Registered before the computed levels were read, it matched all 3,227 labels of the 23 shapes not used to find it, and all 336 labels of the 13 shapes that were</td></tr>
+          <tr><td>Two rows, proved</td><td>Prove the formula for every <i>n</i></td><td><span class="badge ok">proved; 3 of 3 checks held</span> so the lattice law holds for every two-row Jordan type, without Kato's theorem: products of one derivative per column bound what each module can hold, and Specht polynomials built from the right derivatives show that it holds it. The construction was run in 2,980 cases</td></tr>
         </tbody>
       </table>
     </div>
@@ -239,17 +264,26 @@
     <h2 id="ga-next-title">Where it stands</h2>
     <p>The atlas's 61 stops were done by 12 December 2026, each with its
       <a href="https://github.com/PolyLabs-research/geometry-atlas/tree/main/docs">predictions and report</a>,
-      and the study of the shapes' vibrations that grew out of them by 14 December. The note,
+      and the study of the shapes' vibrations that grew out of them by 14 December. The first note,
       <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/wythoff-theta2.pdf">Wythoffian polytopes and the second eigenspace of their edge graphs</a>,
       is a preprint, <a href="https://github.com/PolyLabs-research/geometry-atlas/releases/tag/note-v1.0">released as note-v1.0</a>;
       the exponent law came after it and is written up on its own. The Lean proofs are in
       <a href="https://github.com/PolyLabs-research/geometry-atlas/tree/main/lean">lean/</a>, and
       every report says how to run its checks again.</p>
-    <p>The record names two next steps for the ladder. One is an estimate of each rung's
-      frequency from its degree, in the way Funk and Hecke's formula gives the sphere's, exact for
-      the shapes whose corners form designs; it would say why degree sets the order and when it
-      does not. The other is a full test, in type A, of whether the order follows the dominance
-      order of partitions. Why the Casimir rule fails half the time in type D was not
-      examined.</p>
+    <p>From 14 December the study turned to the graded rings of functions on the corners. In type B
+      they are Shoji's modules for every shape, the cohomology of Kato's exotic Springer fibres: the
+      second note,
+      <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/typeb-shoji.pdf">Orbit harmonics for the hyperoctahedral group and Shoji's modules</a>,
+      is a draft, revised after an independent review that found no error in its proofs. In type D
+      the half orbits led to a lattice of Shoji's modules of one Jordan type. Its order law is proved
+      in both directions, and its whole structure for two-row Jordan types; the third note,
+      <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">Shoji's modules of one Jordan type</a>,
+      is a draft.</p>
+    <p>The records name what is open. For the lattice: the law beyond two rows, where a
+      representation can occur more than once and labels alone no longer decide; a proof of the
+      duality under the swap; and, for half orbits, a proof of the rule and of generation by the top
+      degree for odd <i>n</i>, and a description below the top degree for even <i>n</i>. For the
+      ladder, stage 7 found why degree orders the rungs; a bound on how far a representation's
+      lowest frequency can fall outside its degree's band is still missing.</p>
   </section>
 </main>

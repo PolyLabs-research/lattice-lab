@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoji's modules, from the corners of a polytope</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f9;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink-2: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --ring: rgba(11, 11, 11, 0.10);
+    --s1: #257de0;   /* blue: bars, B-columns, plain lattice nodes */
+    --s2: #f47230;   /* orange: D-columns, highlighted pair */
+    --s3: #00b894;   /* aqua: the join */
+    --wash: rgba(37, 125, 224, 0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --ring: rgba(255, 255, 255, 0.10);
+      --s1: #338ced; --s2: #e76624; --s3: #00a888; --wash: rgba(51, 140, 237, 0.12);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255, 255, 255, 0.10);
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --wash: rgba(51, 140, 237, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 8px 0 6px; }
+  .sub { color: var(--ink-2); margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 44px 0 10px; padding-top: 8px; border-top: 1px solid var(--grid); }
+  h3 { font-size: 17px; margin: 26px 0 6px; }
+  p, li { max-width: 72ch; }
+  .card {
+    background: var(--surface); border: 1px solid var(--ring); border-radius: 10px;
+    padding: 16px 18px; margin: 16px 0;
+  }
+  .formula {
+    background: var(--surface); border: 1px solid var(--ring); border-radius: 8px;
+    padding: 10px 14px; margin: 12px 0; font-size: 17px; text-align: center;
+  }
+  .note { color: var(--ink-2); font-size: 14px; }
+  .key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink-2); margin: 6px 0 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 10px 0; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+  th { color: var(--ink-2); font-weight: 600; font-size: 13px; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .fig { text-align: center; font-size: 14px; color: var(--ink-2); }
+  .fig svg { display: block; margin: 0 auto 4px; }
+  select, button {
+    font: inherit; font-size: 15px; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--axis); border-radius: 6px; padding: 5px 9px;
+  }
+  button { cursor: pointer; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+  .explorer { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 680px) { .explorer { grid-template-columns: 1fr; } }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 15px; }
+  .kv dt { color: var(--ink-2); }
+  .kv dd { margin: 0; }
+  .big { font-size: 19px; }
+  .status { font-size: 13px; font-weight: 600; white-space: nowrap; }
+  .tip {
+    position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); border-radius: 8px; padding: 7px 10px; font-size: 13px; max-width: 280px;
+  }
+  .tip strong { font-size: 15px; display: block; }
+  svg text { fill: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  svg .muted { fill: var(--ink-2); }
+  .hit:focus { outline: none; }
+  .hit:focus-visible + .mark, .hit:hover + .mark { opacity: 0.78; }
+  dl.gloss dt { font-weight: 600; margin-top: 10px; }
+  dl.gloss dd { margin: 2px 0 0 0; color: var(--ink); }
+  code { font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div>
+    <h1>Shoji's modules, from the corners of a polytope</h1>
+    <p class="sub">What the geometry atlas found about the functions on the corners of symmetric polytopes, in types B and D:
+      where Shoji's modules come in, what they are, and what is proved.</p>
+  </div>
+  <button id="theme" type="button" aria-label="Switch between light and dark">Light / dark</button>
+</header>
+
+<h2>1. The question: functions on the corners</h2>
+<p>Take a polytope whose symmetries are generated by reflections: a square, a cube, an octahedron, and their relatives in
+  higher dimensions. Its corners are finitely many points in ℝ<sup>n</sup>. Every function on the corners can be written as a
+  polynomial in the coordinates x<sub>1</sub>, …, x<sub>n</sub>. The question the atlas asks is:</p>
+<div class="formula">how many genuinely new functions does each degree of polynomial add?</div>
+<p>On the four corners (±1, ±1) of the square, the answers are:</p>
+<ul>
+  <li><strong>degree 0:</strong> the constant 1;</li>
+  <li><strong>degree 1:</strong> x<sub>1</sub> and x<sub>2</sub>;</li>
+  <li><strong>degree 2:</strong> x<sub>1</sub>x<sub>2</sub>. Here x<sub>1</sub><sup>2</sup> adds nothing, since it equals 1 on every corner.</li>
+</ul>
+<p>That is 1 + 2 + 1 = 4 functions, one per corner. The list of counts is the <em>Hilbert series</em>, written
+  1 + 2q + q<sup>2</sup>.</p>
+<p>The symmetry group permutes the corners, so each degree is also a representation of the group. Together they make a graded
+  ring R<sub>X</sub>, the <em>orbit harmonics</em> of the corner set X. It has an equivalent picture as a space of polynomials, the
+  harmonics H<sub>X</sub>:</p>
+<ul>
+  <li>H<sub>X</sub> contains the lowest-degree way of writing each function on the corners;</li>
+  <li>it is closed under taking derivatives;</li>
+  <li>it is closed under the symmetries.</li>
+</ul>
+
+<div class="grid2" id="corners"></div>
+
+<h2>2. Type B: the cube's symmetry group</h2>
+<p><strong>The group.</strong> W(B<sub>n</sub>) is all permutations of the n coordinates together with all sign changes. It is
+  the cube's symmetry group, of order 2<sup>n</sup>·n!.</p>
+<p><strong>A corner set is one orbit.</strong> Wythoff's construction picks one point; the polytope's corners are all its signed
+  permutations. For the ring, only the point's pattern matters:</p>
+<ul>
+  <li><strong>ν</strong> lists the sizes of the blocks of equal nonzero absolute values;</li>
+  <li><strong>z</strong> counts the zero coordinates.</li>
+</ul>
+<p>For example, the cube's corner (½, ½, ½) has ν = (3), z = 0; the octahedron's (1, 0, 0) has ν = (1), z = 2; and the
+  cuboctahedron's (1, 1, 0) has ν = (2), z = 1.</p>
+
+<h3>Shoji's module</h3>
+<p><strong>The label.</strong> Shoji's modules are labelled by <em>double partitions</em> ξ = (λ; μ): two Young diagrams with n
+  boxes between them.</p>
+<p><strong>The recipe.</strong></p>
+<ol>
+  <li><strong>One polynomial f<sub>ξ</sub>.</strong> Give every column of λ and of μ its own set of coordinates.
+    <ul>
+      <li>Each column of <strong>μ</strong> (a <em>B-column</em>) contributes Π x<sub>a</sub> · Π (x<sub>a</sub><sup>2</sup> − x<sub>b</sub><sup>2</sup>)
+        over its coordinates: the product of the roots of B<sub>c</sub>.</li>
+      <li>Each column of <strong>λ</strong> (a <em>D-column</em>) contributes only Π (x<sub>a</sub><sup>2</sup> − x<sub>b</sub><sup>2</sup>):
+        the roots of D<sub>c</sub>.</li>
+      <li>f<sub>ξ</sub> is the product. Its degree is b(ξ) = 2n(λ) + 2n(μ) + |μ|, where n(λ) = Σ (i − 1) λ<sub>i</sub>.</li>
+    </ul></li>
+  <li><strong>All its symmetric images:</strong> V<sup>ξ</sup> is the span of all signed permutations of f<sub>ξ</sub>. It is one
+    irreducible representation χ<sup>ξ</sup>.</li>
+  <li><strong>All their derivatives:</strong> H<sup>ξ</sup> is everything you can reach by differentiating. Shoji's module is
+    R<sup>ξ</sup> = ℂ[x] / Ann(V<sup>ξ</sup>), which has the same graded dimensions as H<sup>ξ</sup>.</li>
+</ol>
+<p><strong>Where the geometry comes in.</strong> Shoji conjectured that the graded character of R<sup>ξ</sup> is given by his
+  Kostka functions for double partitions. Kato proved this (Shoji's conjecture, Amer. J. Math. 2017). The same functions are the
+  cohomology of Kato's <em>exotic Springer fibres</em>, one for each orbit ξ of his exotic nilpotent cone. In type A the analogue is
+  Garsia–Procesi: the corners of a permutohedron-type orbit give the cohomology of an ordinary Springer fibre.</p>
+
+<h3>Explore: corner sets and their modules</h3>
+<div class="card">
+  <label for="pick">Pick a corner set </label>
+  <select id="pick"></select>
+  <div class="explorer" style="margin-top:14px">
+    <div>
+      <dl class="kv" id="facts"></dl>
+      <div id="young" style="margin-top:12px"></div>
+      <div class="legend">
+        <span><span class="key" style="background:var(--s1)"></span>μ: B-columns (x's and squared differences)</span>
+        <span><span class="key" style="background:var(--s2)"></span>λ: D-columns (squared differences only)</span>
+      </div>
+    </div>
+    <div>
+      <div class="note">Hilbert series of R<sup>ξ</sup>: how many new functions each degree adds</div>
+      <div id="hsbars"></div>
+      <div class="big" id="hspoly" style="text-align:center"></div>
+    </div>
+  </div>
+</div>
+
+<table aria-label="Worked examples">
+  <thead><tr><th>corner set</th><th>corners</th><th>ν, z</th><th>ξ</th><th>f<sub>ξ</sub></th><th>Hilbert series</th></tr></thead>
+  <tbody id="extable"></tbody>
+</table>
+
+<h3>The type-B theorem</h3>
+<div class="card">
+  <p style="margin-top:0"><strong>Every type-B corner set has Shoji's module as its ring:</strong>
+    R<sub>X</sub> = R<sup>ξ(ν, z)</sup>. The orbit comes from the block rule:</p>
+  <div class="formula">ξ(ν, z) = ( (z) ∪ {min(ν<sub>i</sub>, z)} ; {ν<sub>i</sub> − z : ν<sub>i</sub> &gt; z} )</div>
+  <p><strong>Checked:</strong> full characters for all 87 shapes with n ≤ 6, and Hilbert series for all 127 with n ≤ 8.</p>
+  <p><strong>Proved for every n.</strong> It uses Kato's theorem when there are zero coordinates. Without Kato it is proved when
+    nothing is zero, when there is one nonzero block, and for the extreme pieces. With no zeros the ring has a closed form:
+    the squarefree sign monomials times a Garsia–Procesi ring in the squares, H̃<sub>ν</sub>[X + qY; q<sup>2</sup>].</p>
+  <p class="note" style="margin-bottom:0">Ordinary Springer fibres of SO or Sp fail on 70 of the 127 shapes; the exotic ones fit all
+    127.</p>
+</div>
+
+<h2>3. Type D: half the corners</h2>
+<p>Keep only the corners with an even (or only those with an odd) number of minus signs. From the cube this gives the
+  tetrahedron. These <em>half orbits</em> have all coordinates nonzero, and the product of their signs is fixed. Their symmetry
+  group is W(D<sub>n</sub>), which allows only even numbers of sign changes.</p>
+<p>For odd n the ring of a half orbit is still a W(B<sub>n</sub>)-module, and it is built from Shoji's modules again. The tetrahedron
+  is R<sup>(2;1)</sup>: f = x<sub>1</sub>, so H = span{1, x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>}, giving 1 + 3 = 4.</p>
+
+<h3>The rule</h3>
+<p><strong>The candidates.</strong> Write ν for the half orbit's blocks. The candidate orbits are the ξ′ = (λ′; μ′) with
+  λ′ + μ′ = ν row by row; these are the orbits whose x has Jordan type ν. On these candidates b(ξ′) = 2n(ν) + |μ′|.</p>
+<p><strong>The maximizers M(ν).</strong> Take the candidates with |μ′| as large as possible, but at most ⌊n/2⌋. |μ′| is the
+  number of coordinates whose sign the representation sees, and ⌊n/2⌋ is the lower half of the sign patterns.</p>
+<ul>
+  <li><strong>The top degree.</strong> The ring's top degree is ⊕ χ<sup>ξ′</sup> over M(ν), each once.</li>
+  <li><strong>One maximizer.</strong> The ring <em>is</em> Shoji's module R<sup>ξ′</sup>.</li>
+  <li><strong>Several maximizers (ties).</strong> The ring is generated by their top pieces together. Its character is the
+    inclusion–exclusion of their Shoji modules over <em>joins</em>, where the join takes the larger λ′ in each row.</li>
+</ul>
+
+<div class="card">
+  <p style="margin-top:0"><strong>Example: 80 corners in five dimensions.</strong> The corners are the signed permutations of
+    (3/2, ½, ½, ½, −½) with an odd number of minus signs, so ν = (4, 1). Two orbits tie: (21;2) and (3;11). Their join is
+    (31;1). Degree by degree, the half orbit's ring is the first module plus the second minus the join:</p>
+  <table aria-label="The 80-corner half orbit, degree by degree">
+    <thead><tr><th>degree</th><th class="num">0</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">total</th></tr></thead>
+    <tbody id="tietable"></tbody>
+  </table>
+  <p class="note" style="margin-bottom:0">Read off 24 tie ring sets, then registered and confirmed on 32 new ones at n = 9 and
+    n = 11. Those include four-way ties such as ν = (8, 2, 1), where the 15 terms of the inclusion–exclusion collapse to four rows
+    minus three joins.</p>
+</div>
+
+<h2>4. The lattice underneath</h2>
+<p><strong>The lattice.</strong> Fix ν. All the orbits ξ = (λ′; μ′) with λ′ + μ′ = ν form a lattice Ξ(ν), ordered by λ′ row by
+  row. At the bottom is (∅; ν), the type-B corner set with no zeros. At the top is (ν; ∅). Going up, b falls and the modules shrink.</p>
+<p><strong>The law.</strong> The atlas found that Shoji's modules follow the lattice exactly:</p>
+<ul>
+  <li><strong>Going up gives quotients:</strong> H<sup>η</sup> ⊆ H<sup>ξ</sup> exactly when ξ ≤ η.</li>
+  <li><strong>Meeting is joining:</strong> H<sup>ξ</sup> ∩ H<sup>η</sup> = H<sup>ξ∨η</sup>.</li>
+  <li><strong>Sums obey inclusion–exclusion</strong> over joins.</li>
+</ul>
+<p>The tie rule for half orbits is the special case where the set is M(ν). Hover over a node to see its Hilbert series.</p>
+<div class="card">
+  <div id="lattice"></div>
+  <div class="legend">
+    <span><span class="key" style="background:var(--s1)"></span>orbit in Ξ(3, 1)</span>
+    <span><span class="key" style="background:var(--s2)"></span>an incomparable pair</span>
+    <span><span class="key" style="background:var(--s3)"></span>their join</span>
+  </div>
+  <p class="note" style="margin-bottom:0">H<sup>(11;2)</sup> and H<sup>(2;11)</sup> have the same Hilbert series,
+    1 + 4q + 9q<sup>2</sup> + 12q<sup>3</sup> + 6q<sup>4</sup>, but are different spaces. They meet exactly in H<sup>(21;1)</sup>.
+    So their sum has 32 + 32 − 22 = 42 dimensions, degree by degree. The bottom, with 64, is the B<sub>4</sub>-orbit of
+    (1, 1, 1, 2). The top, with 8, is the 16-cell.</p>
+</div>
+
+<h3>Why it holds when ν = (n)</h3>
+<p>For ν = (n) the lattice is a chain (a; n − a), and f<sub>(a;n−a)</sub> = x<sub>1</sub> ⋯ x<sub>n−a</sub>. So H<sup>(a;n−a)</sup>
+  is the span of the squarefree monomials of degree at most n − a. The square, cube and tesseract above are the bottoms of these
+  chains. One basis, the squarefree monomials, fits every level at once, and that is exactly what makes the law automatic. For general
+  ν such a basis is not yet known.</p>
+
+<h3>The proved part</h3>
+<p><strong>The step.</strong> Going up one step in Ξ(ν) moves a few coordinates out of a B-column, which has x's, into a
+  D-column, which has none.</p>
+<p><strong>The identity.</strong> Differentiate f<sub>ξ</sub> once in each moved coordinate, then alternate over the
+  coordinates of the new column. If the step moves rows i to j of one block, the result is exactly c·f<sub>η</sub>, with</p>
+<div class="formula">|c| = (i−1)! (j−i+1)! · Π<sub>t=i−1…j−1</sub> (2t + 1) ≠ 0</div>
+<p><strong>The theorem.</strong> For every n, ξ ≤ η implies R<sup>η</sup> is a quotient of R<sup>ξ</sup>. It needs no geometry
+  and no Kato. As a consequence, the whole law holds whenever Ξ(ν) is a chain: ν with at most two part sizes, differing by one.</p>
+<p><strong>The converse.</strong> If ξ ≰ η, then H<sup>η</sup> is not inside H<sup>ξ</sup>. All root products of one Jordan type
+  share the same top degree in the squares y = x². At that degree, derivatives can only move coordinates out of the sign set, so
+  H<sup>ξ</sup> holds only Specht modules (α ⊆ μ′, γ ⊇ λ′) there. The order part of the law is therefore proved in full. What
+  remains open is that intersections are no bigger than the join's, and inclusion–exclusion.</p>
+
+<h2>5. What is proved, what is computed</h2>
+<table aria-label="Status of each statement">
+  <thead><tr><th>statement</th><th>status</th><th>where</th></tr></thead>
+  <tbody>
+    <tr><td>Type-B corner ring = Shoji's module, block rule</td><td class="status">proved, all n (Kato with zeros)</td><td>exotic-proof reports, note</td></tr>
+    <tr><td>Closed form with no zeros, H̃<sub>ν</sub>[X + qY; q<sup>2</sup>]</td><td class="status">proved, all n</td><td>exotic-proof-2</td></tr>
+    <tr><td>Half orbits, odd n: top-degree rule (largest |μ′| ≤ ⌊n/2⌋)</td><td class="status">computed, 87 ring sets, n ≤ 11</td><td>typeD-3, -4, -5</td></tr>
+    <tr><td>Half orbits, odd n: generated by the top degree</td><td class="status">computed, 87 ring sets</td><td>typeD-4, -5</td></tr>
+    <tr><td>Half orbits, odd n: ties follow inclusion–exclusion over joins</td><td class="status">computed, 53 tie ring sets</td><td>typeD-4, -5</td></tr>
+    <tr><td>Lattice law: H<sup>η</sup> ⊆ H<sup>ξ</sup> exactly when ξ ≤ η</td><td class="status">proved, all n (both directions)</td><td>typeD-7, -9</td></tr>
+    <tr><td>Graded pieces: exotic rows' characters, swap twist ε</td><td class="status">computed, 338 orbits, n ≤ 8</td><td>typeD-8</td></tr>
+    <tr><td>Lattice law: intersections are joins, inclusion–exclusion</td><td class="status">computed, 81 ν, n ≤ 11</td><td>typeD-6</td></tr>
+    <tr><td>Lattice law, whole, when Ξ(ν) is a chain</td><td class="status">proved, all n</td><td>typeD-7</td></tr>
+    <tr><td>Two-row ν: the bottom is multiplicity-free, so the law is a statement about labels</td><td class="status">proved, all n</td><td>typeD-10</td></tr>
+    <tr><td>Two-row ν: every label has a level, given by λ′ ≤ (min(α₁, a − β₁ + t), min(α₂ + t, b − β₂)); so the whole lattice law holds</td><td class="status">proved, all n</td><td>typeD-10, -11, -12</td></tr>
+    <tr><td>Half orbits, even n: top degree and dimension</td><td class="status">computed, 40 ring sets</td><td>typeD-3</td></tr>
+    <tr><td>Half orbits, even n: below the top degree</td><td class="status">open (not a restricted Shoji module in general)</td><td>typeD-3</td></tr>
+  </tbody>
+</table>
+<p class="note">"Computed" means exact linear algebra modulo two large primes, on the stated ranges, with predictions registered
+  before each run. "Proved" means a written proof, checked exactly on small cases.</p>
+
+<h2>6. Glossary</h2>
+<dl class="gloss">
+  <dt>Orbit harmonics</dt><dd>The graded ring of functions on a finite point set, with each function written in its lowest
+    degree: ℂ[x] modulo the top-degree parts of the polynomials that vanish on the set.</dd>
+  <dt>Harmonics H</dt><dd>The polynomials killed by all those top-degree parts, used as differential operators. A space closed
+    under derivatives and symmetries, with the ring's dimensions in each degree.</dd>
+  <dt>W(B<sub>n</sub>), W(D<sub>n</sub>)</dt><dd>Signed permutations of n coordinates, all of them for B, an even number of sign
+    changes for D.</dd>
+  <dt>Double partition ξ = (λ; μ)</dt><dd>A pair of Young diagrams with n boxes in total. It labels an irreducible representation
+    χ<sup>ξ</sup> of W(B<sub>n</sub>), and an orbit of Kato's exotic nilpotent cone.</dd>
+  <dt>b(ξ)</dt><dd>2n(λ) + 2n(μ) + |μ|: the degree where χ<sup>ξ</sup> first appears among polynomials, and the top degree of
+    R<sup>ξ</sup>.</dd>
+  <dt>Jordan type ν, Ξ(ν)</dt><dd>The orbits with λ′ + μ′ = ν row by row: those whose nilpotent part has Jordan type ν.</dd>
+  <dt>Join ξ ∨ η</dt><dd>Take the larger λ′ in each row. This gives the smallest orbit above both in Ξ(ν).</dd>
+  <dt>Kostka functions</dt><dd>The polynomials in q that give R<sup>ξ</sup>'s graded character: Shoji's, for double partitions.</dd>
+</dl>
+<p class="note">Sources in the repository: docs/symmetry/exotic-report.md, exotic-proof-*-report.md, the notes
+  <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/typeb-shoji.pdf">note/typeb-shoji.pdf</a> (type B) and
+  <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">note/lattice-shoji.pdf</a> (the lattice),
+  and typeD-report.md to typeD-12-report.md.</p>
+</main>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+// ---------------------------------------------------------------- data (computed exactly; see the reports)
+const EXAMPLES = [
+  { key: "square", label: "Square (2D)", corner: "(±1, ±1)", nu: "(2)", z: 0, xi: ["", "2"], kind: "B",
+    f: "x₁x₂", hs: [1, 2, 1] },
+  { key: "cube", label: "Cube (3D)", corner: "(±½, ±½, ±½)", nu: "(3)", z: 0, xi: ["", "3"], kind: "B",
+    f: "x₁x₂x₃", hs: [1, 3, 3, 1] },
+  { key: "tesseract", label: "Tesseract (4D)", corner: "(±½, ±½, ±½, ±½)", nu: "(4)", z: 0, xi: ["", "4"], kind: "B",
+    f: "x₁x₂x₃x₄", hs: [1, 4, 6, 4, 1] },
+  { key: "octahedron", label: "Octahedron (3D)", corner: "(±1, 0, 0) and permutations", nu: "(1)", z: 2, xi: ["21", ""],
+    kind: "B", f: "x₁² − x₂²", hs: [1, 3, 2] },
+  { key: "16cell", label: "16-cell (4D)", corner: "(±1, 0, 0, 0) and permutations", nu: "(1)", z: 3, xi: ["31", ""],
+    kind: "B", f: "x₁² − x₂²", hs: [1, 4, 3] },
+  { key: "cubocta", label: "Cuboctahedron (3D)", corner: "(±1, ±1, 0) and permutations", nu: "(2)", z: 1, xi: ["11", "1"],
+    kind: "B", f: "x₁(x₂² − x₃²)", hs: [1, 3, 5, 3] },
+  { key: "tetra", label: "Tetrahedron (3D, half cube)", corner: "(±½, ±½, ±½), odd number of minus signs", nu: "(3)", z: 0,
+    xi: ["2", "1"], kind: "D", f: "x₁", hs: [1, 3] },
+];
+const TIE = { rows: [
+  { name: "Shoji module (21;2)", hs: [1, 5, 14, 25, 20] },
+  { name: "+ Shoji module (3;11)", hs: [1, 5, 14, 20, 10] },
+  { name: "− Shoji module (31;1), the join", hs: [1, 5, 14, 15, 0] },
+  { name: "= the half orbit's ring", hs: [1, 5, 14, 30, 30], strong: true },
+] };
+const LATTICE = [  // nu = (3,1): name, lambda' (aligned), position, label offset, Hilbert series, graded piece over the covers
+  { id: ".31", label: "(∅;31)", lam: [0, 0], at: [280, 322], lab: [16, -2, "start"], hs: [1, 4, 9, 16, 19, 12, 3], piece: 8 },
+  { id: "1.21", label: "(1;21)", lam: [1, 0], at: [280, 254], lab: [16, 8, "start"], hs: [1, 4, 9, 16, 18, 8], piece: 14 },
+  { id: "11.2", label: "(11;2)", lam: [1, 1], at: [165, 186], lab: [-16, -2, "end"], hs: [1, 4, 9, 12, 6], piece: 10, role: 2 },
+  { id: "2.11", label: "(2;11)", lam: [2, 0], at: [395, 186], lab: [16, -2, "start"], hs: [1, 4, 9, 12, 6], piece: 10, role: 2 },
+  { id: "21.1", label: "(21;1)", lam: [2, 1], at: [280, 118], lab: [16, -16, "start"], hs: [1, 4, 9, 8], piece: 14, role: 3 },
+  { id: "31.", label: "(31;∅)", lam: [3, 1], at: [280, 50], lab: [16, -2, "start"], hs: [1, 4, 3], piece: 8 },
+];
+const EDGES = [[".31", "1.21"], ["1.21", "11.2"], ["1.21", "2.11"], ["11.2", "21.1"], ["2.11", "21.1"], ["21.1", "31."]];
+
+// ---------------------------------------------------------------- helpers
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, attrs) {
+  const t = el("text", Object.assign({ x, y }, attrs || {}), parent);
+  t.textContent = s;
+  return t;
+}
+const SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+function poly(hs) {
+  const parts = [];
+  hs.forEach((c, d) => {
+    if (!c) return;
+    const q = d === 0 ? "" : d === 1 ? "q" : "q" + String(d).split("").map(ch => SUP[ch]).join("");
+    parts.push((c === 1 && d > 0 ? "" : String(c)) + q);
+  });
+  return parts.join(" + ");
+}
+const tip = document.getElementById("tip");
+function showTip(evt, value, label) {
+  tip.textContent = "";
+  const s = document.createElement("strong");
+  s.textContent = value;
+  const l = document.createElement("span");
+  l.textContent = label;
+  tip.appendChild(s);
+  tip.appendChild(l);
+  tip.style.display = "block";
+  let x, y;
+  if (evt && evt.clientX !== undefined && evt.type !== "focus") { x = evt.clientX; y = evt.clientY; }
+  else { const r = evt.target.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top; }
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, x - w / 2)) + "px";
+  tip.style.top = Math.max(8, y - h - 12) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+function hover(target, value, label) {
+  target.setAttribute("tabindex", "0");
+  target.addEventListener("pointermove", e => showTip(e, value, label));
+  target.addEventListener("pointerleave", hideTip);
+  target.addEventListener("focus", e => showTip(e, value, label));
+  target.addEventListener("blur", hideTip);
+}
+
+// ---------------------------------------------------------------- Hilbert-series columns (one series, blue)
+function hsChart(container, hs, title) {
+  container.textContent = "";
+  const W = 320, H = 170, padL = 30, padB = 30, padT = 12, top = Math.max(...hs);
+  const nice = top <= 4 ? 4 : top <= 8 ? 8 : top <= 20 ? 20 : top <= 40 ? 40 : Math.ceil(top / 10) * 10;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": title + ": " + poly(hs) }, container);
+  const plotH = H - padB - padT, band = (W - padL - 8) / hs.length, bw = Math.min(24, band * 0.55);
+  for (let g = 0; g <= 2; g++) {
+    const v = nice * g / 2, y = padT + plotH - plotH * v / nice;
+    el("line", { x1: padL, x2: W - 4, y1: y, y2: y, stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    txt(svg, padL - 6, y + 4, String(v), { "text-anchor": "end", "font-size": 11, class: "muted" });
+  }
+  el("line", { x1: padL, x2: W - 4, y1: padT + plotH, y2: padT + plotH, stroke: "var(--axis)", "stroke-width": 1 }, svg);
+  hs.forEach((v, d) => {
+    const cx = padL + band * (d + 0.5), h = plotH * v / nice, y = padT + plotH - h;
+    const r = Math.min(4, h / 2);
+    const path = `M${cx - bw / 2},${padT + plotH} V${y + r} Q${cx - bw / 2},${y} ${cx - bw / 2 + r},${y} H${cx + bw / 2 - r} ` +
+                 `Q${cx + bw / 2},${y} ${cx + bw / 2},${y + r} V${padT + plotH} Z`;
+    const hit = el("rect", { x: cx - band / 2, y: padT, width: band, height: plotH, fill: "transparent", class: "hit" }, svg);
+    el("path", { d: path, fill: "var(--s1)", class: "mark" }, svg);
+    txt(svg, cx, H - padB + 16, String(d), { "text-anchor": "middle", "font-size": 12, class: "muted" });
+    hover(hit, String(v), `new functions of degree ${d}`);
+  });
+  txt(svg, padL + (W - padL) / 2, H - 2, "degree", { "text-anchor": "middle", "font-size": 11, class: "muted" });
+}
+
+// ---------------------------------------------------------------- double Young diagram with coordinates
+function young(container, lam, mu) {
+  container.textContent = "";
+  const L = lam.split("").map(Number), M = mu.split("").map(Number);
+  const conj = p => { const out = []; for (let c = 0; c < (p[0] || 0); c++) out.push(p.filter(x => x > c).length); return out; };
+  const cell = 30, gap = 2, sep = 34;
+  const wM = (M[0] || 0) * (cell + gap), wL = (L[0] || 0) * (cell + gap);
+  const rows = Math.max(L.length, M.length, 1);
+  const W = Math.max(wM, 40) + sep + Math.max(wL, 40) + 20, H = rows * (cell + gap) + 30;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: Math.min(W * 1.15, 360), role: "img",
+                          "aria-label": `double diagram: lambda ${lam || "empty"}, mu ${mu || "empty"}` }, container);
+  // coordinates: mu's columns first, then lambda's, each filled top to bottom
+  let k = 1;
+  const draw = (p, x0, color, label) => {
+    txt(svg, x0, 12, label, { "font-size": 12, class: "muted" });
+    if (!p.length) { txt(svg, x0, 34, "∅", { "font-size": 16, class: "muted" }); return; }
+    conj(p).forEach((len, c) => {
+      for (let r = 0; r < len; r++) {
+        const x = x0 + c * (cell + gap), y = 20 + r * (cell + gap);
+        el("rect", { x, y, width: cell, height: cell, rx: 4, fill: color }, svg);
+        const t = txt(svg, x + cell / 2, y + cell / 2 + 5, "x" + String(k).split("").map(ch => "₀₁₂₃₄₅₆₇₈₉"[+ch]).join(""),
+                      { "text-anchor": "middle", "font-size": 13 });
+        t.style.fill = "#ffffff";
+        k++;
+      }
+    });
+  };
+  draw(M, 4, "var(--s1)", "μ");
+  draw(L, 4 + Math.max(wM, 40) + sep, "var(--s2)", "λ");
+}
+
+// ---------------------------------------------------------------- explorer
+const pick = document.getElementById("pick");
+EXAMPLES.forEach((e, i) => { const o = document.createElement("option"); o.value = i; o.textContent = e.label; pick.appendChild(o); });
+function render(i) {
+  const e = EXAMPLES[i];
+  const facts = document.getElementById("facts");
+  facts.textContent = "";
+  const sum = e.hs.reduce((a, b) => a + b, 0);
+  const rows = [
+    ["corners", `${e.corner}: ${sum}`],
+    ["blocks ν, zeros z", `ν = ${e.nu}, z = ${e.z}`],
+    ["orbit ξ", `(${e.xi[0] || "∅"}; ${e.xi[1] || "∅"})` + (e.kind === "D" ? " by the half-orbit rule" : " by the block rule")],
+    ["root product", e.f],
+  ];
+  for (const [k, v] of rows) {
+    const dt = document.createElement("dt"); dt.textContent = k;
+    const dd = document.createElement("dd"); dd.textContent = v;
+    facts.appendChild(dt); facts.appendChild(dd);
+  }
+  young(document.getElementById("young"), e.xi[0], e.xi[1]);
+  hsChart(document.getElementById("hsbars"), e.hs, e.label);
+  document.getElementById("hspoly").textContent = poly(e.hs) + ", total " + sum;
+}
+pick.addEventListener("change", () => render(+pick.value));
+pick.value = "1";
+render(1);
+
+// ---------------------------------------------------------------- examples table (the table view of the explorer)
+const tb = document.getElementById("extable");
+EXAMPLES.forEach(e => {
+  const tr = document.createElement("tr");
+  const sum = e.hs.reduce((a, b) => a + b, 0);
+  [e.label, String(sum), `ν = ${e.nu}, z = ${e.z}`, `(${e.xi[0] || "∅"}; ${e.xi[1] || "∅"})`, e.f, poly(e.hs)].forEach((v, j) => {
+    const td = document.createElement("td"); td.textContent = v;
+    if (j === 1) td.className = "num";
+    tr.appendChild(td);
+  });
+  tb.appendChild(tr);
+});
+
+// ---------------------------------------------------------------- the tie table
+const tt = document.getElementById("tietable");
+TIE.rows.forEach(r => {
+  const tr = document.createElement("tr");
+  const name = document.createElement("td"); name.textContent = r.name; tr.appendChild(name);
+  r.hs.forEach(v => { const td = document.createElement("td"); td.className = "num"; td.textContent = String(v); tr.appendChild(td); });
+  const tot = document.createElement("td"); tot.className = "num"; tot.textContent = String(r.hs.reduce((a, b) => a + b, 0));
+  tr.appendChild(tot);
+  if (r.strong) tr.style.fontWeight = "600";
+  tt.appendChild(tr);
+});
+
+// ---------------------------------------------------------------- lattice of nu = (3,1)
+(function lattice() {
+  const box = document.getElementById("lattice");
+  const W = 560, H = 360;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img",
+                          "aria-label": "The lattice of orbits of Jordan type (3,1) with their module dimensions" }, box);
+  const pos = {};
+  LATTICE.forEach(n => { pos[n.id] = { x: n.at[0], y: n.at[1] }; });
+  EDGES.forEach(([a, b]) => el("line", { x1: pos[a].x, y1: pos[a].y, x2: pos[b].x, y2: pos[b].y,
+                                         stroke: "var(--axis)", "stroke-width": 2 }, svg));
+  LATTICE.forEach(n => {
+    const { x, y } = pos[n.id];
+    const dim = n.hs.reduce((a, b) => a + b, 0);
+    const color = n.role === 2 ? "var(--s2)" : n.role === 3 ? "var(--s3)" : "var(--s1)";
+    const hit = el("circle", { cx: x, cy: y, r: 22, fill: "transparent", class: "hit" }, svg);
+    el("circle", { cx: x, cy: y, r: 8, fill: color, stroke: "var(--surface)", "stroke-width": 2, class: "mark" }, svg);
+    const [dx, dy, anchor] = n.lab;
+    txt(svg, x + dx, y + dy, n.label, { "font-size": 14, "text-anchor": anchor });
+    txt(svg, x + dx, y + dy + 17, `dim ${dim}`, { "font-size": 12, class: "muted", "text-anchor": anchor });
+    hover(hit, poly(n.hs) + "  (" + dim + ")", `R^${n.label}; graded piece over its covers: ${n.piece}`);
+  });
+  txt(svg, 10, 18, "up: larger λ′, smaller module", { "font-size": 12, class: "muted" });
+})();
+
+// ---------------------------------------------------------------- corner sketches
+(function corners() {
+  const box = document.getElementById("corners");
+  const P = (v) => [80 + v[0] * 46 + v[2] * 22, 82 - v[1] * 46 + v[2] * 14];   // oblique projection
+  const sketch = (title, verts, edges, mark, caption, strong) => {
+    const d = document.createElement("div"); d.className = "fig";
+    const svg = el("svg", { viewBox: "0 0 160 160", width: 150, role: "img", "aria-label": title }, d);
+    edges.forEach(([a, b]) => {
+      const [x1, y1] = P(verts[a]), [x2, y2] = P(verts[b]);
+      el("line", { x1, y1, x2, y2, stroke: strong ? "var(--grid)" : "var(--axis)", "stroke-width": 1.5 }, svg);
+    });
+    (strong || []).forEach(([a, b]) => {
+      const [x1, y1] = P(verts[a]), [x2, y2] = P(verts[b]);
+      el("line", { x1, y1, x2, y2, stroke: "var(--ink-2)", "stroke-width": 2 }, svg);
+    });
+    verts.forEach((v, i) => {
+      const [x, y] = P(v);
+      el("circle", { cx: x, cy: y, r: 5, fill: mark(i) ? "var(--s1)" : "var(--surface)",
+                     stroke: mark(i) ? "var(--surface)" : "var(--axis)", "stroke-width": 2 }, svg);
+    });
+    const c = document.createElement("div"); c.textContent = caption; d.appendChild(c);
+    box.appendChild(d);
+  };
+  const sq = [[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]];
+  sketch("square", sq, [[0, 1], [1, 2], [2, 3], [3, 0]], () => true, "square: 1 + 2q + q², 4 corners");
+  const cube = [];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) cube.push([a, b, c]);
+  const cubeEdges = [];
+  cube.forEach((u, i) => cube.forEach((v, j) => { if (i < j && u.filter((x, t) => x !== v[t]).length === 1) cubeEdges.push([i, j]); }));
+  sketch("cube", cube, cubeEdges, () => true, "cube: 1 + 3q + 3q² + q³");
+  const oct = [[1.2, 0, 0], [-1.2, 0, 0], [0, 1.2, 0], [0, -1.2, 0], [0, 0, 1.4], [0, 0, -1.4]];
+  const octEdges = [];
+  oct.forEach((u, i) => oct.forEach((v, j) => { if (i < j && Math.floor(i / 2) !== Math.floor(j / 2)) octEdges.push([i, j]); }));
+  sketch("octahedron", oct, octEdges, () => true, "octahedron: 1 + 3q + 2q²");
+  const odd = (v) => v.filter(x => x < 0).length % 2 === 1;
+  const tetEdges = [];
+  cube.forEach((u, i) => cube.forEach((v, j) => { if (i < j && odd(u) && odd(v)) tetEdges.push([i, j]); }));
+  sketch("tetrahedron in the cube", cube, cubeEdges, (i) => odd(cube[i]),
+         "tetrahedron: the cube's corners with an odd number of minus signs, 1 + 3q", tetEdges);
+})();
+
+// ---------------------------------------------------------------- theme toggle
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark"
+                                  : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+});
+</script>
+</body>
+</html>
