@@ -26,6 +26,7 @@ site/
     primes.html, tiny-alphazero.html, reckoner.html, protocell.html, microwave-background.html,
     grid-paths.html, lhc.html, research-loop.html, organisation.html, corpus-lens.html
                                      one page per programme
+    prime-geometry.html              Geometry atlas and Primes, with a two-turn walk and proofs
     protocell-chapter-2.html, protocell-chapter-3.html
                                      Protocell's later chapters, a second row under its page
     contact.html, 404.html
@@ -115,6 +116,12 @@ cards in step.
   `python3 recalculate.py` with NumPy to check the measurements.
 
 ## Rebuilding
+
+For the joint Geometry atlas and Primes note, run
+`python3 site/public/assets/prime-geometry/check.py`. The standalone check reproduces the
+five-pair table and compares the counting rules with direct enumeration. The browser figure
+uses the same five pairs in `public/assets/js/prime-geometry.js`. The note links to the Atlas
+records at the revision used in the comparison.
 
 ```bash
 uv run --no-sync python site/build_data.py     # after new records, pilots or proofs

@@ -99,7 +99,8 @@
       "public": true,
       "commit": "2527e45f6f7f4eac2a9931bae88a82455dd4fda0",
       "pages": [
-        "geometry-atlas"
+        "geometry-atlas",
+        "prime-geometry"
       ],
       "note": "Added on the owner's request of 14 December 2026; brought up to date on the owner's requests of 15 December 2026. The three explorers in public/assets/geometry-atlas/ are copies of docs/symmetry/galois-twins.html, slowest-drawing.html and shoji-modules.html at this commit; when those change, copy them again."
     },
