@@ -201,6 +201,11 @@ PAGES = {
         "on their slowest vibration, and the exponent law, proved for 373 shapes.",
         "geometry-atlas",
     ),
+    "prime-geometry": (
+        "The geometry of prime sums and the two-turn rule",
+        "Trade 11 and a 2 for 13. Which sums come back after two turns? Explore the cube, read the proof and check the counts with Geometry atlas and Primes.",
+        "geometry-atlas",
+    ),
     "organisation": (
         "the_organisation: a company of AI agents",
         "An open-source company of AI agents with gates between phases and a person who pays and "
@@ -241,8 +246,13 @@ NAV = [
 
 # A programme's own pages, shown as a second row on each of them.
 SUBNAV = {
+    "geometry-atlas": [
+        ("geometry-atlas", "Programme"),
+        ("prime-geometry", "Prime geometry"),
+    ],
     "primes": [
         ("primes", "Programme"),
+        ("prime-geometry", "Prime geometry"),
         ("prime-factorisation", "Integer factorisation"),
         ("prime-ratio-screen", "60-bit ratio checks"),
         ("cunningham-tables", "Cunningham tables"),

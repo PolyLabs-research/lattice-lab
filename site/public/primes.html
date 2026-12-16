@@ -77,6 +77,7 @@
   <div class="bar sub">
     <nav class="nav subnav" aria-label="Primes pages">
       <a href="primes" aria-current="page">Programme</a>
+      <a href="prime-geometry">Prime geometry</a>
       <a href="prime-factorisation">Integer factorisation</a>
       <a href="prime-ratio-screen">60-bit ratio checks</a>
       <a href="cunningham-tables">Cunningham tables</a>
@@ -110,6 +111,15 @@
     <div><dt>Prime-base multiplication</dt><dd><a href="digit-maps#prime-base-strands">7 December 2026 · the mod-9 strand</a></dd></div>
     <div><dt>Sources</dt><dd>Local gap and analytic records are named below. The factorisation notes include downloadable measurements.</dd></div>
   </dl>
+
+  <section class="prose" aria-labelledby="primes-geometry">
+    <div class="eyebrow">With Geometry atlas · 16 December 2026</div>
+    <h2 id="primes-geometry"><a href="prime-geometry">The geometry of prime sums</a></h2>
+    <p>Trade 11 and a 2 for 13. The total stays fixed, but now there is one fewer 2
+      to spend on the next pair. <a href="prime-geometry#walk">Try two turns through five pairs</a>
+      and see why a sum of 163 can return to its starting terms where 161 cannot.
+      When the pairs overlap, the length of the chain brings primes back into the rule.</p>
+  </section>
 
   <section class="prose" aria-labelledby="primes-data-title">
     <h2 id="primes-data-title">From a table to a prediction</h2>
@@ -212,8 +222,9 @@
           <tr id="result-19"><td>Ratio catalogue · 7 Dec</td><td><a href="prime-ratio-screen#coverage">Which of the 282 checks can find a new pair?</a></td><td><span class="badge ok">coverage verified</span> For 60-bit products of two distinct 30-bit primes, 162 checks cover every alignment in the original catalogue. The earlier speed comparison tested 160 against 56.</td></tr>
           <tr id="result-20"><td>Eight further ratio checks · 7 Dec</td><td><a href="prime-ratio-screen#eight-new-checks">Do eight new checks save complete factoring time over 160?</a></td><td><span class="badge ok">confirmed twice</span> They found 597 additional pairs on 1,044,480 fresh products. Complete CPU time fell by 0.0486% and 0.0508% in the two samples.</td></tr>
           <tr id="result-21"><td>92-bit ratio screen · 8 Dec</td><td><a href="prime-ratio-screen#pari92">Does the check fit the time budget of a faster solver?</a></td><td><span class="badge gold">cost target met</span> A miss cost 56.01 ns against a 65.55 ns budget. The screen matched all 876 recoveries in 16,777,216 fresh products. Repeating the same complete-call test changed which method was faster.</td></tr>
-          <tr id="result-22"><td>Cunningham tables · 11 Dec</td><td><a href="cunningham-tables">Can eight prime ranges stay in memory?</a></td><td>All eight fitted at 64 KiB for each of 15 bases. The bitmap saved 70.3–70.5% on cyclic requests.</td></tr>
+          <tr id="result-22"><td>Cunningham tables · 11 Dec</td><td><a href="cunningham-tables">Can eight prime ranges stay in memory?</a></td><td><span class="badge ok">checked</span> All eight fitted at 64 KiB for each of 15 bases. The bitmap saved 70.3–70.5% on cyclic requests.</td></tr>
           <tr id="result-23"><td>Cubic discriminants · 11 Dec</td><td><a href="prime-discriminants#measurement">Can the source tell us which small primes to try?</a></td><td><span class="badge ok">confirmed on fresh fields</span> On 600 fields, 881 eligible primes reproduced all small prime powers from a list of 1,898. Time per field to the first hit or exhaustion fell from 4.03 to 1.96 µs.</td></tr>
+          <tr id="result-24"><td>Chains · 16 Dec</td><td><a href="prime-geometry#chains">When does one cycle cover the triangular grid?</a></td><td><span class="badge ok">proved for two pieces</span> With one spare two per link at the bottom, a test using the length of the chain and powers of 2 decides the two-piece case. It fails for three pieces at nine links, where there are seven cycles.</td></tr>
         </tbody>
       </table>
     </div>

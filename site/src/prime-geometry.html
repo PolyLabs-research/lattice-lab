@@ -1,0 +1,226 @@
+<main class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Geometry atlas × Primes · Research note · <time datetime="2026-12-16">16 December 2026</time></div>
+    <h1>When does a sum of primes come back?</h1>
+    <p class="lede">Write 161 as 11 + 17 + 29 + 41 + 59 + 2 + 2. Trade 11 and a 2 for 13.
+      Trade 17 and the other 2 for 19. The sum still comes to 161, but there is no 2 left to turn 29 into 31.
+      That missed exchange changes which paths can close.</p>
+    <p>The <a href="primes.html">Primes</a> team studied these exchanges.
+      The <a href="geometry-atlas.html">Geometry atlas</a> gives us a way to draw them.
+      A turn visits each pair once, in order.
+      Each choice of primes marks a corner of a cube. With five pairs and two spare twos,
+      none of the 16 possible starts comes back after two turns. Give the sum one more two
+      and exactly two of the 26 starts come back.</p>
+    <div class="row"><a href="#walk">Try the walk</a> · <a href="#proof">Read the proof</a> ·
+      <a href="#atlas-link">Compare the two rules</a> · <a href="#chains">Follow a chain</a> ·
+      <a href="#checks">Check the counts</a></div>
+  </header>
+
+  <section class="figure" aria-labelledby="walk">
+    <div class="figure-head">
+      <h2 id="walk">Two turns through five pairs</h2>
+      <span class="eyebrow">One visit per pair per turn</span>
+    </div>
+    <p style="margin:0">Choose one prime from each of (11, 13), (17, 19), (29, 31), (41, 43) and (59, 61).
+      Visit the pairs from left to right. A lower prime goes up if a 2 is available.
+      An upper prime always comes down and gives back a 2. Repeat in the same order.
+      A return means getting every original term back.</p>
+    <div id="walk-controls" class="figure-body split" style="display:none">
+      <div class="stage">
+        <div id="walk-drawing"></div>
+        <div class="row">
+          <button id="back" type="button">Back</button>
+          <button id="next" class="primary" type="button">Next visit</button>
+          <button id="finish" type="button">End of turn 2</button>
+          <button id="reset" type="button">Restart</button>
+        </div>
+        <p class="note">Each point records how many upper primes the sum contains.
+          A cross marks a blocked exchange. The dashed line marks the limit.</p>
+      </div>
+      <div class="controls">
+        <label class="field">Supply with all five primes low
+          <select id="supply">
+            <option value="1">1 two · total 159</option>
+            <option value="2" selected>2 twos · total 161</option>
+            <option value="3">3 twos · total 163</option>
+            <option value="4">4 twos · total 165</option>
+            <option value="5">5 twos · total 167</option>
+          </select>
+        </label>
+        <label class="field">Starting primes
+          <select id="start-primes"></select>
+        </label>
+        <div class="row">
+          <button type="button" id="blocked">See the blocked visit</button>
+          <button type="button" id="alternating">Try a return at 163</button>
+        </div>
+        <div class="stage" role="status" aria-atomic="true">
+          <p id="position" class="eyebrow"></p>
+          <p id="sum" class="formula"></p>
+          <p id="exchange"></p>
+        </div>
+      </div>
+    </div>
+    <p class="note">At 163, start with 13, 17, 31, 41 and 61. The first turn lowers, raises,
+      lowers, raises and lowers. The second reverses each choice and restores the starting sum.
+      The only other start that works is the one halfway round that cycle.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="layers">
+    <h2 id="layers">Why the corners come in layers</h2>
+    <p>Write 0 for a lower member and 1 for an upper member. The first two trades take
+      <code>00000</code> to <code>10000</code> and then to <code>11000</code>.
+      Each successful visit follows one edge of a five-dimensional cube.</p>
+    <p>Group the corners by the number of ones. There is one way to choose no upper primes,
+      five ways to choose one and ten ways to choose two. These are the first three entries
+      of row five of Pascal’s triangle. At 161 we can reach all 1 + 5 + 10 = 16 of those corners
+      by making the chosen trades in any order. Higher layers would need more twos.
+      This counts only sums made by the specified exchanges.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="counts">
+    <div class="figure-head">
+      <h2 id="counts">What one extra two changes</h2>
+      <span class="eyebrow">Five pairs · fixed order</span>
+    </div>
+    <div class="table-box" role="region" aria-label="Return counts and cycle lengths for five pairs" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Twos when all low</th><th scope="col" class="num">Sum</th><th scope="col" class="num">Starts</th><th scope="col" class="num">Back after two turns</th><th scope="col">Cycle lengths in turns</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td class="num">159</td><td class="num">6</td><td class="num">0</td><td>6</td></tr>
+          <tr><th scope="row">2</th><td class="num">161</td><td class="num">16</td><td class="num">0</td><td>3, 6, 7</td></tr>
+          <tr><th scope="row">3</th><td class="num">163</td><td class="num">26</td><td class="num">2</td><td>2, 8, 16</td></tr>
+          <tr><th scope="row">4</th><td class="num">165</td><td class="num">31</td><td class="num">22</td><td>Eleven 2s and one 9</td></tr>
+          <tr><th scope="row">5</th><td class="num">167</td><td class="num">32</td><td class="num">32</td><td>Sixteen 2s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Each visit undoes itself if repeated immediately. A turn is therefore reversible,
+      so every start lies on a cycle. A cycle of length two contains two returning starts.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="proof">
+    <h2 id="proof">The two-turn rule</h2>
+    <p><strong>Take <i>n</i> disjoint pairs two apart, with one member of each pair in the sum.
+      Let <i>b</i> be the number of twos available when all pairs are low, with 1 ≤ <i>b</i> ≤ <i>n</i>.
+      For any fixed order repeated twice, a returning start exists exactly when
+      2<i>b</i> &gt; <i>n</i>.</strong></p>
+    <p><strong>A blocked visit prevents a return.</strong> Each pair gets two visits.
+      To end as it began, it must change twice or stay put twice. Suppose one pair stays put
+      twice. The supply is empty at both visits. Read on round the cycle to the next pair that
+      changes. Such a pair exists because either an upper prime can come down or all primes are
+      low and the supply is positive. With no twos, that next pair would have to come down on
+      both visits. Nothing in between could have raised it. This is impossible.</p>
+    <p><strong>With no blocks, every pair flips twice.</strong> If the first turn has
+      <i>h</i> upper primes at some stage, the second has <i>n</i> − <i>h</i> at the same stage.
+      Both must fit. The whole first path must therefore stay inside the strip</p>
+    <p class="formula"><i>n</i> − <i>b</i> ≤ <i>h</i> ≤ <i>b</i>.</p>
+    <p>Conversely, if a path of flips stays in this strip, neither it nor its complement
+      exceeds the supply. Every flip in both turns can go ahead.</p>
+    <p>When 2<i>b</i> ≤ <i>n</i>, the strip contains at most one height. There is no room for a
+      step. Above that threshold, alternate up and down between the two middle heights for odd
+      <i>n</i>. For even <i>n</i>, start at the middle height and alternate with its neighbour.
+      Choose the upper member initially at precisely the downward steps. This gives a return.</p>
+    <p><strong>To count all returns,</strong> start at each height <i>s</i> in the strip and
+      count paths of <i>n</i> unit steps ending at <i>n</i> − <i>s</i> without leaving it.
+      Each such path has exactly <i>s</i> downward steps, so it specifies one starting choice.
+      The count depends only on <i>n</i> and <i>b</i>. The order determines which sums return.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="atlas-link">
+    <h2 id="atlas-link">Where Atlas and Primes take different turns</h2>
+    <p>At 161, try to raise the third pair from <code>11000</code>. The Primes rule stays put.
+      An operation in the Atlas calculation would instead take us to <code>00011</code>.
+      The difference lies in how the two rules treat the boundary of the same 16 labels.</p>
+    <p>In the <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/2527e45f6f7f4eac2a9931bae88a82455dd4fda0/docs/symmetry/typeD-2-report.md">Atlas study of odd demicubes</a>,
+      each coordinate is a sign and the five signs multiply to +1. A label selects the signs
+      to multiply. A selection and its complement give the same product, so we can always use
+      the shorter label. Multiplying the first two signs by the third gives the product of
+      the last two. That is the jump from <code>11000</code> to <code>00011</code>.</p>
+    <p>Applying this rule at every blocked visit joins each two-element set to the three
+      two-element sets disjoint from it. Those 10 sets and 10 × 3 ÷ 2 = 15 extra edges
+      form the <a href="https://mathworld.wolfram.com/KneserGraph.html">Petersen graph</a>.
+      The connection is between labels for functions on the
+      demicube and choices in a sum. The extra edges belong only to sign multiplication.</p>
+    <p>The <a href="https://github.com/PolyLabs-research/geometry-atlas/blob/2527e45f6f7f4eac2a9931bae88a82455dd4fda0/docs/pascal/carries-report.md">Atlas study of Pascal layers</a>
+      asks a different question about those ten choices. How many times does 2 divide their
+      number? In binary, adding 2 and 3 gives 5 with one carry. That agrees with the single
+      factor of 2 in 10. Here we use the same layers to ask which moves a sum can afford.</p>
+  </section>
+
+  <section class="figure" id="boundary" style="display:none" aria-labelledby="boundary-title">
+    <div class="figure-head">
+      <h2 id="boundary-title">The 15 edges that sign multiplication adds</h2>
+      <span class="eyebrow">Petersen graph · 10 labels</span>
+    </div>
+    <div class="loop">
+      <svg id="petersen" viewBox="0 0 400 378" role="group" aria-label="Choose any pair of positions to see its three neighbours"></svg>
+      <div class="stage">
+        <p>Select a vertex. Its two digits give the positions of the upper primes,
+          counting from the left. For example, 12 means the first and second pairs are high.</p>
+        <div id="partners" class="stage" role="status" aria-atomic="true"></div>
+        <p class="note">The filled vertex is the starting label. Its three neighbours have
+          a double ring. At the same three visits the sum stays put, as all the twos are in use.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="chains">
+    <h2 id="chains">Where primality enters again</h2>
+    <p>Replace the prime pairs by disjoint pairs of odd composites two apart and keep
+      exactly the same exchanges. Every move and every cycle survives. The rule uses only
+      the gap. But if pairs share a member, that member can take part in the next exchange.
+      Three odd numbers two apart include a multiple of three, so the only chain of three
+      such primes is 3, 5, 7. Composite labels allow longer chains.</p>
+    <p>Consider a chain with <i>L</i> links. Each site represents a number two larger than
+      the previous one. Put two pieces at sites numbered 0 to <i>L</i>, allowing them to share a site,
+      with <i>L</i> spare twos when both pieces are at site 0. Each step up costs one two.
+      The positions form a triangle of integer points 0 ≤ <i>i</i> ≤ <i>j</i> with
+      <i>i</i> + <i>j</i> ≤ <i>L</i>. Sweep the links from low to high. At each link,
+      simultaneously lower every piece on its upper site and raise as many pieces from
+      its lower site as the supply <em>before</em> that visit allows.</p>
+    <p><strong>When does one cycle visit the whole triangle?</strong> Exactly when
+      <i>L</i> is odd, <i>q</i> = 2<i>L</i> + 1 is prime and the first positive exponent
+      <i>r</i> with 2<sup><i>r</i></sup> ≡ ±1 modulo <i>q</i> is <i>L</i>.
+      The prime in this test comes from the length of the chain.</p>
+    <p>At nine links, <i>q</i> = 19 and one cycle visits all 30 positions.
+      At fifteen links, 31 is also prime, but 2⁵ already gives remainder 1.
+      The 72 positions split into cycles of lengths 22, 24 and 26.</p>
+    <details class="numbers">
+      <summary>Why doubling decides the two-piece case</summary>
+      <p>Each link undoes itself if repeated. The turns therefore form cycles.
+        When both indices are positive a turn lowers both by one. Watch just the visits
+        to (0, <i>j</i>) with <i>j</i> positive. Put <i>y</i> = <i>L</i> + 1 − <i>j</i>.
+        On the next such visit the new value is the smaller of 2<i>y</i> and
+        <i>q</i> − 2<i>y</i>.</p>
+      <p>To see this, let the lower piece climb. If 2<i>j</i> &lt; <i>L</i> + 1 it
+        reaches the occupied link with at least one 2 left. The pieces exchange places and the sweep
+        ends at (<i>j</i> − 1, <i>L</i> + 1 − <i>j</i>). If 2<i>j</i> &gt; <i>L</i> + 1,
+        it runs out first and the turn ends at (<i>L</i> − <i>j</i>, <i>j</i> − 1).
+        Subtract the smaller index from both to reach the side again. At equality the
+        pieces merge, descend together to zero and climb together until the final spare 2
+        separates them. They return to (0, 1). For even <i>L</i> the diagonal stays
+        separate because the pair can always climb together until the supply is empty.</p>
+      <p>This is doubling modulo <i>q</i> with opposite residues identified. For composite
+        <i>q</i>, doubling preserves the common divisor with <i>q</i>, so the classes split.
+        For prime <i>q</i>, every nonzero class has the same period as 1. A single cycle
+        needs that period to equal the number of classes, <i>L</i>, and the diagonal to join it.</p>
+    </details>
+    <p>The criterion is specific to two pieces. At nine links with nine twos when all pieces
+      are at site zero, three pieces give seven cycles. We have yet to find an equivalent test
+      using primes and doubling for three pieces. None of these results predicts the
+      location or abundance of twin primes.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="checks">
+    <h2 id="checks">Check the counts</h2>
+    <p><a href="assets/prime-geometry/check.py" download>Download the Python check</a> and run
+      <code>python3 check.py</code> with Python 3.10 or later. It uses only the standard library.
+      It lists the five-pair cycles, compares direct exchanges with the path count for all
+      77 choices of 2 ≤ <i>n</i> ≤ 12 and 1 ≤ <i>b</i> ≤ <i>n</i>, then checks the two-piece criterion
+      for chain lengths 1 through 64. It also checks the three-piece counterexample.</p>
+    <p>These are finite checks of the arguments above. This PolyLabs Research note
+      has not undergone peer review. The Atlas links point to the records
+      used for the comparison.</p>
+  </section>
+</main>
