@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geometric computation · PolyLabs Research</title>
+<meta name="description" content="Which two switches tell you whether a walk visits all 400 sites? Try interactive diagrams of adaptive observation, memory and stopping on a cube.">
+<link rel="canonical" href="https://polylabs-research.net/geometric-computation">
+<meta property="og:url" content="https://polylabs-research.net/geometric-computation">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="Geometric computation">
+<meta property="og:description" content="Which two switches tell you whether a walk visits all 400 sites? Try interactive diagrams of adaptive observation, memory and stopping on a cube.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/geometric-computation.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/geometric-computation", "url": "https://polylabs-research.net/geometric-computation", "name": "Geometric computation", "description": "Which two switches tell you whether a walk visits all 400 sites? Try interactive diagrams of adaptive observation, memory and stopping on a cube.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 3, "name": "Geometric computation", "item": "https://polylabs-research.net/geometric-computation"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <a class="head-link" href="contact">Contact</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+    <nav class="nav" aria-label="Programmes">
+      <a href="lattice">lattice-lab</a>
+      <a href="primes">Primes</a>
+      <a href="tiny-alphazero">Tiny AlphaZero</a>
+      <a href="reckoner">Reckoner</a>
+      <a href="protocell">Protocell</a>
+      <a href="microwave-background">Microwave background</a>
+      <a href="grid-paths">Grid paths</a>
+      <a href="lhc">LHC</a>
+      <a href="research-loop">Research loop</a>
+      <a href="platos-key">Plato's Key</a>
+      <a href="geometry-atlas" aria-current="true">Geometry atlas</a>
+      <a href="organisation">the_organisation</a>
+      <a href="corpus-lens">Corpus Lens</a>
+    </nav>
+  </div>
+  <div class="bar sub">
+    <nav class="nav subnav" aria-label="Geometry atlas pages">
+      <a href="geometry-atlas">Programme</a>
+      <a href="prime-geometry">Prime geometry</a>
+      <a href="geometric-computation" aria-current="page">Geometric computation</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap gutter computation">
+  <header class="prose">
+    <div class="eyebrow">Geometry atlas × Primes · <time datetime="2026-12-16">16 December 2026</time></div>
+    <h1>Geometric computation</h1>
+    <p class="lede">Three switches control a walk through 400 sites. Can you tell whether the walk
+      visits every site in one cycle by reading just two switches?</p>
+    <div class="row gc-links">
+      <a href="#cycles">The walk</a><a href="#memory">Memory</a><a href="#stopping">When to stop</a>
+      <a href="https://github.com/PolyLabs-research/geometric-computation">View on GitHub ↗</a>
+    </div>
+    <noscript><p>The examples below give the results in words. For the interactive diagrams,
+      enable JavaScript or <a href="https://github.com/PolyLabs-research/geometric-computation">see the illustrated examples on GitHub</a>.</p></noscript>
+  </header>
+
+  <section class="figure" id="cycles" aria-labelledby="cycles-title">
+    <div class="figure-head">
+      <h2 id="cycles-title">Which switch joins the cycles?</h2>
+      <span class="eyebrow">01 / Choosing the next observation</span>
+    </div>
+    <div class="figure-body split gc-demo" hidden>
+      <div class="stage">
+        <svg id="gc-plot" viewBox="-6 -6 392 202" role="img" aria-label="Cycle lengths on 400 sites"></svg>
+        <div id="gc-legend" class="row" role="group" aria-label="Highlight one cycle"></div>
+        <p class="note">Each mark is a site. Marks of the same shape belong to one cycle.
+          Select a length to isolate that cycle, then select it again to show all sites.</p>
+      </div>
+      <div class="controls">
+        <label class="field">Switch arrangement
+          <select id="gc-family">
+            <option value="2">Two branches · 8 inputs</option>
+            <option value="3">Three branches · 24 inputs</option>
+          </select>
+        </label>
+        <div class="row" id="gc-bits" role="group" aria-label="Change switch values">
+          <button type="button" id="gc-s">s = 1</button>
+          <button type="button" id="gc-x">x = 0</button>
+          <button type="button" id="gc-y">y = 0</button>
+          <button type="button" id="gc-z" hidden>z = 0</button>
+        </div>
+        <label id="gc-reverse" hidden><input id="gc-flip" type="checkbox"> Reverse the three boundary sites</label>
+        <svg id="gc-tree" viewBox="0 0 340 108" aria-hidden="true"></svg>
+        <div class="stage gc-answer" role="status" aria-atomic="true">
+          <p class="mono" id="gc-route"></p>
+          <p id="gc-result"></p>
+        </div>
+        <div class="row">
+          <button type="button" id="gc-fail">Try a failed prediction</button>
+          <button type="button" id="gc-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Start with <b>s = 1</b> and <b>x = y = 0</b>. The cycles have lengths 213, 117 and 70.
+      Switch <b>y</b> to 1 to join them into a single cycle. Change <b>x</b> while <b>s</b> is 1.
+      Can it change the answer?</p>
+  </section>
+
+  <section class="prose" aria-labelledby="learning">
+    <h2 id="learning">A clue that tells you where to look</h2>
+    <p>Start with the two-branch walk. For either value of <i>s</i>, exactly half the inputs
+      give a single cycle. Reading <i>s</i> gives no immediate advantage in guessing the answer.
+      It tells us which switch matters. When <i>s</i> is 0, read <i>x</i>. When it is 1, read <i>y</i>.
+      A reading of 1 means the walk visits every site before it returns.</p>
+    <p>Can a learner recover that rule? We supplied the assumption that two readings suffice.
+      We hid one input and its answer, then asked the learner to find a first switch and a
+      follow-up for each possible reading. We repeated this with each input hidden in turn.
+      The learner recovered all eight answers.</p>
+    <p>The second arrangement gives <i>s</i> a third value. When it is 2, read <i>z</i> and
+      reverse its answer. The learner recovered all 24 answers here too.</p>
+    <div class="table-box" role="region" aria-label="Average switch readings and correct predictions" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Walk</th><th scope="col" class="num">Best fixed order</th><th scope="col" class="num">Adaptive</th><th scope="col" class="num">Hidden answers correct</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Two branches</th><td class="num">2.5 reads</td><td class="num">2 reads</td><td class="num">8 of 8</td></tr>
+          <tr><th scope="row">Three branches</th><td class="num">3 reads</td><td class="num">2 reads</td><td class="num">24 of 24</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Every input has equal weight. A fixed order can stop as soon as the answer
+      is certain. One reading of the three-way switch counts as one observation. These counts
+      exclude training and computation time.</p>
+    <details>
+      <summary>How the walk works and why the rule can fail</summary>
+      <p>Place three pieces on a chain. The <a href="prime-geometry#chains">earlier geometry note</a>
+        describes the exchanges along its links. Record a visit whenever one piece is at zero
+        and the other positions <i>i</i> and <i>j</i> satisfy 0 ≤ <i>i</i> ≤ <i>j</i> and
+        <i>i</i> + <i>j</i> ≤ 38. Plot <i>j</i> across and <i>i</i> upwards. The rows contain
+        39, 37, …, 1 sites, making 400 in all.</p>
+      <p>The browser computes successive visits on chains of 38 and 41 links.
+        The switches change how two copies of the triangle match along their boundaries.
+        The three-way switch tells us where the first of three boundary sites goes.
+        Reversing the orientation exchanges the other two destinations, leaving every
+        switch reading unchanged.</p>
+      <p>Set <i>s</i>, <i>x</i> and <i>y</i> to 0 and <i>z</i> to 1. The original cycles have
+        lengths 198, 185 and 17. Reversing the orientation joins all 400 sites.
+        The learned rule gets only <strong>14 of 24</strong> reversed cases right.
+        No rule using just these readings can distinguish the two arrangements.
+        <a href="https://github.com/PolyLabs-research/geometric-computation/blob/v0.1.0/METHODS.md#the-400-sites">See the exact matchings</a>.</p>
+    </details>
+  </section>
+
+  <section class="figure" id="memory" aria-labelledby="memory-title">
+    <div class="figure-head">
+      <h2 id="memory-title">Can a comparison survive a read?</h2>
+      <span class="eyebrow">02 / Memory</span>
+    </div>
+    <p>Compare two bits once. Different bits let a number through. Equal bits block it.
+      The counts of sixteen pieces at three positions store that decision.</p>
+    <div class="figure-body split gc-demo" hidden>
+      <div class="stage">
+        <div class="row gc-key"><span>Low</span><span>Middle</span><span>High</span></div>
+        <div id="gc-stacks"></div>
+        <p class="note">Each bar shows the same sixteen pieces. Compare the first and last bars.
+          The numbers below the bars give the amounts released at each step.</p>
+      </div>
+      <div class="controls">
+        <div class="row" role="group" aria-label="Bits to compare">
+          <button id="gc-a" type="button">X = 1</button>
+          <button id="gc-b" type="button">Y = 0</button>
+        </div>
+        <label class="field" for="gc-value"><span>Input value = <output id="gc-amount" for="gc-value">3</output></span>
+          <input type="range" id="gc-value" min="0" max="4" value="3" step="1">
+        </label>
+        <div class="stage gc-answer" role="status" aria-atomic="true">
+          <p class="mono" id="gc-out"></p>
+          <p id="gc-state"></p>
+        </div>
+        <p class="note" id="gc-supply"></p>
+      </div>
+    </div>
+    <p>The third step gives the answer. The fourth restores the original counts and
+      releases a separate copy of the decision, 4 for pass or 0 for block.
+      With an input of zero the answer is always zero. The copy still tells the two settings apart.</p>
+    <details>
+      <summary>What happens in each step?</summary>
+      <p>First exchange pieces between low and middle, then between middle and high.
+        At each exchange the new upper count is the smaller of the incoming supply
+        and the lower count. Each piece that goes up uses one unit of supply.
+        Each piece that comes down releases one. Pass the remaining supply to the next exchange.</p>
+      <p>The comparison sets the counts to (8, 8, 0) for pass or (12, 0, 4) for block.
+        To read a value, supply 4 plus that value, then 0, 4 and 4. With an input of 3
+        the pass setting releases 1, 7, 3 and 4. The block setting releases 4, 11, 0 and 0.
+        Since each read restores its starting counts we can repeat the operation.
+        <a href="https://github.com/PolyLabs-research/geometric-computation/blob/v0.1.0/METHODS.md#retaining-a-comparison">Follow the counts for any input size</a>.</p>
+    </details>
+  </section>
+
+  <section class="figure" id="stopping" aria-labelledby="stopping-title">
+    <div class="figure-head">
+      <h2 id="stopping-title">Which corner settles the question?</h2>
+      <span class="eyebrow">03 / When to stop</span>
+    </div>
+    <p>Three switches give eight settings, one at each corner of a cube. Each setting accepts
+      one or two of four answers, <i>a</i>, <i>b</i>, <i>c</i> and <i>d</i>.
+      At the four corners with an even number of ones we know every valid answer.
+      Two models still fit. They disagree on which switch to read first.</p>
+    <div class="figure-body split gc-demo" hidden>
+      <div class="stage">
+        <svg id="gc-cube" viewBox="0 0 420 296" role="img" aria-label="The four observed corners form a tetrahedron. At 000 both a and c work, at 011 b works, at 101 d works and at 110 c works."></svg>
+        <p class="note">The four observed corners form a tetrahedron. The three digits
+          at a corner give the switch values in order.</p>
+      </div>
+      <div class="controls">
+        <p>Choose an unseen corner. The teacher can give <strong>any one</strong> valid answer.
+          Which corner guarantees you can tell the models apart?</p>
+        <div class="row" id="gc-questions" role="group" aria-label="Ask for one answer at this corner">
+          <button type="button" aria-pressed="false">001</button>
+          <button type="button" aria-pressed="false">010</button>
+          <button type="button" aria-pressed="false">100</button>
+          <button type="button" aria-pressed="false">111</button>
+        </div>
+        <div class="stage gc-answer" role="status" aria-atomic="true">
+          <p id="gc-choices" class="mono">Which replies are possible?</p>
+          <p id="gc-verdict">Pick a corner to compare the two models.</p>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>How to choose a corner or stop</summary>
+      <p>Count each appearance of a name, including repeats. Here we have five appearances,
+        with two names at 000. Flip all three bits and ask at <strong>111</strong>.
+        A reply of <i>d</i> means read switch 1 first. A reply of <i>b</i> means read switch 2 first.</p>
+      <p>Within the <a href="https://github.com/PolyLabs-research/geometric-computation/blob/v0.1.0/METHODS.md#knowing-when-to-stop">1,296 models in this experiment</a>,
+        six appearances leave just one possible model, so we can stop.
+        Four appearances leave six models, and any two distinct unseen corners suffice.
+        This rule requires the complete set of answers at each of the first four corners.</p>
+    </details>
+  </section>
+
+  <section class="prose" id="checks" aria-labelledby="checks-title">
+    <h2 id="checks-title">Reproduce the experiments</h2>
+    <p>These three experiments test separate parts of geometric computation. The walk supplies
+      the data for learning. The second experiment stores a decision. The cube tests when a
+      particular family of rules can be identified. Combining these abilities remains an open question.</p>
+    <p>The <a href="https://github.com/PolyLabs-research/geometric-computation">geometric computation repository on GitHub</a>
+      contains the methods, figures and Python checks. In the
+      <a href="https://github.com/PolyLabs-research/geometric-computation/releases/tag/v0.1.0">version used here</a>,
+      run <code>python3 check.py</code> with Python 3.10 or later. It needs only the standard library.</p>
+    <p>For an offline copy, <a href="https://github.com/PolyLabs-research/geometric-computation/releases/download/v0.1.0/explore.html">download the interactive examples</a>
+      and open the file in a browser.</p>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Every number on this site comes from a programme's own records (its registered
+      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
+      test failed, the page says so, and a result counts because a check outside the work passed
+      it, not because the work says so.</p>
+    <div class="links">
+      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
+      <a href="./#method">How we work</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
+      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/geometric-computation.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/lib.js"></script>
+<script src="assets/js/geometric-computation.js"></script>
+</body>
+</html>

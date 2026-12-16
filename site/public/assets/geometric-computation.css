@@ -1,0 +1,53 @@
+/* The figures inherit their palette, typography and contrast from the site theme. */
+.computation { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+.computation :is(section, h2) { scroll-margin-top: 24px; }
+.computation [hidden] { display: none; }
+.computation .figure p { margin: 0; max-width: 84ch; }
+.computation .prose { min-width: 0; }
+.gc-links { gap: 6px 20px; }
+.gc-links a:last-child { font-weight: 600; }
+.figure-body.gc-demo { align-items: center; }
+.gc-demo > * { min-width: 0; }
+.gc-demo svg { width: 100%; display: block; margin-inline: auto; height: auto; }
+.gc-demo svg text { font: 500 14px var(--mono); text-anchor: middle; }
+.gc-demo :is(button,select) { min-height: 42px; }
+.gc-demo button[aria-pressed=true] { background: var(--cell-soft); border-color: var(--cell); }
+.gc-demo button.gc-read { border-color: var(--cell); color: var(--cell); }
+.gc-demo button:hover { background: var(--cell-soft); color: var(--ink); }
+#gc-tree { max-width: 355px; }
+#gc-tree text { font-size: 13px; }
+#gc-legend, .gc-key { justify-content: center; }
+#gc-legend button[aria-pressed=true] { border-color: currentColor; background: var(--paper); }
+#gc-reverse:not([hidden]) { display: flex; gap: 7px; align-items: center; cursor: pointer; }
+#gc-reverse input { width: 18px; height: 18px; accent-color: var(--cell); }
+.gc-answer { border-left: 3px solid var(--cell); padding-left: 14px; gap: 4px; }
+.gc-answer .mono { color: var(--cell); }
+.gc-miss { color: var(--bad); }
+.gc-key, #gc-stacks { font: 0.85rem var(--mono); }
+.gc-key { gap: 18px; }
+.gc-key span { display: inline-flex; gap: 6px; align-items: center; }
+.gc-key span::before { content: ""; width: 14px; height: 12px; border-radius: 2px; }
+#gc-stacks { display: grid; grid-template-columns: repeat(5, 1fr); text-align: center; gap: 4px; }
+.gc-stack { height: 190px; display: flex; flex-direction: column-reverse; gap: 2px; width: 75%; max-width: 60px; margin: 8px auto; }
+.gc-stack i { border-radius: 2px; flex: 1; }
+.gc-piece-0, .gc-key span:nth-child(1)::before { background: var(--cell); }
+.gc-piece-1, .gc-key span:nth-child(2)::before { background: repeating-linear-gradient(120deg, var(--ink) 0 4px, var(--muted) 4px 6px); }
+.gc-piece-2, .gc-key span:nth-child(3)::before { background: var(--gold); }
+#gc-stacks div:nth-child(4) strong { color: var(--cell); }
+#gc-stacks div:nth-child(5) strong { color: var(--gold); }
+#gc-cube { max-width: 440px; }
+#gc-cube text { font-size: 16px; }
+.computation details { border-top: 1px solid var(--line); padding-top: 15px; }
+.computation summary { color: var(--cell); cursor: pointer; font-weight: 500; }
+.computation details[open] p { margin-top: 12px; max-width: 68ch; }
+@media (max-width: 779px) {
+  .computation { gap: 28px; padding-top: 30px; }
+  .computation .figure { padding: 16px; }
+  .gc-demo { gap: 18px; }
+  .gc-demo .controls { gap: 10px; }
+  .gc-demo .row { gap: 7px; }
+  .gc-demo button { padding: 7px 10px; }
+  #gc-questions button { flex: 1; }
+  #gc-bits button { padding-inline: 7px; flex: 1; white-space: nowrap; }
+  .gc-stack { height: 150px; }
+}
