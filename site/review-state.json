@@ -107,11 +107,11 @@
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",
       "public": true,
-      "commit": "cb252699f23360fd15e89c5e32e0c8bb76989062",
+      "commit": "e52ab30812b13543d01d75782118491e032eedaa",
       "pages": [
         "geometric-computation"
       ],
-      "note": "The page uses the three examples from v0.1.0. Check the diagrams against explore.html and the counts against check.py."
+      "note": "The page uses the original experiments and the quantum comparisons from v0.2.0. Check the diagrams against explore.html and quantum.html, and run check.py and quantum.py. The download files in public/assets/geometric-computation/ match the repository at this commit."
     },
     "organisation": {
       "repo": "PolyLabs-research/the_organisation",
