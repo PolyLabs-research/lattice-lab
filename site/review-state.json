@@ -111,7 +111,16 @@
       "pages": [
         "geometric-computation"
       ],
-      "note": "The page uses the original experiments and the quantum comparisons from v0.2.0. Check the diagrams against explore.html and quantum.html, and run check.py and quantum.py. The download files in public/assets/geometric-computation/ match the repository at this commit."
+      "note": "Check the three original experiments against explore.html and check.py. The former quantum section now links to Quantum Geometry. Earlier downloads remain available under their published URLs."
+    },
+    "quantum-geometry": {
+      "repo": "PolyLabs-research/quantum-geometry",
+      "public": true,
+      "commit": "038960fb9b47f6e41b3edf9781b0085ce414fb94",
+      "pages": [
+        "quantum-geometry"
+      ],
+      "note": "The three comparisons use v0.1.0. Run quantum.py and check the interactive page against quantum.html. The site adds a cross-section showing measurement contrast. The two downloads in public/assets/quantum-geometry/ match the release."
     },
     "organisation": {
       "repo": "PolyLabs-research/the_organisation",
