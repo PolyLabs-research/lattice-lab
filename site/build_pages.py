@@ -206,6 +206,11 @@ PAGES = {
         "Trade 11 and a 2 for 13. Which sums come back after two turns? Explore the cube, read the proof and check the counts with Geometry atlas and Primes.",
         "geometry-atlas",
     ),
+    "geometric-computation": (
+        "Geometric computation",
+        "Which two switches tell you whether a walk visits all 400 sites? Try interactive diagrams of adaptive observation, memory and stopping on a cube.",
+        "geometry-atlas",
+    ),
     "organisation": (
         "the_organisation: a company of AI agents",
         "An open-source company of AI agents with gates between phases and a person who pays and "
@@ -249,10 +254,12 @@ SUBNAV = {
     "geometry-atlas": [
         ("geometry-atlas", "Programme"),
         ("prime-geometry", "Prime geometry"),
+        ("geometric-computation", "Geometric computation"),
     ],
     "primes": [
         ("primes", "Programme"),
         ("prime-geometry", "Prime geometry"),
+        ("geometric-computation", "Geometric computation"),
         ("prime-factorisation", "Integer factorisation"),
         ("prime-ratio-screen", "60-bit ratio checks"),
         ("cunningham-tables", "Cunningham tables"),
@@ -314,7 +321,7 @@ HEAD = """<!doctype html>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 {preloads}
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css">{page_style}
 {structured}
 </head>
 <body>
@@ -673,6 +680,11 @@ def build(page: str, html_links: bool = False) -> str:
         card=CARD,
         card_alt=html.escape(CARD_ALT),
         preloads=PRELOADS,
+        page_style=(
+            f'\n<link rel="stylesheet" href="assets/{page}.css">'
+            if (OUT / "assets" / f"{page}.css").is_file()
+            else ""
+        ),
         toggle=TOGGLE,
         structured=""
         if missing

@@ -27,6 +27,7 @@ site/
     grid-paths.html, lhc.html, research-loop.html, organisation.html, corpus-lens.html
                                      one page per programme
     prime-geometry.html              Geometry atlas and Primes, with a two-turn walk and proofs
+    geometric-computation.html       interactive walks, memory and stopping on a cube
     protocell-chapter-2.html, protocell-chapter-3.html
                                      Protocell's later chapters, a second row under its page
     contact.html, 404.html
@@ -116,6 +117,12 @@ cards in step.
   `python3 recalculate.py` with NumPy to check the measurements.
 
 ## Rebuilding
+
+For geometric computation, the three interactive examples follow the public
+[geometric-computation release](https://github.com/PolyLabs-research/geometric-computation/tree/v0.1.0).
+Run `python3 check.py` in that repository to reproduce the results. The site script computes the
+cycles and memory states in the browser. The cube compares the two completions in `METHODS.md`.
+The builder loads `public/assets/<page>.css` on that page when present.
 
 For the joint Geometry atlas and Primes note, run
 `python3 site/public/assets/prime-geometry/check.py`. The standalone check reproduces the
