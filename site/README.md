@@ -118,11 +118,13 @@ cards in step.
 
 ## Rebuilding
 
-For geometric computation, the three interactive examples follow the public
-[geometric-computation release](https://github.com/PolyLabs-research/geometric-computation/tree/v0.1.0).
+For geometric computation, the interactive examples follow the public
+[geometric-computation release](https://github.com/PolyLabs-research/geometric-computation/tree/v0.2.0).
 Run `python3 check.py` in that repository to reproduce the results. The site script computes the
 cycles and memory states in the browser. The cube compares the two completions in `METHODS.md`.
 The builder loads `public/assets/<page>.css` on that page when present.
+Run `python3 site/public/assets/geometric-computation/quantum.py` to verify the quantum
+comparisons. The matching HTML file contains the offline interactive examples.
 
 For the joint Geometry atlas and Primes note, run
 `python3 site/public/assets/prime-geometry/check.py`. The standalone check reproduces the

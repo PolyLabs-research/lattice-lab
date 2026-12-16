@@ -208,7 +208,7 @@ PAGES = {
     ),
     "geometric-computation": (
         "Geometric computation",
-        "Which two switches tell you whether a walk visits all 400 sites? Try interactive diagrams of adaptive observation, memory and stopping on a cube.",
+        "Explore adaptive reading, memory and stopping on a cube. See which qubit probabilities three switches can reproduce and where the Bell limit intervenes.",
         "geometry-atlas",
     ),
     "organisation": (
@@ -672,6 +672,9 @@ def build(page: str, html_links: bool = False) -> str:
             f'<link rel="canonical" href="{url(page)}">\n'
             f'<meta property="og:url" content="{url(page)}">'
         )
+    # The site caches CSS and JS for an hour. Keep the interactive figures in step
+    # with the markup when readers come back to a new release.
+    revision = "?v=0.2.0" if page == "geometric-computation" else ""
     head = HEAD.format(
         title=html.escape(title if page == "index" else f"{title} · {SITE_NAME}"),
         og_title=html.escape(title),
@@ -681,7 +684,7 @@ def build(page: str, html_links: bool = False) -> str:
         card_alt=html.escape(CARD_ALT),
         preloads=PRELOADS,
         page_style=(
-            f'\n<link rel="stylesheet" href="assets/{page}.css">'
+            f'\n<link rel="stylesheet" href="assets/{page}.css{revision}">'
             if (OUT / "assets" / f"{page}.css").is_file()
             else ""
         ),
@@ -699,7 +702,7 @@ def build(page: str, html_links: bool = False) -> str:
     scripts = ['<script src="assets/data.js"></script>'] if section == "lattice" else []
     scripts.append('<script src="assets/lib.js"></script>')
     if (OUT / "assets" / "js" / f"{page}.js").exists():
-        scripts.append(f'<script src="assets/js/{page}.js"></script>')
+        scripts.append(f'<script src="assets/js/{page}.js{revision}"></script>')
     notes = "\n    ".join(n for n in (FOOT_ALL, FOOT_SECTION.get(section, "")) if n)
     # The site is a folder of a public repository, so each page's history can be read there.
     history = (
