@@ -17,6 +17,7 @@ pages are written without ".html" unless --html-links is given. Bodies in src/ n
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import itertools
 import json
@@ -43,8 +44,8 @@ HISTORY = "https://github.com/PolyLabs-research/lattice-lab/commits/main/site/sr
 PAGES = {
     "index": (
         "PolyLabs Research: small systems, judged by machines",
-        "Checked research in cellular automata, quantum codes, prime numbers, chess, algebra, "
-        "artificial life, the microwave sky, LHC data, language models and AI agents.",
+        "Research in cellular automata, quantum geometry, quantum codes, primes, chess, "
+        "algebra, artificial life, cosmology, LHC data, language models and AI agents.",
         "home",
     ),
     "lattice": (
@@ -208,8 +209,13 @@ PAGES = {
     ),
     "geometric-computation": (
         "Geometric computation",
-        "Explore adaptive reading, memory and stopping on a cube. See which qubit probabilities three switches can reproduce and where the Bell limit intervenes.",
+        "Which two switches tell you whether a walk visits all 400 sites? Try interactive diagrams of adaptive observation, memory and stopping on a cube.",
         "geometry-atlas",
+    ),
+    "quantum-geometry": (
+        "Quantum Geometry",
+        "How far can three switches imitate a qubit? Try the cube, repeat a measurement and see where the singlet prediction exceeds the local Bell bound.",
+        "quantum-geometry",
     ),
     "organisation": (
         "the_organisation: a company of AI agents",
@@ -245,6 +251,7 @@ NAV = [
     ("research-loop", "Research loop"),
     ("platos-key", "Plato's Key"),
     ("geometry-atlas", "Geometry atlas"),
+    ("quantum-geometry", "Quantum Geometry"),
     ("organisation", "the_organisation"),
     ("corpus-lens", "Corpus Lens"),
 ]
@@ -484,7 +491,7 @@ def structured(page: str) -> str:
 # home page draws one cell for each row of each table, so it cannot say more than the pages do.
 RECORD_PAGES = [
     "lattice", "primes", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
-    "research-loop", "platos-key", "geometry-atlas", "organisation", "corpus-lens",
+    "research-loop", "platos-key", "geometry-atlas", "quantum-geometry", "organisation", "corpus-lens",
 ]
 # A programme's further pages whose tables of results join its own on the home page, after it.
 RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"], "primes": ["digit-maps"]}
@@ -674,7 +681,12 @@ def build(page: str, html_links: bool = False) -> str:
         )
     # The site caches CSS and JS for an hour. Keep the interactive figures in step
     # with the markup when readers come back to a new release.
-    revision = "?v=0.2.0" if page == "geometric-computation" else ""
+    revision = ""
+    style = OUT / "assets" / f"{page}.css"
+    script = OUT / "assets" / "js" / f"{page}.js"
+    if style.is_file():
+        content = style.read_bytes() + (script.read_bytes() if script.is_file() else b"")
+        revision = "?v=" + hashlib.sha256(content).hexdigest()[:12]
     head = HEAD.format(
         title=html.escape(title if page == "index" else f"{title} · {SITE_NAME}"),
         og_title=html.escape(title),
@@ -685,7 +697,7 @@ def build(page: str, html_links: bool = False) -> str:
         preloads=PRELOADS,
         page_style=(
             f'\n<link rel="stylesheet" href="assets/{page}.css{revision}">'
-            if (OUT / "assets" / f"{page}.css").is_file()
+            if style.is_file()
             else ""
         ),
         toggle=TOGGLE,
@@ -701,7 +713,7 @@ def build(page: str, html_links: bool = False) -> str:
     # data.js holds lattice-lab's records, which only its own pages compute from.
     scripts = ['<script src="assets/data.js"></script>'] if section == "lattice" else []
     scripts.append('<script src="assets/lib.js"></script>')
-    if (OUT / "assets" / "js" / f"{page}.js").exists():
+    if script.is_file():
         scripts.append(f'<script src="assets/js/{page}.js{revision}"></script>')
     notes = "\n    ".join(n for n in (FOOT_ALL, FOOT_SECTION.get(section, "")) if n)
     # The site is a folder of a public repository, so each page's history can be read there.

@@ -28,6 +28,7 @@ site/
                                      one page per programme
     prime-geometry.html              Geometry atlas and Primes, with a two-turn walk and proofs
     geometric-computation.html       interactive walks, memory and stopping on a cube
+    quantum-geometry.html            cube probabilities, repeatable tests and the Bell limit
     protocell-chapter-2.html, protocell-chapter-3.html
                                      Protocell's later chapters, a second row under its page
     contact.html, 404.html
@@ -123,8 +124,13 @@ For geometric computation, the interactive examples follow the public
 Run `python3 check.py` in that repository to reproduce the results. The site script computes the
 cycles and memory states in the browser. The cube compares the two completions in `METHODS.md`.
 The builder loads `public/assets/<page>.css` on that page when present.
-Run `python3 site/public/assets/geometric-computation/quantum.py` to verify the quantum
-comparisons. The matching HTML file contains the offline interactive examples.
+
+[Quantum Geometry](https://github.com/PolyLabs-research/quantum-geometry) has its own page and
+downloads. Run `python3 site/public/assets/quantum-geometry/quantum.py` to check the probabilities.
+The matching HTML file contains the offline examples. When updating the release, compare
+the page-specific CSS and JavaScript with the standalone file. The site also draws the
+diagonal slice of the cube. Keep the original geometric computation downloads in place
+for readers of v0.2.0. The old section links forward to the new page.
 
 For the joint Geometry atlas and Primes note, run
 `python3 site/public/assets/prime-geometry/check.py`. The standalone check reproduces the

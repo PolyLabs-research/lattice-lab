@@ -1,0 +1,160 @@
+<main class="wrap gutter q-lab">
+  <header class="q-intro" id="quantum">
+    <div class="prose">
+      <div class="eyebrow">Programme · Quantum information · <time datetime="2026-12-16">16 December 2026</time></div>
+      <h1 id="q-title">Quantum Geometry</h1>
+      <p class="lede"><strong>How far can three switches imitate a qubit?</strong>
+        On a cube, counting matching bits reproduces the probabilities of a qubit measurement.
+        One extra direction shows where the classical model reaches its limit.</p>
+      <p class="q-sub">These are calculations on a classical computer. No physical qubits were used.</p>
+    </div>
+    <div class="cta">
+      <a class="primary" href="https://github.com/PolyLabs-research/quantum-geometry">View on GitHub ↗</a>
+      <a href="#checks">Check the results</a>
+    </div>
+    <nav class="q-sections" aria-label="Quantum Geometry experiments">
+      <a href="#cube-probabilities">01 · Cube probabilities</a>
+      <a href="#repeatable-tests">02 · Repeatable tests</a>
+      <a href="#bell-limit">03 · The Bell limit</a>
+    </nav>
+    <noscript>Enable JavaScript to use the controls. The results and their limits are also given in the text.</noscript>
+  </header>
+
+  <section id="cube-probabilities" class="q-panel" aria-labelledby="q-cube-title">
+    <div class="q-number">01 / One reading</div>
+    <h2 id="q-cube-title">What does one switch tell us?</h2>
+    <p>Each corner names a direction for a single qubit. Write its address as a string of three bits. Pick a position uniformly and ask whether the two strings agree there. For 000 and 001, the first two bits agree. The chance of yes is 2/3.</p>
+    <div class="q-split" data-q-live hidden>
+      <div class="q-set">
+        <svg class="q-viz" id="q-cube" role="img" viewBox="0 0 412 270" aria-label="Switch cube"></svg>
+        <p class="q-sub">The filled corner is the preparation. A gold ring marks the test. The four corners linked by thin blue lines form the selected tetrahedron.</p>
+      </div>
+      <div class="q-set">
+        <div class="q-row">
+          <label>Prepare <select id="q-state"></select></label>
+          <label>Test <select id="q-test"></select></label>
+        </div>
+        <p class="q-answer" role="status" aria-atomic="true" id="q-agree"></p>
+        <label>Tetrahedron <select id="q-parity"><option value="0">Even corners</option><option value="1">Odd corners</option></select></label>
+        <div class="q-set" id="q-forecasts"></div>
+        <p class="q-sub">For the four-way test, choose the even or odd corners. Each reading leaves two possible answers. Split the weight equally between them and average over all three readings.</p>
+      </div>
+    </div>
+    <p>For 000 and the even corners, the four probabilities are <strong>1/2, 1/6, 1/6 and 1/6</strong>. They match the corresponding tetrahedral qubit measurement. Across the cube, all 64 binary and all 64 four-outcome entries agree.</p>
+    <details><summary>Why four angles are enough for this comparison</summary>
+      <p>Replace each 0 by +1 and each 1 by −1, then divide the vector by √3. The three bits now name a single direction on the Bloch sphere. Two corners differing in <i>d</i> places have dot product <i>z</i> = 1 − 2<i>d</i>/3. The fraction of matching bits is (1 + <i>z</i>)/2, the binary Born probability. The four-way weight for a particular outcome is half that. Here we are counting the forecast made after a single reading. A completed two-read decision can have a different distribution.</p>
+      <p>The cube gives only four possible dot products. Agreement at those four values leaves the probabilities between them undetermined. The calculation assumes uniform choices.</p>
+    </details>
+  </section>
+  <section id="repeatable-tests" class="q-panel" aria-labelledby="q-test-title">
+    <div class="q-number">02 / Reading twice</div>
+    <h2 id="q-test-title">Why does a second turn sometimes fail to undo the first?</h2>
+    <p>Start at 000. A Hadamard turn swaps the outer bits and flips the middle bit, giving 010. Applying it again restores 000. Now put a test between the two turns and ask whether the final test for 000 says yes.</p>
+    <div class="q-split" data-q-live hidden>
+      <div class="q-set">
+        <label>Middle test <select id="q-middle"><option value="000">000</option><option value="001">001</option><option value="010">010</option><option value="011">011</option></select></label>
+        <label>After the middle reading
+          <select id="q-mode"><option value="update">Update for repeatability</option><option value="unchanged">Leave the bits alone</option><option value="skip">Skip the test</option></select>
+        </label>
+        <p class="q-answer" id="q-final" role="status" aria-atomic="true"></p>
+      </div>
+      <div class="q-set">
+        <div class="q-paths" id="q-paths"></div>
+        <p class="q-sub" id="q-caption">Each column uses one middle position. The three marks show the final replies when reading positions 1, 2 and 3.</p>
+      </div>
+    </div>
+    <p>To guarantee that a fresh repeat gives the same answer, the simulator writes the tested corner on yes and its opposite on no. For a middle test of 000, the final yes probability falls from 1 to <strong>5/9</strong>. In this example the two middle replies have probabilities 2/3 and 1/3. The final yes probability is (2/3)² + (1/3)². None of these updated paths reaches 000 immediately before the last test.</p>
+    <details><summary>Which operations did we check?</summary>
+      <p>We supplied the update and a fresh, independent choice of position for each reading. The allowed operations are the cube’s 24 rotations and binary tests along its four diagonals. Under these assumptions we checked 3,072 two-test sequences and their 12,288 outcome probabilities against complex amplitudes. Omitting the update changed 2,304 sequences.</p>
+    </details>
+  </section>
+  <section id="bell-limit" class="q-panel" aria-labelledby="q-bell-title">
+    <div class="q-number">03 / Two readers</div>
+    <h2 id="q-bell-title">Six shared choices and one measurement too far</h2>
+    <p>A singlet is an entangled state of two qubits. To compare a pair of classical readers with it, give both readers the same random position and opposite signs before either question is chosen. Each checks that position against their own question. Each answer alone looks like a fair coin. Ask both the same question and their answers always disagree.</p>
+    <div class="q-split" data-q-live hidden>
+      <div class="q-set">
+        <div class="q-row">
+          <label>Alice <select id="q-alice"></select></label>
+          <label>Bob <select id="q-bob"></select></label>
+        </div>
+        <div class="q-grid" id="q-grid"></div>
+        <p class="q-sub">Each column is one equally likely record. The top label gives the position and Alice’s sign. The next rows show Alice’s and Bob’s replies, in order.</p>
+      </div>
+      <div class="q-set">
+        <p class="q-answer" id="q-pair" role="status" aria-atomic="true"></p>
+        <p>For each question the two signs are equally likely. The correlation is the fraction of matching replies minus the fraction of opposite replies.</p>
+      </div>
+    </div>
+    <p>Across four binary settings and two tetrahedral settings on each side, the model reproduces all <strong>256 joint probabilities</strong> for the ideal singlet in these 36 setting pairs.</p>
+    <p>A Bell test combines four correlations into a score called CHSH. The settings are chosen independently of each other and of the shared record. The readers cannot communicate, and every trial counts. Under these conditions, the maximum local score is <strong>2</strong>. The original binary settings reach that limit.</p>
+    <h3 id="face-normal">What if Bob can measure straight out of a face?</h3>
+    <div class="q-split" data-q-live hidden>
+      <div class="q-set">
+        <svg class="q-viz q-face" role="img" aria-labelledby="q-face-title q-face-desc" viewBox="0 0 440 272">
+          <title id="q-face-title">A diagonal slice of the cube and sphere</title>
+          <desc id="q-face-desc">The centre of the upper face is 1 over the square root of 3 from the centre of the cube. A sharp measurement reaches the sphere at a distance of 1.</desc>
+          <circle cx="145" cy="136" r="120" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+          <path d="M47.02 66.72 H242.98 V205.28 H47.02 Z" fill="var(--cell)" fill-opacity=".075" stroke="var(--cell)" stroke-width="1.5"/>
+          <path d="M47.02 66.72 L242.98 205.28 M242.98 66.72 L47.02 205.28" stroke="var(--muted)" stroke-dasharray="4 5"/>
+          <path d="M145 16 H278 M145 66.72 H278 M145 136 H278" stroke="var(--muted)" stroke-dasharray="3 5"/>
+          <path d="M47.02 66.72 H242.98" stroke="var(--cell)" stroke-width="4"/>
+          <line id="q-vector" x1="145" y1="136" x2="145" y2="16" stroke="var(--gold)" stroke-width="4"/>
+          <circle cx="145" cy="136" r="5" fill="var(--ink)"/>
+          <circle id="q-tip" cx="145" cy="16" r="7" fill="var(--gold)" stroke="var(--paper)" stroke-width="2"/>
+          <text x="286" y="22">Sharp · 1</text>
+          <text x="286" y="72">Face · 1/√3</text>
+          <text x="286" y="142">Centre · 0</text>
+        </svg>
+        <div class="q-row">
+          <button id="q-mix" type="button">Mix four corners</button>
+          <button id="q-sharp" type="button">Sharp normal</button>
+        </div>
+        <label>Measurement contrast <output id="q-contrast" for="q-strength"></output>
+          <input class="q-slider" type="range" id="q-strength" min="0" max="1000" value="1000">
+        </label>
+        <p class="q-sub">The rectangle is a diagonal slice of the cube inside the unit sphere. Move the slider to extend the gold line from the centre of the top face to the sphere. The score uses a fixed set of four questions, independent of the switches above.</p>
+      </div>
+      <div class="q-set">
+        <div class="q-barometer">
+          <div class="q-smallhead">Local bound <strong>2</strong></div>
+          <div class="q-track"><i class="q-fill" style="width:66.6667%"></i></div>
+          <div class="q-smallhead">Singlet prediction <strong id="q-score"></strong></div>
+          <div class="q-track"><i class="q-fill" id="q-target"></i></div>
+        </div>
+        <p class="q-answer" role="status" aria-atomic="true" id="q-limit"></p>
+      </div>
+    </div>
+    <p>Averaging the four face corners gives a contrast of 1/√3 and a score of 2. A sharp measurement in that same direction requires <strong>4/3 + 2/√3 ≈ 2.488034</strong> for the singlet. The shared classical model cannot reach it.</p>
+    <details><summary>Show the four correlations</summary>
+      <p>Let Alice ask 000 or 001 and Bob ask 000 or the new question along positive <i>z</i>. Write <i>r</i> for the contrast of that last measurement. For a singlet the two rows of correlations are (−1, −<i>r</i>/√3) and (−1/3, +<i>r</i>/√3). Add the first three entries and subtract the fourth. The absolute value is 4/3 + 2<i>r</i>/√3.</p>
+      <p>For a local strategy the four replies can be fixed in advance. Bob’s two replies are either the same or opposite, so one of their sum and difference vanishes and the other is ±2. Averaging such strategies keeps the score at or below 2.</p>
+      <p>The score above 2 is a quantum prediction for the expanded experiment. A table of matching probabilities on the smaller set of questions gives no evidence on its own that a physical source is entangled.</p>
+    </details>
+  </section>
+
+  <section class="q-panel" id="checks" aria-labelledby="q-checks-title">
+    <h2 id="q-checks-title">Check the results</h2>
+    <p>Run <a href="assets/quantum-geometry/quantum.py" download>the Python verifier</a> with
+      <code>python3 quantum.py</code> using Python 3.10 or later. It uses only the standard library.
+      The verifier counts switch outcomes with exact fractions and compares them with complex
+      amplitudes to an absolute tolerance of 10<sup>−13</sup>.</p>
+    <div class="table-box" role="region" aria-label="Quantum Geometry results" tabindex="0">
+      <table class="stack">
+        <thead><tr><th scope="col">Question</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#cube-probabilities">Does a single reading reproduce the cube probabilities?</a></td><td><span class="badge ok">matched</span> All 64 binary and 64 tetrahedral entries agreed at the four angles available on the cube.</td></tr>
+          <tr><td><a href="#repeatable-tests">Do repeatable tests agree after a rotation?</a></td><td><span class="badge ok">matched</span> All 12,288 outcome probabilities agreed across 3,072 two-test sequences with the supplied update rule.</td></tr>
+          <tr><td><a href="#bell-limit">Can two local readers reproduce the singlet?</a></td><td><span class="badge gold">restricted settings</span> All 256 probabilities agreed for the 36 pairs of settings. The sharp face measurement takes the singlet prediction above the local bound.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Read <a href="https://github.com/PolyLabs-research/quantum-geometry/blob/v0.1.0/QUANTUM.md">the full argument</a>
+      and inspect <a href="https://github.com/PolyLabs-research/quantum-geometry">the Quantum Geometry repository</a>.
+      For offline use, <a href="assets/quantum-geometry/quantum" download="quantum.html">download the interactive diagrams</a>
+      and open the file in a browser.</p>
+    <p class="q-sub">Background reading · <a href="https://arxiv.org/pdf/quant-ph/0405084#page=2">Minimal qubit tomography</a> ·
+      <a href="https://arxiv.org/pdf/1303.2849#page=3">Bell nonlocality</a> ·
+      <a href="geometric-computation.html#stopping">The original switch cube</a></p>
+  </section>
+</main>
