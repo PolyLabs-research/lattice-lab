@@ -1,0 +1,60 @@
+<main class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Geometric AI · 18 December 2026</div>
+    <h1>Can three matches predict the fourth?</h1>
+    <p class="lede">Two facts, each true or false, make four possible states.
+      Two networks can learn all four and still use different internal codes.
+      We showed a translator three matching pairs of codes. Could it fill in the missing pair?</p>
+    <div class="quick-links">
+      <a href="https://polylabs-research.github.io/geometric-ai/">Open the interactive guide ↗</a>
+      <a href="https://github.com/PolyLabs-research/geometric-ai">Geometric AI on GitHub ↗</a>
+    </div>
+  </header>
+
+  <section class="figure" aria-labelledby="shape">
+    <div class="figure-body split">
+      <img src="assets/img/geometric-ai-fourth-state.svg" width="1080" height="515" style="width:100%;height:auto" alt="Two parallelograms show codes for 00, 01 and 10. The missing corner in the receiving network is 11.">
+      <div class="prose">
+        <h2 id="shape">A parallelogram gives a prediction</h2>
+        <p>Move from 00 to 01. Make the same move from 10 and you land at 11.
+          This works even if one network stretches or tilts the shape.</p>
+        <p>We trained three networks per condition. Each could send a code to either of the
+          other two. Six directions times four choices of missing state gave 24 checks.
+          Only the translator had a match withheld.</p>
+      </div>
+    </div>
+    <p>Encouraging this shape during training raised the number of correct hidden
+      matches from 0 to 24. A stricter test included variation in the sender’s output.
+      Only eight of the 24 passed that check before we revealed the target.</p>
+    <p><a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/REUSE.md#predicting-a-missing-match">Compare all six training conditions and tolerances</a></p>
+  </section>
+
+  <section class="prose">
+    <h2>What changed in the language model?</h2>
+    <p>In a separate experiment, we trained small networks inside a frozen Gemma decoder.
+      One part combines facts. Another reads the instruction and chooses the answer.
+      Two internal codes can both mean “true” while differing enough to confuse the next calculation.</p>
+    <p>Changing how intermediate answers are passed on fixed two known failures.
+      Across 724 earlier decisions, the model gave exactly the same binary answers as before.
+      All 32 errors remained. In those cases it chose the right item and used the wrong
+      convention for saying yes or no.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="ai-tests">
+    <h2 id="ai-tests">Which checks passed?</h2>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Result and limits</th></tr></thead>
+        <tbody>
+          <tr><td>Translation</td><td>Does encouraging a parallelogram improve prediction of the missing match?</td><td><span class="badge ok">held</span> 24/24 within the receiving network’s 0.40 tolerance, up from 0/24. Only 8/24 met the tighter 0.20 bound before reveal.</td></tr>
+          <tr><td>Scrambled starts</td><td>Does the shape help when codes start scrambled?</td><td><span class="badge gold">exploratory</span> With coordinates encouraged towards the ends of their range, the shape constraint took the stricter result from 0/24 to 24/24.</td></tr>
+          <tr><td>Logic repair</td><td>Can the model reuse an intermediate answer?</td><td><span class="badge gold">known cases</span> Two separate failures fixed. Earlier binary answers remained at 692 correct out of 724.</td></tr>
+          <tr><td>Instructions</td><td>Can a later instruction change which item the model selects?</td><td><span class="badge gold">partial transfer</span> Selection rose from 32/64 to 64/64 on the earlier set. On 512 new challenges it chose correctly 475 times and gave 426 correct binary answers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/ARCHITECTURE.md">Model architecture</a> ·
+      <a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/EXPERIMENTS.md">Experiments and controls</a> ·
+      <a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/REUSE.md#what-changed-in-the-decoder">Live decoder checks</a></p>
+  </section>
+</main>

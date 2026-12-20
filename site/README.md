@@ -35,6 +35,8 @@ site/
                                      one page per programme
     prime-geometry.html              Geometry atlas and Primes, with a two-turn walk and proofs
     geometric-computation.html       interactive walks, memory and stopping on a cube
+    golden-spectrum.html            prime frequencies, interactive beats and Fibonacci examples
+    geometric-ai.html               translation between networks and decoder checks
     quantum-geometry.html            cube probabilities, repeatable tests and the Bell limit
     protocell-chapter-2.html, protocell-chapter-3.html
                                      Protocell's later chapters, a second row under its page
@@ -73,6 +75,13 @@ kept in the browser. `assets/site.css` holds both sets of colours at its top.
 
 The "Latest findings" list on the home page is written by hand, each entry with the record
 it comes from. Add new entries at the top and preserve older entries.
+
+The [Golden Spectrum note and independent checker](golden-spectrum/) cover the
+reference counts, beat periods and finite comparison of two lists of close pairs.
+Run `python3 site/golden-spectrum/check.py` from the repository root. The detector
+and original series stay local. The Geometric AI programme uses the public
+[research repository](https://github.com/PolyLabs-research/geometric-ai), including
+its illustration in `figures/fourth-state.svg`.
 
 ## The nightly review
 

@@ -52,12 +52,28 @@
 
   <section id="latest" class="aside-split" aria-labelledby="latest-title">
     <div>
-      <div class="eyebrow">As of 16 December 2026</div>
+      <div class="eyebrow">As of 20 December 2026</div>
       <h2 id="latest-title">Latest findings</h2>
       <p>See what stood up to testing, where our predictions failed and how to repeat each check.</p>
       <a href="research.html">Browse all research</a>
     </div>
     <ol class="ledger" id="findings">
+      <li><span class="when">20 Dec</span><div class="what">
+        <p><a href="golden-spectrum.html">Can we hear primes in a golden rotation?</a>
+          A detector found all 24 expected waves through norm 100. At 521, two nearby waves
+          looked like one until its phase turned almost halfway round.</p>
+        <div class="receipt"><span class="badge gold">computed series</span><a href="golden-spectrum.html#beats">Explore the beat at 521</a><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/site/golden-spectrum">Python checks</a></div>
+      </div></li>
+      <li><span class="when">19 Dec</span><div class="what">
+        <p><a href="tiny-alphazero.html#budgets">What if we train the same chess network for longer?</a>
+          With the same 31.9 million positions, two runs improved at both 88 million and 132 million samples against Stockfish at skill 5.</p>
+        <div class="receipt"><span class="badge ok">both seeds</span><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero-v2/blob/main/RUNLOG-p2_ag.md">Scores and intervals</a></div>
+      </div></li>
+      <li><span class="when">18 Dec</span><div class="what">
+        <p><a href="geometric-ai.html">Can three matches predict the fourth?</a>
+          A translator passed all 24 checks when two training rules shaped the codes. With scrambled starts and only the range rule it passed none.</p>
+        <div class="receipt"><span class="badge gold">exploratory</span><a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/REUSE.md#predicting-a-missing-match">Geometric AI experiments</a></div>
+      </div></li>
       <li><span class="when">16 Dec</span><div class="what">
         <p><a href="quantum-geometry.html">How far can three switches imitate a qubit?</a>
           Two readers with six shared choices match the singlet probabilities for 36 pairs
@@ -91,27 +107,6 @@
           shapes, it gave every count out of sample up to <i>n</i> = 11; exchanging the two tableaux explains the
           duality, and parts of the rule are proved.</p>
         <div class="receipt"><span class="badge gold">conjecture, held out of sample</span><a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">The third note, Section 6</a></div>
-      </div></li>
-      <li><span class="when">15 Dec</span><div class="what">
-        <p><a href="geometry-atlas.html">The lattice law holds beyond two rows, for the family (<i>a</i>, 1, 1).</a>
-          Here a representation can occur twice in one degree. The number of copies in each module is the smaller
-          of its multiplicity and an explicit count of ways to fit; proved for every <i>a</i>, and with it the whole
-          lattice law for this family.</p>
-        <div class="receipt"><span class="badge ok">proved, without Kato's theorem</span><a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">The third note, Section 5</a></div>
-      </div></li>
-      <li><span class="when">15 Dec</span><div class="what">
-        <p><a href="geometry-atlas.html">Shoji's modules of one Jordan type form a lattice.</a>
-          Going up the lattice gives quotients, and only then: proved for every Jordan type in both
-          directions. For two-row Jordan types the whole lattice is proved, with a formula for where
-          each representation sits; beyond two rows the same law held in all 81 shapes computed.</p>
-        <div class="receipt"><span class="badge ok">proved, without Kato's theorem</span><a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">The third note, a draft</a></div>
-      </div></li>
-      <li><span class="when">14 Dec</span><div class="what">
-        <p><a href="geometry-atlas.html">The corners of every type-B polytope carry an exotic Springer fibre.</a>
-          Their graded ring of functions is Shoji's module, read off the coordinates by a block rule:
-          Hilbert series in all 127 type-B shapes and full characters in all 87 with n ≤ 6, then
-          proved for every shape.</p>
-        <div class="receipt"><span class="badge gold">proved; uses Kato's theorem when a coordinate is zero</span><a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/typeb-shoji.pdf">The second note, a draft</a></div>
       </div></li>
     </ol>
     <button id="more-results" type="button" aria-expanded="false" aria-controls="findings" hidden>Show all findings</button>
