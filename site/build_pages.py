@@ -163,10 +163,20 @@ PAGES = {
         "explore digit maps across 999 bases and check the results for Kaprekar cycles.",
         "primes",
     ),
+    "golden-spectrum": (
+        "Golden Spectrum · Primes in a golden rotation",
+        "Explore two waves from the prime 521. See how a detector recovered 24 frequencies and how two pairs of primes connect to the Fibonacci number 1,597.",
+        "primes",
+    ),
+    "geometric-ai": (
+        "Geometric AI",
+        "Can three matches translate the fourth between two neural networks? See what the networks learned and what still went wrong in a live decoder.",
+        "geometric-ai",
+    ),
     "tiny-alphazero": (
         "Tiny AlphaZero: a 6.5M-parameter chess network",
-        "A 6.5M-parameter chess network trained by self-play on one small computer: 25 registered "
-        "rounds, a plateau, and a public rating that comes out as a spread.",
+        "A 6.5M-parameter chess network in 32 completed "
+        "rounds. Compare two training runs at 44, 88 and 132 million samples against Stockfish.",
         "tiny-alphazero",
     ),
     "reckoner": (
@@ -275,6 +285,7 @@ PRIMARY = [
 NAV = [
     ("lattice", "lattice-lab"),
     ("primes", "Primes"),
+    ("geometric-ai", "Geometric AI"),
     ("tiny-alphazero", "Tiny AlphaZero"),
     ("reckoner", "Reckoner"),
     ("protocell", "Protocell"),
@@ -298,6 +309,7 @@ SUBNAV = {
     ],
     "primes": [
         ("primes", "Programme"),
+        ("golden-spectrum", "Golden Spectrum"),
         ("prime-geometry", "Prime geometry"),
         ("geometric-computation", "Geometric computation"),
         ("prime-factorisation", "Integer factorisation"),
@@ -537,11 +549,11 @@ def structured(page: str) -> str:
 # The programmes whose pages hold a table of results, in the order the research catalogue shows them. The
 # research catalogue draws one cell for each row of each table, so it cannot say more than the pages do.
 RECORD_PAGES = [
-    "lattice", "primes", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
+    "lattice", "primes", "geometric-ai", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
     "research-loop", "platos-key", "geometry-atlas", "quantum-geometry", "organisation", "corpus-lens",
 ]
 # A programme's further pages whose tables of results join its own on the research catalogue, after it.
-RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"], "primes": ["digit-maps"]}
+RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"], "primes": ["digit-maps", "golden-spectrum"]}
 # A row's first badge says how it came out: held, did not hold, held with a caveat, or open.
 VERDICTS = {"ok": "h", "bad": "m", "gold": "q", "muted": "o"}
 # The words for a count of each kind, where a page's table is not one of claims that held or not.

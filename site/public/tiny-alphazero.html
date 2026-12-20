@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tiny AlphaZero: a 6.5M-parameter chess network · PolyLabs Research</title>
-<meta name="description" content="A 6.5M-parameter chess network trained by self-play on one small computer: 25 registered rounds, a plateau, and a public rating that comes out as a spread.">
+<meta name="description" content="A 6.5M-parameter chess network in 32 completed rounds. Compare two training runs at 44, 88 and 132 million samples against Stockfish.">
 <link rel="canonical" href="https://polylabs-research.net/tiny-alphazero">
 <meta property="og:url" content="https://polylabs-research.net/tiny-alphazero">
 <meta property="og:site_name" content="PolyLabs Research">
 <meta property="og:title" content="Tiny AlphaZero: a 6.5M-parameter chess network">
-<meta property="og:description" content="A 6.5M-parameter chess network trained by self-play on one small computer: 25 registered rounds, a plateau, and a public rating that comes out as a spread.">
+<meta property="og:description" content="A 6.5M-parameter chess network in 32 completed rounds. Compare two training runs at 44, 88 and 132 million samples against Stockfish.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,7 +27,7 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=1d495b285833">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/tiny-alphazero", "url": "https://polylabs-research.net/tiny-alphazero", "name": "Tiny AlphaZero: a 6.5M-parameter chess network", "description": "A 6.5M-parameter chess network trained by self-play on one small computer: 25 registered rounds, a plateau, and a public rating that comes out as a spread.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Tiny AlphaZero", "item": "https://polylabs-research.net/tiny-alphazero"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/tiny-alphazero", "url": "https://polylabs-research.net/tiny-alphazero", "name": "Tiny AlphaZero: a 6.5M-parameter chess network", "description": "A 6.5M-parameter chess network in 32 completed rounds. Compare two training runs at 44, 88 and 132 million samples against Stockfish.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Tiny AlphaZero", "item": "https://polylabs-research.net/tiny-alphazero"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -69,18 +69,17 @@
 <main id="main" class="wrap gutter">
   <header class="prose">
     <div class="eyebrow">Programme · Tiny AlphaZero</div>
-    <h1>How strong can a 6.5-million-parameter chess network get on one small computer?</h1>
-    <p class="lede">Tiny AlphaZero rebuilds the AlphaZero loop (a network that plays itself,
-      guided by tree search, and learns from the games) at the smallest size that is still
-      complete, on one mini-PC. Its first version could not tell whether it was improving. This
-      one is built around that question: a fixed ladder of frozen opponents, intervals on every
-      score, and one change per round, registered before it runs.</p>
+    <h1>How strong can a 6.5-million-parameter chess network get?</h1>
+    <p class="lede">Tiny AlphaZero started on a mini-PC with a chess network that learned
+      by playing itself. We now train it on positions scored by Stockfish.
+      In December we kept the positions fixed and gave the network more time to learn.
+      <a href="#budgets">Both runs improved at each step</a>.</p>
   </header>
 
   <dl class="facts" aria-label="Tiny AlphaZero in brief">
     <div><dt>Network</dt><dd>6,536,199 parameters: an 8-layer transformer reading the board as 72 tokens</dd></div>
-    <div><dt>Rounds</dt><dd>30, p2_a to p2_ae, August to November 2026: 23 of self-play, two benchmarks, five on Stockfish's labels alone</dd></div>
-    <div><dt>Strength now</dt><dd>0.5280 against Stockfish 16 at skill 5, its first score above 0.5, from 0.3810 before p2_aa; not yet placed on the CCRL scale</dd></div>
+    <div><dt>Rounds</dt><dd>32 completed through p2_ag, August to December 2026</dd></div>
+    <div><dt>Strength now</dt><dd>B3 scored 0.6493 against Stockfish 16 at skill 5 on 100 openings. Its CCRL rating is unknown.</dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero-v2">Open, Apache 2.0</a></dd></div>
   </dl>
 
@@ -89,7 +88,7 @@
     <p>The first version decided which network was best by four-game matches, so its "best
       model" changed by coin flip. Here progress is read against a fixed ladder: frozen opponents,
       from earlier networks to Stockfish 16 held to a set skill level, playing 100 four-move
-      openings, each twice with colours swapped. Every score comes with a 95% interval from a
+      openings, each twice with colours swapped. The latest comparisons use 95% intervals from a
       paired bootstrap over the openings, and a round's verdict compares two networks opening by
       opening.</p>
     <p>Each round changes one thing. Its file is committed before launch, with the hypothesis,
@@ -98,19 +97,41 @@
       they were retired to reported-only with the argument written down, and their thresholds
       were left where they were.</p>
     <p>The network starts from a supervised warm start, and is trained by a cycle of 512
-      self-play games, searched at 48 simulations a move, then 400 training steps. Every
-      measurement runs on the mini-PC, which has an integrated AMD GPU; from late October the
-      self-play training ran on rented GPUs. It is not pure self-play: mate puzzles are rehearsed
+      self-play games, searched at 48 simulations a move, then 400 training steps. The earlier games ran on the mini-PC.
+      For the December rounds we used rented GPUs for training and evaluation. It is not pure self-play: mate puzzles are rehearsed
       from the second round, and from round p2_t a quarter of every batch is positions labelled by
       Stockfish. Since p2_aa the network has been trained on Stockfish's labels alone, with no
       self-play games: millions of positions its earlier self-play reached, each seen a few times,
-      and from p2_ac positions from rated human games on Lichess as well. That training runs on
-      the mini-PC; the labelling is rented, as were the games the standing network played against itself in p2_ae to supply new positions.</p>
+      and from p2_ac positions from rated human games on Lichess as well.</p>
+  </section>
+
+  <section class="figure" id="budgets" aria-labelledby="budgets-title">
+    <h2 id="budgets-title">Same positions, more training</h2>
+    <p>We used the same 31,892,957 labelled positions with two random seeds. A sample is one
+      training example, so a position can appear more than once. Each network played 9,600 games
+      against Stockfish 16 at skill 5, with 10,000 nodes per move, on the same 100 openings.
+      A win earns one point and a draw earns half.</p>
+    <div class="table-box">
+      <table>
+        <caption>Mean score in round p2_ag. We retested the 44 million sample networks in this round.</caption>
+        <thead><tr><th scope="col">Training samples</th><th scope="col" class="num">Seed 3</th><th scope="col" class="num">Seed 5</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">44,000,256</th><td class="num">0.5418</td><td class="num">0.5532</td></tr>
+          <tr><th scope="row">88,000,512</th><td class="num">0.6206</td><td class="num">0.6119</td></tr>
+          <tr><th scope="row">132,000,768</th><td class="num">0.6493</td><td class="num">0.6521</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We expected the final step to be too small to separate from noise. Instead, seed 3 gained
+      0.0287 (95% interval 0.0188 to 0.0388) and seed 5 gained 0.0402 (0.0269 to 0.0536).
+      The registered rule selected B3, the seed 3 network at 132 million samples. These scores
+      apply to this opponent and opening book.</p>
+    <p><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero-v2/blob/main/RUNLOG-p2_ag.md">Read all six comparisons</a></p>
   </section>
 
   <section class="figure" aria-labelledby="levers-title">
     <div class="figure-head">
-      <h2 id="levers-title">The last ten training rounds: one change each</h2>
+      <h2 id="levers-title">Ten earlier training rounds through p2_ae</h2>
       <span class="eyebrow">score against Stockfish 16, skill 5</span>
     </div>
     <div class="chart-box fit"><svg id="levers-chart" viewBox="0 0 760 360" role="img" aria-labelledby="levers-title levers-cap"></svg></div>
@@ -129,7 +150,7 @@
       of the four-million-position training, taken from the record rather than measured again,
       and in p2_ac each stands on 24, twelve of the baseline's taken from p2_ab. In p2_ad and
       p2_ae each arm stands on 24, played in alternating blocks of twelve.
-      The last five rounds trained on Stockfish's labels alone. Of ten changes, four helped (the
+      The last five rounds shown trained on Stockfish's labels alone. Of ten changes, four helped (the
       Stockfish teacher in a quarter of each batch, four million labelled positions alone, then
       eight million, then 31.9 million), two hurt (twice the teacher, and human-game positions
       in place of older self-play), and four made no difference the test could separate.
@@ -197,6 +218,9 @@
           <tr id="result-21"><td>p2_ac</td><td>31.9 million labelled positions, the eight million plus older self-play and human games from Lichess, beat eight million</td><td><span class="badge ok">confirmed</span> +0.0875 (+0.0694 to +0.1055), 24 passes a side: 0.5280 against 0.4405, the first score above 0.5 at skill 5. Size and source changed together, so the round does not say which paid. One run; four of eight forecasts missed, the gain more than twice the top of its predicted range</td></tr>
           <tr id="result-22"><td>p2_ad</td><td>At equal size, 16,845,607 positions, human-game positions train a network at least as strong as older self-play does</td><td><span class="badge bad">worse</span> −0.0301 (−0.0467 to −0.0135), 24 passes a side: 0.4855 with the human games against 0.5156 with the older self-play. That second network, on half of p2_ac's positions and no human games, is not measurably weaker than p2_ac's: +0.0124 (−0.0042 to +0.0283), reported. The stopping rule ended the human-games training at 20.75 million samples and the other at 45.0 million, and the round cannot say how much of the result that carries. Four of ten forecasts missed</td></tr>
           <tr id="result-23"><td>p2_ae</td><td>8,845,607 positions of fresh self-play by the standing network, added to p2_ad's older-self-play set, add strength</td><td><span class="badge muted">no gain</span> −0.0127 (−0.0294 to +0.0041), 24 passes a side: 0.5068 against 0.5195. In place of the older self-play, the fresh positions trained a weaker network, −0.0392 (−0.0554 to −0.0226), reported. Both fresh-data trainings stopped well short of the older one's length. Seven of twelve forecasts missed</td></tr>
+          <tr id="result-24"><td>p2_af</td><td>Train on the same data to a fixed 44 million samples</td><td><span class="badge ok">both improved</span> Against the previous network retested in this round, seed 3 gained 0.0363 and seed 5 gained 0.0332 at skill 5.</td></tr>
+          <tr id="result-25"><td>p2_ag</td><td>Compare 88 and 132 million samples with 44 million</td><td><span class="badge ok">both improved</span> All six paired intervals cleared zero. At 132 million the gains over 44 million were 0.1074 and 0.0989.</td></tr>
+          <tr id="result-26"><td>p2_ag forecast</td><td>The intervals for 132 million against 88 million will include zero</td><td><span class="badge bad">missed</span> Both runs improved by more than predicted.</td></tr>
         </tbody>
       </table>
     </div>
@@ -210,9 +234,9 @@
       positions in a new order, so the data were not replicated. In p2_ab eight million positions
       beat that training by +0.0232, with the interval's lower end at +0.0011, on one run. In p2_ac
       31.9 million positions beat the eight-million network by +0.0875 (+0.0694 to +0.1055), the
-      largest gain between two rounds the project has measured. The added 23,892,957 were
+      largest gain measured up to that round. The added 23,892,957 were
       8,845,607 from older self-play and 15,047,350 from rated human games on Lichess. The
-      network that now stands scores 0.5280 against skill 5, the first above 0.5. Against the
+      network in that round scored 0.5280 against skill 5, the first above 0.5. Against the
       start the gain is +0.1470, reported rather than registered.</p>
     <p>Size and source changed together in p2_ac, so that round did not say which paid. p2_ad
       held size equal, at 16,845,607 positions, and split the source. Under the project's
@@ -222,16 +246,14 @@
       p2_ac's network on all 31.9 million. In p2_ae the standing network played itself for
       8,845,607 fresh positions. Added to p2_ad's self-play set they gave no measurable gain,
       −0.0127 (−0.0294 to +0.0041), and in place of the older self-play they trained a weaker
-      network. p2_ac's network still stands.</p>
+      network. The team kept the p2_ac network for the next comparison.</p>
     <p>Both rounds carry one caveat. Training stops when the network stops improving on
       held-out positions, all of them from older self-play, and three times a set unlike that
       one stopped far earlier: at 20.75, 20.5 and 34.0 million samples against 45.0 million.
       The comparisons are between networks trained for different lengths, and the rounds cannot
-      say how much of the difference that carries. The next round, p2_af, is to change the
-      training, not the data: the stopping rule, or a lower learning rate after it. It is not
-      yet chosen or registered. Why many positions each seen a
-      few times help, when a small set drilled many times hurt, is a hypothesis, and the
-      diagnostic's own question, size or data, is not resolved. On the benchmark track the
+      say how much of the difference that carries. The December rounds used fixed training budgets. The team has
+      registered a follow-up at 264 and 396 million samples, with checks against Stockfish
+      skills 6, 7 and 8. On the benchmark track the
       clock-scaled rerun is registered and not scheduled, and the network that now stands has
       not been placed on the CCRL scale. <a href="reckoner">Reckoner</a> carries the same search, and the same rules
       for registering a round, over to algebra.</p>
@@ -250,6 +272,9 @@
       <li><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero-v2/blob/main/RUNLOG-p2_ac.md">Round p2_ac</a>: 31.9 million positions, with human games</li>
       <li><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero-v2/blob/main/RUNLOG-p2_ad.md">Round p2_ad</a>: older self-play against human games, at equal size</li>
       <li><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero-v2/blob/main/RUNLOG-p2_ae.md">Round p2_ae</a>: fresh self-play from the standing network</li>
+      <li><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero-v2/blob/main/RUNLOG-p2_af.md">Round p2_af · fixed training budgets</a></li>
+      <li><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero-v2/blob/main/RUNLOG-p2_ag.md">Round p2_ag · longer training</a></li>
+      <li><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero-v2/blob/main/PREREG-p2_ah.md">Round p2_ah · registered follow-up</a></li>
       <li><a href="https://github.com/PolyLabs-research/Tiny-AlphaZero">The first version</a>, archived</li>
     </ul>
   </section>

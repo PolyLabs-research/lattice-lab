@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geometric AI · PolyLabs Research</title>
+<meta name="description" content="Can three matches translate the fourth between two neural networks? See what the networks learned and what still went wrong in a live decoder.">
+<link rel="canonical" href="https://polylabs-research.net/geometric-ai">
+<meta property="og:url" content="https://polylabs-research.net/geometric-ai">
+<meta property="og:site_name" content="PolyLabs Research">
+<meta property="og:title" content="Geometric AI">
+<meta property="og:description" content="Can three matches translate the fourth between two neural networks? See what the networks learned and what still went wrong in a live decoder.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://polylabs-research.net/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PolyLabs Research. Independent research. Practical applications.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1113">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/site.css?v=1d495b285833">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/geometric-ai", "url": "https://polylabs-research.net/geometric-ai", "name": "Geometric AI", "description": "Can three matches translate the fourth between two neural networks? See what the networks learned and what still went wrong in a live decoder.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometric AI", "item": "https://polylabs-research.net/geometric-ai"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="site-head gutter">
+  <div class="bar">
+    <a class="brand" href="./">
+      <svg class="brand-mark" viewBox="0 0 26 26" aria-hidden="true">
+        <rect x="1" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="1" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="1" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="1" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="9.5" y="9.5" width="7" height="7" rx="1" style="fill: var(--gold)"/>
+        <rect x="18" y="9.5" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="1" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+        <rect x="9.5" y="18" width="7" height="7" rx="1" style="fill: var(--cell-soft)"/>
+        <rect x="18" y="18" width="7" height="7" rx="1" style="fill: var(--cell)"/>
+      </svg>
+      <span class="brand-name">PolyLabs Research</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav class="nav primary-nav" id="navigation" aria-label="Main">
+      <a href="products">Products &amp; services</a>
+      <a href="research" aria-current="true">Research</a>
+      <a href="about">About</a>
+      <a href="contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+      </svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2"/>
+        <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
+      </svg>
+    </button>
+  </div>
+</header>
+<main id="main" class="wrap gutter">
+  <header class="prose">
+    <div class="eyebrow">Programme · Geometric AI · 18 December 2026</div>
+    <h1>Can three matches predict the fourth?</h1>
+    <p class="lede">Two facts, each true or false, make four possible states.
+      Two networks can learn all four and still use different internal codes.
+      We showed a translator three matching pairs of codes. Could it fill in the missing pair?</p>
+    <div class="quick-links">
+      <a href="https://polylabs-research.github.io/geometric-ai/">Open the interactive guide ↗</a>
+      <a href="https://github.com/PolyLabs-research/geometric-ai">Geometric AI on GitHub ↗</a>
+    </div>
+  </header>
+
+  <section class="figure" aria-labelledby="shape">
+    <div class="figure-body split">
+      <img src="assets/img/geometric-ai-fourth-state.svg" width="1080" height="515" style="width:100%;height:auto" alt="Two parallelograms show codes for 00, 01 and 10. The missing corner in the receiving network is 11.">
+      <div class="prose">
+        <h2 id="shape">A parallelogram gives a prediction</h2>
+        <p>Move from 00 to 01. Make the same move from 10 and you land at 11.
+          This works even if one network stretches or tilts the shape.</p>
+        <p>We trained three networks per condition. Each could send a code to either of the
+          other two. Six directions times four choices of missing state gave 24 checks.
+          Only the translator had a match withheld.</p>
+      </div>
+    </div>
+    <p>Encouraging this shape during training raised the number of correct hidden
+      matches from 0 to 24. A stricter test included variation in the sender’s output.
+      Only eight of the 24 passed that check before we revealed the target.</p>
+    <p><a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/REUSE.md#predicting-a-missing-match">Compare all six training conditions and tolerances</a></p>
+  </section>
+
+  <section class="prose">
+    <h2>What changed in the language model?</h2>
+    <p>In a separate experiment, we trained small networks inside a frozen Gemma decoder.
+      One part combines facts. Another reads the instruction and chooses the answer.
+      Two internal codes can both mean “true” while differing enough to confuse the next calculation.</p>
+    <p>Changing how intermediate answers are passed on fixed two known failures.
+      Across 724 earlier decisions, the model gave exactly the same binary answers as before.
+      All 32 errors remained. In those cases it chose the right item and used the wrong
+      convention for saying yes or no.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="ai-tests">
+    <h2 id="ai-tests">Which checks passed?</h2>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Result and limits</th></tr></thead>
+        <tbody>
+          <tr id="result-1"><td>Translation</td><td>Does encouraging a parallelogram improve prediction of the missing match?</td><td><span class="badge ok">held</span> 24/24 within the receiving network’s 0.40 tolerance, up from 0/24. Only 8/24 met the tighter 0.20 bound before reveal.</td></tr>
+          <tr id="result-2"><td>Scrambled starts</td><td>Does the shape help when codes start scrambled?</td><td><span class="badge gold">exploratory</span> With coordinates encouraged towards the ends of their range, the shape constraint took the stricter result from 0/24 to 24/24.</td></tr>
+          <tr id="result-3"><td>Logic repair</td><td>Can the model reuse an intermediate answer?</td><td><span class="badge gold">known cases</span> Two separate failures fixed. Earlier binary answers remained at 692 correct out of 724.</td></tr>
+          <tr id="result-4"><td>Instructions</td><td>Can a later instruction change which item the model selects?</td><td><span class="badge gold">partial transfer</span> Selection rose from 32/64 to 64/64 on the earlier set. On 512 new challenges it chose correctly 475 times and gave 426 correct binary answers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/ARCHITECTURE.md">Model architecture</a> ·
+      <a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/EXPERIMENTS.md">Experiments and controls</a> ·
+      <a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/REUSE.md#what-changed-in-the-decoder">Live decoder checks</a></p>
+  </section>
+</main>
+<footer class="site-foot gutter">
+  <div class="bar">
+    <p>Explore the <a href="research#record">research record</a> to see the checks
+      behind each result, including the predictions that failed.</p>
+    <div class="links">
+      <a href="products">Products &amp; services</a>
+      <a href="research#method">How we work</a>
+      <a href="https://github.com/PolyLabs-research">GitHub</a>
+      <a href="contact">Contact</a>
+      <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
+    </div>
+    <p><strong>PolyLabs Research Ltd</strong> · Registered in England and Wales, company 17530882<br>
+      Registered office at 82a James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE</p>
+    <p class="colophon">No tracking. Fonts served locally. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/geometric-ai.html">This page's history</a> is public.</p>
+  </div>
+</footer>
+<script src="assets/lib.js?v=1d495b285833"></script>
+</body>
+</html>

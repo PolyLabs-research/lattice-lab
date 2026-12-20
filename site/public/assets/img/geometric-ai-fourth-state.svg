@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="515" viewBox="0 0 1080 515" role="img" aria-labelledby="title description">
+<title id="title">Can three matches predict the fourth?</title>
+<desc id="description">Two illustrative parallelograms represent the same four states in two different networks. The translator sees the matches for 00, 01 and 10. It must predict the receiver's code for 11. Three trained networks give six directions of exchange, with four choices of hidden state in each direction.</desc>
+<defs>
+  <style>
+    text {font-family:Arial,Helvetica,sans-serif;fill:#f4f8ff;text-anchor:middle}
+    .heading {font-weight:bold;font-size:36px}
+    .label {font-weight:bold;font-size:25px}
+    .muted {font-size:22px;fill:#bdd1e8}
+    .matched {fill:#58e2ca}
+    .unknown {fill:#ffbd66}
+    .edge {stroke:#58e2ca;stroke-width:3;fill:none}
+    .deduce {stroke:#ffbd66;stroke-width:3;stroke-dasharray:8 7;fill:none}
+    .diagonal {stroke:#456485;stroke-width:2.5;fill:none}
+  </style>
+  <g id="dot"><circle r="10" fill="#58e2ca" stroke="#0b182b" stroke-width="3"/></g>
+</defs>
+<rect width="1080" height="515" rx="20" fill="#0b182b"/>
+<text class="heading" x="540" y="60">Can three matches predict the fourth?</text>
+<path d="M42 91H1038M42 409H1038" stroke="#344b66" stroke-width="2"/>
+<text class="label" x="242" y="136">Sender</text>
+<text class="label" x="838" y="136">Receiver</text>
+<g class="label">
+  <path class="diagonal" d="M100 337L384 198M171 192L313 343"/>
+  <path class="edge" d="M171 192L100 337L313 343"/>
+  <path class="deduce" d="M171 192L384 198L313 343"/>
+  <use href="#dot" x="171" y="192"/><use href="#dot" x="100" y="337"/><use href="#dot" x="313" y="343"/>
+  <circle cx="384" cy="198" r="10" fill="#ffbd66" stroke="#0b182b" stroke-width="3"/>
+  <text x="132" y="198">01</text><text x="62" y="345">00</text><text x="349" y="355">10</text>
+  <text class="unknown" x="424" y="206">11</text>
+  <path class="diagonal" d="M694 305L982 230M733 180L943 355"/>
+  <path class="edge" d="M733 180L694 305L943 355"/>
+  <path class="deduce" d="M733 180L982 230L943 355"/>
+  <use href="#dot" x="733" y="180"/><use href="#dot" x="694" y="305"/><use href="#dot" x="943" y="355"/>
+  <text x="694" y="185">01</text><text x="655" y="313">00</text><text x="984" y="364">10</text>
+  <circle cx="982" cy="230" r="24" fill="#352c23" stroke="#ffbd66" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text class="unknown" x="982" y="239">?</text>
+</g>
+<g class="label">
+  <text class="matched" x="540" y="242">Fit on three</text>
+  <path d="M463 269h154m-17-15 17 15-17 15" fill="none" stroke="#f4f8ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="unknown" x="540" y="312">Test on one</text>
+</g>
+<text class="label" x="540" y="451">6 directions × 4 hidden states = 24 tests</text>
+<text class="muted" x="540" y="487">Illustration in two dimensions. The learned codes each use 16 coordinates.</text>
+</svg>

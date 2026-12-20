@@ -62,20 +62,28 @@
           a prime-13 correction failed. Three initial certified inversion cases and a subsequent
           character-family case passed their error budgets; Lean has since proved that case's
           tail bound and arithmetic value. These are checks of the machinery, not a proof of the
-          Riemann hypothesis.</p>
+          Riemann hypothesis. In Golden Spectrum, two waves from 521 first looked like one.</p>
         <div class="strip" role="group" aria-label="<!--label:primes-->"><!--strip:primes--></div>
         <p class="tally"><!--tally:primes--></p>
         <p class="judge"><b>Judged by</b> separate arithmetic checks, frozen forecasts, Lean and certified intervals</p>
-        <div class="go"><a href="primes.html">The programme</a><a href="prime-geometry.html#chains">Cycles on a chain</a><a href="prime-ratio-screen.html">60-bit ratio checks</a><a href="prime-factorisation.html">Elliptic-curve arithmetic</a><a href="digit-maps.html">Bases and digit maps</a><a href="primes.html#primes-chart-title">Interval fluctuations</a></div>
+        <div class="go"><a href="primes.html">The programme</a><a href="golden-spectrum.html">Golden Spectrum</a><a href="prime-geometry.html#chains">Cycles on a chain</a><a href="prime-ratio-screen.html">60-bit ratio checks</a><a href="prime-factorisation.html">Elliptic-curve arithmetic</a><a href="digit-maps.html">Bases and digit maps</a><a href="primes.html#primes-chart-title">Interval fluctuations</a></div>
+      </article>
+      <article class="tile" data-field="ai">
+        <div class="tag">Learning · representations</div>
+        <h3><a href="geometric-ai.html">Geometric AI</a></h3>
+        <p class="about">Can one network read another’s code for two facts? A translator saw three matches and predicted a fourth. The shape of the code changed how well this worked.</p>
+        <div class="strip" role="group" aria-label="<!--label:geometric-ai-->"><!--strip:geometric-ai--></div>
+        <p class="tally"><!--tally:geometric-ai--></p>
+        <p class="judge"><b>Judged by</b> withheld matches and checks in the live model</p>
+        <div class="go"><a href="geometric-ai.html">The programme</a><a href="https://polylabs-research.github.io/geometric-ai/">Interactive guide</a></div>
       </article>
       <article class="tile" data-field="ai">
         <div class="tag">Self-play · chess</div>
         <h3><a href="tiny-alphazero.html">Tiny AlphaZero</a></h3>
-        <p class="about">How strong can a 6.5-million-parameter chess network get on one small
-          computer? One registered change per round, 30 so far. After a plateau, millions of
-          positions labelled by Stockfish, each seen a few times, raised it three rounds running,
-          to its first score above 0.5 against Stockfish at skill 5. The two rounds since found
-          older self-play worth more than human games, and no gain from fresh self-play.</p>
+        <p class="about">How strong can a 6.5-million-parameter chess network get?
+          After 32 rounds the team has a comparison on the same 31.9 million positions.
+          Two runs improved at each step from 44 to 88 to 132 million training samples
+          against Stockfish at skill 5.</p>
         <div class="strip" role="group" aria-label="<!--label:tiny-alphazero-->"><!--strip:tiny-alphazero--></div>
         <p class="tally"><!--tally:tiny-alphazero--></p>
         <p class="judge"><b>Judged by</b> games against frozen opponents, with intervals</p>
@@ -294,7 +302,8 @@
         <tbody>
           <tr><td><a href="lattice.html">lattice-lab</a></td><td>Lean 4, which accepts a proof or does not, on standard axioms; simulations that say when a number is only a bound</td><td>Predictions at untested sizes, in a hash-chained ledger pushed to GitHub before anyone computes them</td></tr>
           <tr><td><a href="primes.html">Primes</a></td><td>Separate arithmetic and sieve implementations, Lean for identities and error bounds, and certified intervals checked against direct prime-power sums</td><td>Protocols, score thresholds and forecast hashes before generating fresh windows; a separate budget for each analytic benchmark</td></tr>
-          <tr><td><a href="tiny-alphazero.html">Tiny AlphaZero</a></td><td>Games against frozen opponents and Stockfish, 1,200 per reading, with paired intervals</td><td>Each round's one change, primary test, forecasts and decision table</td></tr>
+          <tr><td><a href="geometric-ai.html">Geometric AI</a></td><td>Predicted codes checked against hidden matches, then decisions checked in the live decoder</td><td>Original training against a parallelogram constraint. Later scrambled starts were exploratory.</td></tr>
+          <tr><td><a href="tiny-alphazero.html">Tiny AlphaZero</a></td><td>Games against frozen opponents and Stockfish, 9,600 per network in the latest round, with paired intervals</td><td>Each round's one change, primary test, forecasts and decision table</td></tr>
           <tr><td><a href="reckoner.html">Reckoner</a></td><td>A checker that evaluates, substitutes or compares at random points, and rules that cannot take an unsound step</td><td>Each campaign and sweep, its predictions and its rule for choosing</td></tr>
           <tr><td><a href="protocell.html">Protocell</a></td><td>Each world's own checks, then fitness on fresh starts against simple rules run on the same starts</td><td>A preregistration with predictions before every build and run</td></tr>
           <tr><td><a href="microwave-background.html">Microwave background</a></td><td>Simulated skies with a pattern planted at a known place, scored against the best any method could do</td><td>A preregistration with predictions before every registered run, on seeds nobody has looked at</td></tr>

@@ -1,0 +1,112 @@
+<main class="wrap gutter spectrum">
+  <header class="prose">
+    <div class="eyebrow">Primes · Golden Spectrum · 20 December 2026</div>
+    <h1>Can we hear primes in a golden rotation?</h1>
+    <p class="lede">We gave a frequency detector 65,536 numbers and no list of primes.
+      It found all 24 expected waves in the first test. Further along the spectrum,
+      two waves belonging to the prime 521 sounded like one.</p>
+    <p>Our starting point was a model of repeated samples around a circle. We studied steps
+      close to one turn divided by the golden ratio, φ = (1 + √5)/2. A nearly sinusoidal
+      curve emerges in the model. We measured the waves at odd multiples of its basic frequency, divided out their smooth decay
+      and recorded the log magnitude of what remained.</p>
+    <div class="quick-links">
+      <a href="#beats">Explore the pair at 521</a>
+      <a href="#results">See the tests</a>
+      <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/site/golden-spectrum">Note and Python checks on GitHub ↗</a>
+    </div>
+  </header>
+
+  <section class="figure" id="beats" aria-labelledby="beat-title">
+    <div class="figure-head">
+      <h2 id="beat-title">When two waves nearly agree</h2>
+      <span class="eyebrow">Two-wave model</span>
+    </div>
+    <p>Two nearby frequencies drift in and out of step. The curve tracks their combined strength
+      with a sign. At zero they cancel. Below zero the oscillation has reversed phase.
+      Choose a prime and move the marker.
+      Each plot shows two beats. The numbers below the curve count observations.</p>
+    <div id="beat-controls" hidden>
+      <div class="beat-options" role="group" aria-label="Prime">
+        <button type="button" aria-pressed="false" data-p="29">29</button>
+        <button type="button" aria-pressed="false" data-p="199">199</button>
+        <button type="button" aria-pressed="true" data-p="521">521</button>
+      </div>
+      <dl class="facts" aria-live="polite">
+        <div><dt>Lower cycles / sample</dt><dd id="beat-lo"></dd></div>
+        <div><dt>Upper cycles / sample</dt><dd id="beat-hi"></dd></div>
+        <div><dt>Observations per beat</dt><dd id="beat-length"></dd></div>
+        <div><dt>Measured phase change</dt><dd id="beat-phase"></dd></div>
+      </dl>
+      <svg id="beat-plot" viewBox="0 0 640 204" role="img" aria-label="The signed envelope rises to plus one, crosses zero after one beat, falls to minus one and returns to zero after two beats.">
+        <path d="M20 14H620 M20 102H620 M20 190H620 M170 14V190 M320 14V190 M470 14V190" stroke="var(--line)" fill="none"/>
+        <path id="beat-line" stroke="var(--cell)" stroke-width="4" fill="none"/>
+        <line id="beat-rule" y1="9" y2="195" stroke="var(--gold)" stroke-dasharray="5 5" stroke-width="2"/>
+        <circle id="beat-dot" r="7" fill="var(--gold)" stroke="var(--paper)" stroke-width="2"/>
+      </svg>
+      <div class="beat-axis"><span>0</span><span id="beat-middle"></span><span id="beat-end"></span></div>
+      <label for="beat-time">Position in the model</label>
+      <input id="beat-time" type="range" min="0" max="200" step="1" value="50">
+      <output for="beat-time" id="beat-value"></output>
+    </div>
+    <noscript>For 29, 199 and 521 the beat lengths are about 405, 19,057 and 130,621 observations.</noscript>
+    <p class="note">The blue curve is the ideal signed envelope, normalised to a peak of one.
+      The measured angle compares two consecutive blocks of the computed series, each one beat
+      long rounded to the nearest observation. At 521 the change was 179.997° at the known midpoint.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Why does 521 appear twice?</h2>
+    <p>Each direction has an address <i>k</i> + <i>n</i>φ and an integer size, called its
+      norm, <i>k</i>² + <i>n</i>(<i>k</i> − <i>n</i>). Try 21 + 5φ and 21 + 16φ.
+      Both give 441 + 80 = 521. Their addresses give slightly different frequencies.
+      The time taken to drift apart by a full turn is the reciprocal of that tiny gap.</p>
+    <p>The original detector saw one peak with an apparent norm of 296. Its strength
+      changed by just 0.21% between blocks of 131,072 observations, yet its phase
+      turned through 179.82°. After seeing the miss, we used all 262,144 samples and
+      the model’s reflection symmetry. This separated two peaks. Both estimates rounded to 521.</p>
+    <h2>Why count by fives?</h2>
+    <p>For primes that leave remainder 1 or 4 on division by five, we get two directions.
+      The prime 5 gives one. For remainders 2 and 3 the first contribution comes at the
+      square of the prime. That puts the strongest waves at norms 4, 5 and 9, from 2, 5 and 3.</p>
+    <p>We grouped eight small primes using the fitted strengths and how often they occurred.
+      Five was the smallest modulus that kept the two groups apart. We tried this after
+      seeing the data. It recovers a known pattern in a model built with φ.</p>
+  </section>
+
+  <section class="prose" id="fibonacci">
+    <h2>One Fibonacci number in two beats</h2>
+    <p>Multiply 61 by 131 and you get 7,991. Multiply 79 by 101 and you get 7,979.
+      Their midpoint is 7,985, exactly five times the Fibonacci number <strong>1,597</strong>.</p>
+    <p>For one choice of directions in each pair, the same Fibonacci relationship predicts
+      beat lengths of 768.735805 and 768.254593 observations. In an earlier fit we measured
+      768.735861 and 768.254258. We used the known directions to interpret those measurements
+      after the fact. Each prime has two directions, so the products alone cannot tell us
+      which waves to choose.</p>
+  </section>
+
+  <section class="figure" id="results" aria-labelledby="gs-results">
+    <h2 id="gs-results">What the search recovered</h2>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Test</th><th>Result and limits</th></tr></thead>
+        <tbody>
+          <tr><td>First fit</td><td>Find the waves through norm 100 from 65,536 values</td><td><span class="badge ok">held</span> 24 of 24 frequencies and norms matched after removing two repeats. Through 250, all 53 frequencies matched and 49 norms were correct.</td></tr>
+          <tr><td>Continuation</td><td>Freeze the fit through 100 before computing the next 65,536 values</td><td><span class="badge ok">held</span> Squared error fell by 98.798% against predicting zero. The best of 20 shuffled fits reduced it by 0.001088%. Both blocks come from one deterministic series.</td></tr>
+          <tr><td>Close waves</td><td>Extend the search through norm 1,000</td><td><span class="badge gold">two misses</span> 161 of 163 matched. The exploratory reflected fit recovered all 163 frequencies and 132 correct norms. Reflection adds no new observations.</td></tr>
+          <tr><td>Warning test</td><td>Rank peaks by how much their strength and phase change together</td><td><span class="badge gold">few positives</span> The ranking beat the weakest-first comparison. A 1% change threshold caught all four qualifying neighbours but raised 41 false alarms.</td></tr>
+          <tr><td>Spacing</td><td>Compare two arithmetic predictions for close pairs with a direct count up to one million</td><td><span class="badge ok">finite check</span> All 27 pairs agreed. Of these, 20 lie within ten of a Lucas number and seven follow four other sequences.</td></tr>
+          <tr><td>Fibonacci pairs</td><td>Read the two beat periods from five earlier fits</td><td><span class="badge gold">retrospective</span> All ten estimates rounded to 1,597 using the known family. The fits overlap.</td></tr>
+          <tr><td>Visibility</td><td>Look for a phase reversal in the full series at the predicted midpoint</td><td><span class="badge gold">rarely visible</span> Only 3 of 25 measurable pairs came within 10° of a reversal. Other waves can overwhelm the pair.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We also tried measuring the two waves separately over the full series. Of 20 pairs far enough apart
+      for this check, 13 had both amplitudes within 10% of the prediction. None of 2,280
+      shifted controls passed. This follow-up used known frequencies and the same observations.</p>
+    <p>The calculation that produced the sequence used φ. The detector saw only ordered values,
+      and interpreting its peaks used the model’s amplitude and repetition rules.
+      The test tells us what can be recovered from this sequence. Predicting where the next
+      prime occurs is a different question.</p>
+    <p><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/site/golden-spectrum">Check the counts, spacing rule and beat periods on GitHub</a> · <a href="digit-maps.html">Bases and digit maps</a> · <a href="primes.html">Primes programme</a></p>
+  </section>
+</main>

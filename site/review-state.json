@@ -22,7 +22,7 @@
     "tiny-alphazero": {
       "repo": "PolyLabs-research/Tiny-AlphaZero-v2",
       "public": true,
-      "commit": "dec2e32922050ebbd2b88df63a4c3ba4b9fc184a",
+      "commit": "e77085d1e8e0e96d2516ebd132ff696e2d2a1e86",
       "pages": [
         "tiny-alphazero"
       ]
@@ -137,6 +137,15 @@
       "pages": [
         "corpus-lens"
       ]
+    },
+    "geometric-ai": {
+      "repo": "PolyLabs-research/geometric-ai",
+      "public": true,
+      "commit": "1657135b6f45efbee8e736af6b96efdcb42254b3",
+      "pages": [
+        "geometric-ai"
+      ],
+      "note": "Public summaries and the fourth-state illustration from REUSE.md and figures. See EXPERIMENTS.md for the instruction comparison."
     }
   },
   "local_sources": {
@@ -415,6 +424,37 @@
         "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/split-results.json": "6b1fbf159910a01b8590c67dff682b76636a8cc4e9a8754ed42454b0699c7860",
         "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/component-results.json": "c7b9b65b8418bf41826215c7bf1fa68d3e2745d84f63a0ffadea8dc7e237d5c2",
         "primes/factoring/factor-digits/strand_widths/empty_zones/spiral_certificates/strand_ranking/wheel_comparison/neighbour_validation/proof_routing/knot_rules/scale_limits/factor_spread/break_even_pilot/blind_mixtures/seven_only/incoming_workload/polynomial_preflight/bases_cubic/blind_shapes/correction_search/stopping_rule/bounded-comparison.json": "0f8c54f989b17df0b1a8f011b82bb2c98d7686f512b08309c88805f54df21a33"
+      }
+    },
+    "golden-spectrum": {
+      "public": false,
+      "review_mode": "local-only",
+      "reviewed": "2026-12-20",
+      "pages": [
+        "golden-spectrum"
+      ],
+      "note": "Selected results from the golden rotation studies and GS1–GS3. Paths are relative to the local Primes research workspace. The separate public check in site/golden-spectrum verifies finite counts and periods. Retain this date when the original studies are unavailable.",
+      "files": {
+        "digit-maps/base-pi/results-bp31.md": "7a88e6a0b8f31916f417f07587c2542b84925a67168e9130022fa15629b5aed2",
+        "digit-maps/base-pi/primes-bp29.md": "6d41a51ab3339d0cbbd8d1885bb61379055f87fb58240d561ac49c24b5f0b0cd",
+        "digit-maps/base-pi/results-bp27.md": "fc8a9ba77b6cca8a1fa81c36d3f16cc65ced6d248a68c5459f75c901bc685791",
+        "digit-maps/base-pi/results-bp28.md": "eb90165defaec9f7c3943c9f72c0b59189fd6823a3282615b56590823c6ef2af",
+        "golden-spectrum/README.md": "781c3922d1edb86233f355065c3dc3fba4948eb2050b6330abde121c1fac0b16",
+        "golden-spectrum/plan.md": "5e46bf82b0d30c698dd76e2077851ffecd58345d0ae75c276f62d0995a58cf9a",
+        "golden-spectrum/scores.csv": "dab3070bda242e22b6cd2ed2c69cc52d119f1e5f67af97fc29fe46d912c19c57",
+        "golden-spectrum/long-scores.csv": "674c9179c80939ce69454c705f90174d8488daad7c909cf1106a9942bb7d4db2",
+        "golden-spectrum/gs2/plan.md": "e5bad06f182e278f2eb61ad2c9111f36bd15d2f20f431e75b0399bb41e007d88",
+        "golden-spectrum/gs2/README.md": "ce4c832c6cf208d1004a7c4f814ec7d2962d2a60b4fa2eb521acb1719a3bc525",
+        "golden-spectrum/gs2/lucas.csv": "2747c85f70a22a57cdaca73561dd8b2d2d124c2756d037e4d15bf57f4d500db6",
+        "golden-spectrum/gs2/warnings.txt": "6ff4295883cad28820c5817cedddbe3fea4f750b8a29b6a8637e33310f911d77",
+        "golden-spectrum/gs2/refit-scores.txt": "aff151d182d10c208a9ca7bb45fc4dd8b6c32bd391e71ceb8a997705cc00a63d",
+        "golden-spectrum/gs3/README.md": "68d653db523c59163c7eb10022a49c2ddf6224b7eeaab673a2cd41688b6318be",
+        "golden-spectrum/gs3/plan.md": "02661c48aca30521aa1856fd8bb8e72b393c340a9ba4bbf77e8ded4e8f1b6fea",
+        "golden-spectrum/gs3/equal.txt": "a658a6662324b3588f02ada84cd53459529c906b38c9c1b96b863851d6882621",
+        "golden-spectrum/gs3/families.txt": "40ceb89d55f09a760b69cd4a091da5d7886bcb5e30716b8bbccf174fd24e51f5",
+        "golden-spectrum/gs3/measure.txt": "7bd26e0f9e7c0ca29470dcd72f24c76785c9855773872f2e4eaf4bd9eca55732",
+        "golden-spectrum/gs3/long.txt": "1b778b143014288b1a83fc2daf21070211f7a3a823a4a9a5eba5c2daf94d724d",
+        "golden-spectrum/gs3/archive.csv": "0e7608a8e080ff7257eb6af0fca587c80dc09d38982e38684f2f197627191800"
       }
     }
   }
