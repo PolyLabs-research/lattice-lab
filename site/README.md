@@ -1,17 +1,16 @@
 # The website: polylabs-research.net
 
-A static site, with no server code and no build step needed to deploy it: `public/` is the whole
-site. It covers every PolyLabs Research programme. lattice-lab has a section of its own, whose
-interactive figures compute in the browser from `public/assets/data.js`; each other programme has
-one page.
+The static website in `public/` presents our products and services alongside the research
+catalogue. Each research programme keeps its original address. Corpus Lens has a technical
+programme at `/corpus-lens` and a commercial service at `/partner-search`.
 
 ```
 site/
   build_data.py     writes public/assets/data.js from lattice-lab's records and code
   build_pages.py    wraps each body in src/ in the shared head, header and footer, and writes
                     sitemap.xml and robots.txt; its PAGES table gives each page's title,
-                    description and programme, NAV the header's programmes and SUBNAV
-                    lattice-lab's own row of pages
+                    description and section. PRIMARY defines the main navigation, NAV names
+                    the programmes and SUBNAV defines their additional links
   build_icons.py    draws the mark as favicon.ico, apple-touch-icon.png and assets/mark-512.png
   og-card.html      the picture a shared link shows; its head says how to render assets/og.png
   preview.py        serves public/ on this machine the way Firebase does
@@ -19,7 +18,10 @@ site/
   REVIEW.md, review-state.json   the nightly review's procedure, and what it last checked
   src/*.html        the page bodies
   public/           what gets deployed
-    index.html                       the home page: every programme, and how we work
+    index.html                       company home, products, 600-cell and latest findings
+    products.html, partner-search.html, about.html, contact.html
+                                     commercial services and company information
+    research.html                    programme catalogue, results, experiment and methods
     lattice.html, model.html, parity.html, atlas.html, settling.html, scale-up.html,
     proofs.html, codes.html, census.html
                                      lattice-lab's section
@@ -55,17 +57,17 @@ kept in the browser. `assets/site.css` holds both sets of colours at its top.
   crossed one, `gold` a half-filled one and `muted` a dotted one: held, did not hold, held with
   a caveat, open. The shapes differ as well as the colours, and the cyan and orange of the first
   two were chosen with a validator to stay apart for a red-green colour-blind reader.
-- **The home page's record is generated.** Each programme page has one table of results marked
+- **The research catalogue is generated.** Each programme page has one table of results marked
   `class="stack"`, and each row's first badge says how it came out. `build_pages.py` draws one
-  cell on the home page for each row (`RECORD_PAGES`, `record()`, `fill_record()`), counts them,
-  and gives each row an id for its cell to link to. So a new row on a programme's page is a new
-  cell on the home page at the next build, and the home page cannot say more than the pages do.
+  cell on the research page for each row (`RECORD_PAGES`, `record()`, `fill_record()`), counts them,
+  and gives each row an id for its cell to link to. The overview and the per-programme strips
+  both use the same source tables.
   `RECORD_WORDS_FOR` holds the words for a page whose table is not one of claims.
-- **The home page's check is real.** Its figure runs the parity rule in the browser and works out
-  the period there (`assets/js/index.js`, with `lib.js`); it needs nothing from `data.js`.
+- **The research page runs the parity experiment** in the browser with `assets/js/research.js`
+  and `lib.js`. The home page draws the 600-cell in `assets/js/index.js`. Both respect reduced motion.
 
-The "Latest on the record" list on the home page is written by hand, each entry with the record
-it comes from. Add to it; do not edit an old entry.
+The "Latest findings" list on the home page is written by hand, each entry with the record
+it comes from. Add new entries at the top and preserve older entries.
 
 ## The nightly review
 
@@ -87,8 +89,8 @@ The pages for Primes, Tiny AlphaZero, Reckoner, Protocell, Microwave background,
 Corpus Lens are written by
 hand from those projects' own records, and are not rebuilt from them. Each chart's numbers are in
 its `assets/js/<page>.js`, with the record they come from named in a comment. Update a page when
-its programme records something new, and keep the home page's "Latest on the record" list and
-cards in step.
+its programme records something new, and update its tile in `src/research.html` and the
+"Latest findings" list in `src/index.html`.
 
 - Tiny AlphaZero, Reckoner and the_organisation are public, and their pages link into them on
   GitHub at `main`.
@@ -197,6 +199,11 @@ page's sources. Moving or renaming a linked file on `main` breaks its link, so s
 and `build_pages.py` for its path first. Kepler and LatticeLife are public and are linked too.
 
 ## The contact form
+
+The contact form sends only over HTTPS on `polylabs-research.net` or `www.polylabs-research.net`.
+All other hosts and local files show a test button. The link `contact.html#partner-search`
+selects the free scope check. The selected topic goes at the start of the message body so
+the existing delivery script can handle it without changes.
 
 `contact.html` posts its form to a Google Apps Script web app, `apps-script/Code.gs`, which
 emails each message to contact@polylabs-research.net with Reply-To set to the sender. It runs in

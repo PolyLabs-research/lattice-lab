@@ -345,3 +345,25 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
+
+// Without JavaScript the primary links stay visible on small screens.
+(() => {
+  const menu = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".primary-nav");
+  const mobile = matchMedia("(max-width: 800px)");
+  function expand(open) {
+    nav.hidden = mobile.matches && !open;
+    menu.hidden = !mobile.matches;
+    menu.setAttribute("aria-expanded", String(open));
+    menu.textContent = open ? "Close" : "Menu";
+  }
+  expand(false);
+  menu.addEventListener("click", () => expand(nav.hidden));
+  mobile.addEventListener("change", () => expand(false));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mobile.matches && !nav.hidden) {
+      expand(false);
+      menu.focus();
+    }
+  });
+})();

@@ -1,15 +1,24 @@
-<main class="wrap gutter">
-  <header class="prose">
-    <div class="eyebrow">Contact</div>
-    <h1>Write to us</h1>
-    <p class="lede">Questions about any programme's results or methods, a claim you think is wrong,
-      or a test you would like to see registered.</p>
-    <p>Email <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>, or
-      use the form below. Both reach the same inbox.</p>
+<main class="wrap gutter enquiries">
+  <header class="prose page-intro" id="partner-search">
+    <h1>Contact us</h1>
+    <p class="lede">Ask about a product, request a free Corpus Lens scope check or discuss a research result.</p>
+    <p>You can also email us at <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>.</p>
   </header>
-
-  <form id="contact-form" class="figure contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbzMEOqii1vDIX6uH_RuSysHjwKFL7L6lopcv_PJd_hm9mKvZwOHUqz8tzV1pECqusYgwA/exec" aria-labelledby="form-title">
+  <form id="contact-form" class="figure contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbzMEOqii1vDIX6uH_RuSysHjwKFL7L6lopcv_PJd_hm9mKvZwOHUqz8tzV1pECqusYgwA/exec" method="post" aria-labelledby="form-title">
     <h2 id="form-title">Send a message</h2>
+    <label class="field">What can we help with?
+      <select name="topic" id="topic">
+        <option value="general">General enquiry</option>
+        <option value="partner-search">Corpus Lens · Free scope check</option>
+        <option value="studytutor">Studytutor</option>
+        <option value="research">Research question or correction</option>
+      </select>
+    </label>
+    <div class="brief" id="guidance" hidden>
+      <strong>Free scope check</strong>
+      <p>Tell us what expertise you need, your deadline and any teams to exclude. Include a public project or funding call link if available.</p>
+      <p>A search costs £295 if you decide to proceed. We agree the brief and delivery date with you first.</p>
+    </div>
     <label class="field">Your name
       <input type="text" name="name" autocomplete="name" maxlength="200">
     </label>
@@ -17,16 +26,18 @@
       <input type="email" name="email" autocomplete="email" maxlength="200" required>
     </label>
     <label class="field">Message
-      <textarea name="message" rows="8" maxlength="10000" required></textarea>
+      <textarea name="message" rows="6" maxlength="9900" aria-describedby="privacy" required></textarea>
     </label>
     <!-- people never see this field; a bot that fills it in is ignored -->
     <div class="hp" aria-hidden="true">
       <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     </div>
+    <p id="privacy" class="note">Please leave out confidential information and student details. The form uses Google Apps Script to deliver your message. We use your email address to reply.</p>
+    <p class="note" id="preview-warning" hidden>Preview only. The form won’t send a message.</p>
+    <noscript>Please use the email link above. The form requires JavaScript.</noscript>
     <div class="row">
-      <button class="primary" type="submit">Send</button>
+      <button class="primary" type="submit" disabled>Send message</button>
       <p class="note" id="contact-status" aria-live="polite"></p>
     </div>
-    <p class="note">We use your address only to reply to you.</p>
   </form>
 </main>

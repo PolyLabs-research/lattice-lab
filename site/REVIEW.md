@@ -60,9 +60,9 @@ Requested by the owner on 7 December 2026, under the same rules as Primes above:
    preregistrations, findings, decisions, rulings, gate verdicts, status tables and READMEs.
    Then read the programme's page (`src/<page>.html`, and its `public/assets/js/<page>.js` for
    chart numbers) and decide what is now out of date: the facts strip at the top, the table of
-   results, a chart's numbers, "Where it stands", and the programme's tile on the home page.
+   results, a chart's numbers, "Where it stands", and the programme's tile in `src/research.html`.
 4. Update the page. The rules in the next section are not optional.
-5. Update the home page's "Latest on the record" (`src/index.html`): one new entry, at the top,
+5. Update the home page's "Latest findings" (`src/index.html`): one new entry, at the top,
    for each new result worth a visitor's attention, with its date, its verdict badge and the
    record it comes from (a link when the repository is public, the file's name when it is not).
    Never change the words of an older entry. Keep the list to eight: remove the oldest past
@@ -93,12 +93,12 @@ Requested by the owner on 7 December 2026, under the same rules as Primes above:
   number worked out from others unless the page says how.
 - **A new registered result is a new row** in the page's table of results (the table with
   `class="stack"`). Its first badge says how it came out: `ok` held, `bad` did not hold, `gold`
-  held with a caveat, `muted` open, null, running or not yet run. The home page's cells and counts
+  held with a caveat, `muted` open, null, running or not yet run. The research catalogue's cells and counts
   are drawn from these tables when the pages are built, so the table is the only place to add a
   result.
 - **A result that did not hold stays**, worded as plainly as one that did. A row whose outcome
   has since come in (running, then settled) is updated in place, and the change gets an entry in
-  "Latest on the record".
+  "Latest findings".
 - **A result keeps its caveats.** If the record says a gain is confounded, unreplicated, from a
   designed start or on one seed, the page says so beside the number.
 - **A correction is said out loud.** If the record now contradicts something the site says,
@@ -129,7 +129,7 @@ Requested by the owner on 7 December 2026, under the same rules as Primes above:
 ## What the review never does
 
 Merge, deploy, push to `main`, or write to any repository but lattice-lab. Edit or delete the
-words of an older entry in "Latest on the record". Lower a threshold or edit a gate anywhere.
+words of an older entry in "Latest findings". Lower a threshold or edit a gate anywhere.
 
 ## Setting up the schedule
 
