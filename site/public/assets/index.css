@@ -102,3 +102,15 @@
   .offer img { top: 22%; width: 26%; right: 4%; }
   .tutor img { width: 21%; right: 6%; }
 }
+
+.front .investigation-offer {
+  --accent:#64d9c8;
+  margin-top:24px; display:grid; align-items:center; gap:clamp(22px,5vw,72px);
+  grid-template-columns:1.25fr 1fr;
+}
+.investigation-offer .eyebrow{color:var(--cell)}
+.investigation-offer p{max-width:48ch}
+.front .investigation-offer img{position:static;transform:none;width:100%;height:auto;border-radius:10px}
+@media(max-width:680px){
+  .front .investigation-offer{grid-template-columns:1fr;margin-top:18px}
+}

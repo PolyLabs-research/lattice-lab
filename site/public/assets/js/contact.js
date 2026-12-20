@@ -18,9 +18,11 @@ $("preview-warning").hidden = !preview;
 sendButton.textContent = preview ? "Test form" : "Send message";
 function showGuidance() {
   $("guidance").hidden = topic.value !== "partner-search";
+  $("demo-guidance").hidden = topic.value !== "investigations";
 }
 function selectTopic() {
   if (location.hash === "#partner-search") topic.value = "partner-search";
+  if (location.hash === "#investigations") topic.value = "investigations";
   showGuidance();
 }
 selectTopic();

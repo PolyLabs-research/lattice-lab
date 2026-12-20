@@ -1,7 +1,7 @@
 <main class="wrap gutter enquiries">
   <header class="prose page-intro" id="partner-search">
-    <h1>Contact us</h1>
-    <p class="lede">Ask about a product, request a free Corpus Lens scope check or discuss a research result.</p>
+    <h1 id="investigations">Contact us</h1>
+    <p class="lede">Request a Corpus Lens demo, discuss a research partner search or ask about our work.</p>
     <p>You can also email us at <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>.</p>
   </header>
   <form id="contact-form" class="figure contact-form" data-endpoint="https://script.google.com/macros/s/AKfycbzMEOqii1vDIX6uH_RuSysHjwKFL7L6lopcv_PJd_hm9mKvZwOHUqz8tzV1pECqusYgwA/exec" method="post" aria-labelledby="form-title">
@@ -9,11 +9,17 @@
     <label class="field">What can we help with?
       <select name="topic" id="topic">
         <option value="general">General enquiry</option>
-        <option value="partner-search">Corpus Lens · Free scope check</option>
+        <option value="investigations">Corpus Lens · 15-minute investigation demo</option>
+        <option value="partner-search">UK research partner search · Free scope check</option>
         <option value="studytutor">Studytutor</option>
         <option value="research">Research question or correction</option>
       </select>
     </label>
+    <div class="brief" id="demo-guidance" hidden>
+      <strong>Try the Alder Works case with Michael</strong>
+      <p>Tell us your role and a couple of convenient times, including your time zone. We’ll reply by email to arrange a 15-minute screen share.</p>
+      <p>We’ll use fictional documents. Please leave out client names and case details.</p>
+    </div>
     <div class="brief" id="guidance" hidden>
       <strong>Free scope check</strong>
       <p>Tell us what expertise you need, your deadline and any teams to exclude. Include a public project or funding call link if available.</p>

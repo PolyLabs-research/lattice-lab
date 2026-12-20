@@ -49,7 +49,7 @@ class Page(HTMLParser):
         a = dict(attrs)
         if "id" in a:
             self.ids.add(a["id"])
-        for key in ("href", "src"):
+        for key in ("href", "src", "poster"):
             if a.get(key):
                 self.links.append(a[key])
         classes = (a.get("class") or "").split()
@@ -155,13 +155,18 @@ def main() -> int:
 
     # Both clean URLs and portable HTML copies must expose the same routes.
     expected = {
-        "index": ["products", "research", "partner-search", "products#studytutor"],
-        "products": ["partner-search", "assets/Corpus-Lens-V2X.pdf"],
+        "index": ["products", "research", "investigations", "partner-search", "products#studytutor"],
+        "products": ["investigations", "contact#investigations", "partner-search", "assets/Corpus-Lens-V2X.pdf"],
+        "investigations": [
+            "contact#investigations", "corpus-lens", "assets/investigations/Alder-Works.pdf",
+            "assets/investigations/Corpus-Lens-K204.mp4", "assets/investigations/K204.en.vtt",
+            "assets/investigations/case.png", "assets/investigations/K204-slides.pdf",
+        ],
         "partner-search": [
             "contact#partner-search", "corpus-lens",
             "assets/Corpus-Lens-V2X.pdf", "assets/Corpus-Lens-V2X-sources.csv",
         ],
-        "corpus-lens": ["partner-search"],
+        "corpus-lens": ["partner-search", "investigations"],
         "research": list(build_pages.RECORD_PAGES),
     }
     for name, links in expected.items():
