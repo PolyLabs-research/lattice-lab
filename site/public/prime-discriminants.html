@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="PolyLabs Research: small systems, judged by checks they cannot change">
+<meta property="og:image:alt" content="PolyLabs Research. Independent research. Practical applications.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1113">
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
@@ -26,8 +26,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-discriminants", "url": "https://polylabs-research.net/prime-discriminants", "name": "Two prime divisors that survive a square correction", "description": "A proof for a cubic family, a 600-field confirmation and a replay of the small-prime search.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Primes", "item": "https://polylabs-research.net/primes"}, {"@type": "ListItem", "position": 3, "name": "Cubic discriminants", "item": "https://polylabs-research.net/prime-discriminants"}]}]}</script>
+<link rel="stylesheet" href="assets/site.css?v=1d495b285833">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-discriminants", "url": "https://polylabs-research.net/prime-discriminants", "name": "Two prime divisors that survive a square correction", "description": "A proof for a cubic family, a 600-field confirmation and a replay of the small-prime search.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Primes", "item": "https://polylabs-research.net/primes"}, {"@type": "ListItem", "position": 4, "name": "Cubic discriminants", "item": "https://polylabs-research.net/prime-discriminants"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -47,7 +47,13 @@
       </svg>
       <span class="brand-name">PolyLabs Research</span>
     </a>
-    <a class="head-link" href="contact">Contact</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav class="nav primary-nav" id="navigation" aria-label="Main">
+      <a href="products">Products &amp; services</a>
+      <a href="research" aria-current="true">Research</a>
+      <a href="about">About</a>
+      <a href="contact">Contact</a>
+    </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to the light theme">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" stroke-linejoin="round">
         <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
@@ -58,26 +64,10 @@
         <path d="M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/>
       </svg>
     </button>
-    <nav class="nav" aria-label="Programmes">
-      <a href="lattice">lattice-lab</a>
-      <a href="primes" aria-current="true">Primes</a>
-      <a href="tiny-alphazero">Tiny AlphaZero</a>
-      <a href="reckoner">Reckoner</a>
-      <a href="protocell">Protocell</a>
-      <a href="microwave-background">Microwave background</a>
-      <a href="grid-paths">Grid paths</a>
-      <a href="lhc">LHC</a>
-      <a href="research-loop">Research loop</a>
-      <a href="platos-key">Plato's Key</a>
-      <a href="geometry-atlas">Geometry atlas</a>
-      <a href="quantum-geometry">Quantum Geometry</a>
-      <a href="organisation">the_organisation</a>
-      <a href="corpus-lens">Corpus Lens</a>
-    </nav>
   </div>
   <div class="bar sub">
     <nav class="nav subnav" aria-label="Primes pages">
-      <a href="primes">Programme</a>
+      <a href="primes">Primes</a>
       <a href="prime-geometry">Prime geometry</a>
       <a href="geometric-computation">Geometric computation</a>
       <a href="prime-factorisation">Integer factorisation</a>
@@ -129,20 +119,20 @@
 </main>
 <footer class="site-foot gutter">
   <div class="bar">
-    <p>Every number on this site comes from a programme's own records (its registered
-      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
-      test failed, the page says so, and a result counts because a check outside the work passed
-      it, not because the work says so.</p>
+    <p>Explore the <a href="research#record">research record</a> to see the checks
+      behind each result, including the predictions that failed.</p>
     <div class="links">
-      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
-      <a href="./#method">How we work</a>
+      <a href="products">Products &amp; services</a>
+      <a href="research#method">How we work</a>
+      <a href="https://github.com/PolyLabs-research">GitHub</a>
       <a href="contact">Contact</a>
       <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
     </div>
-    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
-      here. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/prime-discriminants.html">This page's history</a> is public.</p>
+    <p><strong>PolyLabs Research Ltd</strong> · Registered in England and Wales, company 17530882<br>
+      Registered office at 82a James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE</p>
+    <p class="colophon">No tracking. Fonts served locally. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/prime-discriminants.html">This page's history</a> is public.</p>
   </div>
 </footer>
-<script src="assets/lib.js"></script>
+<script src="assets/lib.js?v=1d495b285833"></script>
 </body>
 </html>

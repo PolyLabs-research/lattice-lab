@@ -1,0 +1,39 @@
+#record { padding-top: 36px; border-top: 1px solid var(--line); }
+#filters:not([hidden]) { display: grid; gap: 12px; }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.topics button { font: 500 .96rem/1.4 var(--text); padding: 10px 14px; border-color: var(--edge); }
+.topics button:hover { border-color: var(--cell); }
+.topics button[aria-pressed="true"] { background: var(--cell); color: var(--paper); border-color: var(--cell); }
+#filter-count { font: .86rem var(--mono); color: var(--muted); }
+#record .tile[hidden] { display: none; }
+#record .tiles { grid-template-columns: repeat(auto-fill, minmax(min(336px, 100%), 1fr)); }
+#record .tag { font-size: .78rem; }
+#record .tile .about { font-size: 1rem; }
+#record .go a { font: 500 .98rem/1.5 var(--text); }
+#experiment { padding-block: 38px; border-block: 1px solid var(--line); }
+#experiment .prose { font-size: 1.13rem; color: var(--reading); }
+#experiment h2 { color: var(--ink); font-size: clamp(2rem, 3.2vw, 2.8rem); }
+@media (max-width: 520px) {
+  .topics { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .topics button { padding-inline: 5px; font-size: .9rem; }
+}
+.research-overview { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: clamp(24px,4vw,68px); align-items: center; }
+.summary { width: 100%; max-width: 470px; justify-self: end; display: grid; gap: 16px; }
+.summary .matrix { display: grid; grid-template-columns: repeat(34,1fr); gap: 4px; }
+.matrix i { aspect-ratio: 1; border-radius: 1px; border: 1px dotted var(--muted); }
+.matrix .h { background: var(--cell); border: 0; }
+.matrix .m { background: var(--mark-cross); border: 1px solid var(--bad); }
+.matrix .q { background: var(--mark-half); border: 1px solid var(--gold); }
+.summary .key { display: grid; grid-template-columns: auto auto; gap: 7px 18px; color: var(--reading); }
+@media (max-width: 1010px) {
+  .summary .key { font-size: .76rem; grid-template-columns: 1fr; }
+  .summary .matrix { gap: 3px; }
+}
+@media (max-width: 780px) {
+  .research-overview { grid-template-columns: minmax(0,1fr); }
+  .summary { max-width: none; justify-self: start; }
+  .summary .matrix { display: none; }
+  .summary .key { display: flex; }
+  #record { padding-top: 24px; }
+  .catalogue.wrap { gap: 26px; }
+}

@@ -8,11 +8,11 @@ Exits 0 when every check passes and 1 otherwise, listing each failure. It checks
 - every page in build_pages.PAGES is built, and the sitemap lists each of them but the 404 page;
 - every link between pages, and to an asset, leads to a file, and every #anchor to an id there;
 - each programme page has its table of results, and each row's first badge says how it came out;
-- the review's record (review-state.json) names every programme the home page draws, including
+- the review's record (review-state.json) names every programme in the research catalogue, including
   local sources recorded separately from repositories available to the nightly cloud review;
 - nothing links into a private repository, and no page holds an email address but the site's own
   or a path on someone's machine;
-- the home page's "Latest on the record" holds at most eight entries, each with its date, its
+- the home page's "Latest findings" holds at most eight entries, each with its date, its
   verdict and its record.
 
 It reads only site/public/ and site/review-state.json, and needs nothing but Python.
@@ -153,16 +153,46 @@ def main() -> int:
         if name not in covered:
             failures.append(f"review-state.json: no repository is reviewed for the {name} page")
 
+    # Both clean URLs and portable HTML copies must expose the same routes.
+    expected = {
+        "index": ["products", "research", "partner-search", "products#studytutor"],
+        "products": ["partner-search", "assets/Corpus-Lens-V2X.pdf"],
+        "partner-search": [
+            "contact#partner-search", "corpus-lens",
+            "assets/Corpus-Lens-V2X.pdf", "assets/Corpus-Lens-V2X-sources.csv",
+        ],
+        "corpus-lens": ["partner-search"],
+        "research": list(build_pages.RECORD_PAGES),
+    }
+    for name, links in expected.items():
+        destinations = {target(link, name) for link in pages.get(name, Page()).links}
+        for link in links:
+            if target(link, name) not in destinations:
+                failures.append(f"{name}: missing link to {link}")
+
+    # Every result in the catalogue should still lead to its source row.
+    sources = build_pages.RECORD_PAGES + [
+        source for more in build_pages.RECORD_MORE.values() for source in more
+    ]
+    results = {
+        (PUBLIC / f"{source}.html", f"result-{row}")
+        for source in sources
+        for row in range(1, len(build_pages.record(source)) + 1)
+    }
+    cells = [target(link, "research") for link in pages.get("research", Page()).links if "#result-" in link]
+    if len(cells) != len(results) or set(cells) != results:
+        failures.append("research: results and catalogue cells disagree")
+
     # the home page's latest entries
     ledger = pages.get("index", Page()).ledger
     if not ledger:
-        failures.append("index: has no Latest on the record list")
+        failures.append("index: has no Latest findings list")
     if len(ledger) > LEDGER_MAX:
-        failures.append(f"index: Latest on the record has {len(ledger)} entries, over {LEDGER_MAX}")
+        failures.append(f"index: Latest findings has {len(ledger)} entries, over {LEDGER_MAX}")
     for i, entry in enumerate(ledger, 1):
         missing = [part for part, there in entry.items() if not there]
         if missing:
-            failures.append(f"index: entry {i} of Latest on the record has no {', '.join(missing)}")
+            failures.append(f"index: entry {i} of Latest findings has no {', '.join(missing)}")
 
     for line in failures:
         print(line)

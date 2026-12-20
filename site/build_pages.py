@@ -32,21 +32,42 @@ ORIGIN = "https://polylabs-research.net"
 SITE_NAME = "PolyLabs Research"
 # The picture a shared link shows (site/og-card.html, rendered at 1200 x 630).
 CARD = f"{ORIGIN}/assets/og.png"
-CARD_ALT = "PolyLabs Research: small systems, judged by checks they cannot change"
+CARD_ALT = "PolyLabs Research. Independent research. Practical applications."
 # Where each page's source, and so its history, is kept.
 HISTORY = "https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src"
 
 # page: (title, description, section). The title is what a search result shows first, so it
 # names the subject in the words someone would search for; the site's name is added after it. A
-# description over about 160 characters is cut off in a search result. A section is a programme,
-# and its key is the page that introduces it; the header marks it, and the lattice-lab section has
-# a second row of its own.
+# description over about 160 characters is cut off in a search result. A section names either
+# a company page or a programme. A programme can have its own row of navigation links.
 PAGES = {
     "index": (
-        "PolyLabs Research: small systems, judged by machines",
-        "Research in cellular automata, quantum geometry, quantum codes, primes, chess, "
-        "algebra, artificial life, cosmology, LHC data, language models and AI agents.",
+        "PolyLabs Research | Independent research and practical applications",
+        "Find a UK research partner with Corpus Lens, explore GCSE tutoring with Studytutor "
+        "or run the checks behind our independent research.",
         "home",
+    ),
+    "products": (
+        "Products & services",
+        "Corpus Lens finds UK research partners for businesses. Studytutor helps GCSE learners practise at home.",
+        "products",
+    ),
+    "partner-search": (
+        "Corpus Lens | UK research partner search",
+        "Get a ranked shortlist of three UK research teams with sources and contact routes. "
+        "Read a sample report and request a free scope check. £295 per agreed brief.",
+        "products",
+    ),
+    "about": (
+        "About us",
+        "Meet PolyLabs Research Ltd, an independent UK company building research tools and learning products.",
+        "about",
+    ),
+    "research": (
+        "Research programmes",
+        "Browse our experiments in mathematics, artificial intelligence, physics and artificial life. "
+        "Explore the data, run demonstrations and check our results.",
+        "research",
     ),
     "lattice": (
         "lattice-lab: cellular automaton laws, proved in Lean",
@@ -231,14 +252,20 @@ PAGES = {
     ),
     "contact": (
         "Contact",
-        "Write to PolyLabs Research: questions about any of the programmes, their results or "
-        "their methods.",
+        "Request a free Corpus Lens scope check or ask about our products, experiments and results.",
         "contact",
     ),
     "404": ("Not found", "This page does not exist.", ""),
 }
 
-# The header's row of programmes, one link each. Contact sits beside the theme switch, above them.
+PRIMARY = [
+    ("products", "Products & services"),
+    ("research", "Research"),
+    ("about", "About"),
+    ("contact", "Contact"),
+]
+
+# Research catalogue and programme names for breadcrumbs.
 NAV = [
     ("lattice", "lattice-lab"),
     ("primes", "Primes"),
@@ -328,7 +355,7 @@ HEAD = """<!doctype html>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 {preloads}
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/site.css">{page_style}
+<link rel="stylesheet" href="assets/site.css{shell_revision}">{page_style}
 {structured}
 </head>
 <body>
@@ -339,11 +366,11 @@ HEAD = """<!doctype html>
       {mark}
       <span class="brand-name">PolyLabs Research</span>
     </a>
-    <a class="head-link" href="contact.html"{contact}>Contact</a>
-{toggle}
-    <nav class="nav" aria-label="Programmes">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+    <nav class="nav primary-nav" id="navigation" aria-label="Main">
 {nav}
     </nav>
+{toggle}
   </div>
 {subnav}</header>
 """
@@ -378,11 +405,9 @@ SUBNAV_ROW = """  <div class="bar sub">
   </div>
 """
 
-# What every page's footer says, then what the page's own programme adds.
-FOOT_ALL = """<p>Every number on this site comes from a programme's own records (its registered
-      predictions, preregistrations, run logs and rulings) or is computed in your browser. Where a
-      test failed, the page says so, and a result counts because a check outside the work passed
-      it, not because the work says so.</p>"""
+# Research methods, followed by any programme-specific notes.
+FOOT_RESEARCH = """<p>Explore the <a href="research.html#record">research record</a> to see the checks
+      behind each result, including the predictions that failed.</p>"""
 
 FOOT_SECTION = {
     "lattice": """<p>Experiments run on
@@ -398,15 +423,16 @@ FOOT_SECTION = {
 
 FOOT = """<footer class="site-foot gutter">
   <div class="bar">
-    {notes}
-    <div class="links">
-      <a href="https://github.com/PolyLabs-research">github.com/PolyLabs-research</a>
-      <a href="index.html#method">How we work</a>
+{notes}    <div class="links">
+      <a href="products.html">Products &amp; services</a>
+      <a href="research.html#method">How we work</a>
+      <a href="https://github.com/PolyLabs-research">GitHub</a>
       <a href="contact.html">Contact</a>
       <a href="mailto:contact@polylabs-research.net">contact@polylabs-research.net</a>
     </div>
-    <p class="colophon">No trackers, and no requests to anyone else: the fonts are served from
-      here.{history}</p>
+    <p><strong>PolyLabs Research Ltd</strong> · Registered in England and Wales, company 17530882<br>
+      Registered office at 82a James Carter Road, Mildenhall, Bury St. Edmunds, IP28 7DE</p>
+    <p class="colophon">No tracking. Fonts served locally.{history}</p>
   </div>
 </footer>
 {scripts}
@@ -424,7 +450,7 @@ def nav_links(items: list[tuple[str, str]], page: str, section: str, indent: str
             mark = ' aria-current="page"'
         elif key == section:
             mark = ' aria-current="true"'
-        out.append(f'{indent}<a href="{key}.html"{mark}>{label}</a>')
+        out.append(f'{indent}<a href="{key}.html"{mark}>{html.escape(label)}</a>')
     return "\n".join(out)
 
 
@@ -443,6 +469,7 @@ def structured(page: str) -> str:
                 "@type": "Organization",
                 "@id": org,
                 "name": SITE_NAME,
+                "legalName": "PolyLabs Research Ltd",
                 "url": f"{ORIGIN}/",
                 "logo": f"{ORIGIN}/assets/mark-512.png",
                 "email": "contact@polylabs-research.net",
@@ -462,7 +489,9 @@ def structured(page: str) -> str:
         # Home, then the programme, then the programme's own page.
         crumbs = [(SITE_NAME, "index")]
         if section in dict(NAV):
-            crumbs.append((dict(NAV)[section], section))
+            crumbs.extend([("Research", "research"), (dict(NAV)[section], section)])
+        elif section in dict(PRIMARY):
+            crumbs.append((dict(PRIMARY)[section], section))
         if page != section:
             crumbs.append((dict(SUBNAV.get(section, [])).get(page, title), page))
         graph = [
@@ -487,13 +516,13 @@ def structured(page: str) -> str:
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
 
-# The programmes whose pages hold a table of results, in the order the home page shows them. The
-# home page draws one cell for each row of each table, so it cannot say more than the pages do.
+# The programmes whose pages hold a table of results, in the order the research catalogue shows them. The
+# research catalogue draws one cell for each row of each table, so it cannot say more than the pages do.
 RECORD_PAGES = [
     "lattice", "primes", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
     "research-loop", "platos-key", "geometry-atlas", "quantum-geometry", "organisation", "corpus-lens",
 ]
-# A programme's further pages whose tables of results join its own on the home page, after it.
+# A programme's further pages whose tables of results join its own on the research catalogue, after it.
 RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"], "primes": ["digit-maps"]}
 # A row's first badge says how it came out: held, did not hold, held with a caveat, or open.
 VERDICTS = {"ok": "h", "bad": "m", "gold": "q", "muted": "o"}
@@ -598,7 +627,7 @@ def record(page: str) -> list[dict]:
 
 
 def number_rows(body: str) -> str:
-    """Give each row of a page's table of results an id, for the home page's cells to link to."""
+    """Give each row of a page's table of results an id, for the research catalogue's cells to link to."""
     start = body.find('<table class="stack">')
     if start < 0:
         return body
@@ -617,7 +646,7 @@ def tally(page: str, results: list[dict]) -> str:
 
 
 def fill_record(body: str) -> str:
-    """The home page's cells and counts, written from the programme pages' own tables."""
+    """The research catalogue's cells and counts, written from the programme pages' own tables."""
     totals = dict.fromkeys("hmqo", 0)
     for page in RECORD_PAGES:
         results, cells = [], []
@@ -639,8 +668,10 @@ def fill_record(body: str) -> str:
     for verdict, count in totals.items():
         body = body.replace(f"<!--total:{verdict}-->", str(count))
     body = body.replace("<!--total:all-->", str(sum(totals.values())))
+    matrix = "".join(f'<i class="{kind}"></i>' * count for kind, count in totals.items())
+    body = body.replace("<!--matrix-->", matrix)
     if "<!--" in body:
-        raise ValueError("the home page has a marker the builder did not fill")
+        raise ValueError("the research catalogue has a marker the builder did not fill")
     return body
 
 
@@ -657,21 +688,23 @@ def clean_links(document: str) -> str:
 
 def build(page: str, html_links: bool = False) -> str:
     title, description, section = PAGES[page]
-    nav = nav_links(NAV, page, section, "      ")
+    active = "research" if section in dict(NAV) else section
+    nav = nav_links(PRIMARY, page, active, "      ")
     subnav = ""
     if section in SUBNAV:
         label = dict(NAV)[section]
-        links = nav_links(SUBNAV[section], page, "", "      ")
+        items = [(key, label if name == "Programme" else name) for key, name in SUBNAV[section]]
+        links = nav_links(items, page, "", "      ")
         subnav = SUBNAV_ROW.format(label=f"{label} pages", links=links)
     body = (SRC / f"{page}.html").read_text().replace("<main class=", '<main id="main" class=', 1)
     if page in RECORD_PAGES or any(page in more for more in RECORD_MORE.values()):
         body = number_rows(body)
-    if page == "index":
+    if page == "research":
         body = fill_record(body)
     # The 404 page is served at whatever path was missed, such as /proofs/nope, so its relative
-    # links must resolve from the root. It has no address of its own to index.
+    # links must resolve from the root on Firebase. Local copies use relative links.
     missing = page == "404"
-    base = '<base href="/">\n' if missing else ""
+    base = '<base href="/">\n' if missing and not html_links else ""
     if missing:
         indexing = '<meta name="robots" content="noindex">'
     else:
@@ -681,11 +714,14 @@ def build(page: str, html_links: bool = False) -> str:
         )
     # The site caches CSS and JS for an hour. Keep the interactive figures in step
     # with the markup when readers come back to a new release.
-    revision = ""
+    shell_revision = "?v=" + hashlib.sha256(
+        (OUT / "assets/site.css").read_bytes() + (OUT / "assets/lib.js").read_bytes()
+    ).hexdigest()[:12]
+    revision = shell_revision
     style = OUT / "assets" / f"{page}.css"
     script = OUT / "assets" / "js" / f"{page}.js"
-    if style.is_file():
-        content = style.read_bytes() + (script.read_bytes() if script.is_file() else b"")
+    if style.is_file() or script.is_file():
+        content = b"".join(asset.read_bytes() for asset in (style, script) if asset.is_file())
         revision = "?v=" + hashlib.sha256(content).hexdigest()[:12]
     head = HEAD.format(
         title=html.escape(title if page == "index" else f"{title} · {SITE_NAME}"),
@@ -695,6 +731,7 @@ def build(page: str, html_links: bool = False) -> str:
         card=CARD,
         card_alt=html.escape(CARD_ALT),
         preloads=PRELOADS,
+        shell_revision=shell_revision,
         page_style=(
             f'\n<link rel="stylesheet" href="assets/{page}.css{revision}">'
             if style.is_file()
@@ -707,15 +744,18 @@ def build(page: str, html_links: bool = False) -> str:
         base=base,
         mark=MARK,
         nav=nav,
-        contact=' aria-current="page"' if page == "contact" else "",
         subnav=subnav,
     )
     # data.js holds lattice-lab's records, which only its own pages compute from.
     scripts = ['<script src="assets/data.js"></script>'] if section == "lattice" else []
-    scripts.append('<script src="assets/lib.js"></script>')
+    scripts.append(f'<script src="assets/lib.js{shell_revision}"></script>')
     if script.is_file():
         scripts.append(f'<script src="assets/js/{page}.js{revision}"></script>')
-    notes = "\n    ".join(n for n in (FOOT_ALL, FOOT_SECTION.get(section, "")) if n)
+    notes = ""
+    if active == "research":
+        notes = f"    {FOOT_RESEARCH}\n"
+        if section in FOOT_SECTION:
+            notes += f"    {FOOT_SECTION[section]}\n"
     # The site is a folder of a public repository, so each page's history can be read there.
     history = (
         "" if missing else f' <a href="{HISTORY}/{page}.html">This page\'s history</a> is public.'

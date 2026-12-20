@@ -13,14 +13,14 @@
 <style>
   :root { --paper: #0b1113; --panel: #111a1d; --ink: #e6edea; --muted: #93a39d; --line: #223036; --cell: #62c6e0; --gold: #e9ad4a; }
   * { box-sizing: border-box; }
-  body { margin: 0; width: 1200px; height: 630px; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 1fr 470px; gap: 56px; padding: 64px 70px; align-items: center; overflow: hidden; }
+  body { margin: 0; width: 1200px; height: 630px; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 1fr 415px; gap: 56px; padding: 64px 70px; align-items: center; overflow: hidden; }
   .text { display: grid; gap: 30px; align-content: center; }
-  .brand { display: flex; align-items: center; gap: 16px; font: 500 27px "IBM Plex Mono", monospace; letter-spacing: 0.02em; }
+  .brand { display: flex; align-items: center; gap: 16px; font: 600 28px "IBM Plex Sans", sans-serif; letter-spacing: -.03em; }
   .brand svg { width: 46px; height: 46px; }
-  h1 { margin: 0; font: 600 62px/1.06 "IBM Plex Sans", sans-serif; letter-spacing: -0.03em; }
+  h1 { margin: 0; font: 600 56px/1.1 "IBM Plex Sans", sans-serif; letter-spacing: -.05em; }
   .list { font: 400 19px/1.7 "IBM Plex Mono", monospace; color: var(--muted); }
   .url { font: 500 20px "IBM Plex Mono", monospace; color: var(--cell); }
-  canvas { width: 470px; height: 470px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+  canvas { width: 415px; height: 415px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
 </style>
 </head>
 <body>
@@ -33,8 +33,8 @@
       </svg>
       PolyLabs Research
     </div>
-    <h1>Small systems, judged by checks they cannot change</h1>
-    <div class="list">lattice-lab · Tiny AlphaZero · Reckoner<br>Protocell · the_organisation · Corpus Lens</div>
+    <h1>Independent research.<br><span style="color:var(--cell)">Practical applications.</span></h1>
+    <div class="list">Corpus Lens · Studytutor · Open research</div>
     <div class="url">polylabs-research.net</div>
   </div>
   <canvas id="c" width="940" height="940"></canvas>

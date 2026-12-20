@@ -1,0 +1,317 @@
+<main class="wrap gutter catalogue">
+  <header class="research-overview">
+    <div class="prose page-intro">
+      <h1>Research</h1>
+      <p class="lede">From teaching a computer to play chess to studying the microwave sky, we publish our tests, results and failed predictions.</p>
+      <div class="quick-links">
+        <a href="index.html#latest">Latest findings</a>
+        <a href="#experiment">Run an experiment</a>
+        <a href="#method">How we work</a>
+        <a href="https://github.com/PolyLabs-research">GitHub</a>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="eyebrow"><!--total:all--> results across all programmes</div>
+      <div class="matrix" aria-hidden="true"><!--matrix--></div>
+      <div class="key" aria-label="What each cell means, and how many there are">
+        <span><i class="h"></i><b><!--total:h--></b> held</span>
+        <span><i class="m"></i><b><!--total:m--></b> did not hold</span>
+        <span><i class="q"></i><b><!--total:q--></b> with a caveat</span>
+        <span><i></i><b><!--total:o--></b> open, null or not yet run</span>
+      </div>
+    </div>
+  </header>
+
+  <section id="record" aria-labelledby="record-title" style="display: grid; gap: 24px">
+    <div class="section-head">
+      <div>
+        <h2 id="record-title">Programme catalogue</h2>
+        <p>Tap or hover over a square in a programme to inspect the result.</p>
+      </div>
+    </div>
+    <div id="filters" hidden>
+      <div class="topics" role="group" aria-label="Filter programmes by subject">
+        <button type="button" data-field="all" aria-pressed="true">All programmes</button>
+        <button type="button" data-field="ai" aria-pressed="false">Artificial intelligence</button>
+        <button type="button" data-field="maths" aria-pressed="false">Maths &amp; geometry</button>
+        <button type="button" data-field="physics" aria-pressed="false">Physics &amp; cosmology</button>
+        <button type="button" data-field="life" aria-pressed="false">Artificial life</button>
+        <button type="button" data-field="tools" aria-pressed="false">Research tools</button>
+      </div>
+      <span id="filter-count" role="status"></span>
+    </div>
+    <div class="tiles">
+      <article class="tile" data-field="maths">
+        <div class="tag">Mathematics · quantum codes</div>
+        <h3><a href="lattice.html">lattice-lab</a></h3>
+        <p class="about">Exact laws of cellular automata on finite lattices, tested by registered
+          prediction and proved in Lean. Then the quantum codes that live in the same ring, and a
+          ladder that zooms out worlds of competing species, a block at a time, looking for the
+          rule that stops changing.</p>
+        <div class="strip" role="group" aria-label="<!--label:lattice-->"><!--strip:lattice--></div>
+        <p class="tally"><!--tally:lattice--></p>
+        <p class="judge"><b>Judged by</b> Lean 4, and a hash-chained ledger of predictions</p>
+        <div class="go"><a href="lattice.html">The programme</a><a href="parity.html">Run a rule against its law</a></div>
+      </article>
+      <article class="tile" data-field="maths">
+        <div class="tag">Number theory · checked computation</div>
+        <h3><a href="primes.html">Primes</a></h3>
+        <p class="about">What remains in prime gaps after the small-prime patterns are accounted
+          for? Checked tables, forecasts frozen before new primes are generated, and an analytic
+          calculation tested against direct arithmetic. Prime 11 improved the tested forecasts;
+          a prime-13 correction failed. Three initial certified inversion cases and a subsequent
+          character-family case passed their error budgets; Lean has since proved that case's
+          tail bound and arithmetic value. These are checks of the machinery, not a proof of the
+          Riemann hypothesis.</p>
+        <div class="strip" role="group" aria-label="<!--label:primes-->"><!--strip:primes--></div>
+        <p class="tally"><!--tally:primes--></p>
+        <p class="judge"><b>Judged by</b> separate arithmetic checks, frozen forecasts, Lean and certified intervals</p>
+        <div class="go"><a href="primes.html">The programme</a><a href="prime-geometry.html#chains">Cycles on a chain</a><a href="prime-ratio-screen.html">60-bit ratio checks</a><a href="prime-factorisation.html">Elliptic-curve arithmetic</a><a href="digit-maps.html">Bases and digit maps</a><a href="primes.html#primes-chart-title">Interval fluctuations</a></div>
+      </article>
+      <article class="tile" data-field="ai">
+        <div class="tag">Self-play · chess</div>
+        <h3><a href="tiny-alphazero.html">Tiny AlphaZero</a></h3>
+        <p class="about">How strong can a 6.5-million-parameter chess network get on one small
+          computer? One registered change per round, 30 so far. After a plateau, millions of
+          positions labelled by Stockfish, each seen a few times, raised it three rounds running,
+          to its first score above 0.5 against Stockfish at skill 5. The two rounds since found
+          older self-play worth more than human games, and no gain from fresh self-play.</p>
+        <div class="strip" role="group" aria-label="<!--label:tiny-alphazero-->"><!--strip:tiny-alphazero--></div>
+        <p class="tally"><!--tally:tiny-alphazero--></p>
+        <p class="judge"><b>Judged by</b> games against frozen opponents, with intervals</p>
+        <div class="go"><a href="tiny-alphazero.html">The programme</a></div>
+      </article>
+      <article class="tile" data-field="ai">
+        <div class="tag">Search · symbolic mathematics</div>
+        <h3><a href="reckoner.html">Reckoner</a></h3>
+        <p class="about">Can a five-million-parameter model learn algebra by search, one checked
+          rewrite at a time, so that its reasoning can be read?</p>
+        <div class="strip" role="group" aria-label="<!--label:reckoner-->"><!--strip:reckoner--></div>
+        <p class="tally"><!--tally:reckoner--></p>
+        <p class="judge"><b>Judged by</b> a checker for every answer, and par for every problem</p>
+        <div class="go"><a href="reckoner.html">The programme</a></div>
+      </article>
+      <article class="tile" data-field="life">
+        <div class="tag">Artificial life</div>
+        <h3><a href="protocell.html">Protocell</a></h3>
+        <p class="about">One simulated cell whose wall and brain are one network, evolved to
+          manage light. Evolved in four worlds at once, 19 of 30 runs give a cell that copes with
+          all four at 800 generations, and the way they climb, written as a rule of six numbers, is
+          the best rule in eight of nine worlds. Given a second system that senses its own state,
+          the cell integrates the two in every wiring with a link, but grown together does not beat
+          bolted on, and grown from nothing it does worse. The work is on hold.</p>
+        <div class="strip" role="group" aria-label="<!--label:protocell-->"><!--strip:protocell--></div>
+        <p class="tally"><!--tally:protocell--></p>
+        <p class="judge"><b>Judged by</b> worlds that pass their own checks first, and fresh starts</p>
+        <div class="go"><a href="protocell.html">The programme</a></div>
+      </article>
+      <article class="tile" data-field="physics">
+        <div class="tag">Cosmology · signal detection</div>
+        <h3><a href="microwave-background.html">Microwave background</a></h3>
+        <p class="about">Would a collision with another universe have left a round mark on the
+          microwave background? Simulated skies said which methods could see one; the search was
+          frozen, and the real Planck sky read once: no candidate, and limits on how strong a mark
+          could be and still have escaped. A second search, for Penrose's Hawking points, found an
+          excess of small hot-centred discs (p = 0.0057), which does not say what makes it.</p>
+        <div class="strip" role="group" aria-label="<!--label:microwave-background-->"><!--strip:microwave-background--></div>
+        <p class="tally"><!--tally:microwave-background--></p>
+        <p class="judge"><b>Judged by</b> simulated skies where the truth is known, a floor no method can beat, and a search frozen before the real sky is read</p>
+        <div class="go"><a href="microwave-background.html">The programme</a></div>
+      </article>
+      <article class="tile" data-field="maths">
+        <div class="tag">Probability · an open problem</div>
+        <h3><a href="grid-paths.html">Grid paths</a></h3>
+        <p class="about">Fill a grid with random numbers and let a path cross it, stepping right
+          or up: how much can the best path collect? The answer is known exactly for two kinds of
+          number and for coins weighted far enough toward 1; for every other kind it is unknown. In
+          more than 130 simulated worlds, with 237 predictions written down first, a kind whose
+          hazard falls (the chance of a number ending, given it has got this far, shrinks as it
+          grows) reads above the solved kinds' 2 and one whose hazard rises reads below it, in 53
+          kinds. How far from 2 follows, to about 0.003, from a continuous kind's skewness and the
+          grid's direction, for kinds whose tails are like the gamma family's; on the square other
+          tails move it. None of the formulas is proved.</p>
+        <div class="strip" role="group" aria-label="<!--label:grid-paths-->"><!--strip:grid-paths--></div>
+        <p class="tally"><!--tally:grid-paths--></p>
+        <p class="judge"><b>Judged by</b> the two solved worlds first, then predictions committed before the grids that test them are drawn</p>
+        <div class="go"><a href="grid-paths.html">The programme</a></div>
+      </article>
+      <article class="tile" data-field="physics">
+        <div class="tag">Particle physics · open data</div>
+        <h3><a href="lhc.html">LHC from the data</a></h3>
+        <p class="about">Public CMS data from the Large Hadron Collider, read from the data up,
+          keeping apart what is seen, what is tested and what is taken on trust. Four oddities in a
+          2012 file of muon pairs came from the measurement, not the collisions. In 2016's crossings
+          kept by a clock, read track by track, the detector's losses can be mapped from the data,
+          but how long the 0.498 GeV particles that fork away from the collision last cannot be
+          measured from these files. Sets of three and four tracks from one point, and pairs of
+          photons, have since added values and found the 1.865 and 0.548 GeV values again in a
+          second form; what a feature at 1.63 GeV is stays open.</p>
+        <div class="strip" role="group" aria-label="<!--label:lhc-->"><!--strip:lhc--></div>
+        <p class="tally"><!--tally:lhc--></p>
+        <p class="judge"><b>Judged by</b> a peak finder not told where the known peaks are, controls that could go against the reading, and predictions timed before each look</p>
+        <div class="go"><a href="lhc.html">The programme</a></div>
+      </article>
+      <article class="tile" data-field="tools">
+        <div class="tag">Tools · finding laws in data</div>
+        <h3><a href="research-loop.html">Research loop and Kepler</a></h3>
+        <p class="about">A loop that takes an experiment's measurements, fits every candidate law,
+          writes each law's predictions down before the runs that test them, and judges. Kepler,
+          the library underneath, makes the error bars; its benchmark tests each way of making them
+          against marks set first. The loop's first new question found that none of seven laws fits
+          how long Life-like soups take to settle at side 1,024; the logarithm came closest, within
+          7.8%.</p>
+        <div class="strip" role="group" aria-label="<!--label:research-loop-->"><!--strip:research-loop--></div>
+        <p class="tally"><!--tally:research-loop--></p>
+        <p class="judge"><b>Judged by</b> data whose law is known, and held-out runs measured after every law's prediction is in the ledger</p>
+        <div class="go"><a href="research-loop.html">The programme</a></div>
+      </article>
+      <article class="tile" data-field="ai">
+        <div class="tag">Language models · internal states</div>
+        <h3><a href="platos-key.html">Plato's Key</a></h3>
+        <p class="about">Can one small language model use another's internal state? On five models
+          of 1.5 to 3 billion parameters, a state moved into another model by a fitted rotation
+          gives the answer for its own subject in 45% of swaps, at the median of twenty pairs.
+          Looking states up across models is the strong part: among a million Wikipedia titles, a
+          name's state finds the same name first 85% of the time when it is the mean over the
+          name's tokens. That is a match of wording, not meaning: under another name for the same
+          article it finds the article 1% of the time. Averaging models' states did not make a
+          model right more often.</p>
+        <div class="strip" role="group" aria-label="<!--label:platos-key-->"><!--strip:platos-key--></div>
+        <p class="tally"><!--tally:platos-key--></p>
+        <p class="judge"><b>Judged by</b> facts kept back and read once, scrambled controls, and made-up facts planted where they are known to be</p>
+        <div class="go"><a href="platos-key.html">The programme</a><a href="platos-key.html#pk-chart-title">See lookup among a million</a></div>
+      </article>
+      <article class="tile" data-field="maths">
+        <div class="tag">Geometry · symmetry and vibration</div>
+        <h3><a href="geometry-atlas.html">Geometry atlas</a></h3>
+        <p class="about">A route through all 63 areas of mathematics, with a dataset at each stop
+          grounded in shapes built from mirrors and predictions written down first. Along the way:
+          put a spring on every edge of such a shape, and its slowest vibration draws the shape
+          again. A note proves it for every such shape of an irreducible group of mirrors, for any
+          strengths of spring, and the exponent law, which gives that vibration's degree as a
+          polynomial in the corners' coordinates, is proved for all 373 shapes of the catalogue.
+          Above the slowest vibration, the laws found hold in some families of shapes and fail in
+          others.</p>
+        <div class="strip" role="group" aria-label="<!--label:geometry-atlas-->"><!--strip:geometry-atlas--></div>
+        <p class="tally"><!--tally:geometry-atlas--></p>
+        <p class="judge"><b>Judged by</b> exact arithmetic, Lean's kernel and a second proof checker, and judge scripts reading predictions committed before the code</p>
+        <div class="go"><a href="geometry-atlas.html">The programme</a><a href="geometric-computation.html">Geometric computation</a><a href="prime-geometry.html#walk">Walk the cube</a><a href="assets/geometry-atlas/galois-twins.html">See the Galois twins</a></div>
+      </article>
+      <article class="tile" data-field="physics">
+        <div class="tag">Quantum information · measurement</div>
+        <h3><a href="quantum-geometry.html">Quantum Geometry</a></h3>
+        <p class="about">Pick one of three bits at random. For eight directions on a cube,
+          counting agreements gives the same probabilities as a qubit measurement.
+          Two classical readers can also match a singlet on the cube. Give one reader
+          a new measurement direction and the match ends.</p>
+        <div class="strip" role="group" aria-label="<!--label:quantum-geometry-->"><!--strip:quantum-geometry--></div>
+        <p class="tally"><!--tally:quantum-geometry--></p>
+        <p class="judge"><b>Judged by</b> exact counts, complex amplitudes and the CHSH inequality</p>
+        <div class="go"><a href="quantum-geometry.html">The programme</a><a href="quantum-geometry.html#repeatable-tests">Repeat a test</a><a href="quantum-geometry.html#bell-limit">Explore the Bell limit</a></div>
+      </article>
+      <article class="tile" data-field="ai">
+        <div class="tag">Multi-agent AI · governance</div>
+        <h3><a href="organisation.html">the_organisation</a></h3>
+        <p class="about">An open-source company of AI agents, with gates between phases and a
+          person who pays and signs. Its cells are the ways of running it.</p>
+        <div class="strip" role="group" aria-label="<!--label:organisation-->"><!--strip:organisation--></div>
+        <p class="tally"><!--tally:organisation--></p>
+        <p class="judge"><b>Judged by</b> gates that run the check themselves, and a person for money</p>
+        <div class="go"><a href="organisation.html">The programme</a></div>
+      </article>
+      <article class="tile" data-field="tools">
+        <div class="tag">Document investigation</div>
+        <h3><a href="corpus-lens.html">Corpus Lens</a></h3>
+        <p class="about">Search across large collections of documents, with an agent that may
+          record a finding only with a quote the server finds on the page.</p>
+        <div class="strip" role="group" aria-label="<!--label:corpus-lens-->"><!--strip:corpus-lens--></div>
+        <p class="tally"><!--tally:corpus-lens--></p>
+        <p class="judge"><b>Judged by</b> the server's own search for the quote</p>
+        <div class="go"><a href="corpus-lens.html">The programme</a><a href="corpus-lens.html#gate-title">Try the citation gate</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="hero" id="experiment" aria-labelledby="experiment-title">
+    <div class="prose">
+      <div class="eyebrow">Interactive experiment</div>
+      <h2 id="experiment-title">When does the pattern repeat?</h2>
+      <p>Start with a single live cell. At each step a cell lives if an odd number of its eight neighbours are alive.
+        The grid wraps around at its edges.</p>
+      <p>Change the size of the grid and compare the result with the law we registered before testing it.</p>
+      <a href="parity.html">Explore the parity laws</a>
+    </div>
+    <figure class="hero-fig figure" aria-labelledby="hero-cap" style="margin: 0">
+      <div class="live">
+        <span class="eyebrow"><span class="dot"></span>Computing here</span>
+        <a class="eyebrow" href="lattice.html" style="text-decoration: none">lattice-lab</a>
+      </div>
+      <div class="canvas-box"><canvas id="hero-canvas" aria-label="A torus under the square parity rule, grown from one live cell"></canvas></div>
+      <label class="field" for="hero-n"><span>Torus side n = <span id="hero-n-out" class="mono">31</span></span>
+        <input type="range" id="hero-n" min="3" max="32" value="31">
+      </label>
+      <div class="readout" aria-live="polite">
+        <div class="kv"><span class="k">generation</span><span class="v" id="hero-gen">0</span></div>
+        <div class="kv"><span class="k">period, exact</span><span class="v" id="hero-period">…</span></div>
+        <div class="kv"><span class="k">registered law</span><span class="v" id="hero-law"></span></div>
+      </div>
+      <figcaption class="note" id="hero-cap">Your browser runs the parity rule B1357/S1357 and calculates its exact period.</figcaption>
+      <button id="parity-motion" type="button" hidden>Pause experiment</button>
+    </figure>
+  </section>
+
+  <section id="method" aria-labelledby="method-title" style="display: grid; gap: 28px">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">How we work</div>
+        <h2 id="method-title">Three rules, in every programme</h2>
+        <p>Finding a pattern, a gain or a plausible answer is easy. Knowing whether it is real is
+          hard: with enough rules, seeds and settings to try, chance supplies patterns too, and a
+          system that reports on itself will report success.</p>
+      </div>
+    </div>
+    <ol class="rules">
+      <li><span class="n">01</span><h3>Nobody marks their own work.</h3>
+        <p>Each programme hands its output to a check the work cannot change: a proof checker, a
+          rule checker, games against fixed opponents, a quote found on its page.</p></li>
+      <li><span class="n">02</span><h3>Written down before the run.</h3>
+        <p>Predictions, thresholds and what each outcome will decide are committed first. A gate
+          that turns out to measure the wrong thing is retired with its reasons; it is never moved
+          to let something through.</p></li>
+      <li><span class="n">03</span><h3>Misses stay on the page.</h3>
+        <p>A refuted prediction is reported as plainly as a confirmed one. A correction is dated
+          and added beside what it corrects, never made silently.</p></li>
+    </ol>
+  </section>
+
+  <section class="figure" aria-labelledby="judges-title">
+    <div class="figure-head">
+      <h2 id="judges-title">Each programme's judge, and what it writes down first</h2>
+    </div>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Programme</th><th>The judge</th><th>Written down before the run</th></tr></thead>
+        <tbody>
+          <tr><td><a href="lattice.html">lattice-lab</a></td><td>Lean 4, which accepts a proof or does not, on standard axioms; simulations that say when a number is only a bound</td><td>Predictions at untested sizes, in a hash-chained ledger pushed to GitHub before anyone computes them</td></tr>
+          <tr><td><a href="primes.html">Primes</a></td><td>Separate arithmetic and sieve implementations, Lean for identities and error bounds, and certified intervals checked against direct prime-power sums</td><td>Protocols, score thresholds and forecast hashes before generating fresh windows; a separate budget for each analytic benchmark</td></tr>
+          <tr><td><a href="tiny-alphazero.html">Tiny AlphaZero</a></td><td>Games against frozen opponents and Stockfish, 1,200 per reading, with paired intervals</td><td>Each round's one change, primary test, forecasts and decision table</td></tr>
+          <tr><td><a href="reckoner.html">Reckoner</a></td><td>A checker that evaluates, substitutes or compares at random points, and rules that cannot take an unsound step</td><td>Each campaign and sweep, its predictions and its rule for choosing</td></tr>
+          <tr><td><a href="protocell.html">Protocell</a></td><td>Each world's own checks, then fitness on fresh starts against simple rules run on the same starts</td><td>A preregistration with predictions before every build and run</td></tr>
+          <tr><td><a href="microwave-background.html">Microwave background</a></td><td>Simulated skies with a pattern planted at a known place, scored against the best any method could do</td><td>A preregistration with predictions before every registered run, on seeds nobody has looked at</td></tr>
+          <tr><td><a href="grid-paths.html">Grid paths</a></td><td>The two solved worlds, where the limit is known to be 2, then each prediction's bound, judged held, failed or not tested on fresh grids by a rule fixed beforehand</td><td>Each study's predictions and bounds, committed and pushed to a hash-chained ledger before the run, on fresh random streams claimed in a ledger</td></tr>
+          <tr><td><a href="lhc.html">LHC from the data</a></td><td>A peak finder not told where the known peaks are, or a count in a window fixed beforehand, against controls that could go against the usual reading: same-charge pairs, pairs mixed from different events, chains of the wrong sign</td><td>A note of predictions before each look, with what would count against each; a ledger holds each note's hash and time</td></tr>
+          <tr><td><a href="research-loop.html">Research loop and Kepler</a></td><td>Held-out measurements the fit never saw, tested against predictions in a hash-chained ledger; self-checks on synthetic laws and real tables whose answer is known</td><td>Each law's predictions and everything its test needs, by the loop itself; the pass marks of every self-check and benchmark run; the expectations for each real question</td></tr>
+          <tr><td><a href="platos-key.html">Plato's Key</a></td><td>Facts kept back for testing and read once, against scrambled controls (facts paired wrongly, a random rotation) and made-up facts taught to one model, where they are known to sit</td><td>Each stage's predictions and numbered bars, committed and pushed before its test facts are read</td></tr>
+          <tr><td><a href="geometry-atlas.html">Geometry atlas</a></td><td>Judge scripts that read each stop's results against its committed numbers, exact arithmetic in number fields, and Lean 4, whose kernel and a second checker accept each proof on the standard axioms</td><td>Each stop's and each study's predictions, with the numbers expected, committed before the code that tests them</td></tr>
+          <tr><td><a href="quantum-geometry.html">Quantum Geometry</a></td><td>Exact switch counts compared with independently computed quantum amplitudes and the local CHSH bound</td><td>The quantum probabilities are known in advance. The comparison fixes the allowed states, measurements and update rule.</td></tr>
+          <tr><td><a href="organisation.html">the_organisation</a></td><td>Gates that read the checks themselves, a record of commands no model writes, and a person for money</td><td>Its research questions have no runs yet; its status table says what has run for real</td></tr>
+          <tr><td><a href="corpus-lens.html">Corpus Lens</a></td><td>The server's own search for the quote on its page</td><td>The benchmark's thresholds, and an answer key committed before the run</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Much of the code in these programmes is written by AI coding agents working
+      from written plans, and in lattice-lab agents propose mechanisms and prove them. The same
+      rules apply to them: their work counts because the checks pass, not because they say it
+      does.</p>
+  </section>
+</main>

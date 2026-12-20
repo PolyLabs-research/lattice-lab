@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="paper" x1="0" x2=".75" y1="0" y2="1">
+      <stop stop-color="#2a5968"/><stop offset="1" stop-color="#0d2430"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" x2=".9" y1="0" y2="1">
+      <stop stop-color="#defcff"/><stop offset=".35" stop-color="#70d7ed"/><stop offset=".63" stop-color="#23859e"/><stop offset="1" stop-color="#7cdff4"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".48" cy=".45" r=".6">
+      <stop stop-color="#0b2633"/><stop offset=".74" stop-color="#144354"/><stop offset="1" stop-color="#2a8295"/>
+    </radialGradient>
+    <path id="sheet" d="M55 44Q55 37 62 37H149Q156 37 156 44V162Q156 169 149 169H62Q55 169 55 162Z"/>
+  </defs>
+  <g stroke="#4794a8" stroke-width="1.5" fill="url(#paper)">
+    <use href="#sheet" transform="translate(-3 16) rotate(-18 105 105)" opacity=".6"/>
+    <use href="#sheet" transform="translate(7 8) rotate(-7 105 105)"/>
+    <g transform="translate(18 0) rotate(5 105 105)">
+      <use href="#sheet" stroke="url(#rim)"/>
+      <path d="M70 58h32" stroke="#c7f7ff" stroke-width="4"/>
+      <path d="M70 73h70M70 82h57M70 91h67M70 110h36M70 119h68M70 128h65M70 137h21" stroke="#90dae9" stroke-width="2" opacity=".67"/>
+    </g>
+  </g>
+  <path d="M165 157l40 43" stroke="#0f3342" stroke-width="18"/>
+  <path d="M165 157l40 43" stroke="url(#rim)" stroke-width="13"/>
+  <path d="M172 161l33 35" stroke="#b7edf8" stroke-width="2"/>
+  <circle cx="137" cy="125" r="49" fill="#0d2633" stroke="#0d2633" stroke-width="6"/>
+  <circle cx="137" cy="125" r="48" fill="url(#glass)" stroke="url(#rim)" stroke-width="6"/>
+  <path d="M102 103a42 42 0 0 1 55-15" stroke="#b3f6ff" stroke-width="1.6"/>
+  <path d="M109 115l27 11 18-24 10 34-28-10-13 22 41-12M109 115l14 33M136 126l5-27" stroke="#80d4e8" stroke-width="1.7"/>
+  <g fill="#b5f5fc">
+    <circle cx="109" cy="115" r="4"/><circle cx="154" cy="102" r="4"/><circle cx="123" cy="148" r="4"/><circle cx="164" cy="136" r="4"/><circle cx="141" cy="99" r="2"/>
+  </g>
+  <circle cx="136" cy="126" r="11" fill="#e9ad4a" opacity=".2"/>
+  <circle cx="136" cy="126" r="6" fill="#ffd589"/>
+</svg>
