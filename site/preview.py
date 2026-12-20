@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import re
 import socket
 from functools import partial
 from http import HTTPStatus
@@ -58,7 +59,47 @@ class Handler(SimpleHTTPRequestHandler):
             if self.command != "HEAD":
                 self.wfile.write(body)
             return True
+        elif target.suffix == ".mp4":
+            self.video()
+            return True
         return False
+
+    def video(self) -> None:
+        """Allow the browser to seek inside a local MP4 using a single byte range."""
+        path = Path(self.translate_path(self.path))
+        size = path.stat().st_size
+        requested = re.fullmatch(r"bytes=([0-9]{0,18})-([0-9]{0,18})", self.headers.get("Range", ""))
+        start, end = 0, size - 1
+        partial = requested and any(requested.groups()) and "If-Range" not in self.headers
+        if partial:
+            lo, hi = requested.groups()
+            if lo:
+                start = int(lo)
+                if hi:
+                    end = min(int(hi), end)
+            else:
+                start = max(0, size - int(hi))
+            if start > end:
+                self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
+                self.send_header("Content-Range", f"bytes */{size}")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+        self.send_response(HTTPStatus.PARTIAL_CONTENT if partial else HTTPStatus.OK)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        if partial:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        remaining = end - start + 1
+        self.send_header("Content-Length", str(remaining))
+        self.end_headers()
+        if self.command == "HEAD":
+            return
+        with path.open("rb") as source, contextlib.suppress(BrokenPipeError, ConnectionResetError):
+            source.seek(start)
+            while remaining and (chunk := source.read(min(remaining, 65536))):
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
 
     def do_GET(self) -> None:
         if not self.route():

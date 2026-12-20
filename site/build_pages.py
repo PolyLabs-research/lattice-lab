@@ -43,13 +43,19 @@ HISTORY = "https://github.com/PolyLabs-research/lattice-lab/commits/main/site/sr
 PAGES = {
     "index": (
         "PolyLabs Research | Independent research and practical applications",
-        "Find a UK research partner with Corpus Lens, explore GCSE tutoring with Studytutor "
-        "or run the checks behind our independent research.",
+        "Explore Corpus Lens for investigations, UK research partner searches, GCSE tutoring "
+        "with Studytutor and the evidence behind our independent research.",
         "home",
     ),
     "products": (
         "Products & services",
-        "Corpus Lens finds UK research partners for businesses. Studytutor helps GCSE learners practise at home.",
+        "Investigate a payment with Corpus Lens, find a UK research partner or practise GCSE topics with Studytutor.",
+        "products",
+    ),
+    "investigations": (
+        "Corpus Lens | Document investigation and evidence timelines",
+        "Who approved the £48,600 payment? Watch a 60-second fictional investigation, "
+        "try the search and check the sources behind a disputed payment.",
         "products",
     ),
     "partner-search": (
@@ -252,7 +258,7 @@ PAGES = {
     ),
     "contact": (
         "Contact",
-        "Request a free Corpus Lens scope check or ask about our products, experiments and results.",
+        "Request a Corpus Lens demo, scope a UK partner search or ask about our products, experiments and results.",
         "contact",
     ),
     "404": ("Not found", "This page does not exist.", ""),
@@ -486,7 +492,7 @@ def structured(page: str) -> str:
             },
         ]
     else:
-        # Home, then the programme, then the programme's own page.
+        # Home, then the section and its page.
         crumbs = [(SITE_NAME, "index")]
         if section in dict(NAV):
             crumbs.extend([("Research", "research"), (dict(NAV)[section], section)])
@@ -512,6 +518,18 @@ def structured(page: str) -> str:
                 ],
             },
         ]
+    if page == "investigations":
+        media = f"{ORIGIN}/assets/investigations"
+        graph[0]["video"] = {
+            "@type": "VideoObject",
+            "name": "Who approved the £48,600 payment? A Corpus Lens investigation",
+            "description": description,
+            "thumbnailUrl": f"{media}/case.png",
+            "contentUrl": f"{media}/Corpus-Lens-K204.mp4",
+            "dateCreated": "2026-12-20",
+            "duration": "PT1M",
+            "inLanguage": "en-GB",
+        }
     data = {"@context": "https://schema.org", "@graph": graph}
     return json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
@@ -728,8 +746,11 @@ def build(page: str, html_links: bool = False) -> str:
         og_title=html.escape(title),
         description=html.escape(description),
         indexing=indexing,
-        card=CARD,
-        card_alt=html.escape(CARD_ALT),
+        card=f"{ORIGIN}/assets/investigations/share.png" if page == "investigations" else CARD,
+        card_alt=html.escape(
+            "Corpus Lens. Who approved the £48,600 payment? A fictional investigation in 60 seconds."
+            if page == "investigations" else CARD_ALT
+        ),
         preloads=PRELOADS,
         shell_revision=shell_revision,
         page_style=(

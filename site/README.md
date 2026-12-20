@@ -2,7 +2,12 @@
 
 The static website in `public/` presents our products and services alongside the research
 catalogue. Each research programme keeps its original address. Corpus Lens has a technical
-programme at `/corpus-lens` and a commercial service at `/partner-search`.
+programme at `/corpus-lens`, a fictional walkthrough at `/investigations` and a separate
+research partner service at `/partner-search`. The walkthrough uses self-hosted video
+with English captions and synthetic narration. Four fictional extracts illustrate the
+two filters. Their counts reflect the prepared case. Demo requests use the site's
+existing contact form at `/contact#investigations`. Keep private investigations out
+of the site, its assets and the history of this public repository.
 
 ```
 site/
@@ -19,7 +24,7 @@ site/
   src/*.html        the page bodies
   public/           what gets deployed
     index.html                       company home, products, 600-cell and latest findings
-    products.html, partner-search.html, about.html, contact.html
+    products.html, investigations.html, partner-search.html, about.html, contact.html
                                      commercial services and company information
     research.html                    programme catalogue, results, experiment and methods
     lattice.html, model.html, parity.html, atlas.html, settling.html, scale-up.html,
