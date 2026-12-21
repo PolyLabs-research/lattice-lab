@@ -163,6 +163,11 @@ PAGES = {
         "explore digit maps across 999 bases and check the results for Kaprekar cycles.",
         "primes",
     ),
+    "golden-families": (
+        "Golden families and their prime divisors",
+        "Compare exclusive prime divisors through one billion and check how 15 prime terms from one golden sequence divide terms in another.",
+        "primes",
+    ),
     "golden-spectrum": (
         "Golden Spectrum · Primes in a golden rotation",
         "Explore two waves from the prime 521. See how a detector recovered 24 frequencies and how two pairs of primes connect to the Fibonacci number 1,597.",
@@ -310,6 +315,7 @@ SUBNAV = {
     "primes": [
         ("primes", "Programme"),
         ("golden-spectrum", "Golden Spectrum"),
+        ("golden-families", "Golden families"),
         ("prime-geometry", "Prime geometry"),
         ("geometric-computation", "Geometric computation"),
         ("prime-factorisation", "Integer factorisation"),
@@ -553,7 +559,7 @@ RECORD_PAGES = [
     "research-loop", "platos-key", "geometry-atlas", "quantum-geometry", "organisation", "corpus-lens",
 ]
 # A programme's further pages whose tables of results join its own on the research catalogue, after it.
-RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"], "primes": ["digit-maps", "golden-spectrum"]}
+RECORD_MORE = {"protocell": ["protocell-chapter-2", "protocell-chapter-3"], "primes": ["digit-maps", "golden-spectrum", "golden-families"]}
 # A row's first badge says how it came out: held, did not hold, held with a caveat, or open.
 VERDICTS = {"ok": "h", "bad": "m", "gold": "q", "muted": "o"}
 # The words for a count of each kind, where a page's table is not one of claims that held or not.

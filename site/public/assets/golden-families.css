@@ -1,0 +1,37 @@
+.families .figure > p { max-width: 76ch; margin: 0; }
+.families .figure, .families details { min-width: 0; }
+.families .numbers { margin: 0; }
+.power-options { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.power-options button, #prime-index {
+  border-radius: 6px; border: 1px solid var(--muted); background: var(--paper); color: var(--ink);
+  padding: 10px 15px; font: 1rem var(--mono); cursor: pointer;
+}
+.power-options [aria-pressed=true] { color: var(--paper); background: var(--cell); border-color: var(--cell); }
+#family-bars { display: grid; gap: 18px; }
+.bar-head, .families .scale { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; }
+.bar-head span + span, .families .scale { font: var(--step--1) var(--mono); color: var(--muted); }
+.bar-track { background: var(--line); margin-top: 6px; }
+.bar-track div { background: var(--cell); height: 16px; }
+#family-bars > div:first-child .bar-track div { background: var(--gold); }
+.families .scale { margin: 10px 0 20px; }
+#family-chart .facts { grid-template-columns: 1fr 1fr; margin: 0; }
+#family-chart dd { font: var(--step-2) var(--mono); }
+#prime-index { margin: 8px; }
+#term-number { overflow-wrap: anywhere; font: .9rem/1.65 var(--mono); }
+#term-report { color: var(--ink); margin: 8px 0 12px; }
+@media (max-width: 460px) {
+  .power-options { gap: 6px; }
+  .power-options button { flex: 1; padding-inline: 6px; }
+  #family-chart .facts > div { padding: 10px; }
+  #family-chart dd { font-size: 1.05rem; }
+  .bar-head { flex-direction: column; }
+}
+@media (max-width: 740px) {
+  #family-counts, #family-counts tbody, #family-counts tr, #family-counts caption { display: block; width: 100%; }
+  #family-counts thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #family-counts tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 12px; }
+  #family-counts tr { padding: 10px; background: var(--paper); border-radius: 6px; }
+  #family-counts tbody th { display: block; font-size: 1rem; }
+  #family-counts td { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 5px; }
+  #family-counts td::before { content: attr(data-label); color: var(--muted); font: .85rem var(--text); }
+}

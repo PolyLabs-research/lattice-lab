@@ -429,17 +429,17 @@
     "golden-spectrum": {
       "public": false,
       "review_mode": "local-only",
-      "reviewed": "2026-12-20",
+      "reviewed": "2026-12-21",
       "pages": [
         "golden-spectrum"
       ],
       "note": "Selected results from the golden rotation studies and GS1–GS3. Paths are relative to the local Primes research workspace. The separate public check in site/golden-spectrum verifies finite counts and periods. Retain this date when the original studies are unavailable.",
       "files": {
-        "digit-maps/base-pi/results-bp31.md": "7a88e6a0b8f31916f417f07587c2542b84925a67168e9130022fa15629b5aed2",
+        "digit-maps/base-pi/results-bp31.md": "be540393f95121fa2dc213c991922c6246cfd872753ed7a1acad101203b1689f",
         "digit-maps/base-pi/primes-bp29.md": "6d41a51ab3339d0cbbd8d1885bb61379055f87fb58240d561ac49c24b5f0b0cd",
         "digit-maps/base-pi/results-bp27.md": "fc8a9ba77b6cca8a1fa81c36d3f16cc65ced6d248a68c5459f75c901bc685791",
         "digit-maps/base-pi/results-bp28.md": "eb90165defaec9f7c3943c9f72c0b59189fd6823a3282615b56590823c6ef2af",
-        "golden-spectrum/README.md": "781c3922d1edb86233f355065c3dc3fba4948eb2050b6330abde121c1fac0b16",
+        "golden-spectrum/README.md": "c8d14819d757e678b9e929b5923e0a507eada623c20eb79446648ab56327f9b5",
         "golden-spectrum/plan.md": "5e46bf82b0d30c698dd76e2077851ffecd58345d0ae75c276f62d0995a58cf9a",
         "golden-spectrum/scores.csv": "dab3070bda242e22b6cd2ed2c69cc52d119f1e5f67af97fc29fe46d912c19c57",
         "golden-spectrum/long-scores.csv": "674c9179c80939ce69454c705f90174d8488daad7c909cf1106a9942bb7d4db2",
@@ -448,13 +448,54 @@
         "golden-spectrum/gs2/lucas.csv": "2747c85f70a22a57cdaca73561dd8b2d2d124c2756d037e4d15bf57f4d500db6",
         "golden-spectrum/gs2/warnings.txt": "6ff4295883cad28820c5817cedddbe3fea4f750b8a29b6a8637e33310f911d77",
         "golden-spectrum/gs2/refit-scores.txt": "aff151d182d10c208a9ca7bb45fc4dd8b6c32bd391e71ceb8a997705cc00a63d",
-        "golden-spectrum/gs3/README.md": "68d653db523c59163c7eb10022a49c2ddf6224b7eeaab673a2cd41688b6318be",
+        "golden-spectrum/gs3/README.md": "d12e4de485eae1f81c35ad53467c500a42f3fa233db10bfecb7645001fc55f56",
         "golden-spectrum/gs3/plan.md": "02661c48aca30521aa1856fd8bb8e72b393c340a9ba4bbf77e8ded4e8f1b6fea",
         "golden-spectrum/gs3/equal.txt": "a658a6662324b3588f02ada84cd53459529c906b38c9c1b96b863851d6882621",
         "golden-spectrum/gs3/families.txt": "40ceb89d55f09a760b69cd4a091da5d7886bcb5e30716b8bbccf174fd24e51f5",
         "golden-spectrum/gs3/measure.txt": "7bd26e0f9e7c0ca29470dcd72f24c76785c9855773872f2e4eaf4bd9eca55732",
         "golden-spectrum/gs3/long.txt": "1b778b143014288b1a83fc2daf21070211f7a3a823a4a9a5eba5c2daf94d724d",
         "golden-spectrum/gs3/archive.csv": "0e7608a8e080ff7257eb6af0fca587c80dc09d38982e38684f2f197627191800"
+      }
+    },
+    "golden-families": {
+      "public": false,
+      "review_mode": "local-only",
+      "reviewed": "2026-12-21",
+      "pages": [
+        "golden-families"
+      ],
+      "note": "Selected GS4–GS11 summaries and checks. Local source records are separate from the small public examples. Keep the date unchanged if those records are unavailable.",
+      "files": {
+        "golden-spectrum/gs4/README.md": "2dfe1ae68e01dcd01f701a073a9e46b4a40826eeb4830ed09fb0cee39bb646fe",
+        "golden-spectrum/gs5/README.md": "c600cd43460f0c2d8a4fd7f8402bae0ef42204744fd1b434733c0de6da28be2a",
+        "golden-spectrum/gs6/README.md": "b716b54e773bbc97b0d65e1a7ca741d2d5b2b88c38f9b359edd874999f6c86b7",
+        "golden-spectrum/gs7/README.md": "71d7d236d9aeaaf599e67ca5de08f892b3840dbab56ee55b41d8ea8f8ea92f97",
+        "golden-spectrum/gs8/README.md": "7ea1ab798e52237e514a6ad8a27c828f44bd4af9907c26ca723b5adf26feed9c",
+        "golden-spectrum/gs9/README.md": "d685e54bac112d4bc3e096b8f5d0ab94c9839a5c158495c8c07d1e7d2f74f766",
+        "golden-spectrum/gs10/README.md": "0cb2bfd22606bad2889ed0f4b988cd89960fb1261f536d714e4e63e555e8e393",
+        "golden-spectrum/gs11/README.md": "a041d273e0abe2ce191592243c883217a07f78f44c5c0ad319bf35748b7e054f",
+        "golden-spectrum/gs4/depth.txt": "c7e0d161e1682296777622d6aae69dcd312e099bdb5f202dadb194e32b0f5232",
+        "golden-spectrum/gs4/first.csv": "73f2c72ba7485f99ae5389ae9ca4f9178c6fdb6cfc936d762c403233320d490c",
+        "golden-spectrum/gs4/crosscheck.txt": "c1f6194eb65115b40f6961e386edd8feeecea7f64d831d5b107275cdfaff0b42",
+        "golden-spectrum/gs5/plan.md": "02ae6bbe663f76af2fe57ede1605e796dce6f1df5e00083e20decbd15e7b58c4",
+        "golden-spectrum/gs5/metrics.csv": "2d1c234d4dceb9aee9a6b9ebb38951fe0b2d66de3fbec5b8a751d06da9a84b48",
+        "golden-spectrum/gs5/matched-scores.txt": "287fb8c1f7ad1a730f8ef877b51ffd72d38aae3d85f04185170037b480440f23",
+        "golden-spectrum/gs6/checks.txt": "29be002cd632243de63d4b4387234ee51bf945b26940e43bdfb406eeef831b22",
+        "golden-spectrum/gs7/prime-check.txt": "94061b0de5b2eccb136cbd4bba8e62eb7fa275228356a0a10826a31a5d56a03a",
+        "golden-spectrum/gs7/primes.csv": "6f47b1154b80251d91a4bdee2316e526b412eb99d76a927dd6272745d0c35441",
+        "golden-spectrum/gs8/verification.txt": "0bb546f2783344ccfcd6c61933809dce2d4ce03ef97376e010762d79e3445176",
+        "golden-spectrum/gs9/checks.txt": "be8768f18370f7271285a0a40865e00333faec0899c775ac7f4e0fbc135ae914",
+        "golden-spectrum/gs10/checks.txt": "8b8e18003bd5d738d7b9a5fd77392b08fbb7d6e4c5dc981e0499822443454ac4",
+        "golden-spectrum/gs10/examples.csv": "2201681541e6f14b6ebe5907c90284372d7fc9c3270a6d8a1f775585f76f2efe",
+        "golden-spectrum/gs11/densities.csv": "990d83fe564d7f87df41c1fad07cc288227681bbd0754699dc33b3e7867d7f24",
+        "golden-spectrum/gs11/counts.csv": "e898d151fba420c059b216a65f2d27705572746a2ed8d6a51b795b12c3bd4fa0",
+        "golden-spectrum/gs11/verify.txt": "115776ad553066d9c6a85767ddad4842bb4f0befbbced4156a897cc849b9c542",
+        "golden-spectrum/gs11/audit/README.md": "d30b0e91576c866018e37e560bc2c7a265c76d13e8bd6f1dcc2ddcd4e45cc5f9",
+        "golden-spectrum/gs7/lean/checks.txt": "a80ebeacd622e1b91a94b2539840b8948e34e503646a863177790f10b6a57fe6",
+        "golden-spectrum/gs8/lean/checks.txt": "68560f9088c8119f61883bda1411cefcfc6f95fb037c025b670ffff9acd954c3",
+        "golden-spectrum/gs9/lean/checks.txt": "1698f21d68a4b8aca607481c05ebd971284e83e4f294306c84cc5024ab80397e",
+        "golden-spectrum/gs10/lean/checks.txt": "fb8f440f3d5aa6c0b8fb789824e3a0e3f625f72df3e638715dcd10648c6447b6",
+        "golden-spectrum/gs11/lean/checks.txt": "8839db32a1174d55709a6579ef326767a5d683c5fced96dcd4d98b9be278da34"
       }
     }
   }

@@ -35,6 +35,7 @@ site/
                                      one page per programme
     prime-geometry.html              Geometry atlas and Primes, with a two-turn walk and proofs
     geometric-computation.html       interactive walks, memory and stopping on a cube
+    golden-families.html            prime terms, exclusive divisors and proposed density law
     golden-spectrum.html            prime frequencies, interactive beats and Fibonacci examples
     geometric-ai.html               translation between networks and decoder checks
     quantum-geometry.html            cube probabilities, repeatable tests and the Bell limit
@@ -78,7 +79,8 @@ it comes from. Add new entries at the top and preserve older entries.
 
 The [Golden Spectrum note and independent checker](golden-spectrum/) cover the
 reference counts, beat periods and finite comparison of two lists of close pairs.
-Run `python3 site/golden-spectrum/check.py` from the repository root. The detector
+The [follow-up](golden-spectrum/FAMILIES.md) adds a term transfer and an exclusive divisor census.
+Run `python3 site/golden-spectrum/check.py` and `python3 site/golden-spectrum/families.py` from the repository root. The detector
 and original series stay local. The Geometric AI programme uses the public
 [research repository](https://github.com/PolyLabs-research/geometric-ai), including
 its illustration in `figures/fourth-state.svg`.

@@ -1,0 +1,126 @@
+<main class="wrap gutter families">
+  <header class="prose">
+    <div class="eyebrow">Primes · Golden Spectrum · 21 December 2026</div>
+    <h1>Which primes belong to just one pair of sequences?</h1>
+    <p class="lede">Three pairs of sequences each attracted about 1.83 million prime divisors
+      that belonged to that pair alone. When we cubed the number labelling the comparison,
+      one pair attracted nearly 27 times as many as the others.</p>
+    <p>This started with <a href="golden-spectrum.html#fibonacci">two waves almost in step</a>
+      in a golden rotation. Their frequencies led us to families of numbers that follow
+      one rule. Multiply the latest term by 18 and subtract the previous term.</p>
+    <div class="quick-links">
+      <a href="#density">Compare the counts</a>
+      <a href="#terms">Explore 15 prime terms</a>
+      <a href="https://github.com/PolyLabs-research/lattice-lab/blob/main/site/golden-spectrum/FAMILIES.md">Research note and checks ↗</a>
+    </div>
+  </header>
+
+  <section class="prose" aria-labelledby="example">
+    <h2 id="example">How 79 singles out a pair</h2>
+    <p>Start one sequence with 59 and 1,061. Its next term is
+      18 × 1,061 − 59 = 19,039, which equals 79 × 241. Start another with 41 and 739.
+      It takes until index 9 for 79 to divide a term there. We count the first term as index 0.</p>
+    <p>These two sequences are reflections. Reading one backwards, with a shift and a
+      possible change of sign, gives the other. They share the same prime divisors.</p>
+    <p>Each sequence has a fixed integer label from its starting coordinates.
+      We compare the sequences at an odd label <i>m</i> with those at 4<i>m</i>.
+      For 11 and 44 there are six sequences in three reflection pairs. Of the six,
+      only the two starting at 59 and 41 ever have a term divisible by 79.
+      We call 79 <strong>exclusive</strong> to their pair in this comparison.</p>
+  </section>
+
+  <section class="figure" id="density" aria-labelledby="density-title">
+    <div class="figure-head">
+      <h2 id="density-title">What changes when the label is a cube?</h2>
+      <span class="eyebrow">50,847,534 primes through one billion</span>
+    </div>
+    <p>Here 59 is the <strong>label</strong>, a different use of 59 from the first term above.
+      Choose a power of 59 for <i>m</i>. There is one pair at <i>m</i> and two at 4<i>m</i>.
+      The bars show the fraction of all primes through one billion exclusive to each pair.</p>
+    <div id="family-chart" hidden>
+      <div class="power-options" role="group" aria-label="Odd label">
+        <button type="button" data-power="1" aria-pressed="false">59</button>
+        <button type="button" data-power="2" aria-pressed="false">59²</button>
+        <button type="button" data-power="3" aria-pressed="true">59³</button>
+        <button type="button" data-power="9" aria-pressed="false">59⁹</button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div id="family-bars"></div>
+        <div class="scale" aria-hidden="true"><span>0%</span><span>3%</span><span>6%</span><span>9%</span><span>12%</span></div>
+        <dl class="facts">
+          <div><dt>Observed ratio</dt><dd id="family-observed"></dd></div>
+          <div><dt>Proposed limit</dt><dd id="family-limit"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="note">Divide the count at <i>m</i> by the mean count of the two pairs at 4<i>m</i>.
+      The limit describes what the ratio should approach as the prime cutoff increases.</p>
+    <details class="numbers" open>
+      <summary>Counts for all four comparisons</summary>
+      <div class="table-box">
+        <table id="family-counts">
+          <caption>Exclusive prime divisors through one billion, by pair</caption>
+          <thead><tr><th scope="col">Odd label <i>m</i></th><th scope="col" class="num">Pair at <i>m</i></th><th scope="col" class="num">First at 4<i>m</i></th><th scope="col" class="num">Second at 4<i>m</i></th><th scope="col" class="num">Proposed ratio limit</th></tr></thead>
+          <tbody>
+            <tr data-exponent="1"><th scope="row">59</th><td class="num" data-label="Pair at m">1,829,735</td><td class="num" data-label="First at 4m">1,829,777</td><td class="num" data-label="Second at 4m">1,830,186</td><td class="num" data-label="Proposed limit">1</td></tr>
+            <tr data-exponent="2"><th scope="row">59²</th><td class="num" data-label="Pair at m">1,736,792</td><td class="num" data-label="First at 4m">1,738,600</td><td class="num" data-label="Second at 4m">1,739,100</td><td class="num" data-label="Proposed limit">1</td></tr>
+            <tr data-exponent="3"><th scope="row">59³</th><td class="num" data-label="Pair at m">5,489,698</td><td class="num" data-label="First at 4m">203,349</td><td class="num" data-label="Second at 4m">203,744</td><td class="num" data-label="Proposed limit">27</td></tr>
+            <tr data-exponent="9"><th scope="row">59⁹</th><td class="num" data-label="Pair at m">5,896,791</td><td class="num" data-label="First at 4m">22,254</td><td class="num" data-label="Second at 4m">22,626</td><td class="num" data-label="Proposed limit">261</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p>Our working proof predicts equal shares in the limit whenever the odd label is
+      not a perfect cube. For cubes, pairs at the odd label have the larger share.
+      The size of that advantage depends on the label. For 209³ we measured a ratio
+      of 17.421 across six pairs. The proposed limit lies between 17.45 and 17.46.</p>
+    <p>We checked parts of the argument in Lean, including the ratio calculation.
+      The passage from these calculations to a limiting density remains a written proof
+      for independent review. <a href="https://github.com/PolyLabs-research/lattice-lab/blob/main/site/golden-spectrum/FAMILIES.md#what-the-proof-covers">Proof scope and sources</a></p>
+  </section>
+
+  <section class="figure" id="terms" aria-labelledby="terms-title">
+    <div class="figure-head">
+      <h2 id="terms-title">When is the whole term prime?</h2>
+      <span class="eyebrow">15 of 1,501 terms</span>
+    </div>
+    <p>Return to the sequence beginning with 59 and 1,061. Fifteen terms at indices
+      0 through 1,500 are prime. The largest has 1,725 digits. Each reappears as a
+      divisor of a larger term in the sequence beginning with 10,261.</p>
+    <div id="term-explorer" hidden>
+      <label for="prime-index">Choose a prime term by its index</label>
+      <select id="prime-index">
+        <option>0</option><option>1</option><option>3</option><option>4</option><option>5</option>
+        <option>11</option><option>16</option><option>19</option><option>26</option><option>75</option>
+        <option>344</option><option>347</option><option>380</option><option>520</option><option>1374</option>
+      </select>
+      <p id="term-report" aria-live="polite"></p>
+      <details class="numbers"><summary>Show the whole prime</summary><p id="term-number"></p></details>
+    </div>
+    <p class="note">The browser uses the certified index list and computes both terms to check
+      division. It does not test primality. For a source index <i>i</i> the destination
+      index is 3<i>i</i> + 2. At index 1,374 that gives 4,124.</p>
+    <p><strong>Does this one sequence have infinitely many prime terms?</strong>
+      The question remains open. A different sequence beginning with 19 illustrates
+      the difficulty. Infinitely many primes divide its terms, yet 19 is its only prime term.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="family-tests">
+    <h2 id="family-tests">What the studies establish</h2>
+    <div class="table-box">
+      <table class="stack">
+        <thead><tr><th>Stage</th><th>Question</th><th>Outcome and scope</th></tr></thead>
+        <tbody>
+          <tr><td>Golden recurrence</td><td>Do the split primes in the archive have a unique place in a family?</td><td><span class="badge ok">checked</span> All 49,857,789 split primes below 2,032,000,000 had unique representations.</td></tr>
+          <tr><td>Forecasts</td><td>Which families have at least two prime terms in their first 11 positions?</td><td><span class="badge ok">held</span> In two new ranges, the top tenth by predicted chance succeeded 79.05% and 74.26% of the time. The bottom tenth scored 3.94% and 3.68%.</td></tr>
+          <tr><td>Prime clusters</td><td>Can families contain arbitrarily many prime terms if we vary the starting pair?</td><td><span class="badge gold">working proof</span> The argument allows the start to change with the requested count. Its analytic estimates still need independent review.</td></tr>
+          <tr><td>Fixed start</td><td>Are infinitely many terms in the sequence beginning with 59 prime?</td><td><span class="badge muted">open</span> The first 1,501 terms gave 15 primes and 1,486 composites. The start was chosen after looking at four families.</td></tr>
+          <tr><td>Transfer</td><td>Do prime divisors recur in other families?</td><td><span class="badge ok">checked</span> All 75 predicted positions across five other families passed. The general odd-power rule also carries composite terms across by divisibility.</td></tr>
+          <tr><td>Reflection pairs</td><td>Can we find a prime exclusive to each pair?</td><td><span class="badge ok">finite census</span> All 327,057 pairs across 70,295 eligible odd labels through one million and their fourfold partners had a witness.</td></tr>
+          <tr><td>Density</td><td>Does every pair receive a positive limiting share?</td><td><span class="badge gold">working proof</span> The proposed law explains the advantage for cubes. The finite counts and partial Lean checks do not establish the full limit.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://github.com/PolyLabs-research/lattice-lab/blob/main/site/golden-spectrum/FAMILIES.md">Read the experiments on GitHub</a> · <a href="https://github.com/PolyLabs-research/lattice-lab/blob/main/site/golden-spectrum/families.py">Run the small Python checks</a> · <a href="golden-spectrum.html">Golden Spectrum</a></p>
+  </section>
+</main>

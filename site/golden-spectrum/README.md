@@ -1,5 +1,7 @@
 # Golden Spectrum
 
+**21 December 2026** · [Golden families and their prime divisors, GS4–GS11](FAMILIES.md) · [Compare the counts](https://polylabs-research.net/golden-families#density) · [Python checks](families.py)
+
 PolyLabs Research · 20 December 2026 · [Interactive beat explorer](https://polylabs-research.net/golden-spectrum#beats) · [Independent finite checks](check.py)
 
 **One apparent wave turned through almost 180° while its amplitude changed by only 0.21%.** It was our clue that the detector had missed two contributions from the same prime, 521.
