@@ -384,7 +384,9 @@ code { font-family: var(--font-data); font-size: 0.9em; }
       dk.innerHTML = `<span><span class="line" style="border-color:var(--pos)"></span>positive (excites)</span><span><span class="line" style="border-color:var(--neg)"></span>negative (inhibits)</span>` +
         `<span>width and strength by |w|; largest here ${wm.toFixed(2)}</span>`;
       mk.innerHTML = `<div style="display:grid;gap:8px"><span><span class="dot" style="background:var(--pos)"></span> positive · <span class="dot" style="background:var(--neg)"></span> negative, stronger for larger |w| (to ${wm.toFixed(2)})</span>` +
-        `<span class="hint">${ex.label} of the cave's random genomes, seed ${D.provenance.seed}: ${mode === "fourier1" ? "its spoke weights vary around the ring" : "each spoke weight is the same for all sixteen wall neurons"}.</span></div>`;
+        `<span class="hint"></span></div>`;
+      mk.querySelector(".hint").textContent =
+        `${ex.label} of the cave's random genomes, seed ${D.provenance.seed}: ${mode === "fourier1" ? "its spoke weights vary around the ring" : "each spoke weight is the same for all sixteen wall neurons"}.`;
     }
   }
 
@@ -435,8 +437,14 @@ code { font-family: var(--font-data); font-size: 0.9em; }
     const tb = document.createElement("tbody");
     md.genes.forEach((g) => {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td class="n">${g.index + 1}</td><td></td><td></td><td class="n">${fmt(g.lo)} to ${fmt(g.hi)}</td><td class="n">${g.W.length || "—"}</td>${ex ? `<td class="n">${fmt(ex.genome[g.index], 3)}</td>` : ""}`;
-      tr.children[1].textContent = g.name; tr.children[2].textContent = md.blocks.find((b) => b.key === g.block).label;
+      const label = md.blocks.find((b) => b.key === g.block).label;
+      const cells = [g.index + 1, g.name, label, `${fmt(g.lo)} to ${fmt(g.hi)}`, g.W.length || "—"];
+      if (ex) cells.push(fmt(ex.genome[g.index], 3));
+      cells.forEach((value, i) => {
+        const cell = tr.insertCell();
+        if (i !== 1 && i !== 2) cell.className = "n";
+        cell.textContent = value;
+      });
       tb.appendChild(tr);
     });
     tbl.appendChild(tb);
@@ -458,7 +466,7 @@ code { font-family: var(--font-data); font-size: 0.9em; }
     clearMarks();
     const f = focus || pinned;
     const ins = document.getElementById("inspector");
-    if (!f) { ins.innerHTML = defaultInspector(); return; }
+    if (!f) { ins.replaceChildren(defaultInspector()); return; }
     edges.forEach((e) => e.path.classList.add("dim"));
     const ex = EX();
     if (f.type === "neuron") {
@@ -468,7 +476,7 @@ code { font-family: var(--font-data); font-size: 0.9em; }
       rowHi.setAttribute("x", MX); rowHi.setAttribute("y", MY + CELL * n); rowHi.setAttribute("width", CELL * M); rowHi.setAttribute("height", CELL); rowHi.setAttribute("visibility", "visible");
       colHi.setAttribute("x", MX + CELL * n); colHi.setAttribute("y", MY); colHi.setAttribute("width", CELL); colHi.setAttribute("height", CELL * M); colHi.setAttribute("visibility", "visible");
       MD().genes.forEach((g) => { if (g.bias.includes(n) || g.tau.includes(n) || (n < N && (g.gain || g.alpha))) squares.get(g.index)?.classList.add("on"); });
-      ins.innerHTML = neuronInspector(n, ex);
+      ins.replaceChildren(neuronInspector(n, ex));
       if (n >= N) drawProfile(n, ex);
     } else if (f.type === "weight") {
       const { i, j } = f, e = edges.get(`${i},${j}`), setters = byEntry.get(`${i},${j}`) || [];
@@ -478,7 +486,7 @@ code { font-family: var(--font-data); font-size: 0.9em; }
       siblings.forEach((k) => { const s = edges.get(k); if (s && k !== `${i},${j}`) { s.path.classList.remove("dim"); s.path.classList.add("hl-gene"); } const [a, b] = k.split(",").map(Number); markCell(a, b, "var(--accent)"); });
       markCell(i, j, "var(--ink)");
       nodes[i].classList.add("focus"); nodes[j].classList.add("focus");
-      ins.innerHTML = weightInspector(i, j, setters, siblings.size, ex);
+      ins.replaceChildren(weightInspector(i, j, setters, siblings.size, ex));
     } else if (f.type === "gene") {
       const g = MD().genes[f.g];
       squares.get(g.index)?.classList.add("on");
@@ -486,58 +494,95 @@ code { font-family: var(--font-data); font-size: 0.9em; }
       g.W.forEach(([i, j, c]) => { const e = edges.get(`${i},${j}`); if (e) { e.path.classList.remove("dim"); e.path.classList.add("hl-gene"); e.path.style.opacity = String(0.25 + 0.75 * Math.abs(c) / cmax); } markCell(i, j, "var(--accent)"); });
       g.bias.concat(g.tau).forEach((n) => nodes[n].classList.add("param"));
       if (g.gain || g.alpha) for (let n = 0; n < N; n++) nodes[n].classList.add("param");
-      ins.innerHTML = geneInspector(g, ex);
+      ins.replaceChildren(geneInspector(g, ex));
     }
   }
+  // Render all network data as text, including the labels in the standalone guide.
+  function inspector(title, description) {
+    const panel = document.createDocumentFragment();
+    function add(tag, text, className = "", parent = panel) {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text;
+      parent.append(node);
+      return node;
+    }
+    add("h3", title);
+    if (description) add("p", description);
+    const list = add("dl", "", "facts");
+    function fact(label, value) {
+      add("dt", label, "", list);
+      add("dd", value, "", list);
+    }
+    return { panel, add, fact };
+  }
   function defaultInspector() {
-    const md = MD();
-    return `<h3>${mode === "uniform" ? "Uniform spokes" : "Fourier spokes"}</h3>` +
-      `<p>${mode === "uniform"
+    const { panel, add, fact } = inspector(
+      mode === "uniform" ? "Uniform spokes" : "Fourier spokes",
+      mode === "uniform"
         ? "Every wall neuron sends core neuron j the same weight and receives the same weight from it. The core sees only the ring's total light, never its direction: steering has to come from the wall's own local reflexes, from a pattern the ring forms, or from the core comparing the total over time."
-        : "A spoke's weight varies smoothly with the wall neuron's angle θ: a + b·cos θ + c·sin θ, three numbers per spoke and direction. The core can read the light's direction in the body's frame and set the wall's pattern by direction: the cell has a front."}</p>` +
-      `<dl class="facts"><dt>neurons</dt><dd>${M}: ${N} wall, ${K} core</dd><dt>weights allowed</dt><dd>368 of 576</dd><dt>genome</dt><dd>${md.length} numbers</dd></dl>` +
-      `<p class="hint">Point at a neuron, an edge, a matrix entry or a genome number. In-coming connections are drawn dark, out-going green.</p>`;
+        : "A spoke's weight varies smoothly with the wall neuron's angle θ: a + b·cos θ + c·sin θ, three numbers per spoke and direction. The core can read the light's direction in the body's frame and set the wall's pattern by direction: the cell has a front."
+    );
+    fact("neurons", `${M}: ${N} wall, ${K} core`);
+    fact("weights allowed", "368 of 576");
+    fact("genome", `${MD().length} numbers`);
+    add("p", "Point at a neuron, an edge, a matrix entry or a genome number. In-coming connections are drawn dark, out-going green.", "hint");
+    return panel;
   }
   function neuronInspector(n, ex) {
     const wall = n < N, deg = wall ? `θ = ${(theta(n) * 180 / Math.PI).toFixed(1)}° from the heading` : "";
-    let html = `<h3>${longName(n)[0].toUpperCase() + longName(n).slice(1)}</h3>`;
-    html += `<p>${wall ? `Senses the light at its place on the membrane (${deg}) and beats its cilium with its output. Receives from itself, its two ring neighbours and all eight core neurons; sends to the same.` : "Receives from all sixteen wall neurons and all eight core neurons, itself included; sends to all of them."}</p>`;
-    html += `<dl class="facts"><dt>in</dt><dd>${D.mask[n].reduce((a, b) => a + b, 0)} weights (dark)</dd><dt>out</dt><dd>${D.mask.reduce((a, row) => a + row[n], 0)} weights (green)</dd>`;
+    const { panel, add, fact } = inspector(
+      longName(n)[0].toUpperCase() + longName(n).slice(1),
+      wall ? `Senses the light at its place on the membrane (${deg}) and beats its cilium with its output. Receives from itself, its two ring neighbours and all eight core neurons; sends to the same.` : "Receives from all sixteen wall neurons and all eight core neurons, itself included; sends to all of them."
+    );
+    fact("in", `${D.mask[n].reduce((a, b) => a + b, 0)} weights (dark)`);
+    fact("out", `${D.mask.reduce((a, row) => a + row[n], 0)} weights (green)`);
     if (ex) {
-      html += `<dt>bias β</dt><dd>${fmt(ex.bias[n], 3)}${wall ? " (shared by the ring)" : ""}</dd><dt>time constant τ</dt><dd>${fmt(ex.tau[n], 1)} s${wall ? " (shared)" : ""}</dd>`;
-      if (wall) html += `<dt>sensory gain g</dt><dd>${fmt(ex.gain, 3)} (shared)</dd><dt>cilium angle α</dt><dd>${fmt(ex.alpha * 180 / Math.PI, 1)}° (shared)</dd>`;
+      fact("bias β", fmt(ex.bias[n], 3) + (wall ? " (shared by the ring)" : ""));
+      fact("time constant τ", fmt(ex.tau[n], 1) + (wall ? " s (shared)" : " s"));
+      if (wall) {
+        fact("sensory gain g", fmt(ex.gain, 3) + " (shared)");
+        fact("cilium angle α", fmt(ex.alpha * 180 / Math.PI, 1) + "° (shared)");
+      }
     } else {
-      html += `<dt>own parameters</dt><dd>${wall ? "none: bias, τ, g and α are the ring's, shared" : "bias and τ, its own"}</dd>`;
+      fact("own parameters", wall ? "none: bias, τ, g and α are the ring's, shared" : "bias and τ, its own");
     }
-    html += `</dl>`;
-    if (!wall) html += `<div><span class="label">Its spokes around the ring</span><svg id="profile" viewBox="0 0 300 150" role="img" aria-label="Spoke weights by the wall neuron's angle"></svg></div>`;
-    return html;
+    if (!wall) {
+      const box = add("div", "");
+      add("span", "Its spokes around the ring", "label", box);
+      el("svg", { id: "profile", viewBox: "0 0 300 150", role: "img", "aria-label": "Spoke weights by the wall neuron's angle" }, box);
+    }
+    return panel;
   }
   function weightInspector(i, j, setters, nSib, ex) {
     const md = MD(), L = layerOf(i, j);
-    let html = `<h3>W[${nameOf(i)} ← ${nameOf(j)}]</h3><p>The weight to ${longName(i)} from ${longName(j)}: ${LAYER_LABEL[L]}${i === j ? ", a self link" : ""}.</p><dl class="facts">`;
-    if (ex) html += `<dt>value</dt><dd>${fmt(ex.W[i][j], 4)}</dd>`;
+    const { panel, fact } = inspector(
+      `W[${nameOf(i)} ← ${nameOf(j)}]`,
+      `The weight to ${longName(i)} from ${longName(j)}: ${LAYER_LABEL[L]}${i === j ? ", a self link" : ""}.`
+    );
+    if (ex) fact("value", fmt(ex.W[i][j], 4));
     setters.forEach(([g, c]) => {
-      const gene = md.genes[g];
-      html += `<dt>set by #${g + 1}</dt><dd>${gene.name}${Math.abs(c - 1) > 1e-6 ? ` × ${fmt(c, 3)}` : ""}</dd>`;
+      fact(`set by #${g + 1}`, md.genes[g].name + (Math.abs(c - 1) > 1e-6 ? ` × ${fmt(c, 3)}` : ""));
     });
-    html += `<dt>shared with</dt><dd>${nSib > 1 ? `${nSib - 1} other weights (outlined)` : "nothing: its own number"}</dd></dl>`;
-    return html;
+    fact("shared with", nSib > 1 ? `${nSib - 1} other weights (outlined)` : "nothing: its own number");
+    return panel;
   }
   function geneInspector(g, ex) {
     const md = MD(), b = md.blocks.find((x) => x.key === g.block);
-    let html = `<h3>Number ${g.index + 1}: ${g.name}</h3><dl class="facts"><dt>block</dt><dd>${b.label}</dd><dt>range</dt><dd>${fmt(g.lo, 3)} to ${fmt(g.hi, 3)}</dd>`;
-    if (ex) html += `<dt>value</dt><dd>${fmt(ex.genome[g.index], 4)}</dd>`;
+    const { panel, add, fact } = inspector(`Number ${g.index + 1}: ${g.name}`);
+    fact("block", b.label);
+    fact("range", `${fmt(g.lo, 3)} to ${fmt(g.hi, 3)}`);
+    if (ex) fact("value", fmt(ex.genome[g.index], 4));
     const sets = [];
     if (g.W.length) sets.push(`${g.W.length} weight${g.W.length > 1 ? "s" : ""}`);
     if (g.bias.length) sets.push(`the bias of ${g.bias.length > 1 ? `${g.bias.length} neurons` : longName(g.bias[0])}`);
     if (g.tau.length) sets.push(`the time constant of ${g.tau.length > 1 ? `${g.tau.length} neurons` : longName(g.tau[0])}`);
     if (g.gain) sets.push("the sensory gain of every wall neuron");
     if (g.alpha) sets.push("the angle of every cilium");
-    html += `<dt>sets</dt><dd>${sets.join("; ") || "nothing"}</dd></dl>`;
-    if (mode === "fourier1" && g.block.startsWith("spokes") && g.W.length < N) html += `<p class="hint">It reaches ${g.W.length} of the 16 wall neurons: the two it misses sit where its cos θ or sin θ is zero.</p>`;
-    if (g.block === "ring" && g.W.length) html += `<p class="hint">One number for all sixteen wall neurons: the repeated membrane unit.</p>`;
-    return html;
+    fact("sets", sets.join("; ") || "nothing");
+    if (mode === "fourier1" && g.block.startsWith("spokes") && g.W.length < N) add("p", `It reaches ${g.W.length} of the 16 wall neurons: the two it misses sit where its cos θ or sin θ is zero.`, "hint");
+    if (g.block === "ring" && g.W.length) add("p", "One number for all sixteen wall neurons: the repeated membrane unit.", "hint");
+    return panel;
   }
   function drawProfile(n, ex) {
     const s = document.getElementById("profile");
@@ -635,9 +680,13 @@ code { font-family: var(--font-data); font-size: 0.9em; }
     `sensor noise ε ${P.sensor_noise_sd.toFixed(4)} a node a tick; rotational noise ${P.rotation_noise_sd.toFixed(3)} rad a tick.`;
   const pv = D.provenance;
   document.getElementById("eyebrow").textContent = `protocell · generated from the code at ${(pv.sha || "unknown").slice(0, 7)}${pv.dirty ? " with uncommitted changes" : ""}`;
-  document.getElementById("prov").innerHTML =
-    `<span>Generated by <code>tools/network_doc.py</code> from <code>protocell/cell.py</code> on ${pv.created_at}. What each number sets was found by moving it and decoding the genome, not copied from the layout.</span>` +
-    `<span>The example genomes are the cave's random genomes 1–3 at seed ${pv.seed}, the first three its B3 baseline ran; none of them is evolved.</span>`;
+  const provenance = document.getElementById("prov");
+  provenance.innerHTML =
+    `<span>Generated by <code>tools/network_doc.py</code> from <code>protocell/cell.py</code> on <time></time>. What each number sets was found by moving it and decoding the genome, not copied from the layout.</span>` +
+    `<span>The example genomes are the cave's random genomes 1–3 at seed <span class="seed"></span>, the first three its B3 baseline ran; none of them is evolved.</span>`;
+
+  provenance.querySelector("time").textContent = pv.created_at;
+  provenance.querySelector(".seed").textContent = pv.seed;
 
   indexGenes(); styleAll(); drawDemo();
   const rerender = () => { styleAll(); drawDemo(); };

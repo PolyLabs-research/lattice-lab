@@ -96,7 +96,8 @@ Geometry Atlas uses the explorers in `public/assets/geometry-atlas/`. The other
 two demos in `public/assets/experiments/` come from the public
 [Geometric AI guide](https://github.com/PolyLabs-research/geometric-ai/blob/main/docs/index.html)
 and [Protocell network](https://github.com/PolyLabs-research/protocell/blob/main/docs/network.html).
-Protocell uses the site's local fonts. When updating a demo, check its panel
+Protocell uses local fonts and renders network labels as text nodes. Preserve
+these changes when refreshing the demo. Check its panel
 selectors, controls and full version over HTTP with `preview.py`. Refresh its
 catalogue screenshot if the opening view changes.
 
