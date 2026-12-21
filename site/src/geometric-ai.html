@@ -1,7 +1,59 @@
-<main class="wrap gutter">
+<main class="wrap gutter programme-lab">
+  <header class="lab-heading">
+    <div class="eyebrow">Research · Geometric AI</div>
+    <h1>Can two clues change what a learner sees?</h1>
+    <p>Two sets of stamps leave identical ink. Which set made the T?</p>
+    <a class="to-record" href="#research">Read the research ↓</a>
+  </header>
+
+  <section class="experiment-stage" id="experiment" aria-label="Geometric AI experiments" hidden>
+    <div class="lab-top">
+      <div class="lab-choices" role="group" aria-label="Choose an experiment">
+        <button type="button" aria-pressed="true" data-demo="assets/experiments/geometric-ai.html" data-panel="#stamps"
+          data-view="stamps" data-anchor="#stamps" data-help="Switch from Stamps to Depth to compare the ink. Flip clue A or B and watch the odds change.">Visual clues</button>
+        <button type="button" aria-pressed="false" data-demo="assets/experiments/geometric-ai.html" data-panel="#compare"
+          data-view="compare" data-anchor="#compare" data-help="Each learner must predict whether a walk visits every point in one cycle. Pick a square to inspect a hidden example, or retrain the networks.">Learners</button>
+        <button type="button" aria-pressed="false" data-demo="assets/experiments/geometric-ai.html" data-panel="#learner"
+          data-view="learner" data-anchor="#learner" data-help="Hide some switch settings. Can a learner decide whether a walk forms one cycle by reading only two switches?">Rules</button>
+      </div>
+      <a class="full-version" href="assets/experiments/geometric-ai.html" target="_blank" rel="noopener">Open full version ↗</a>
+    </div>
+    <p class="experiment-help" aria-live="polite"></p>
+    <div class="experiment-panel">
+      <p>Loading the experiment… You can also use the full version above.</p>
+    </div>
+  </section>
+  <noscript><p>Turn on JavaScript for the interactive controls. The full research record is below.</p></noscript>
+
+  <section class="takeaways" aria-labelledby="highlights">
+    <h2 id="highlights">What we found in the translation and decoder tests</h2>
+    <div>
+      <article><h3>Three matches</h3><p>A translator given three matching codes predicted the fourth in 24 of 24 tests with the shape constraint. Both networks had seen all four states.</p></article>
+      <article><h3>Eight stricter passes</h3><p>Only eight of those predictions met the tighter error bound before the fourth match was revealed.</p></article>
+      <article><h3>Two repairs</h3><p>Changing how the decoder passed on intermediate answers fixed two known failures. All 32 earlier binary errors remained.</p></article>
+    </div>
+  </section>
+
+  <nav class="more-work" aria-label="Explore further">
+    <h2>Explore further</h2>
+    <div>
+      <a href="https://polylabs-research.github.io/geometric-ai/">All eight demonstrations ↗</a>
+      <a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/ARCHITECTURE.md">Model architecture ↗</a>
+      <a href="https://github.com/PolyLabs-research/geometric-ai">Geometric AI on GitHub ↗</a>
+    </div>
+  </nav>
+
+  <section class="study-list" id="research" aria-labelledby="record-heading">
+    <div class="section-head">
+      <h2 id="record-heading">Full research record</h2>
+      <button type="button" id="expand-studies" hidden>Expand all</button>
+    </div>
+    <details class="research-fold">
+      <summary>The missing match and the parallelogram test</summary>
+      <div class="research-content">
   <header class="prose">
     <div class="eyebrow">Programme · Geometric AI · 18 December 2026</div>
-    <h1>Can three matches predict the fourth?</h1>
+    <h2>Can three matches predict the fourth?</h2>
     <p class="lede">Two facts, each true or false, make four possible states.
       Two networks can learn all four and still use different internal codes.
       We showed a translator three matching pairs of codes. Could it fill in the missing pair?</p>
@@ -28,7 +80,11 @@
       Only eight of the 24 passed that check before we revealed the target.</p>
     <p><a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/REUSE.md#predicting-a-missing-match">Compare all six training conditions and tolerances</a></p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>What changed in the language model</summary>
+      <div class="research-content">
   <section class="prose">
     <h2>What changed in the language model?</h2>
     <p>In a separate experiment, we trained small networks inside a frozen Gemma decoder.
@@ -39,7 +95,11 @@
       All 32 errors remained. In those cases it chose the right item and used the wrong
       convention for saying yes or no.</p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>Experiments, controls and limits</summary>
+      <div class="research-content">
   <section class="figure" aria-labelledby="ai-tests">
     <h2 id="ai-tests">Which checks passed?</h2>
     <div class="table-box">
@@ -56,5 +116,8 @@
     <p><a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/ARCHITECTURE.md">Model architecture</a> ·
       <a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/EXPERIMENTS.md">Experiments and controls</a> ·
       <a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/REUSE.md#what-changed-in-the-decoder">Live decoder checks</a></p>
+  </section>
+      </div>
+    </details>
   </section>
 </main>

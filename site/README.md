@@ -85,6 +85,22 @@ and original series stay local. The Geometric AI programme uses the public
 [research repository](https://github.com/PolyLabs-research/geometric-ai), including
 its illustration in `figures/fourth-state.svg`.
 
+## Interactive programmes
+
+Geometry Atlas, Geometric AI and Protocell each have an `#experiment` and a
+`#research` section. Edit the programme in `src/`. Each button names a local
+demo and a panel in that document. Keep the full research record and existing
+result IDs in the page so shared links still open the relevant section.
+
+Geometry Atlas uses the explorers in `public/assets/geometry-atlas/`. The other
+two demos in `public/assets/experiments/` come from the public
+[Geometric AI guide](https://github.com/PolyLabs-research/geometric-ai/blob/main/docs/index.html)
+and [Protocell network](https://github.com/PolyLabs-research/protocell/blob/main/docs/network.html).
+Protocell uses local fonts and renders network labels as text nodes. Preserve
+these changes when refreshing the demo. Check its panel
+selectors, controls and full version over HTTP with `preview.py`. Refresh its
+catalogue screenshot if the opening view changes.
+
 ## The nightly review
 
 Every night at about 2:40 UK time a scheduled Claude Code session checks the site against each

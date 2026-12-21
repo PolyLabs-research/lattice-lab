@@ -27,6 +27,7 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=1d495b285833">
+<link id="experiment-style" rel="stylesheet" href="assets/experiments.css?v=9a4588af2703">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/geometry-atlas", "url": "https://polylabs-research.net/geometry-atlas", "name": "Geometry atlas: the slowest vibration of shapes built from mirrors", "description": "Datasets for every area of mathematics grounded in shapes built from mirrors, a theorem on their slowest vibration, and the exponent law, proved for 373 shapes.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}]}]}</script>
 </head>
 <body>
@@ -73,10 +74,61 @@
     </nav>
   </div>
 </header>
-<main id="main" class="wrap gutter">
+<main id="main" class="wrap gutter programme-lab">
+  <header class="lab-heading">
+    <div class="eyebrow">Research · Geometry atlas</div>
+    <h1>Can a shape draw itself?</h1>
+    <p>With a spring on every edge, what does the slowest vibration draw?</p>
+    <a class="to-record" href="#research">Read the research ↓</a>
+  </header>
+
+  <section class="experiment-stage" id="experiment" aria-label="Geometry atlas experiments" hidden>
+    <div class="lab-top">
+      <div class="lab-choices" role="group" aria-label="Choose an experiment">
+        <button type="button" aria-pressed="true" data-demo="assets/geometry-atlas/slowest-drawing.html" data-panel="section[aria-labelledby=&quot;h-ex&quot;]"
+          data-view="vibration" data-anchor="" data-help="Drag either shape to turn both. Move the slider to see which edges change length.">Slowest vibration</button>
+        <button type="button" aria-pressed="false" data-demo="assets/geometry-atlas/galois-twins.html" data-panel="main &gt; .card"
+          data-view="twins" data-anchor="" data-help="Choose a shape. The same network can give a convex solid or a star. Turn the views together to compare them.">Galois twins</button>
+      </div>
+      <a class="full-version" href="assets/geometry-atlas/slowest-drawing.html" target="_blank" rel="noopener">Open full version ↗</a>
+    </div>
+    <p class="experiment-help" aria-live="polite"></p>
+    <div class="experiment-panel">
+      <p>Loading the experiment… You can also use the full version above.</p>
+    </div>
+  </section>
+  <noscript><p>Turn on JavaScript for the interactive controls. The full research record is below.</p></noscript>
+
+  <section class="takeaways" aria-labelledby="highlights">
+    <h2 id="highlights">What we found</h2>
+    <div>
+      <article><h3>Same edges and faces</h3><p>The slowest vibration preserves the structure of each mirror-built shape covered by the theorem. Its proportions can change.</p></article>
+      <article><h3>373 shapes</h3><p>The exponent law gives the polynomial degree of the slowest vibration for every shape in the catalogue.</p></article>
+      <article><h3>Faster vibrations</h3><p>Some families follow a pattern at higher frequencies. Other families break it.</p></article>
+    </div>
+  </section>
+
+  <nav class="more-work" aria-label="Explore further">
+    <h2>Explore further</h2>
+    <div>
+      <a href="assets/geometry-atlas/shoji-modules.html">Shoji’s modules ↗</a>
+      <a href="prime-geometry">Prime geometry ↗</a>
+      <a href="geometric-computation">Geometric computation ↗</a>
+      <a href="https://github.com/PolyLabs-research/geometry-atlas">Atlas on GitHub ↗</a>
+    </div>
+  </nav>
+
+  <section class="study-list" id="research" aria-labelledby="record-heading">
+    <div class="section-head">
+      <h2 id="record-heading">Full research record</h2>
+      <button type="button" id="expand-studies" hidden>Expand all</button>
+    </div>
+    <details class="research-fold">
+      <summary>The main question and the catalogue</summary>
+      <div class="research-content">
   <header class="prose">
     <div class="eyebrow">Programme · Geometry atlas</div>
-    <h1>What does a symmetric shape's slowest vibration draw?</h1>
+    <h2>What does a symmetric shape's slowest vibration draw?</h2>
     <p class="lede">Put a point among mirrors that meet at fixed angles, as in a kaleidoscope, and
       collect all its reflections. Their convex hull is a Wythoffian polytope: the cube, the
       truncated icosahedron and the 600-cell are three of them. Put a spring along every edge, of
@@ -100,7 +152,11 @@
     <div><dt>Lean</dt><dd>26 theorems, no placeholder proofs, accepted by Lean's kernel and a second checker</dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/geometry-atlas">PolyLabs-research/geometry-atlas</a>, public; the records quoted here are its own</dd></div>
   </dl>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>Prime sums and geometric computation</summary>
+      <div class="research-content">
   <section class="prose" aria-labelledby="ga-primes">
     <div class="eyebrow">With Primes · 16 December 2026</div>
     <h2 id="ga-primes"><a href="prime-geometry">When does a sum of primes come back?</a></h2>
@@ -112,7 +168,11 @@
       are possible switch settings. <a href="geometric-computation#stopping">Choose a corner</a>
       to learn which switch to read first.</p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>Definitions and methods</summary>
+      <div class="research-content">
   <section class="prose" aria-labelledby="ga-words-title">
     <h2 id="ga-words-title">The words used</h2>
     <p>A <strong>reflection group</strong> is the set of motions made by a few mirrors through
@@ -158,7 +218,11 @@
       its smallest case. Before the main theorem was claimed, the literature was read for it: the
       cases already known are named below.</p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>Exponent law, proofs and limitations</summary>
+      <div class="research-content">
   <section class="figure" aria-labelledby="ga-law-title">
     <div class="figure-head">
       <h2 id="ga-law-title">The exponent law, group by group</h2>
@@ -263,7 +327,11 @@
       groups. The atlas's datasets for the 61 areas rest on facts of which 259 were not found in a
       source.</p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>Guide to the three interactive views</summary>
+      <div class="research-content">
   <section class="prose" aria-labelledby="ga-explore-title">
     <h2 id="ga-explore-title">Three views to open in your browser</h2>
     <ul>
@@ -285,7 +353,11 @@
       them is drawn by hand. The third is a written explainer, a copy of a page in the repository,
       whose numbers come from its records.</p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>All studies, predictions and outcomes</summary>
+      <div class="research-content">
   <section class="figure" aria-labelledby="ga-board-title">
     <div class="figure-head">
       <h2 id="ga-board-title">Study by study</h2>
@@ -359,7 +431,11 @@
       </table>
     </div>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>Current findings and open questions</summary>
+      <div class="research-content">
   <section class="prose" aria-labelledby="ga-next-title">
     <h2 id="ga-next-title">Where it stands</h2>
     <p>The atlas's 61 stops were done by 12 December 2026, each with its
@@ -394,6 +470,9 @@
       ladder, stage 7 found why degree orders the rungs; a bound on how far a representation's
       lowest frequency can fall outside its degree's band is still missing.</p>
   </section>
+      </div>
+    </details>
+  </section>
 </main>
 <footer class="site-foot gutter">
   <div class="bar">
@@ -412,5 +491,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=1d495b285833"></script>
+<script src="assets/js/experiments.js?v=9a4588af2703"></script>
 </body>
 </html>

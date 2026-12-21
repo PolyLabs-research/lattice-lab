@@ -37,3 +37,11 @@
   #record { padding-top: 24px; }
   .catalogue.wrap { gap: 26px; }
 }
+
+/* Still frames from the three interactive programmes. */
+.experiment-preview { display: grid; color: var(--cell); border-radius: 9px; border: 1px solid var(--line); overflow: hidden; text-decoration: none; }
+.experiment-preview:hover, .experiment-preview:focus-visible { border-color: var(--cell); }
+.experiment-preview img { width: 100%; height: 172px; object-fit: contain; background: #0b1113; padding: 8px; }
+.experiment-preview span { padding: 10px 14px; font-weight: 500; background: var(--cell-soft); color: var(--ink); }
+.tile-overview summary { font: .83rem var(--mono); color: var(--muted); cursor: pointer; }
+.tile-overview[open] summary { margin-bottom: 10px; }
