@@ -121,12 +121,18 @@
 
   <section id="latest" class="aside-split" aria-labelledby="latest-title">
     <div>
-      <div class="eyebrow">As of 20 December 2026</div>
+      <div class="eyebrow">As of 21 December 2026</div>
       <h2 id="latest-title">Latest findings</h2>
       <p>See what stood up to testing, where our predictions failed and how to repeat each check.</p>
       <a href="research">Browse all research</a>
     </div>
     <ol class="ledger" id="findings">
+      <li><span class="when">21 Dec</span><div class="what">
+        <p><a href="golden-families">Which primes belong to just one pair of sequences?</a>
+          Three pairs drew almost equal counts of exclusive prime divisors. Cubing the label
+          changed the ratio to nearly 27 to one in a count through one billion.</p>
+        <div class="receipt"><span class="badge gold">working proof</span><a href="golden-families#density">Compare the counts</a><a href="https://github.com/PolyLabs-research/lattice-lab/blob/main/site/golden-spectrum/FAMILIES.md">Research note</a></div>
+      </div></li>
       <li><span class="when">20 Dec</span><div class="what">
         <p><a href="golden-spectrum">Can we hear primes in a golden rotation?</a>
           A detector found all 24 expected waves through norm 100. At 521, two nearby waves
@@ -169,13 +175,6 @@
           hook, at the top orbit of every Jordan type, and on the first block of every Jordan type with two long
           columns. The top comes down to a two-alphabet form of Jing's theorem.</p>
         <div class="receipt"><span class="badge gold">proved, using Kato's theorem</span><a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">The third note, Sections 6.4 and 6.5</a></div>
-      </div></li>
-      <li><span class="when">15 Dec</span><div class="what">
-        <p><a href="geometry-atlas">A rule for every count in the lattice of Shoji's modules.</a>
-          Each copy of a representation is a pair of tableaux, and its level is read from its letters. Found on small
-          shapes, it gave every count out of sample up to <i>n</i> = 11; exchanging the two tableaux explains the
-          duality, and parts of the rule are proved.</p>
-        <div class="receipt"><span class="badge gold">conjecture, held out of sample</span><a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">The third note, Section 6</a></div>
       </div></li>
     </ol>
     <button id="more-results" type="button" aria-expanded="false" aria-controls="findings" hidden>Show all findings</button>
