@@ -759,6 +759,11 @@ def build(page: str, html_links: bool = False) -> str:
     if style.is_file() or script.is_file():
         content = b"".join(asset.read_bytes() for asset in (style, script) if asset.is_file())
         revision = "?v=" + hashlib.sha256(content).hexdigest()[:12]
+    # Load the shared experiment viewer only on pages that use it.
+    viewer = 'class="experiment-stage"' in body
+    if viewer:
+        assets = (OUT / "assets/experiments.css", OUT / "assets/js/experiments.js")
+        version = hashlib.sha256(b"".join(f.read_bytes() for f in assets)).hexdigest()[:12]
     head = HEAD.format(
         title=html.escape(title if page == "index" else f"{title} · {SITE_NAME}"),
         og_title=html.escape(title),
@@ -775,7 +780,7 @@ def build(page: str, html_links: bool = False) -> str:
             f'\n<link rel="stylesheet" href="assets/{page}.css{revision}">'
             if style.is_file()
             else ""
-        ),
+        ) + (f'\n<link id="experiment-style" rel="stylesheet" href="assets/experiments.css?v={version}">' if viewer else ""),
         toggle=TOGGLE,
         structured=""
         if missing
@@ -790,6 +795,8 @@ def build(page: str, html_links: bool = False) -> str:
     scripts.append(f'<script src="assets/lib.js{shell_revision}"></script>')
     if script.is_file():
         scripts.append(f'<script src="assets/js/{page}.js{revision}"></script>')
+    if viewer:
+        scripts.append(f'<script src="assets/js/experiments.js?v={version}"></script>')
     notes = ""
     if active == "research":
         notes = f"    {FOOT_RESEARCH}\n"

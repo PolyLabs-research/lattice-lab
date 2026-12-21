@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometric AI, in moving parts · PolyLabs Research</title>
+<meta name="description" content="An interactive guide to Geometric AI from PolyLabs Research. Trace a 400-point walk, compare four learners and see how clues change the odds for two identical drawings.">
+<style>
+:root {
+  --paper: #0b1113; --panel: #111a1d; --ink: #e6edea; --muted: #93a39d; --line: #223036;
+  --cell: #62c6e0; --cell-soft: #1d4855; --gold: #e9ad4a; --gold-soft: #4a3912;
+  --ok: #8fdb8a; --bad: #f0906a; --bad-soft: #4a2416;
+  --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --radius: 12px;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --paper: #f3f5f4; --panel: #ffffff; --ink: #121a1c; --muted: #55615d; --line: #d3dad7;
+  --cell: #0f6585; --cell-soft: #b9d3dc; --gold: #8a5a06; --gold-soft: #f0dcb4;
+  --ok: #2a7d3f; --bad: #b8431c; --bad-soft: #f6d9cd;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 1.02rem; line-height: 1.6; }
+::selection { background: var(--cell-soft); }
+a { color: var(--cell); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1 { font-size: clamp(1.95rem, 1.2rem + 3.6vw, 2.8rem); line-height: 1.12; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.4rem, 1.14rem + 1.3vw, 1.75rem); line-height: 1.2; }
+h3 { font-size: 1.08rem; line-height: 1.3; }
+b, strong { font-weight: 600; }
+.wrap { max-width: 1136px; margin: 0 auto; padding-inline: max(18px, env(safe-area-inset-left, 0px)) max(18px, env(safe-area-inset-right, 0px)); }
+.hero { padding-block: 36px 8px; display: grid; gap: 16px; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.eyebrow { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: clamp(1.14rem, 1.02rem + 0.6vw, 1.26rem); max-width: 66ch; }
+.jump { display: flex; flex-wrap: wrap; gap: 6px 8px; font-family: var(--mono); font-size: 0.8rem; }
+.jump a { text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; color: var(--ink); background: var(--panel); }
+.jump a:hover { border-color: var(--cell); color: var(--cell); }
+.keyline { color: var(--muted); font-size: 0.9rem; max-width: 86ch; }
+main { display: grid; gap: 30px; padding-block: 22px 70px; }
+section { scroll-margin-top: 16px; }
+.fig { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.4vw, 26px); display: grid; gap: 18px; min-width: 0; }
+.fig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 18px; flex-wrap: wrap; }
+.prose { display: grid; gap: 12px; max-width: 72ch; }
+.prose ul, .prose ol { padding-left: 1.2em; display: grid; gap: 6px; }
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.split.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.col { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.stage { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; }
+.stage svg { display: block; width: 100%; height: auto; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note { color: var(--muted); font-size: 0.9rem; max-width: 86ch; }
+.mono { font-family: var(--mono); }
+.sub { border-top: 1px solid var(--line); padding-top: 18px; display: grid; gap: 14px; }
+
+button, select { font: inherit; color: inherit; }
+.btn { border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 7px 13px; min-height: 40px; cursor: pointer; font-size: 0.92rem; }
+.btn:hover { border-color: var(--cell); background: var(--cell-soft); }
+.btn:disabled { opacity: 0.45; cursor: default; border-color: var(--line); background: var(--paper); }
+.btn.primary { border-color: var(--cell); color: var(--cell); font-weight: 600; }
+.btn.primary:hover { color: var(--ink); }
+.btn[aria-pressed="true"] { background: var(--cell-soft); border-color: var(--cell); }
+.btn.sw { font-family: var(--mono); min-width: 74px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--paper); padding: 7px 13px; min-height: 40px; cursor: pointer; font-size: 0.9rem; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--cell-soft); color: var(--ink); font-weight: 600; }
+select { border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 7px 10px; min-height: 40px; }
+label.chk { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; font-size: 0.94rem; }
+label.chk input { width: 18px; height: 18px; accent-color: var(--cell); }
+
+.tag { display: inline-block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px; padding: 1px 6px; border: 1px solid; vertical-align: 0.12em; white-space: nowrap; }
+.tag.live { color: var(--cell); border-color: var(--cell); }
+.tag.note { color: var(--gold); border-color: var(--gold); border-style: dashed; }
+.tag.sup { color: var(--muted); border-color: var(--muted); }
+.tag.learn { color: var(--ok); border-color: var(--ok); }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 6px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-box { overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.table-box table tr:last-child td { border-bottom: 0; }
+.pick tbody tr { cursor: pointer; }
+.pick tbody tr:hover { background: var(--cell-soft); }
+.pick tbody tr.on { background: var(--cell-soft); box-shadow: inset 3px 0 0 var(--cell); }
+.pick td { font-family: var(--mono); font-size: 0.86rem; white-space: nowrap; }
+.yes { color: var(--ok); } .no { color: var(--bad); } .dim { color: var(--muted); }
+
+.answer { border-left: 3px solid var(--cell); padding: 4px 0 4px 14px; display: grid; gap: 4px; }
+.answer.miss { border-color: var(--bad); }
+.answer .mono { color: var(--cell); font-size: 0.92rem; }
+.callout { border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 8px; padding: 12px 14px; background: var(--paper); }
+.callout > * + p, .callout > * + ul { margin-top: 8px; }
+.callout > ul { padding-left: 1.15em; }
+.callout.cell { border-left-color: var(--cell); }
+
+/* one move */
+.slot { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+.piece { fill: var(--cell); transition: transform 0.32s cubic-bezier(.3,1.3,.5,1); }
+.piece.hot { stroke: var(--gold); stroke-width: 3; }
+.token { fill: var(--gold); transition: opacity 0.25s; }
+.token.off { opacity: 0.12; }
+.tray { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+svg text { font-family: var(--mono); fill: var(--ink); }
+svg text.soft { fill: var(--muted); }
+@keyframes nudge { 0%,100% { translate: 0 0; } 30% { translate: 0 -7px; } 60% { translate: 0 3px; } }
+.blocked { animation: nudge 0.35s; }
+
+/* walk */
+#walk-legend button { font-family: var(--mono); }
+.bars { display: grid; gap: 6px; font-family: var(--mono); font-size: 0.84rem; }
+.bars .b { display: grid; grid-template-columns: 62px 1fr 86px; gap: 8px; align-items: center; }
+.bars .track { height: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 3px; position: relative; overflow: hidden; }
+.bars .fill { position: absolute; inset: 0 auto 0 0; background: var(--cell); }
+.bars .half { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); }
+
+/* learner */
+.examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 6px; }
+.ex span { white-space: nowrap; }
+.ex { font-family: var(--mono); font-size: 0.86rem; border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; background: var(--paper); cursor: pointer; display: flex; justify-content: space-between; gap: 6px; text-align: left; min-height: 38px; align-items: center; }
+.ex:hover { border-color: var(--cell); }
+.ex.hid { border-style: dashed; color: var(--muted); background: transparent; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.card { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.card.keep { border-color: var(--ok); }
+.card.out { opacity: 0.86; }
+.card h4 { margin: 0; font-size: 0.98rem; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.verdict { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; }
+.card.keep .verdict { color: var(--ok); } .card.out .verdict { color: var(--bad); }
+.branch { display: grid; gap: 3px; font-family: var(--mono); font-size: 0.8rem; border-top: 1px dashed var(--line); padding-top: 7px; }
+.branch .opt { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.branch .opt.good { color: var(--ok); } .branch .opt.bad { color: var(--muted); }
+.branch .clash { color: var(--bad); }
+.rule { font-family: var(--mono); font-size: 0.9rem; display: grid; gap: 6px; }
+.rule .root { justify-self: start; background: var(--cell); color: var(--paper); border-radius: 6px; padding: 3px 12px; font-weight: 600; }
+.rule .br { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-left: 14px; border-left: 2px solid var(--cell-soft); }
+.chip { border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; background: var(--paper); white-space: nowrap; }
+.chip.read { border-color: var(--cell); color: var(--cell); }
+.chip.skip { border-style: dashed; color: var(--muted); }
+.chip.y { border-color: var(--ok); color: var(--ok); } .chip.n { border-color: var(--bad); color: var(--bad); }
+.twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.twocol { align-items: start; }
+.twocol ul { display: grid; gap: 4px; }
+
+/* comparison */
+.contest { display: grid; gap: 10px; }
+.lrow { display: grid; grid-template-columns: minmax(170px, 1.2fr) minmax(0, 2.4fr) 118px 92px; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--paper); }
+.lrow.head { border: 0; background: none; padding-block: 0; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.lrow.geo { border-color: var(--cell); }
+.lname { display: grid; gap: 1px; } .lname small, .score small { color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
+.score small { display: block; font-family: var(--text); }
+.strip { display: flex; flex-wrap: wrap; gap: 4px; }
+.cellb { width: 30px; height: 30px; border-radius: 5px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-family: var(--mono); font-size: 0.84rem; display: grid; place-items: center; padding: 0; }
+.strip.small .cellb { width: 22px; height: 26px; font-size: 0.74rem; }
+.cellb.ok { color: var(--ok); border-color: var(--ok); }
+.cellb.bad { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
+.cellb.abs { color: var(--gold); border-color: var(--gold); }
+.cellb.mix { color: var(--gold); border-color: var(--gold); border-style: dashed; }
+.cellb.wait { color: var(--muted); }
+.cellb.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+.score { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.score b { font-size: 1.2rem; }
+.mlabel { display: none; font-size: 0.66rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.detail { display: grid; gap: 12px; }
+.readrow { display: grid; grid-template-columns: minmax(140px, 0.9fr) minmax(0, 2.2fr); gap: 10px; align-items: center; font-size: 0.92rem; border-top: 1px dashed var(--line); padding-top: 9px; }
+.readrow .row { gap: 5px; font-family: var(--mono); font-size: 0.84rem; }
+.progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--cell); transition: width 0.15s; }
+
+.diff th[scope="row"] { color: var(--muted); font-weight: 500; width: 17%; min-width: 120px; }
+.diff td { width: 27.6%; min-width: 190px; }
+.diff td:nth-child(2) { box-shadow: inset 2px 0 0 var(--cell); }
+.gridcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+.gridcards .card p { font-size: 0.94rem; }
+.gridcards .card p.big { font-size: 1.3rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--cell); }
+.cubebtn { cursor: pointer; }
+.foot { color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--line); padding-block: 22px 46px; display: grid; gap: 8px; }
+
+@media (max-width: 880px) {
+  .split, .split.even { grid-template-columns: minmax(0, 1fr); }
+  .lrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lrow .lname, .lrow .strip { grid-column: 1 / -1; }
+  .lrow.head { display: none; }
+  .mlabel { display: block; }
+  .readrow { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .piece, .token { transition: none; } .blocked { animation: none; } }
+@media print { .btn, .seg, .jump { display: none; } body { background: #fff; color: #000; } }
+</style>
+</head>
+<body>
+<header class="wrap hero">
+  <div class="bar">
+    <div class="eyebrow"><a href="https://polylabs-research.net/">PolyLabs Research</a> · <a href="https://github.com/PolyLabs-research/geometric-ai">Geometric AI on GitHub</a></div>
+    <button class="btn" id="theme" type="button" aria-label="Switch between dark and light">◐ Light / dark</button>
+  </div>
+  <h1>Geometric AI, in moving parts</h1>
+  <p class="lede">Can two readings tell you whether a walk visits all 400 points? Change the geometry, hide examples and compare four learners on the same puzzle. Explore the connection to a qubit, then see how two clues can help explain a drawing.</p>
+  <nav class="jump" aria-label="Sections">
+    <a href="#move">1 · One move</a><a href="#walk">2 · The puzzle</a><a href="#learner">3 · The learner</a><a href="#compare">4 · Beside a network</a><a href="#differences">5 · What differs</a><a href="#quantum">6 · The quantum link</a><a href="#stamps">7 · Visual memory</a><a href="#limits">8 · Limits</a>
+  </nav>
+  <noscript><p class="keyline"><b>The interactive parts of this page need JavaScript.</b></p></noscript>
+  <p class="keyline"><span class="tag live">computed here</span> Your browser runs the experiment. <span class="tag note">reported result</span> The separate Quantum Geometry study supplies these values. You can use the whole guide offline.</p>
+</header>
+
+<main class="wrap">
+
+<!-- ================= 1 ================= -->
+<section class="fig" id="move" aria-labelledby="move-h">
+  <div class="fig-head"><h2 id="move-h">How a reversible move works</h2><span class="eyebrow">01 / The reflection</span></div>
+  <div class="split">
+    <div class="col">
+      <div class="stage"><svg id="one-svg" viewBox="0 0 330 200" role="img" aria-label="One group with a piece and a shared supply of units"></svg></div>
+      <div class="row">
+        <button class="btn primary" id="one-reflect" type="button">Reflect the piece</button>
+        <button class="btn" id="one-add" type="button">Add a unit to the supply</button>
+        <button class="btn" id="one-take" type="button">Remove a unit</button>
+      </div>
+      <div class="answer" role="status"><p class="mono" id="one-line"></p><p id="one-why"></p></div>
+    </div>
+    <div class="col prose">
+      <p>A <b>group</b> holds one piece in either of two positions: lower, which we call 0, or upper, which we call 1. Several groups share a <b>supply</b> of units. Raising a piece uses up a unit. Lowering it gives one back.</p>
+      <p>To <b>reflect</b> a group, flip its piece to the other position if that is allowed.</p>
+      <ul>
+        <li>A raised piece comes down and returns a unit.</li>
+        <li>A lowered piece goes up if a unit is available.</li>
+        <li>If the supply is empty, a lowered piece stays put.</li>
+      </ul>
+      <p><b>Do the same move twice and everything is back where it began</b>, the piece and the supply. Nothing is created and nothing is thrown away. Press the button twice to check.</p>
+      <p class="note">This is the simplest case of the exchange used to build the walk. In the full puzzle a position can hold several pieces. The learner gets only the switch values and the answers from the walk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section class="fig" id="walk" aria-labelledby="walk-h">
+  <div class="fig-head"><h2 id="walk-h">A walk through 400 points</h2><span class="eyebrow">02 / Where the labels come from</span></div>
+  <div class="prose">
+    <p>Three pieces moving along a line trace out a triangle of 400 points. A walk hops from point to point and eventually comes home. A few <b>switches</b> change how points pair up along the boundary. The question for every switch setting is the same: <b>does the walk visit all 400 points before it returns home?</b> Yes is one loop. No means the points have split into separate loops.</p>
+  </div>
+  <div class="split">
+    <div class="col">
+      <div class="stage">
+        <svg id="walk-svg" viewBox="-8 -8 396 208" role="img" aria-label="The 400 points"></svg>
+        <div class="row" id="walk-legend" role="group" aria-label="Highlight one loop" style="justify-content:center;margin-top:6px"></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="walk-trace" type="button">Trace the walk from the corner ▸</button>
+        <span class="mono note" id="walk-count" role="status"></span>
+      </div>
+      <p class="note">Each mark is a point. Marks of one shape and colour belong to one loop. Tracing starts at the bottom-left corner and lights each point as the walk reaches it.</p>
+    </div>
+    <div class="col">
+      <div class="row">
+        <div class="seg" role="group" aria-label="Which walk" data-family></div>
+      </div>
+      <div class="row" id="walk-switches" role="group" aria-label="Switch settings"></div>
+      <label class="chk" id="walk-rev-wrap" hidden><input type="checkbox" id="walk-rev"> Reverse three boundary points (a change no switch shows)</label>
+      <div class="answer" id="walk-answer" role="status"><p class="mono" id="walk-line"></p><p id="walk-why"></p></div>
+      <div class="table-box" style="max-height:330px"><table class="pick" id="walk-table" aria-label="Every switch setting with its loops">
+        <thead><tr id="walk-thead"></tr></thead><tbody></tbody>
+      </table></div>
+      <p class="note"><span class="tag live">computed here</span> Every row is traced point by point. These rows are the labelled examples the learner is given.</p>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>What does one reading tell you on its own?</h3>
+    <div class="split even">
+      <div class="bars" id="walk-bars" aria-label="Share of walks that are one loop, for each value of each switch"></div>
+      <div class="prose">
+        <p id="walk-bars-text"></p>
+        <p class="note">This is the trap for any learner that grabs the reading with the best immediate pay-off. The useful first reading is the one that looks useless.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section class="fig" id="learner" aria-labelledby="learner-h">
+  <div class="fig-head"><h2 id="learner-h">Can the learner find a two-reading rule?</h2><span class="eyebrow">03 / Fitting, saving, answering</span></div>
+  <div class="twocol">
+    <div class="callout"><span class="tag sup">supplied by us</span>
+      <ul><li>The possible switch values.</li><li>A search over small decision trees.</li><li>The assumption that two readings are enough.</li></ul></div>
+    <div class="callout cell"><span class="tag learn">learned from the examples</span>
+      <ul><li>Which switch to read first.</li><li>Which switch to read next, for each possible first reply.</li><li>What each second reply means, yes or no.</li></ul></div>
+  </div>
+  <div class="row">
+    <div class="seg" role="group" aria-label="Which walk" data-family></div>
+    <button class="btn" id="lr-all" type="button">Show it every example</button>
+    <button class="btn primary" id="lr-loo" type="button">Hide one at a time ▸</button>
+    <button class="btn" id="lr-tie" type="button">Hide a few so it has to decline</button>
+    <button class="btn" id="lr-half" type="button">Hide half at random</button>
+  </div>
+  <div class="col">
+    <h3>1 · The examples <span class="note" id="lr-count"></span></h3>
+    <div class="examples" id="lr-examples"></div>
+    <p class="note">Select an example to hide it or show it again. The learner only sees the switch values and the yes or no. It never sees the walk.</p>
+  </div>
+  <div class="col">
+    <h3>2 · The search <span class="tag live">computed here</span></h3>
+    <p class="note">Try each switch as the first reading. For each reply, look for a second switch whose every value goes with just one answer. A first switch survives only if every reply has such a follow-up. “Mixed” means that value has been seen with both yes and no.</p>
+    <div class="cards" id="lr-cards"></div>
+  </div>
+  <div class="split even">
+    <div class="col">
+      <h3>3 · What it saves</h3>
+      <div id="lr-rule"></div>
+    </div>
+    <div class="col">
+      <h3>4 · What it says about the hidden examples</h3>
+      <div id="lr-preds" class="col" style="gap:6px"></div>
+      <div class="answer" role="status"><p class="mono" id="lr-loo-line"></p><p id="lr-loo-why"></p></div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Ask it about any setting</h3>
+    <div class="split even">
+      <div class="col">
+        <div class="row" id="lr-query" role="group" aria-label="Switch settings to ask about"></div>
+        <div class="row" id="lr-path" style="font-family:var(--mono);font-size:0.9rem"></div>
+        <div class="answer" id="lr-q-answer" role="status"><p class="mono" id="lr-q-line"></p><p id="lr-q-why"></p></div>
+      </div>
+      <div class="col prose">
+        <p><b>Try a counterexample.</b> Choose three branches and set the switches to 0, 0, 0, 1. The saved rule predicts a split walk. In the walk above, reverse the three boundary points. You now get one loop of 400 with the very same readings.</p>
+        <p class="note">The learner here uses the original examples. Reversing the matching in the walk tests whether its rule transfers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section class="fig" id="compare" aria-labelledby="compare-h">
+  <div class="fig-head"><h2 id="compare-h">The same examples, four kinds of learner</h2><span class="eyebrow">04 / Beside a network</span></div>
+  <div class="prose">
+    <p>Compare the four methods on the same examples. Hide one example, let the learner study the rest, then ask it about the hidden one. Repeat with each example hidden in turn. Each square below is one hidden example. Select a square to see what each learner read and what it answered.</p>
+  </div>
+  <div class="row">
+    <div class="seg" role="group" aria-label="Which walk" data-family></div>
+    <label class="row" style="gap:6px;font-size:0.92rem">Network size
+      <select id="cmp-hidden"><option value="4">4 hidden units</option><option value="8" selected>8 hidden units</option><option value="16">16 hidden units</option></select></label>
+    <button class="btn" id="cmp-rerun" type="button">Train the networks again from new starting weights</button>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="cmp-progress"></i></div>
+  <div class="contest" id="cmp-contest"></div>
+  <p class="note"><span class="tag live">computed here</span> ✓ right · ✗ wrong · ? declined to answer · ~ right from some starting weights and wrong from others. “Readings per answer” is the average number of switches a learner looks at once it has studied every example, with all settings equally likely.</p>
+  <div class="split">
+    <div class="col detail" id="cmp-detail"></div>
+    <div class="col">
+      <h3>The network while it trains</h3>
+      <div class="stage"><svg id="cmp-plot" viewBox="0 0 440 230" role="img" aria-label="The network's output for the hidden example during training"></svg></div>
+      <p class="note" id="cmp-plot-note"></p>
+      <div class="callout" id="cmp-vote"></div>
+    </div>
+  </div>
+  <div class="callout">
+    <b>Read this result fairly.</b>
+    <p>The geometric learner was <i>told</i> that two readings are enough, and that happens to be true of this puzzle. Hand an ordinary decision-tree search the same assumption and it finds the same rule. The search logic is not new.</p>
+    <p>This network takes every switch as input. It learns weights from the examples without the two-reading constraint. Change the number of hidden units or train again to see how its predictions vary.</p>
+    <p>The comparison applies to these small, deliberately structured puzzles. It cannot rank the methods on other tasks.</p>
+  </div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section class="fig" id="differences" aria-labelledby="differences-h">
+  <div class="fig-head"><h2 id="differences-h">How the models in this demo differ</h2><span class="eyebrow">05 / Side by side</span></div>
+  <div class="table-box"><table class="diff">
+    <thead><tr><th></th><th>Geometric learner</th><th>Neural network</th><th>Greedy decision tree</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Smallest part</th>
+        <td>A test on a switch. Its reply selects the next test or gives the answer.</td>
+        <td>A unit combines weighted inputs and applies a nonlinear function. Many inputs can give the same output.</td>
+        <td>A test on one input.</td></tr>
+      <tr><th scope="row">What learning changes</th>
+        <td>The first switch, the next one for each reply and what each second reply means. <span id="df-flags"></span></td>
+        <td>Every weight, a little at a time. <span id="df-weights"></span></td>
+        <td>Which test sits at each fork.</td></tr>
+      <tr><th scope="row">How it learns</th>
+        <td>The learner rejects two-reading rules that contradict an example and checks that the remaining choices are unique.</td>
+        <td>Starts from random weights and adjusts them in small steps to reduce an error score.</td>
+        <td>Takes the test with the best immediate pay-off, then repeats on each side.</td></tr>
+      <tr><th scope="row">What it reads to answer</th>
+        <td>Two inputs. The first reply chooses the second. <span id="df-reads-geo"></span></td>
+        <td>Every input, every time. <span id="df-reads-net"></span></td>
+        <td>One input at a time, starting with the greedy choice. <span id="df-reads-tree"></span></td></tr>
+      <tr><th scope="row">When the evidence runs out</th>
+        <td>Declines to answer. A tie between explanations or a missing case produces no output.</td>
+        <td>Always produces a number, however little it has to go on.</td>
+        <td>Always answers, falling back on the majority.</td></tr>
+      <tr><th scope="row">Can you read what it learned?</th>
+        <td>Yes. You can inspect the saved rule one branch at a time.</td>
+        <td>Not directly. The rule is spread across the weights.</td>
+        <td>Yes.</td></tr>
+      <tr><th scope="row">What we must hand it</th>
+        <td>The switch values and the assumption that two readings suffice.</td>
+        <td>The layout of the network, the error score, the step size, and usually far more examples.</td>
+        <td>The scoring of a test and when to stop.</td></tr>
+      <tr><th scope="row">Work behind one answer</th>
+        <td>Two tests once a rule has been learned. Fitting the rule takes additional work.</td>
+        <td>One sweep of multiply-and-add. <span id="df-mults"></span></td>
+        <td>A handful of comparisons.</td></tr>
+      <tr><th scope="row">Where it has been tried</th>
+        <td>The two families of walks in this guide.</td>
+        <td>Images, speech, language and games, at very large scale.</td>
+        <td>Tables of records, widely.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="twocol">
+    <div class="callout"><b>Two ways to build a tree.</b> The geometric learner asks whether a second reading will settle each branch. The greedy tree prefers the biggest immediate improvement. Both end up asking one question at a time.</div>
+    <div class="callout"><b>Where the geometry enters.</b> The walk supplies the labels. Looking at the triangle tells you how the route changes, but the learner sees only settings and labels.</div>
+  </div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section class="fig" id="quantum" aria-labelledby="quantum-h">
+  <div class="fig-head"><h2 id="quantum-h">How one reading predicts a qubit measurement</h2><span class="eyebrow">06 / The quantum link</span></div>
+  <div class="prose">
+    <p>A two-reading rule fixes two switches and leaves one free, so its final answer covers an <b>edge</b> of the cube. Name each edge by its end with an even number of ones. That gives four possible answer labels, which sit at the corners of a tetrahedron. Now stop after the <i>first</i> reading and ask which labels are still possible.</p>
+  </div>
+  <div class="split">
+    <div class="col">
+      <div class="stage"><svg id="q-svg" viewBox="0 0 440 300" role="img" aria-label="Cube of eight settings with a tetrahedron of four answer labels"></svg></div>
+      <p class="note">Select any corner to make it the starting setting.</p>
+    </div>
+    <div class="col">
+      <div class="table-box"><table id="q-table"><thead><tr><th>First position read</th><th>Answer labels still possible</th></tr></thead><tbody></tbody></table></div>
+      <div class="bars" id="q-bars"></div>
+      <div class="answer" role="status"><p class="mono" id="q-line"></p><p id="q-why"></p></div>
+      <p class="note"><span class="tag live">computed here</span> Beside each bar is the count, then the qubit formula (1 + <i>u</i>·<i>v</i>) / 4. For the formula each 0 becomes +1, each 1 becomes −1, and the three numbers are divided by √3 to make a direction.</p>
+    </div>
+  </div>
+  <div class="twocol">
+    <div class="callout cell"><b>A measurement in the middle changes the forecast.</b> Start at 000, apply a Hadamard turn twice and test for 000. The test passes with certainty. Put a repeatable test for 000 between the turns and the chance falls to (⅔ × ⅔) + (⅓ × ⅓) = <b>5/9</b>. <span class="tag note">reported result</span></div>
+    <div class="callout"><b>Where the classical model stops.</b> Two readers sharing a random record match all 256 joint probabilities across 36 pairs of settings for a two-qubit singlet. Add a sharp measurement perpendicular to a cube face. With independent settings, no communication and all trials counted, the local CHSH bound is <b>2</b>, while the ideal quantum value is <b>2.488034</b>. <span class="tag note">reported result</span></div>
+  </div>
+  <p class="note">Everything here is a classical calculation set beside ideal quantum predictions. No physical qubits were used. The cube supplies only four distinct angles, so agreement there leaves other angles undetermined.</p>
+</section>
+
+<!-- ================= 7 ================= -->
+<section class="fig" id="stamps" aria-labelledby="stamps-h">
+  <div class="fig-head"><h2 id="stamps-h">Which stamps made this T?</h2><span class="eyebrow">07 / Visual memory</span></div>
+  <p class="prose">Three stamps each cover five connected squares. The two sets below put exactly the same amount of ink on every square. Switch to the depth view to check. What could help you choose between them?</p>
+  <div class="split even">
+    <div class="col">
+      <div class="row">
+        <div class="seg" role="group" aria-label="Drawing view">
+          <button id="st-parts" aria-pressed="true">Stamps</button><button id="st-ink" aria-pressed="false">Ink</button><button id="st-depth" aria-pressed="false">Depth</button>
+        </div>
+      </div>
+      <div class="stage">
+        <svg id="st-board" viewBox="0 0 440 270" role="img" aria-labelledby="st-desc"></svg>
+      </div>
+      <p class="note" id="st-caption"></p>
+    </div>
+    <div class="col">
+      <h3>Two clues change the odds</h3>
+      <p>Here, matching clues favour horizontal connections within a stamp. Different clues favour vertical ones. Flip one clue, then the other.</p>
+      <div class="row"><button class="btn sw" id="st-a" aria-pressed="false">A = 0</button><button class="btn sw" id="st-b" aria-pressed="false">B = 0</button><button class="btn" id="st-reset">Reset</button></div>
+      <div class="answer" role="status">
+        <p id="st-odds" class="mono"></p>
+        <p id="st-explain"></p>
+      </div>
+      <p class="note"><span class="tag live">computed here</span> We count horizontal (H) and vertical (V) neighbour pairs within each stamp. The two sets receive weights 3<sup>H − V</sup> when the clues match, or 3<sup>V − H</sup> otherwise. We divide each weight by their sum.</p>
+    </div>
+  </div>
+  <div class="callout">
+    <p><b>What the model has to learn.</b> This illustration supplies the rule and limits the choice to two handmade sets. In the experiment, the network sees eight clues and learns from whether its own choices succeed. The simulator can assign probability to other sets, even ones missing from memory.</p>
+    <p><a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/ARCHITECTURE.md">Follow the network from image to decision</a> · <a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/EXPERIMENTS.md">See the experiment results</a></p>
+  </div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section class="fig" id="limits" aria-labelledby="limits-h">
+  <div class="fig-head"><h2 id="limits-h">What the experiments establish</h2><span class="eyebrow">08 / Limits</span></div>
+  <div class="gridcards">
+    <div class="card"><h4>The procedure is supplied</h4><p>We chose the questions and the two-reading limit. The examples determine the saved rule.</p></div>
+    <div class="card"><h4>What a reading costs</h4><p>We count the switch values needed to answer. The cost of observing them can vary, and training time is separate.</p></div>
+    <div class="card"><h4>Some things cannot be read off the switches</h4><p id="lim-rev"></p></div>
+    <div class="card"><h4>The tasks are small</h4><p>The two walks have eight and twenty-four examples. The stamp illustration compares two sets in a five-by-five grid. Larger images can admit many more explanations.</p></div>
+    <div class="card"><h4>The open question</h4><p>If a prediction is already accurate enough for a particular use, can the learner recognise that another observation would cost more than the improvement is worth?</p></div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap foot">
+  <p><a href="https://github.com/PolyLabs-research/geometric-ai">Geometric AI</a> · <a href="https://github.com/PolyLabs-research/geometric-computation/blob/main/METHODS.md">Walk construction and proofs</a> · <a href="https://github.com/PolyLabs-research/quantum-geometry/blob/main/QUANTUM.md">Quantum derivation</a> · <a href="https://polylabs-research.net/">PolyLabs Research</a></p>
+  <p>The walk, two-reading fit and cube counts follow the published examples. The network, greedy tree and nearest-neighbour comparisons run in this guide. All calculations work offline.</p>
+</footer>
+<script>
+// ===== CORE (shared by the page and the node checks) =====
+const Core = (() => {
+  'use strict';
+
+  // The reversible move ----------
+  // A group holds one piece: h = 0 (lower) or 1 (upper). Groups share a supply of units.
+  // Reflect: a raised piece comes down and returns a unit; a lowered piece goes up if a unit is free.
+  function reflect(state, g) {
+    const h = state[g];
+    const u = Math.min(state.supply, 1 - h);
+    state.supply = state.supply + h - u;
+    state[g] = u;
+    return state;
+  }
+  // The 400-point walk ----------
+  // A site (i, j) is encoded as 100*i + j, with 0 <= i <= j and i + j <= 38.
+  const SITES = [];
+  for (let i = 0; i <= 19; i++) for (let j = i; j <= 38 - i; j++) SITES.push(100 * i + j);
+
+  function section(n) {
+    const map = new Map();
+    for (const site of SITES) {
+      const counts = new Array(n + 1).fill(0);
+      const i0 = Math.floor(site / 100), j0 = site % 100;
+      counts[0]++; counts[i0]++; counts[j0]++;
+      let free = n - i0 - j0;
+      do {
+        for (let i = 0; i < n; i++) {
+          const delta = Math.min(free, counts[i]) - counts[i + 1];
+          free -= delta; counts[i] -= delta; counts[i + 1] += delta;
+        }
+      } while (!counts[0] || n - free > 38);
+      counts[0]--;
+      const pair = [];
+      counts.forEach((c, k) => { for (let t = 0; t < c; t++) pair.push(k); });
+      map.set(site, 100 * pair[0] + pair[1]);
+    }
+    return map;
+  }
+  const invert = map => new Map([...map].map(([a, b]) => [b, a]));
+  let ROT = null;
+  function rotations() {
+    if (!ROT) {
+      const black = section(38), back = invert(black);
+      const white = new Map([...section(41)].map(([p, q]) => [p, back.get(q)]));
+      ROT = {black, white};
+    }
+    return ROT;
+  }
+  // family 2: row = [s, x, y]; family 3: row = [s, x, y, z] with s in 0..2
+  function matching(family, row, reversed) {
+    const d = new Map(SITES.map(p => [p, p]));
+    const swap = (a, b) => { d.set(a, b); d.set(b, a); };
+    if (family === 2) {
+      swap(22, 33);
+      if (row[0]) swap(3, 14);
+      if (row[1]) swap(2, 24);
+      if (row[2]) swap(4, 15);
+    } else {
+      swap(3, 36);
+      const tri = [11, 22, 33], step = reversed ? -1 : 1;
+      tri.forEach((v, i) => d.set(v, tri[(((row[0] + step * i) % 3) + 3) % 3]));
+      if (row[1]) swap(17, 28);
+      if (row[2]) swap(12, 34);
+      if (row[3]) swap(4, 15);
+    }
+    return d;
+  }
+  function loops(family, row, reversed = false) {
+    const {black, white} = rotations();
+    const d = matching(family, row, reversed), inv = invert(d);
+    const seen = new Set(), parts = [];
+    for (const start of SITES) {
+      if (seen.has(start)) continue;
+      const part = [];
+      let p = start;
+      while (!seen.has(p)) { seen.add(p); part.push(p); p = black.get(d.get(white.get(inv.get(p)))); }
+      parts.push(part);
+    }
+    return parts.sort((a, b) => b.length - a.length);
+  }
+  function allRows(family) {
+    const rows = [];
+    const k = family;
+    for (let s = 0; s < k; s++)
+      for (let m = 0; m < (1 << k); m++) {
+        const row = [s];
+        for (let b = k - 1; b >= 0; b--) row.push((m >> b) & 1);
+        rows.push(row);
+      }
+    return rows;
+  }
+  // The labelled examples: label 1 when the walk is one loop through all 400 points.
+  function examples(family, reversed = false) {
+    return allRows(family).map(row => {
+      const parts = loops(family, row, reversed);
+      return {row, label: parts.length === 1 ? 1 : 0, sizes: parts.map(p => p.length)};
+    });
+  }
+
+  // The two-read learner ----------
+  // rows: [{row:[...], label}], domains: number of values per column.
+  // Returns {rule, report}. rule is null when the learner abstains from fitting.
+  function fit(rows, domains) {
+    const axes = domains.map((_, i) => i);
+    const report = [];
+    const roots = [];
+    for (const first of axes) {
+      const entry = {first, branches: [], survives: true};
+      for (let value = 0; value < domains[first]; value++) {
+        const here = rows.filter(r => r.row[first] === value);
+        const branch = {value, seen: here.length, options: []};
+        if (here.length) {
+          for (const second of axes) {
+            if (second === first) continue;
+            const leaves = new Map();
+            for (const r of here) {
+              const w = r.row[second];
+              if (!leaves.has(w)) leaves.set(w, new Set());
+              leaves.get(w).add(r.label);
+            }
+            const clean = [...leaves.values()].every(set => set.size === 1);
+            branch.options.push({
+              second, clean,
+              leaves: [...leaves].sort((a, b) => a[0] - b[0]).map(([w, set]) => [w, [...set].sort()])
+            });
+          }
+          branch.viable = branch.options.filter(o => o.clean);
+          if (!branch.viable.length) entry.survives = false;
+        } else {
+          branch.viable = [];       // an empty branch rules nothing out
+          branch.empty = true;
+        }
+        entry.branches.push(branch);
+      }
+      report.push(entry);
+      if (entry.survives) roots.push(entry);
+    }
+    let rule = null, reason = '';
+    if (roots.length === 0) reason = 'no-first';
+    else if (roots.length > 1) reason = 'tie-first';
+    else {
+      const root = roots[0];
+      const seenBranches = root.branches.filter(b => !b.empty);
+      if (seenBranches.some(b => b.viable.length !== 1)) reason = 'tie-second';
+      else {
+        rule = {first: root.first, branches: {}};
+        for (const b of seenBranches) {
+          const o = b.viable[0];
+          rule.branches[b.value] = {second: o.second, leaves: Object.fromEntries(o.leaves.map(([w, l]) => [w, l[0]]))};
+        }
+      }
+    }
+    return {rule, report, reason, roots: roots.map(r => r.first)};
+  }
+  // Returns {answer: 0|1|null, reads: [columns read]}
+  function predict(rule, row) {
+    if (!rule) return {answer: null, reads: []};
+    const b = rule.branches[row[rule.first]];
+    if (!b) return {answer: null, reads: [rule.first]};
+    const a = b.leaves[row[b.second]];
+    return {answer: a === undefined ? null : a, reads: [rule.first, b.second]};
+  }
+
+  // Baselines ----------
+  // Fixed order with early stopping: mean reads over the rows (all equally likely).
+  function fixedCost(rows, order) {
+    let total = 0;
+    for (const r of rows) {
+      let possible = rows, n = 0;
+      for (const axis of order) {
+        n++;
+        possible = possible.filter(q => q.row[axis] === r.row[axis]);
+        if (new Set(possible.map(q => q.label)).size === 1) break;
+      }
+      total += n;
+    }
+    return total / rows.length;
+  }
+  function permutations(list) {
+    if (list.length <= 1) return [list];
+    const out = [];
+    list.forEach((x, i) => {
+      for (const rest of permutations([...list.slice(0, i), ...list.slice(i + 1)])) out.push([x, ...rest]);
+    });
+    return out;
+  }
+  function bestFixed(rows, domains) {
+    let best = null;
+    for (const order of permutations(domains.map((_, i) => i))) {
+      const cost = fixedCost(rows, order);
+      if (!best || cost < best.cost - 1e-12) best = {cost, order};
+    }
+    return best;
+  }
+
+  // Greedy tree: at each node read the switch that leaves the purest groups (Gini), stop when pure.
+  function gini(rows) {
+    if (!rows.length) return 0;
+    const p = rows.reduce((t, r) => t + r.label, 0) / rows.length;
+    return 2 * p * (1 - p);
+  }
+  function greedyTree(rows, domains, used = []) {
+    const ones = rows.reduce((t, r) => t + r.label, 0);
+    if (ones === 0 || ones === rows.length) return {leaf: true, answer: rows.length ? rows[0].label : null, n: rows.length};
+    let best = null;
+    for (let axis = 0; axis < domains.length; axis++) {
+      if (used.includes(axis)) continue;
+      let score = 0;
+      for (let v = 0; v < domains[axis]; v++) {
+        const part = rows.filter(r => r.row[axis] === v);
+        score += part.length / rows.length * gini(part);
+      }
+      if (!best || score < best.score - 1e-12) best = {axis, score};
+    }
+    if (!best) return {leaf: true, answer: ones * 2 >= rows.length ? 1 : 0, n: rows.length, impure: true};
+    const node = {leaf: false, axis: best.axis, score: best.score, kids: {}, majority: ones * 2 >= rows.length ? 1 : 0, tie: ones * 2 === rows.length};
+    for (let v = 0; v < domains[best.axis]; v++) {
+      const part = rows.filter(r => r.row[best.axis] === v);
+      if (part.length) node.kids[v] = greedyTree(part, domains, [...used, best.axis]);
+    }
+    return node;
+  }
+  // A greedy tree always answers: an unseen branch falls back to the majority at that node.
+  function treePredict(node, row) {
+    const reads = [];
+    while (!node.leaf) {
+      reads.push(node.axis);
+      const kid = node.kids[row[node.axis]];
+      if (!kid) return {answer: node.majority, reads, guessed: true};
+      node = kid;
+    }
+    return {answer: node.answer, reads};
+  }
+
+  // Nearest neighbours: vote among the closest shown examples (Hamming distance on the switches).
+  function nearest(rows, row) {
+    let best = Infinity, votes = [];
+    for (const r of rows) {
+      let d = 0;
+      for (let i = 0; i < row.length; i++) if (r.row[i] !== row[i]) d++;
+      if (d < best) { best = d; votes = [r.label]; } else if (d === best) votes.push(r.label);
+    }
+    const ones = votes.reduce((a, b) => a + b, 0);
+    return {answer: ones * 2 === votes.length ? null : (ones * 2 > votes.length ? 1 : 0), distance: best, votes};
+  }
+
+  // A small neural network: one hidden layer of tanh units, sigmoid output, gradient descent.
+  function rng(seed) {             // mulberry32
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  // Binary switches become -1/+1; a three-way switch becomes three inputs with one of them on.
+  function encode(row, domains) {
+    const x = [];
+    row.forEach((v, i) => {
+      if (domains[i] === 2) x.push(v ? 1 : -1);
+      else for (let k = 0; k < domains[i]; k++) x.push(v === k ? 1 : -1);
+    });
+    return x;
+  }
+  function makeNet(nIn, hidden, seed) {
+    const r = rng(seed), u = s => (r() * 2 - 1) * s;
+    const net = {nIn, hidden, W1: new Float64Array(hidden * nIn), b1: new Float64Array(hidden), W2: new Float64Array(hidden), b2: 0};
+    for (let i = 0; i < hidden * nIn; i++) net.W1[i] = u(1 / Math.sqrt(nIn));
+    for (let h = 0; h < hidden; h++) { net.b1[h] = u(0.1); net.W2[h] = u(1 / Math.sqrt(hidden)); }
+    return net;
+  }
+  function netOut(net, x, hid) {
+    let z = net.b2;
+    for (let h = 0; h < net.hidden; h++) {
+      let a = net.b1[h];
+      for (let i = 0; i < net.nIn; i++) a += net.W1[h * net.nIn + i] * x[i];
+      const t = Math.tanh(a);
+      if (hid) hid[h] = t;
+      z += net.W2[h] * t;
+    }
+    return 1 / (1 + Math.exp(-z));
+  }
+  // One full-batch gradient step on cross-entropy. Returns the mean loss before the step.
+  function netStep(net, X, Y, lr) {
+    const {nIn, hidden} = net, n = X.length;
+    const gW1 = new Float64Array(hidden * nIn), gb1 = new Float64Array(hidden), gW2 = new Float64Array(hidden);
+    let gb2 = 0, loss = 0;
+    const hid = new Float64Array(hidden);
+    for (let k = 0; k < n; k++) {
+      const p = netOut(net, X[k], hid), y = Y[k];
+      loss += -(y ? Math.log(p + 1e-12) : Math.log(1 - p + 1e-12));
+      const dz = p - y;
+      gb2 += dz;
+      for (let h = 0; h < hidden; h++) {
+        gW2[h] += dz * hid[h];
+        const da = dz * net.W2[h] * (1 - hid[h] * hid[h]);
+        gb1[h] += da;
+        for (let i = 0; i < nIn; i++) gW1[h * nIn + i] += da * X[k][i];
+      }
+    }
+    const s = lr / n;
+    for (let i = 0; i < hidden * nIn; i++) net.W1[i] -= s * gW1[i];
+    for (let h = 0; h < hidden; h++) { net.b1[h] -= s * gb1[h]; net.W2[h] -= s * gW2[h]; }
+    net.b2 -= s * gb2;
+    return loss / n;
+  }
+  function countWeights(net) { return net.hidden * net.nIn + 2 * net.hidden + 1; }
+
+  // Cube and qubit ----------
+  // Corners are 3-bit strings. Forecast after one read, averaged over which position is read first.
+  const EVEN = [0b000, 0b011, 0b101, 0b110], ODD = [0b001, 0b010, 0b100, 0b111];
+  function forecast(corner, tetra) {
+    // each first position leaves two compatible labels; six equally weighted entries
+    const counts = new Map(tetra.map(t => [t, 0]));
+    const table = [];
+    for (let pos = 0; pos < 3; pos++) {
+      const bit = 4 >> pos;
+      const fits = tetra.filter(t => (t & bit) === (corner & bit));
+      fits.forEach(t => counts.set(t, counts.get(t) + 1));
+      table.push({pos, fits});
+    }
+    return {counts, table};
+  }
+  const sign = (corner, pos) => (corner & (4 >> pos)) ? -1 : 1;
+  function dot(a, b) { let t = 0; for (let p = 0; p < 3; p++) t += sign(a, p) * sign(b, p); return t / 3; }
+  function hamming(a, b) { let x = a ^ b, d = 0; while (x) { d += x & 1; x >>= 1; } return d; }
+
+
+  // Three binary switches as a cube ----------
+  // A corner is a number 0..7; position 0 is the leftmost bit.
+  const CORNERS = [0, 1, 2, 3, 4, 5, 6, 7];
+  const bit = (corner, pos) => (corner >> (2 - pos)) & 1;
+  // Can one weighted vote explain the examples? ----------
+  // Complete for binary switches: every weighted vote on three yes/no inputs can be written with these weights.
+  function weightedVote(rows) {
+    const n = rows[0].row.length, W = [-2, -1, 0, 1, 2];
+    let best = null;
+    const rec = w => {
+      if (w.length === n) {
+        let lo = Infinity, hi = -Infinity;
+        for (const r of rows) {
+          let t = 0;
+          for (let i = 0; i < n; i++) t += w[i] * r.row[i];
+          if (r.label) lo = Math.min(lo, t); else hi = Math.max(hi, t);
+        }
+        if (lo > hi) {
+          const size = w.reduce((t, v) => t + Math.abs(v), 0);
+          if (!best || size < best.size) best = {w: [...w], threshold: lo, size};
+        }
+        return;
+      }
+      for (const x of W) rec([...w, x]);
+    };
+    rec([]);
+    return best;
+  }
+  const voteSays = (vote, row) => row.reduce((t, v, i) => t + vote.w[i] * v, 0) >= vote.threshold ? 1 : 0;
+
+
+  // Two yes examples and two no examples whose inputs add up to the same totals: proof that no weighted vote fits.
+  function balance(rows, domains) {
+    const enc = rows.map(r => encode(r.row, domains));
+    const yes = [], no = [];
+    rows.forEach((r, i) => (r.label ? yes : no).push(i));
+    const key = (i, j) => enc[i].map((v, k) => v + enc[j][k]).join(',');
+    const seen = new Map();
+    for (let a = 0; a < yes.length; a++) for (let b = a + 1; b < yes.length; b++) seen.set(key(yes[a], yes[b]), [yes[a], yes[b]]);
+    for (let a = 0; a < no.length; a++) for (let b = a + 1; b < no.length; b++) {
+      const hit = seen.get(key(no[a], no[b]));
+      if (hit) return {yes: hit.map(i => rows[i]), no: [rows[no[a]], rows[no[b]]]};
+    }
+    return null;
+  }
+
+  // A hand-drawn illustration. Squares are numbered by row, starting at zero.
+  const stamps = [
+    [[0, 1, 2, 3, 5], [4, 6, 7, 8, 9], [2, 7, 12, 17, 22]],
+    [[0, 1, 2, 5, 6], [3, 4, 7, 8, 9], [2, 7, 12, 17, 22]]
+  ];
+  function describeStamps(set) {
+    const layers = Array.from({length: 25}, () => []);
+    let h = 0, v = 0;
+    set.forEach((stamp, index) => {
+      for (const p of stamp) {
+        layers[p].push(index);
+        if (p % 5 < 4 && stamp.includes(p + 1)) h++;
+        if (stamp.includes(p + 5)) v++;
+      }
+    });
+    return {h, v, layers};
+  }
+  function stampOdds(a, b) {
+    const weights = stamps.map(set => {
+      const {h, v} = describeStamps(set);
+      return 3 ** (a === b ? h - v : v - h);
+    });
+    return weights.map(w => w / (weights[0] + weights[1]));
+  }
+
+  return {stamps, describeStamps, stampOdds, reflect, SITES, rotations, loops, allRows, examples, fit, predict,
+    fixedCost, bestFixed, permutations, greedyTree, treePredict, nearest, rng, encode, makeNet, netOut, netStep,
+    countWeights, EVEN, ODD, forecast, dot, hamming, sign,
+    CORNERS, bit, weightedVote, voteSays, balance};
+})();
+if (typeof module !== 'undefined') module.exports = Core;
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function el(tag, attrs = {}, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === false || v == null) continue;
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat()) if (kid != null) n.append(kid);
+    return n;
+  }
+  function sv(parent, tag, attrs = {}, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v);
+    if (text !== undefined) n.textContent = text;
+    parent.append(n);
+    return n;
+  }
+  const clear = n => { n.replaceChildren(); return n; };
+  const yn = v => (v ? 'yes' : 'no');
+  const mean = list => list.reduce((a, b) => a + b, 0) / list.length;
+  const FRACS = {'1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/6': '⅙', '5/6': '⅚', '1/4': '¼', '3/4': '¾'};
+  function frac(n, d) {
+    if (n === 0) return '0';
+    const g = (a, b) => (b ? g(b, a % b) : a), k = g(n, d);
+    n /= k; d /= k;
+    return d === 1 ? String(n) : (FRACS[n + '/' + d] || n + '/' + d);
+  }
+  function nice(x) {
+    if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x));
+    if (Math.abs(x * 2 - Math.round(x * 2)) < 1e-9) return x.toFixed(1);
+    const whole = Math.floor(x), third = Math.round((x - whole) * 3);
+    if (Math.abs(x - whole - third / 3) < 1e-9) return (whole || '') + (third === 1 ? '⅓' : '⅔');
+    return x.toFixed(2);
+  }
+  const list = words => words.length <= 1 ? words.join('') : words.slice(0, -1).join(', ') + ' and ' + words[words.length - 1];
+
+  // ---------- theme ----------
+  const root = document.documentElement;
+  if (matchMedia('(prefers-color-scheme: light)').matches) root.dataset.theme = 'light';
+  $('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; };
+
+  // ---------- shared data ----------
+  const DOM = {2: [2, 2, 2], 3: [3, 2, 2, 2]};
+  const NAMES = {2: ['s', 'x', 'y'], 3: ['s', 'x', 'y', 'z']};
+  const EX = {2: Core.examples(2), 3: Core.examples(3)};
+  const EXREV = Core.examples(3, true);
+  const FULL = {2: Core.fit(EX[2], DOM[2]).rule, 3: Core.fit(EX[3], DOM[3]).rule};
+  const S = {
+    family: 2,
+    row: {2: [1, 0, 0], 3: [1, 0, 0, 0]},
+    reversed: false,
+    hidden: {2: new Set(), 3: new Set()},
+    query: {2: [0, 1, 0], 3: [2, 0, 0, 1]},
+    sel: {2: 2, 3: 2}
+  };
+  const rowText = row => row.join(' ');
+  const sizesText = sizes => sizes.length === 1 ? 'one loop of 400' : sizes.length + ' loops of ' + sizes.join(' + ');
+  const head = fam => NAMES[fam].join(' ');
+
+  const onFamily = [];
+  document.querySelectorAll('[data-family]').forEach(box => {
+    [[2, 'Two branches · 8 settings'], [3, 'Three branches · 24 settings']].forEach(([fam, label]) => {
+      box.append(el('button', {type: 'button', 'data-fam': fam, text: label, onclick: () => setFamily(fam)}));
+    });
+  });
+  function setFamily(fam) {
+    S.family = fam;
+    document.querySelectorAll('[data-fam]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.fam === fam)));
+    onFamily.forEach(fn => fn());
+  }
+
+  // =====================================================================
+  // One move
+  // =====================================================================
+  (() => {
+    const svg = $('one-svg');
+    const st = {h: 0, supply: 1};
+    let history = [];
+    sv(svg, 'text', {x: 150, y: 18, 'text-anchor': 'middle', 'font-size': 14, class: 'soft'}, 'one group');
+    sv(svg, 'rect', {x: 110, y: 28, width: 80, height: 70, rx: 9, class: 'slot'});
+    sv(svg, 'rect', {x: 110, y: 110, width: 80, height: 70, rx: 9, class: 'slot'});
+    sv(svg, 'text', {x: 98, y: 68, 'text-anchor': 'end', 'font-size': 13, class: 'soft'}, 'upper · 1');
+    sv(svg, 'text', {x: 98, y: 150, 'text-anchor': 'end', 'font-size': 13, class: 'soft'}, 'lower · 0');
+    const piece = sv(svg, 'circle', {cx: 150, cy: 145, r: 24, class: 'piece'});
+    sv(svg, 'text', {x: 272, y: 18, 'text-anchor': 'middle', 'font-size': 14, class: 'soft'}, 'shared supply');
+    sv(svg, 'rect', {x: 238, y: 28, width: 68, height: 152, rx: 9, class: 'tray'});
+    const tokens = [0, 1, 2].map(i => sv(svg, 'rect', {x: 254, y: 136 - 46 * i, width: 36, height: 36, rx: 6, class: 'token'}));
+    const count = sv(svg, 'text', {x: 272, y: 197, 'text-anchor': 'middle', 'font-size': 14, class: 'soft'});
+
+    function draw(blocked) {
+      piece.style.transform = st.h ? 'translateY(-82px)' : 'translateY(0)';
+      tokens.forEach((t, i) => t.classList.toggle('off', i >= st.supply));
+      count.textContent = st.supply + (st.supply === 1 ? ' unit' : ' units');
+      piece.classList.remove('blocked');
+      if (blocked && !reduced) { void piece.getBoundingClientRect(); piece.classList.add('blocked'); }
+      $('one-take').disabled = st.supply === 0;
+      $('one-add').disabled = st.supply === 3;
+      $('one-line').textContent = 'piece ' + (st.h ? 'upper (1)' : 'lower (0)') + ' · supply ' + st.supply;
+    }
+    $('one-reflect').onclick = () => {
+      const before = {...st};
+      const o = {G: st.h, supply: st.supply};
+      Core.reflect(o, 'G');
+      st.h = o.G; st.supply = o.supply;
+      let why;
+      if (before.h === 1) why = 'The piece was raised, so it comes down and returns a unit.';
+      else if (st.h === 1) why = 'The piece was lowered and a unit was free, so it goes up and takes it.';
+      else why = 'The piece was lowered but the supply is empty, so it stays put.';
+      history.push(before);
+      if (history.length >= 2) {
+        const two = history[history.length - 2];
+        if (two.h === st.h && two.supply === st.supply) why += ' That is two reflections in a row: everything is back where it was.';
+      }
+      $('one-why').textContent = why;
+      draw(before.h === st.h);
+    };
+    $('one-add').onclick = () => { st.supply = Math.min(3, st.supply + 1); history = []; $('one-why').textContent = 'A unit added by hand.'; draw(); };
+    $('one-take').onclick = () => { st.supply = Math.max(0, st.supply - 1); history = []; $('one-why').textContent = 'A unit removed by hand.'; draw(); };
+    $('one-why').textContent = 'One unit is free. Reflect the piece and watch where the unit goes.';
+    draw();
+  })();
+
+  // =====================================================================
+  // The walk
+  // =====================================================================
+  const COLOURS = ['var(--cell)', 'var(--gold)', 'var(--bad)'];
+  const SHAPES = ['m-3.5 0a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0', 'm-3.3-3.3h6.6v6.6h-6.6z', 'm0-4.6 4.6 4.6-4.6 4.6-4.6-4.6z'];
+  const GLYPH = ['● ', '■ ', '◆ '];
+  const W = {parts: null, marks: null, raf: null, walker: null};
+
+  function currentExamples() { return S.family === 3 && S.reversed ? EXREV : EX[S.family]; }
+  function cancelTrace() {
+    if (W.raf) cancelAnimationFrame(W.raf);
+    W.raf = null;
+    $('walk-count').textContent = '';
+    $('walk-trace').textContent = 'Trace the walk from the corner ▸';
+  }
+  function renderWalk() {
+    cancelTrace();
+    const fam = S.family, row = S.row[fam], rev = fam === 3 && S.reversed, names = NAMES[fam];
+    const parts = Core.loops(fam, row, rev);
+    W.parts = parts;
+    W.marks = new Map();
+    const svg = clear($('walk-svg'));
+    svg.setAttribute('aria-label', 'The 400 points. ' + sizesText(parts.map(p => p.length)));
+    const groups = parts.map((part, j) => {
+      const g = sv(svg, 'g', {fill: COLOURS[j % 3]});
+      for (const site of part) {
+        const x = 10 * (site % 100), y = 190 - 10 * Math.floor(site / 100);
+        W.marks.set(site, sv(g, 'path', {d: `M${x} ${y}${SHAPES[j % 3]}`}));
+      }
+      return g;
+    });
+    sv(svg, 'circle', {cx: 0, cy: 190, r: 7.5, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.4});
+    W.walker = sv(svg, 'circle', {cx: 0, cy: 190, r: 6, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2, opacity: 0});
+
+    const legend = clear($('walk-legend'));
+    parts.forEach((part, j) => {
+      const b = el('button', {class: 'btn', type: 'button', 'aria-pressed': 'false', style: `color:${COLOURS[j % 3]}`,
+        text: GLYPH[j % 3] + part.length, 'aria-label': `Loop of ${part.length} points`});
+      b.onclick = () => {
+        const off = b.getAttribute('aria-pressed') === 'true';
+        [...legend.children].forEach((other, k) => {
+          other.setAttribute('aria-pressed', String(!off && k === j));
+          groups[k].setAttribute('opacity', off || k === j ? 1 : 0.1);
+        });
+      };
+      legend.append(b);
+    });
+
+    const sw = clear($('walk-switches'));
+    names.forEach((name, i) => {
+      sw.append(el('button', {class: 'btn sw', type: 'button', text: `${name} = ${row[i]}`, 'aria-pressed': String(row[i] > 0),
+        onclick: () => { row[i] = (row[i] + 1) % DOM[fam][i]; renderWalk(); }}));
+    });
+    $('walk-rev-wrap').hidden = fam !== 3;
+    $('walk-rev').checked = S.reversed;
+
+    const one = parts.length === 1;
+    $('walk-line').textContent = `${head(fam)} = ${rowText(row)} → ` + sizesText(parts.map(p => p.length)) + ' → ' + yn(one);
+    const p = Core.predict(FULL[fam], row);
+    const right = p.answer === (one ? 1 : 0);
+    const reads = p.reads.map(i => `${names[i]} = ${row[i]}`).join(', then ');
+    let why = `The learned rule reads ${reads} and says ${yn(p.answer)}. ` + (right ? 'Correct.' : 'Wrong.');
+    if (rev) {
+      const ok = EXREV.filter(e => Core.predict(FULL[3], e.row).answer === e.label).length;
+      why += ` With the three points reversed, that rule is right on ${ok} of 24 settings.`;
+    }
+    $('walk-why').textContent = why;
+    $('walk-answer').classList.toggle('miss', !right);
+
+    const ex = currentExamples();
+    clear($('walk-thead')).append(el('th', {text: head(fam)}), el('th', {text: 'loops'}), el('th', {text: 'all 400?'}));
+    const body = clear($('walk-table').tBodies[0]);
+    ex.forEach(e => {
+      const on = e.row.every((v, i) => v === row[i]);
+      const tr = el('tr', {class: on ? 'on' : '', tabindex: 0, onclick: () => { S.row[fam] = [...e.row]; renderWalk(); }},
+        el('td', {text: rowText(e.row)}), el('td', {text: e.sizes.join(' + ')}), el('td', {class: e.label ? 'yes' : 'no', text: yn(e.label)}));
+      tr.addEventListener('keydown', k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); tr.click(); } });
+      body.append(tr);
+    });
+
+    // what one reading tells you
+    const bars = clear($('walk-bars'));
+    const flat = [], tilt = [];
+    names.forEach((name, i) => {
+      const shares = [];
+      for (let v = 0; v < DOM[fam][i]; v++) {
+        const part = ex.filter(e => e.row[i] === v), yes = part.filter(e => e.label).length;
+        shares.push([yes, part.length]);
+        const b = el('div', {class: 'b'}, el('span', {text: `${name} = ${v}`}),
+          el('div', {class: 'track'}, el('div', {class: 'fill', style: `width:${100 * yes / part.length}%`}), el('div', {class: 'half'})),
+          el('span', {text: `${yes} of ${part.length} yes`}));
+        bars.append(b);
+      }
+      if (shares.every(([y, n]) => y * 2 === n)) flat.push(name);
+      else tilt.push({name, shares});
+    });
+    const fitNow = Core.fit(ex, DOM[fam]);
+    let text = '';
+    if (flat.length) text += `Reading ${list(flat)} on its own leaves the odds at exactly 50–50, whichever value it shows. `;
+    if (tilt.length) {
+      const t = tilt[0].shares;
+      text += `${list(tilt.map(t => t.name))} each tilt the odds (${t.map(([y, n]) => y + ' of ' + n).join(' against ')}), so a reading of one of them looks like progress. `;
+    }
+    if (fitNow.rule && flat.includes(names[fitNow.rule.first])) text += `Yet ${names[fitNow.rule.first]} is the one to read first. Its value is that it tells you which other switch decides the answer.`;
+    else if (!fitNow.rule) text += 'With the three points reversed, no two-reading rule fits these answers at all.';
+    $('walk-bars-text').textContent = text;
+  }
+  $('walk-rev').onchange = e => { S.reversed = e.target.checked; renderWalk(); };
+  $('walk-trace').onclick = () => {
+    if (W.raf) { renderWalk(); return; }
+    const order = W.parts.find(p => p[0] === 0), total = order.length;
+    const done = () => {
+      W.raf = null;
+      W.walker.setAttribute('opacity', 0);
+      $('walk-trace').textContent = 'Trace the walk from the corner ▸';
+      $('walk-count').textContent = total === 400 ? 'Home after 400 steps. Every point visited.'
+        : `Home after ${total} steps. ${400 - total} points never visited.`;
+    };
+    W.marks.forEach(m => m.setAttribute('opacity', 0.13));
+    if (reduced) { order.forEach(s => W.marks.get(s).setAttribute('opacity', 1)); done(); return; }
+    $('walk-trace').textContent = 'Stop';
+    W.walker.setAttribute('opacity', 1);
+    let k = 0;
+    const per = Math.max(1, Math.round(total / 200));
+    const tick = () => {
+      for (let t = 0; t < per && k < total; t++, k++) W.marks.get(order[k]).setAttribute('opacity', 1);
+      const site = order[Math.min(k, total - 1)];
+      W.walker.setAttribute('cx', 10 * (site % 100));
+      W.walker.setAttribute('cy', 190 - 10 * Math.floor(site / 100));
+      $('walk-count').textContent = `step ${k} · ${k} points visited`;
+      if (k < total) W.raf = requestAnimationFrame(tick); else done();
+    };
+    W.raf = requestAnimationFrame(tick);
+  };
+  onFamily.push(renderWalk);
+
+  // =====================================================================
+  // The learner
+  // =====================================================================
+  function ruleTree(rule, names, domains) {
+    const box = el('div', {class: 'rule'});
+    box.append(el('span', {class: 'root', text: `Read ${names[rule.first]} first`}));
+    for (let v = 0; v < domains[rule.first]; v++) {
+      const b = rule.branches[v];
+      const line = el('div', {class: 'br'}, el('span', {text: `${names[rule.first]} = ${v} →`}));
+      if (!b) line.append(el('span', {class: 'chip skip', text: 'no examples, so it declines'}));
+      else {
+        line.append(el('span', {class: 'chip read', text: `read ${names[b.second]}`}));
+        for (let w = 0; w < domains[b.second]; w++) {
+          const a = b.leaves[w];
+          line.append(el('span', {class: 'chip ' + (a === undefined ? 'skip' : a ? 'y' : 'n'),
+            text: `${names[b.second]} = ${w}: ${a === undefined ? 'no example' : yn(a)}`}));
+        }
+      }
+      box.append(line);
+    }
+    return box;
+  }
+  const LOO = {};
+  for (const fam of [2, 3]) {
+    const ex = EX[fam];
+    LOO[fam] = ex.filter(h => {
+      const p = Core.predict(Core.fit(ex.filter(e => e !== h), DOM[fam]).rule, h.row);
+      return p.answer === h.label && p.reads.length === 2;
+    }).length;
+  }
+  // every way of hiding two examples: right, declined, wrong
+  const PAIRS = {};
+  for (const fam of [2, 3]) {
+    const ex = EX[fam], tally = {right: 0, declined: 0, wrong: 0};
+    for (let i = 0; i < ex.length; i++) for (let j = i + 1; j < ex.length; j++) {
+      const rule = Core.fit(ex.filter((_, k) => k !== i && k !== j), DOM[fam]).rule;
+      for (const k of [i, j]) {
+        const a = Core.predict(rule, ex[k].row).answer;
+        tally[a === null ? 'declined' : a === ex[k].label ? 'right' : 'wrong']++;
+      }
+    }
+    PAIRS[fam] = tally;
+  }
+  let lrRun = 0;
+  function renderLearner(keepLine) {
+    const fam = S.family, dom = DOM[fam], names = NAMES[fam], ex = EX[fam], hidden = S.hidden[fam];
+    const shown = ex.filter((_, i) => !hidden.has(i));
+    const res = Core.fit(shown, dom);
+    S.rule = res.rule;
+
+    $('lr-count').textContent = `· ${shown.length} shown, ${hidden.size} hidden · columns are ${head(fam)}`;
+    const box = clear($('lr-examples'));
+    ex.forEach((e, i) => {
+      const hid = hidden.has(i);
+      box.append(el('button', {class: 'ex' + (hid ? ' hid' : ''), type: 'button', 'aria-pressed': String(!hid),
+        'aria-label': `${head(fam)} = ${rowText(e.row)}, ${hid ? 'hidden' : yn(e.label)}`,
+        onclick: () => { lrRun++; hid ? hidden.delete(i) : hidden.add(i); renderLearner(); }},
+        el('span', {text: rowText(e.row)}), el('span', {class: hid ? 'dim' : e.label ? 'yes' : 'no', text: hid ? 'hidden' : yn(e.label)})));
+    });
+
+    const cards = clear($('lr-cards'));
+    res.report.forEach(entry => {
+      const a = names[entry.first];
+      const card = el('div', {class: 'card ' + (entry.survives ? 'keep' : 'out')},
+        el('h4', {}, el('span', {text: `Read ${a} first?`}), el('span', {class: 'verdict', text: entry.survives ? '✓ still possible' : '✗ ruled out'})));
+      entry.branches.forEach(b => {
+        const br = el('div', {class: 'branch'});
+        if (b.empty) br.append(el('span', {class: 'dim', text: `after ${a} = ${b.value}: no examples shown, so nothing is ruled out`}));
+        else {
+          br.append(el('span', {text: `after ${a} = ${b.value} (${b.seen} example${b.seen === 1 ? '' : 's'}):`}));
+          b.options.forEach(o => {
+            const line = el('span', {});
+            line.append(`then ${names[o.second]}: `);
+            o.leaves.forEach(([w, labels], k) => {
+              if (k) line.append(' · ');
+              line.append(el('span', {class: labels.length > 1 ? 'clash' : '', text: `${w} → ${labels.length > 1 ? 'mixed' : yn(labels[0])}`}));
+            });
+            br.append(el('div', {class: 'opt ' + (o.clean ? 'good' : 'bad')}, line, el('span', {text: o.clean ? '✓' : '✗'})));
+          });
+          if (!b.viable.length) br.append(el('span', {class: 'clash', text: 'no follow-up separates yes from no'}));
+        }
+        card.append(br);
+      });
+      cards.append(card);
+    });
+
+    const ruleBox = clear($('lr-rule'));
+    if (res.rule) ruleBox.append(ruleTree(res.rule, names, dom));
+    else {
+      let msg;
+      if (!shown.length) msg = 'It has seen no examples, so every switch is still possible and it declines.';
+      else if (res.reason === 'no-first') msg = 'It declines. No switch works as the first reading, so these examples contradict the two-reading assumption.';
+      else if (res.reason === 'tie-first') msg = `It declines. ${list(res.roots.map(i => names[i]))} ${res.roots.length === 2 ? 'both' : 'all'} still work as the first reading, and these examples cannot tell them apart.`;
+      else {
+        const root = res.report.find(r => r.first === res.roots[0]);
+        const tie = root.branches.find(b => !b.empty && b.viable.length > 1);
+        msg = `It declines. ${names[root.first]} works as the first reading, but after ${names[root.first]} = ${tie.value} more than one follow-up still fits (${list(tie.viable.map(o => names[o.second]))}).`;
+      }
+      ruleBox.append(el('div', {class: 'callout'}, el('span', {text: msg}), el('p', {class: 'note', text: 'A tie leads to no answer, even when the tied explanations would have agreed.'})));
+    }
+
+    const preds = clear($('lr-preds'));
+    if (!hidden.size) preds.append(el('p', {class: 'note', text: 'Nothing is hidden. Hide an example above to test the rule on something it has not seen.'}));
+    let right = 0, declined = 0, wrong = 0;
+    [...hidden].sort((a, b) => a - b).forEach(i => {
+      const e = ex[i], p = Core.predict(res.rule, e.row);
+      const ok = p.answer === e.label;
+      if (p.answer === null) declined++; else if (ok) right++; else wrong++;
+      const line = el('div', {class: 'row', style: 'font-family:var(--mono);font-size:0.86rem;gap:6px'});
+      line.append(el('span', {text: rowText(e.row)}));
+      if (p.answer === null) line.append(el('span', {class: 'chip skip', text: 'declines'}), el('span', {class: 'dim', text: `(truth ${yn(e.label)})`}));
+      else line.append(el('span', {class: 'chip read', text: 'reads ' + p.reads.map(k => names[k]).join(', then ')}),
+        el('span', {class: 'chip ' + (p.answer ? 'y' : 'n'), text: 'says ' + yn(p.answer)}),
+        el('span', {class: ok ? 'yes' : 'no', text: ok ? '✓ correct' : `✗ truth is ${yn(e.label)}`}));
+      preds.append(line);
+    });
+    if (!keepLine) {
+      $('lr-loo-line').textContent = hidden.size ? `${right} right · ${declined} declined · ${wrong} wrong` : `hide any one example and refit: ${LOO[fam]} of ${ex.length} recovered`;
+      const t = PAIRS[fam];
+      $('lr-loo-why').textContent = `Across every way of hiding two examples it answers ${t.right} times, ${t.wrong ? t.wrong + ' of them wrong' : 'all correct'}, and ${t.declined ? 'declines ' + t.declined + ' times' : 'never has to decline'}. When the truth really is a two-reading rule, the only rule it will save is the true one.`;
+    }
+    renderQuery();
+  }
+  function renderQuery() {
+    const fam = S.family, names = NAMES[fam], q = S.query[fam], rule = S.rule;
+    const box = clear($('lr-query'));
+    names.forEach((name, i) => box.append(el('button', {class: 'btn sw', type: 'button', text: `${name} = ${q[i]}`, 'aria-pressed': String(q[i] > 0),
+      onclick: () => { q[i] = (q[i] + 1) % DOM[fam][i]; renderQuery(); }})));
+    const p = Core.predict(rule, q);
+    const path = clear($('lr-path'));
+    p.reads.forEach((i, k) => path.append(el('span', {class: 'chip read', text: `${k + 1} · reads ${names[i]} = ${q[i]}`})));
+    names.forEach((name, i) => { if (!p.reads.includes(i)) path.append(el('span', {class: 'chip skip', text: `${name} not read`})); });
+    const truth = EX[fam].find(e => e.row.every((v, i) => v === q[i]));
+    const miss = p.answer !== null && p.answer !== truth.label;
+    $('lr-q-answer').classList.toggle('miss', miss);
+    if (p.answer === null) {
+      $('lr-q-line').textContent = 'declines to answer';
+      $('lr-q-why').textContent = rule ? 'The saved rule has no example covering this case, so it gives no output.' : 'No rule was saved from the examples shown, so there is nothing to answer with.';
+    } else {
+      $('lr-q-line').textContent = p.reads.map(i => `${names[i]} = ${q[i]}`).join(' → ') + ` → ${yn(p.answer)}`;
+      $('lr-q-why').textContent = `The walk for this setting is ${sizesText(truth.sizes)}. ` + (miss ? 'The answer is wrong.' : 'The answer is correct.');
+    }
+  }
+  $('lr-all').onclick = () => { lrRun++; S.hidden[S.family].clear(); renderLearner(); };
+  $('lr-half').onclick = () => {
+    lrRun++;
+    const n = EX[S.family].length, hid = S.hidden[S.family];
+    hid.clear();
+    while (hid.size < n / 2) hid.add(Math.floor(Math.random() * n));
+    renderLearner();
+  };
+  $('lr-tie').onclick = () => {
+    lrRun++;
+    const fam = S.family, ex = EX[fam], dom = DOM[fam], hid = S.hidden[fam];
+    hid.clear();
+    let found = null;
+    for (let i = 0; i < ex.length && !found; i++) for (let j = i + 1; j < ex.length && !found; j++)
+      if (!Core.fit(ex.filter((_, k) => k !== i && k !== j), dom).rule) found = [i, j];
+    if (!found) {
+      // no pair is enough: hide every example that shares two chosen switch values
+      for (let a = 0; a < dom.length && !found; a++) for (let b = a + 1; b < dom.length && !found; b++)
+        for (let v = 0; v < dom[a] && !found; v++) for (let w = 0; w < dom[b] && !found; w++) {
+          const idx = ex.map((e, k) => (e.row[a] === v && e.row[b] === w ? k : -1)).filter(k => k >= 0);
+          if (!Core.fit(ex.filter((_, k) => !idx.includes(k)), dom).rule) found = idx;
+        }
+    }
+    (found || []).forEach(k => hid.add(k));
+    renderLearner();
+  };
+  $('lr-loo').onclick = () => {
+    const run = ++lrRun, fam = S.family, ex = EX[fam], hid = S.hidden[fam];
+    let i = 0, ok = 0;
+    const step = () => {
+      if (run !== lrRun || fam !== S.family) return;
+      if (i === ex.length) {
+        hid.clear();
+        renderLearner(true);
+        $('lr-loo-line').textContent = `${ok} of ${ex.length} hidden answers recovered`;
+        $('lr-loo-why').textContent = 'Each time it refitted from scratch on the others, saved the same rule, and answered the hidden one with two readings.';
+        return;
+      }
+      hid.clear(); hid.add(i);
+      renderLearner(true);
+      const p = Core.predict(S.rule, ex[i].row);
+      if (p.answer === ex[i].label) ok++;
+      $('lr-loo-line').textContent = `hiding ${rowText(ex[i].row)} · ${i + 1} of ${ex.length} · ${ok} recovered so far`;
+      $('lr-loo-why').textContent = p.answer === null ? 'It declines on this one.' : `It reads ${p.reads.map(k => NAMES[fam][k]).join(', then ')} and says ${yn(p.answer)}. ` + (p.answer === ex[i].label ? 'Correct.' : 'Wrong.');
+      i++;
+      setTimeout(step, reduced ? 0 : fam === 2 ? 800 : 300);
+    };
+    step();
+  };
+  onFamily.push(() => { lrRun++; renderLearner(); });
+
+  // =====================================================================
+  // Beside a network
+  // =====================================================================
+  const BASE = {}, NET = {};
+  let netRun = 0, seedBase = 1;
+  function baseCompare(fam) {
+    const ex = EX[fam], dom = DOM[fam];
+    const geo = [], tree = [], near = [];
+    ex.forEach(h => {
+      const shown = ex.filter(e => e !== h);
+      geo.push(Core.predict(Core.fit(shown, dom).rule, h.row));
+      tree.push(Core.treePredict(Core.greedyTree(shown, dom), h.row));
+      const n = Core.nearest(shown, h.row);
+      n.closest = shown.filter(e => e.row.reduce((d, v, i) => d + (v !== h.row[i]), 0) === n.distance);
+      near.push(n);
+    });
+    const fullTree = Core.greedyTree(ex, dom);
+    return {geo, tree, near,
+      treeReads: mean(ex.map(e => Core.treePredict(fullTree, e.row).reads.length)),
+      geoReads: mean(ex.map(e => Core.predict(FULL[fam], e.row).reads.length)),
+      fixed: Core.bestFixed(ex, dom), treeFirst: fullTree.axis};
+  }
+  function runNets(fam) {
+    const token = ++netRun;
+    const ex = EX[fam], dom = DOM[fam];
+    const X = ex.map(e => Core.encode(e.row, dom)), Y = ex.map(e => e.label);
+    const units = +$('cmp-hidden').value;
+    const starts = fam === 2 ? 12 : 8, epochs = fam === 2 ? 400 : 600, every = 10;
+    const out = {starts, epochs, every, units, done: 0, total: ex.length * starts, complete: false,
+      weights: units * X[0].length + 2 * units + 1, mults: units * X[0].length + units,
+      per: ex.map(() => ({right: 0, fitted: 0, traj: []}))};
+    NET[fam] = out;
+    let h = 0, s = 0;
+    const chunk = () => {
+      if (token !== netRun) return;
+      const t0 = performance.now();
+      while (h < ex.length && performance.now() - t0 < 22) {
+        const Xs = X.filter((_, i) => i !== h), Ys = Y.filter((_, i) => i !== h);
+        const net = Core.makeNet(X[0].length, units, seedBase * 100003 + 1000 * s + h + 1);
+        const traj = [Core.netOut(net, X[h])];
+        for (let e = 1; e <= epochs; e++) {
+          Core.netStep(net, Xs, Ys, 1);
+          if (e % every === 0) traj.push(Core.netOut(net, X[h]));
+        }
+        const rec = out.per[h], p = traj[traj.length - 1];
+        rec.traj.push(traj);
+        if ((p > 0.5 ? 1 : 0) === Y[h]) rec.right++;
+        if (Xs.every((x, i) => (Core.netOut(net, x) > 0.5 ? 1 : 0) === Ys[i])) rec.fitted++;
+        out.done++;
+        if (++s === starts) { s = 0; h++; }
+      }
+      out.complete = h >= ex.length;
+      $('cmp-progress').style.width = (100 * out.done / out.total) + '%';
+      if (fam === S.family) renderCompare();
+      if (!out.complete) setTimeout(chunk, 0);
+    };
+    chunk();
+  }
+  function renderCompare() {
+    const fam = S.family, ex = EX[fam], names = NAMES[fam], n = ex.length;
+    const base = BASE[fam] || (BASE[fam] = baseCompare(fam)), net = NET[fam];
+    if (S.sel[fam] >= n) S.sel[fam] = 0;
+    const sel = S.sel[fam];
+    const box = clear($('cmp-contest'));
+    box.append(el('div', {class: 'lrow head'}, el('span', {text: 'Learner'}), el('span', {text: 'Each example hidden in turn'}), el('span', {text: 'Recovered'}), el('span', {text: 'Readings per answer'})));
+    const strip = (cells) => {
+      const s = el('div', {class: 'strip' + (n > 8 ? ' small' : '')});
+      cells.forEach((c, i) => s.append(el('button', {class: `cellb ${c.cls}` + (i === sel ? ' sel' : ''), type: 'button', text: c.mark,
+        title: `${head(fam)} = ${rowText(ex[i].row)} · truth ${yn(ex[i].label)} · ${c.tip}`,
+        'aria-label': `Hidden example ${rowText(ex[i].row)}: ${c.tip}`, onclick: () => { S.sel[fam] = i; renderCompare(); }})));
+      return s;
+    };
+    const simple = (list) => list.map((p, i) => p.answer === null ? {cls: 'abs', mark: '?', tip: 'declined'}
+      : p.answer === ex[i].label ? {cls: 'ok', mark: '✓', tip: 'right'} : {cls: 'bad', mark: '✗', tip: 'wrong'});
+    const count = (list) => list.filter((p, i) => p.answer === ex[i].label).length;
+    const row = (cls, title, sub, cells, score, reads, scoreNote) => box.append(el('div', {class: 'lrow ' + cls},
+      el('div', {class: 'lname'}, el('b', {text: title}), el('small', {text: sub})), strip(cells),
+      el('div', {class: 'score'}, el('span', {class: 'mlabel', text: 'recovered'}), el('b', {text: score}), el('span', {text: ' of ' + n}), scoreNote ? el('small', {text: scoreNote}) : null),
+      el('div', {class: 'score'}, el('span', {class: 'mlabel', text: 'readings per answer'}), el('b', {text: reads}))));
+
+    row('geo', 'Geometric learner', 'rules out what the examples contradict, saves a two-reading rule', simple(base.geo), String(count(base.geo)), nice(base.geoReads));
+    const netCells = ex.map((_, i) => {
+      const rec = net ? net.per[i] : null, k = rec ? rec.traj.length : 0;
+      if (!rec || k < net.starts) return {cls: 'wait', mark: '…', tip: 'training'};
+      const tip = `right from ${rec.right} of ${net.starts} starting points`;
+      return rec.right === net.starts ? {cls: 'ok', mark: '✓', tip} : rec.right === 0 ? {cls: 'bad', mark: '✗', tip} : {cls: 'mix', mark: '~', tip};
+    });
+    const netMean = net && net.complete ? mean(Array.from({length: net.starts}, (_, s) =>
+      net.per.filter((rec, i) => (rec.traj[s][rec.traj[s].length - 1] > 0.5 ? 1 : 0) === ex[i].label).length)) : null;
+    row('', 'Neural network', net ? `${net.units} hidden units, ${net.weights} weights, small steps from ${net.starts} random starting points` : 'training…',
+      netCells, netMean === null ? '…' : (Math.abs(netMean - Math.round(netMean)) < 1e-9 ? String(Math.round(netMean)) : netMean.toFixed(1)), `${names.length} (all)`,
+      net ? `average of ${net.starts} starts` : null);
+    row('', 'Greedy decision tree', 'reads whichever switch pays off most straight away', simple(base.tree), String(count(base.tree)), String(Math.round(base.treeReads * 100) / 100));
+    row('', 'Nearest examples', 'answers the way the most similar shown examples did', simple(base.near), String(count(base.near)), `${names.length} (all)`);
+
+    // detail for the selected hidden example
+    const h = ex[sel], detail = clear($('cmp-detail'));
+    detail.append(el('h3', {text: `Hidden example: ${head(fam)} = ${rowText(h.row)}`}),
+      el('p', {}, 'Truth: ', el('b', {class: h.label ? 'yes' : 'no', text: yn(h.label)}), `, the walk is ${sizesText(h.sizes)}.`));
+    const chips = (reads, all) => names.map((name, i) => {
+      const k = reads.indexOf(i);
+      return all || k >= 0 ? el('span', {class: 'chip read', text: (all ? '' : (k + 1) + ' · ') + `${name} = ${h.row[i]}`}) : el('span', {class: 'chip skip', text: `${name} not read`});
+    });
+    const verdict = (answer, extra) => answer === null ? el('span', {class: 'chip skip', text: 'declines'})
+      : el('span', {class: 'chip ' + (answer ? 'y' : 'n'), text: `${yn(answer)} ${answer === h.label ? '✓' : '✗'}` + (extra || '')});
+    const line = (title, parts) => detail.append(el('div', {class: 'readrow'}, el('b', {text: title}), el('div', {class: 'row'}, parts)));
+    line('Geometric learner', [...chips(base.geo[sel].reads), '→', verdict(base.geo[sel].answer)]);
+    const rec = net ? net.per[sel] : null;
+    if (rec && rec.traj.length === net.starts) {
+      const yes = rec.traj.filter(t => t[t.length - 1] > 0.5).length;
+      const says = yes * 2 >= net.starts ? 1 : 0, votes = says ? yes : net.starts - yes;
+      line('Neural network', [...chips([], true), '→', verdict(says, ` from ${votes} of ${net.starts} starts`)]);
+    } else line('Neural network', [...chips([], true), '→', el('span', {class: 'chip skip', text: 'training…'})]);
+    line('Greedy decision tree', [...chips(base.tree[sel].reads), '→', verdict(base.tree[sel].answer)]);
+    const nr = base.near[sel];
+    line('Nearest examples', [...chips([], true), '→', verdict(nr.answer),
+      el('span', {class: 'dim', text: 'closest shown: ' + nr.closest.map(e => `${e.row.join('')} ${yn(e.label)}`).join(', ')})]);
+    detail.append(el('p', {class: 'note', text: `After studying all ${n} examples, the best fixed reading order averages ${nice(base.fixed.cost)} readings and the greedy tree ${nice(base.treeReads)}, because the greedy tree starts with ${names[base.treeFirst]}. The learned rule always takes 2.`}));
+
+    // plot
+    const svg = clear($('cmp-plot'));
+    const x0 = 50, x1 = 428, y0 = 188, y1 = 18;
+    const Y = p => y0 - p * (y0 - y1);
+    sv(svg, 'rect', {x: x0, y: h.label ? Y(1) : Y(0.5), width: x1 - x0, height: (y0 - y1) / 2, fill: 'var(--ok)', opacity: 0.09});
+    sv(svg, 'rect', {x: x0, y: y1, width: x1 - x0, height: y0 - y1, fill: 'none', stroke: 'var(--line)'});
+    sv(svg, 'line', {x1: x0, y1: Y(0.5), x2: x1, y2: Y(0.5), stroke: 'var(--muted)', 'stroke-dasharray': '4 4'});
+    sv(svg, 'text', {x: x0 - 8, y: Y(1) + 12, 'text-anchor': 'end', 'font-size': 15}, 'yes');
+    sv(svg, 'text', {x: x0 - 8, y: Y(0) - 2, 'text-anchor': 'end', 'font-size': 15}, 'no');
+    sv(svg, 'text', {x: (x0 + x1) / 2, y: 222, 'text-anchor': 'middle', 'font-size': 14, class: 'soft'}, 'training steps →');
+    sv(svg, 'text', {x: x0, y: 208, 'text-anchor': 'middle', 'font-size': 13, class: 'soft'}, '0');
+    if (net) sv(svg, 'text', {x: x1, y: 208, 'text-anchor': 'end', 'font-size': 13, class: 'soft'}, String(net.epochs));
+    let rightCount = 0;
+    if (rec) rec.traj.forEach(t => {
+      const good = (t[t.length - 1] > 0.5 ? 1 : 0) === h.label;
+      if (good) rightCount++;
+      sv(svg, 'polyline', {fill: 'none', stroke: good ? 'var(--ok)' : 'var(--bad)', 'stroke-width': 1.6, opacity: 0.8,
+        points: t.map((p, k) => `${(x0 + (x1 - x0) * k / (t.length - 1)).toFixed(1)},${Y(p).toFixed(1)}`).join(' ')});
+    });
+    const noteEl = $('cmp-plot-note');
+    if (rec && rec.traj.length === net.starts) {
+      noteEl.textContent = `Each line is one network, started from different random weights and trained for ${net.epochs} steps on the ${n - 1} shown examples. ` +
+        `The shaded half is the side of the true answer. ${rec.fitted} of ${net.starts} ended up answering every shown example correctly. On the hidden one, ${rightCount} of ${net.starts} finish on the correct side.`;
+    } else noteEl.textContent = 'Training…';
+
+    // can one weighted vote explain the shown examples?
+    const shown = ex.filter(e => e !== h), vote = clear($('cmp-vote'));
+    const bal = Core.balance(shown, DOM[fam]);
+    if (fam === 2 && !bal) {
+      const v = Core.weightedVote(shown);
+      const terms = v.w.map((w, i) => w === 0 ? null : (Math.abs(w) === 1 ? '' : Math.abs(w) + '·') + names[i] + (w < 0 ? ' (counted against)' : '')).filter(Boolean);
+      vote.append(el('b', {text: 'Why it misses this one.'}),
+        el('p', {text: `A single weighted vote explains all ${n - 1} shown examples: say yes when ${terms.join(' + ')} reaches ${v.threshold}. That vote says ${yn(Core.voteSays(v, h.row))} for the hidden example, and the truth is ${yn(h.label)}.`}),
+        el('p', {text: 'Every vote that fits the shown examples gets this one wrong, because no single vote fits all eight. The network is free to do something subtler, but adding up evidence is what small steps from random weights find most readily.'}));
+    } else {
+      const f = r => r.row.join(' ');
+      vote.append(el('b', {text: 'No simple vote is available here.'}),
+        el('p', {text: `Among the shown examples, ${f(bal.yes[0])} and ${f(bal.yes[1])} are both yes, and ${f(bal.no[0])} and ${f(bal.no[1])} are both no. Yet between them the two pairs contain exactly the same switch values, so any weighted vote gives both pairs the same total. No vote can put one pair above the line and the other below it.`}));
+      if (rec && rec.traj.length === net.starts) vote.append(el('p', {text: `The network has to combine several votes. With this example hidden, ${rightCount} of ${net.starts} networks land on the correct side.` +
+        (rightCount > 0 && rightCount < net.starts ? ' Which side depends only on where each one started.' : '')}));
+    }
+
+    // dynamic parts of the differences table
+    const rule = FULL[fam];
+    const followUps = Object.keys(rule.branches).length, answers = Object.values(rule.branches).reduce((t, b) => t + Object.keys(b.leaves).length, 0);
+    $('df-flags').textContent = `For the walk selected above that is 1 first choice, ${followUps} follow-ups and ${answers} answers.`;
+    $('df-reads-geo').textContent = `Here, 2 of ${names.length}.`;
+    $('df-reads-net').textContent = `Here, ${names.length} of ${names.length}.`;
+    $('df-reads-tree').textContent = `Here, ${nice(base.treeReads)} on average.`;
+    if (net) {
+      $('df-weights').textContent = `The small network above has ${net.weights}.`;
+      $('df-mults').textContent = `About ${net.mults} multiplications in the small network above.`;
+    }
+  }
+  $('cmp-rerun').onclick = () => { seedBase++; runNets(S.family); };
+  $('cmp-hidden').onchange = () => { NET[2] = NET[3] = undefined; runNets(S.family); };
+  onFamily.push(() => {
+    renderCompare();
+    const net = NET[S.family];
+    if (!net) runNets(S.family);
+    else if (!net.complete) runNets(S.family);
+    else $('cmp-progress').style.width = '100%';
+  });
+
+  // =====================================================================
+  // Drawing the cube
+  // =====================================================================
+  const CUBE = Core.CORNERS.map(i => [48 + 190 * (i >> 2) + 132 * (i >> 1 & 1), 262 - 50 * (i >> 1 & 1) - 172 * (i & 1)]);
+  const bits = c => c.toString(2).padStart(3, '0');
+  function drawCube(svg, opts) {
+    clear(svg);
+    if (opts.under) opts.under(svg);
+    Core.CORNERS.forEach(i => {
+      for (const b of [1, 2, 4]) if (!(i & b)) {
+        const hot = opts.edge && opts.edge(i, i | b);
+        sv(svg, 'line', {x1: CUBE[i][0], y1: CUBE[i][1], x2: CUBE[i | b][0], y2: CUBE[i | b][1],
+          stroke: hot ? 'var(--gold)' : 'var(--muted)', 'stroke-width': hot ? 3.5 : 1.4, opacity: hot ? 1 : 0.55});
+      }
+    });
+    Core.CORNERS.forEach(i => {
+      const [x, y] = CUBE[i], c = opts.corner(i);
+      const g = sv(svg, 'g', opts.click ? {class: 'cubebtn', tabindex: 0, role: 'button', 'aria-label': c.label || bits(i)} : {});
+      sv(g, 'rect', {x: x - 27, y: y - 14, width: 54, height: 28, rx: 7, fill: c.fill, stroke: c.stroke, 'stroke-width': c.width || 1.5, 'stroke-dasharray': c.dash || null});
+      sv(g, 'text', {x, y: y + 5, 'text-anchor': 'middle', 'font-size': 15, fill: c.ink}, bits(i));
+      if (c.side) sv(svg, 'text', {x: x + (i === 6 || i === 7 ? -34 : 34), y: y + (i & 1 ? -20 : 32), 'text-anchor': 'middle', 'font-size': c.sideSize || 13, fill: c.sideInk || 'var(--ink)',
+        stroke: 'var(--paper)', 'stroke-width': 4, 'paint-order': 'stroke'}, c.side);
+      if (opts.click) {
+        g.addEventListener('click', () => opts.click(i));
+        g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opts.click(i); } });
+      }
+    });
+  }
+  // The quantum link
+  // =====================================================================
+  (() => {
+    const Q = {corner: 0};
+    function render() {
+      const f = Core.forecast(Q.corner, Core.EVEN);
+      drawCube($('q-svg'), {
+        under: svg => {
+          for (const skip of Core.EVEN) sv(svg, 'polygon', {points: Core.EVEN.filter(c => c !== skip).map(c => CUBE[c].join(',')).join(' '),
+            fill: 'var(--cell)', 'fill-opacity': 0.06, stroke: 'var(--cell)', 'stroke-opacity': 0.45, 'stroke-width': 1});
+        },
+        click: i => { Q.corner = i; render(); },
+        corner: i => {
+          const even = Core.EVEN.includes(i), start = i === Q.corner;
+          const c = {fill: start ? 'var(--gold)' : even ? 'var(--cell)' : 'var(--panel)', stroke: start ? 'var(--gold)' : even ? 'var(--cell)' : 'var(--muted)',
+            ink: start || even ? 'var(--paper)' : 'var(--ink)', label: `Start at ${bits(i)}`};
+          if (even) { c.side = frac(f.counts.get(i), 6); c.sideSize = 19; }
+          return c;
+        }
+      });
+      const body = clear($('q-table').tBodies[0]);
+      f.table.forEach(r => body.append(el('tr', {}, el('td', {text: ['First', 'Second', 'Third'][r.pos] + ` (shows ${Core.bit(Q.corner, r.pos)})`}),
+        el('td', {class: 'mono', text: r.fits.map(bits).join(' or ')}))));
+      const bars = clear($('q-bars'));
+      let same = true;
+      Core.EVEN.forEach(t => {
+        const n = f.counts.get(t), d = Core.hamming(Q.corner, t), formula = 3 - d;   // (1 + u·v)/4 = (3 − d)/6
+        if (formula !== n) same = false;
+        bars.append(el('div', {class: 'b', style: 'grid-template-columns:38px minmax(40px,1fr) 208px'}, el('span', {text: bits(t)}),
+          el('div', {class: 'track'}, el('div', {class: 'fill', style: `width:${100 * n / 6}%`})),
+          el('span', {text: `${n} of 6 = ${frac(n, 6)} · formula ${frac(formula, 6)}`})));
+      });
+      $('q-line').textContent = `from ${bits(Q.corner)}: ` + Core.EVEN.map(t => frac(f.counts.get(t), 6)).join(', ');
+      $('q-why').textContent = (same ? 'The counts match the qubit formula for all four labels. ' : 'The counts and the formula differ. ') +
+        `These are the probabilities for a qubit prepared along the ${bits(Q.corner)} direction and measured with the four-outcome tetrahedral measurement.`;
+    }
+    render();
+  })();
+
+  // =====================================================================
+  // Limits
+  // =====================================================================
+  (() => {
+    const changed = EXREV.filter((e, i) => e.label !== EX[3][i].label).length;
+    const ok = EXREV.filter(e => Core.predict(FULL[3], e.row).answer === e.label).length;
+    const i = EX[3].findIndex(e => e.row.join('') === '0001');
+    const refit = Core.fit(EXREV, DOM[3]);
+    const p = $('lim-rev');
+    p.append(`In the three-branch walk, reverse three boundary points. No switch changes, yet the answer changes for ${changed} of 24 settings and the rule learned before is right on only ${ok}. ` +
+      `At s x y z = 0 0 0 1 the same readings describe loops of ${EX[3][i].sizes.join(' + ')} in one walk and ${sizesText(EXREV[i].sizes)} in the other. ` +
+      (refit.rule ? '' : 'Refitted on the changed walk, the learner finds no two-reading rule and declines. '), el('span', {class: 'tag live', text: 'computed here'}));
+  })();
+
+  // Compare two explanations of the same ink, even at full depth resolution.
+  (() => {
+    const views = ['parts', 'ink', 'depth'];
+    const captions = {
+      parts: 'Each colour marks one stamp. A split square belongs to two stamps. The vertical stem stays in place.',
+      ink: 'Both sets cover the same 13 squares. Ink alone leaves the choice open.',
+      depth: 'Two squares have two layers each. Even a depth sensor on every square would give identical replies.'
+    };
+    const sets = Core.stamps.map(Core.describeStamps);
+    const clues = [0, 0];
+    let view = 'parts';
+    function draw() {
+      for (const name of views) $('st-' + name).setAttribute('aria-pressed', name === view);
+      const board = clear($('st-board'));
+      $('st-caption').textContent = captions[view];
+      sv(board, 'title', {id:'st-desc'}, captions[view] + ' Set 1 has 6 horizontal and 6 vertical connections. Set 2 has 6 horizontal and 8 vertical.');
+      const hues = ['var(--cell)', 'var(--gold)', 'var(--ok)'];
+      sets.forEach(({h, v, layers}, index) => {
+        const centre = 111 + index * 218;
+        const label = (y, text, fill) => sv(board, 'text', {x:centre, y, fill, 'font-size':16, 'font-family':'var(--mono)', 'text-anchor':'middle'}, text);
+        label(21, 'Set ' + (index + 1), 'var(--ink)');
+        layers.forEach((marks, i) => {
+          const x = centre - 98 + i % 5 * 40, y = 36 + Math.floor(i / 5) * 40;
+          const fill = !marks.length ? 'var(--line)' : view === 'parts' ? hues[marks[0]] : 'var(--ink)';
+          sv(board, 'rect', {x,y,width:36,height:36,rx:4,fill});
+          if (view === 'parts' && marks.length === 2)
+            sv(board, 'path', {d:'M' + x + ' ' + (y+36) + 'l36 -36v36Z', fill:hues[marks[1]]});
+          if (view === 'depth' && marks.length)
+            sv(board, 'text', {x:x+18,y:y+25,fill:'var(--paper)','font-size':20,'font-family':'var(--mono)','text-anchor':'middle'}, marks.length);
+        });
+        label(259, h + ' H · ' + v + ' V', 'var(--muted)');
+      });
+    }
+    function update() {
+      ['a', 'b'].forEach((letter, i) => {
+        const button = $('st-' + letter);
+        button.textContent = letter.toUpperCase() + ' = ' + clues[i];
+        button.setAttribute('aria-pressed', !!clues[i]);
+      });
+      const odds = Core.stampOdds(...clues);
+      $('st-odds').textContent = odds.map((p,i) => 'Set ' + (i+1) + ' · ' + Math.round(100*p) + '%').join('   /   ');
+      $('st-explain').textContent = clues[0] === clues[1]
+        ? 'The clues match. Set 1 has as many horizontal connections as Set 2 and two fewer vertical ones, so it is nine times as likely.'
+        : 'The clues differ. The two extra vertical connections now make Set 2 nine times as likely. The image has stayed the same.';
+    }
+    for (const name of views) $('st-' + name).onclick = () => { view = name; draw(); };
+    ['a', 'b'].forEach((letter,i) => { $('st-' + letter).onclick = () => { clues[i] ^= 1; update(); }; });
+    $('st-reset').onclick = () => { clues.fill(0); view = 'parts'; draw(); update(); };
+    draw();
+    update();
+  })();
+
+  setFamily(2);
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,59 @@
-<main class="wrap gutter">
+<main class="wrap gutter programme-lab">
+  <header class="lab-heading">
+    <div class="eyebrow">Research · Protocell</div>
+    <h1>How does one cell find the light?</h1>
+    <p>Sixteen neurons sense light around the rim. Eight more sit inside.</p>
+    <a class="to-record" href="#research">Read the research ↓</a>
+  </header>
+
+  <section class="experiment-stage" id="experiment" aria-label="Protocell experiments" hidden>
+    <div class="lab-top">
+      <div class="lab-choices" role="group" aria-label="Choose an experiment">
+        <button type="button" aria-pressed="true" data-demo="assets/experiments/protocell.html" data-panel="section[aria-labelledby=&quot;h-diagram&quot;]"
+          data-view="network" data-anchor="#h-diagram" data-help="Select a neuron to trace its connections. Choose a random example genome to see its weights.">Network</button>
+        <button type="button" aria-pressed="false" data-demo="assets/experiments/protocell.html" data-panel="section[aria-labelledby=&quot;h-tick&quot;]"
+          data-view="motion" data-anchor="#h-tick" data-help="Change which cilia beat and adjust their angle. Compare the direction of motion with the turning force.">Movement</button>
+        <button type="button" aria-pressed="false" data-demo="assets/experiments/protocell.html" data-panel="section[aria-labelledby=&quot;h-matrix&quot;]"
+          data-view="matrix" data-anchor="#h-matrix" data-help="Each square represents a possible connection. Choose a genome in Network, then return here to see its weights.">Weights</button>
+      </div>
+      <a class="full-version" href="assets/experiments/protocell.html" target="_blank" rel="noopener">Open full version ↗</a>
+    </div>
+    <p class="experiment-help" aria-live="polite"></p>
+    <div class="experiment-panel">
+      <p>Loading the experiment… You can also use the full version above.</p>
+    </div>
+  </section>
+  <noscript><p>Turn on JavaScript for the interactive controls. The full research record is below.</p></noscript>
+
+  <section class="takeaways" aria-labelledby="highlights">
+    <h2 id="highlights">What we found</h2>
+    <div>
+      <article><h3>19 of 30 runs</h3><p>After 800 generations, 19 runs produced a cell that met the target in all four training worlds.</p></article>
+      <article><h3>Loops in the light</h3><p>Successful cells swim in loops. When the light gets stronger, they turn more slowly.</p></article>
+      <article><h3>Six numbers</h3><p>A rule distilled from the cells matched or beat the median generalist in eight of nine worlds when tuned separately for each world.</p></article>
+    </div>
+  </section>
+
+  <nav class="more-work" aria-label="Explore further">
+    <h2>Explore further</h2>
+    <div>
+      <a href="protocell-chapter-2.html">Chapter 2 · A second system ↗</a>
+      <a href="protocell-chapter-3.html">Chapter 3 · Growing both systems ↗</a>
+      <a href="https://github.com/PolyLabs-research/protocell">Protocell on GitHub ↗</a>
+    </div>
+  </nav>
+
+  <section class="study-list" id="research" aria-labelledby="record-heading">
+    <div class="section-head">
+      <h2 id="record-heading">Full research record</h2>
+      <button type="button" id="expand-studies" hidden>Expand all</button>
+    </div>
+    <details class="research-fold">
+      <summary>The question, the cell and its wiring</summary>
+      <div class="research-content">
   <header class="prose">
     <div class="eyebrow">Programme · Protocell</div>
-    <h1>One cell, evolved to manage light: does behaviour come from parts working together?</h1>
+    <h2>One cell, evolved to manage light: does behaviour come from parts working together?</h2>
     <p class="lede">Protocell builds the simplest organism it can, a single simulated cell whose
       wall and brain are one small neural network, and asks whether its behaviour emerges from
       the interaction of its parts. It starts with few parts, each understood, and adds
@@ -35,7 +87,11 @@
       <em>Chlamydomonas</em>, 5 µm in radius; from stage 1 its world is a flat pool 2.5 cm in
       radius at the back of a south-facing cave, on a 24-hour day with a one-second tick.</figcaption>
   </figure>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>Hypothesis and measures of fitness</summary>
+      <div class="research-content">
   <section class="prose" aria-labelledby="pc-q-title">
     <h2 id="pc-q-title">The hypothesis, in two senses</h2>
     <p>In the <strong>weak</strong> sense, the cell's behaviour depends on its parts working
@@ -56,7 +112,11 @@
       preregistration with predictions comes before every build and run, and results are
       corrected by dated notes, never rewritten.</p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>How the cells compared with simple rules</summary>
+      <div class="research-content">
   <section class="figure" aria-labelledby="pc-chart-title">
     <div class="figure-head">
       <h2 id="pc-chart-title">The road to beating B8</h2>
@@ -144,7 +204,11 @@
       in; that was counted after the fact, against a setting chosen from a grid and not tuned
       further, and the record rests no claim on it.</p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>World comparisons and generalist runs</summary>
+      <div class="research-content">
   <section class="figure" aria-labelledby="pc-worlds-title">
     <div class="figure-head">
       <h2 id="pc-worlds-title">The rule read from the cells, world by world</h2>
@@ -201,7 +265,11 @@
       stage 8d's, five of the eight that stage 8c found short only under flicker were generalists
       already at 400.</p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>All stages, predictions and outcomes</summary>
+      <div class="research-content">
   <section class="figure" aria-labelledby="pc-board-title">
     <div class="figure-head">
       <h2 id="pc-board-title">Stage by stage</h2>
@@ -254,7 +322,11 @@
       log</a>, and stages 4 to 9b are written up in
       <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/stages-4-5.md">docs/stages-4-5.md</a>.</p>
   </section>
-
+      </div>
+    </details>
+    <details class="research-fold">
+      <summary>Conclusions and open questions</summary>
+      <div class="research-content">
   <section class="prose" aria-labelledby="pc-next-title">
     <h2 id="pc-next-title">Where it stands</h2>
     <p>The first chapter, one cell with one job, to find the light and hold a good place in it,
@@ -282,5 +354,8 @@
       gives it a second, which manages the cell's own reserve and damage:
       <a href="protocell-chapter-2.html">chapter 2</a>, and then
       <a href="protocell-chapter-3.html">chapter 3</a>, where both are grown from nothing.</p>
+  </section>
+      </div>
+    </details>
   </section>
 </main>
