@@ -1,0 +1,127 @@
+{
+ "chessboard_covers": [
+  {
+   "cells": 816,
+   "surface": 0,
+   "surface_alive": 0.0017156862745098041,
+   "cover": 10,
+   "cover_alive": 0.16072303921568626
+  },
+  {
+   "cells": 1012,
+   "surface": 0,
+   "surface_alive": 0.0009881422924901185,
+   "cover": 10,
+   "cover_alive": 0.15785573122529645
+  },
+  {
+   "cells": 1140,
+   "surface": 0,
+   "surface_alive": 0.0015789473684210526,
+   "cover": 10,
+   "cover_alive": 0.15916666666666668
+  },
+  {
+   "cells": 2500,
+   "surface": 0,
+   "surface_alive": 0.00176,
+   "cover": 10,
+   "cover_alive": 0.16096000000000002
+  },
+  {
+   "cells": 4060,
+   "surface": 0,
+   "surface_alive": 0.0012807881773399014,
+   "cover": 10,
+   "cover_alive": 0.16129310344827585
+  },
+  {
+   "cells": 4960,
+   "surface": 0,
+   "surface_alive": 0.001975806451612903,
+   "cover": 10,
+   "cover_alive": 0.1590826612903226
+  },
+  {
+   "cells": 8648,
+   "surface": 0,
+   "surface_alive": 0.0012488436632747456,
+   "cover": 10,
+   "cover_alive": 0.16018154486586494
+  }
+ ],
+ "rings": [
+  {
+   "cells": 816,
+   "copies": 3,
+   "going_on": 2,
+   "alive": 0.03202614379084967
+  },
+  {
+   "cells": 816,
+   "copies": 5,
+   "going_on": 9,
+   "alive": 0.145
+  },
+  {
+   "cells": 816,
+   "copies": 7,
+   "going_on": 10,
+   "alive": 0.1580182072829132
+  },
+  {
+   "cells": 816,
+   "copies": 9,
+   "going_on": 10,
+   "alive": 0.15697167755991287
+  },
+  {
+   "cells": 816,
+   "copies": 15,
+   "going_on": 10,
+   "alive": 0.16090686274509805
+  },
+  {
+   "cells": 816,
+   "copies": 25,
+   "going_on": 10,
+   "alive": 0.15958823529411764
+  },
+  {
+   "cells": 1012,
+   "copies": 3,
+   "going_on": 3,
+   "alive": 0.04291831357048748
+  },
+  {
+   "cells": 1012,
+   "copies": 5,
+   "going_on": 10,
+   "alive": 0.15679841897233202
+  },
+  {
+   "cells": 1012,
+   "copies": 7,
+   "going_on": 10,
+   "alive": 0.1597967250141163
+  },
+  {
+   "cells": 1012,
+   "copies": 9,
+   "going_on": 10,
+   "alive": 0.15826745718050067
+  },
+  {
+   "cells": 1012,
+   "copies": 15,
+   "going_on": 10,
+   "alive": 0.15954545454545455
+  },
+  {
+   "cells": 1012,
+   "copies": 25,
+   "going_on": 10,
+   "alive": 0.1601620553359684
+  }
+ ]
+}

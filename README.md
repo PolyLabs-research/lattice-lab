@@ -299,6 +299,8 @@ Each study is a directory under `examples/`. The ones with ledgers check with
 | `settling-time-replication` | B2/S34 settling times on hexagon tori up to 1024 (registered) |
 | `settling-universality` | eight random rules on four lattice types: settling-time laws and their fluctuations (registered) |
 | `settling-time-local` | B2/S34's local settling times on 256 and 1024 tori: round 2 (registered) |
+| `surface-parity` | the parity rule off the torus: its exact period on LatticeLife's other surfaces, laws and proofs (nobody but an AI model has checked them), and a registered test drafted but not run (exploratory) |
+| `surface-settling` | settling times of nine rules on every surface, 66,400 soups: where the torus's law carries over and where it does not (exploratory) |
 | `kepler-rediscovery` | Kepler's search, with 1D linear-rule periods, replayed on the period data (registered) |
 | `linear-atlas` | 42 shell-built linear rules: exact engine, discovery, Kepler's laws judged at 1,930 new pairs (registered), factorisation analysis |
 | `linear-atlas-2` | the factorisation pattern registered: the 34 laws at 624 decisive pairs, and 116 square rules predicted from their factorisation (registered); the cubes and dilation found afterwards |

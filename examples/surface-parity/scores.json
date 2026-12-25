@@ -1,0 +1,3694 @@
+{
+ "a": {
+  "wrong": [
+   [
+    "square",
+    "double-torus",
+    8,
+    3,
+    "period",
+    1,
+    4,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    8,
+    6,
+    "guess_period",
+    4,
+    8,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    8,
+    10,
+    "guess_period",
+    12,
+    24,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    8,
+    12,
+    "guess_period",
+    8,
+    16,
+    6,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    8,
+    14,
+    "guess_period",
+    28,
+    56,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    10,
+    3,
+    "guess_period",
+    6,
+    12,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    10,
+    5,
+    "guess_period",
+    6,
+    12,
+    3,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    10,
+    6,
+    "guess_period",
+    12,
+    24,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    10,
+    9,
+    "guess_period",
+    126,
+    252,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    10,
+    10,
+    "guess_period",
+    12,
+    24,
+    6,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    10,
+    12,
+    "guess_period",
+    24,
+    48,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    10,
+    13,
+    "guess_period",
+    126,
+    252,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    10,
+    15,
+    "guess_period",
+    30,
+    60,
+    3,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    6,
+    "guess_period",
+    4,
+    8,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    12,
+    "guess_period",
+    8,
+    16,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    14,
+    3,
+    "guess_period",
+    14,
+    28,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    14,
+    6,
+    "guess_period",
+    28,
+    56,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    14,
+    7,
+    "guess_period",
+    14,
+    28,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    14,
+    9,
+    "guess_period",
+    14,
+    28,
+    3,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    14,
+    12,
+    "guess_period",
+    56,
+    112,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    14,
+    13,
+    "guess_period",
+    126,
+    252,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    14,
+    14,
+    "guess_period",
+    28,
+    56,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    14,
+    15,
+    "guess_period",
+    8190,
+    16380,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    16,
+    3,
+    "period",
+    1,
+    4,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    16,
+    6,
+    "guess_period",
+    4,
+    8,
+    8,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    16,
+    12,
+    "guess_period",
+    8,
+    16,
+    8,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    3,
+    "guess_period",
+    14,
+    28,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    6,
+    "guess_period",
+    28,
+    56,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    7,
+    "guess_period",
+    14,
+    28,
+    3,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    9,
+    "guess_period",
+    14,
+    28,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    12,
+    "guess_period",
+    56,
+    112,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    13,
+    "guess_period",
+    126,
+    252,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    14,
+    "guess_period",
+    28,
+    56,
+    6,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    15,
+    "guess_period",
+    8190,
+    16380,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    5,
+    "guess_period",
+    12,
+    24,
+    6,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    6,
+    "guess_period",
+    12,
+    24,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    8,
+    "guess_period",
+    24,
+    48,
+    8,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    10,
+    "guess_period",
+    12,
+    24,
+    6,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    12,
+    "guess_period",
+    24,
+    48,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    13,
+    "guess_period",
+    252,
+    504,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    14,
+    "guess_period",
+    252,
+    504,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    15,
+    "guess_period",
+    60,
+    120,
+    6,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    16,
+    "guess_period",
+    48,
+    96,
+    16,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    22,
+    3,
+    "guess_period",
+    62,
+    124,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    22,
+    6,
+    "guess_period",
+    124,
+    248,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    22,
+    9,
+    "guess_period",
+    65534,
+    131068,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    22,
+    11,
+    "guess_period",
+    62,
+    124,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    22,
+    12,
+    "guess_period",
+    248,
+    496,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    22,
+    15,
+    "guess_period",
+    2097150,
+    4194300,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    5,
+    "guess_period",
+    24,
+    48,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    6,
+    "guess_period",
+    8,
+    16,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    7,
+    "guess_period",
+    56,
+    112,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    8,
+    "guess_period",
+    8,
+    16,
+    8,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    9,
+    "guess_period",
+    56,
+    112,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    10,
+    "guess_period",
+    24,
+    48,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    11,
+    "guess_period",
+    248,
+    496,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    12,
+    "guess_period",
+    8,
+    16,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    13,
+    "guess_period",
+    504,
+    1008,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    14,
+    "guess_period",
+    56,
+    112,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    15,
+    "guess_period",
+    120,
+    240,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    16,
+    "guess_period",
+    8,
+    16,
+    16,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    3,
+    "guess_period",
+    126,
+    252,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    5,
+    "guess_period",
+    126,
+    252,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    6,
+    "guess_period",
+    252,
+    504,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    7,
+    "guess_period",
+    126,
+    252,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    9,
+    "guess_period",
+    126,
+    252,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    10,
+    "guess_period",
+    252,
+    504,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    12,
+    "guess_period",
+    504,
+    1008,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    13,
+    "guess_period",
+    126,
+    252,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    14,
+    "guess_period",
+    252,
+    504,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    26,
+    15,
+    "guess_period",
+    8190,
+    16380,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    6,
+    "guess_period",
+    28,
+    56,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    7,
+    "guess_period",
+    28,
+    56,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    8,
+    "guess_period",
+    56,
+    112,
+    8,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    9,
+    "guess_period",
+    28,
+    56,
+    6,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    10,
+    "guess_period",
+    252,
+    504,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    12,
+    "guess_period",
+    56,
+    112,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    13,
+    "guess_period",
+    252,
+    504,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    14,
+    "guess_period",
+    28,
+    56,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    16,
+    "guess_period",
+    112,
+    224,
+    16,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    3,
+    "guess_period",
+    30,
+    60,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    6,
+    "guess_period",
+    60,
+    120,
+    2,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    9,
+    "guess_period",
+    8190,
+    16380,
+    1,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    12,
+    "guess_period",
+    120,
+    240,
+    4,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    15,
+    "guess_period",
+    30,
+    60,
+    3,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    3,
+    "period",
+    1,
+    4,
+    8,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    6,
+    "guess_period",
+    4,
+    8,
+    16,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    10,
+    "guess_period",
+    48,
+    96,
+    16,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    12,
+    "guess_period",
+    8,
+    16,
+    22,
+    "proved"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    14,
+    "guess_period",
+    112,
+    224,
+    16,
+    "proved"
+   ],
+   [
+    "hexagon",
+    "double-torus",
+    12,
+    3,
+    "period",
+    1,
+    2,
+    4,
+    "proved"
+   ],
+   [
+    "hexagon",
+    "double-torus",
+    24,
+    3,
+    "guess_period",
+    4,
+    2,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    12,
+    2,
+    "guess_period",
+    4,
+    2,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    12,
+    4,
+    "guess_period",
+    4,
+    2,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    12,
+    8,
+    "guess_period",
+    4,
+    2,
+    16,
+    "proved"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    12,
+    16,
+    "guess_period",
+    4,
+    2,
+    32,
+    "proved"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    24,
+    4,
+    "guess_period",
+    8,
+    4,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    24,
+    8,
+    "guess_period",
+    8,
+    4,
+    16,
+    "proved"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    24,
+    16,
+    "guess_period",
+    8,
+    4,
+    32,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    8,
+    6,
+    "guess_period",
+    56,
+    28,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    8,
+    10,
+    "guess_period",
+    744,
+    372,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    8,
+    12,
+    "guess_period",
+    1008,
+    504,
+    6,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    8,
+    14,
+    "guess_period",
+    840,
+    420,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    2,
+    "guess_period",
+    8,
+    4,
+    2,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    4,
+    "guess_period",
+    48,
+    24,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    10,
+    "guess_period",
+    744,
+    372,
+    12,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    12,
+    "guess_period",
+    2016,
+    1008,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    14,
+    "guess_period",
+    1680,
+    840,
+    2,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    16,
+    "guess_period",
+    960,
+    480,
+    16,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    16,
+    6,
+    "guess_period",
+    112,
+    56,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    16,
+    10,
+    "guess_period",
+    1488,
+    744,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    16,
+    12,
+    "guess_period",
+    1008,
+    504,
+    10,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    16,
+    14,
+    "guess_period",
+    1680,
+    840,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    4,
+    "guess_period",
+    48,
+    24,
+    2,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    6,
+    "guess_period",
+    112,
+    56,
+    1,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    8,
+    "guess_period",
+    224,
+    112,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    10,
+    "guess_period",
+    744,
+    372,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    12,
+    "guess_period",
+    2016,
+    1008,
+    2,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    14,
+    "guess_period",
+    1680,
+    840,
+    1,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    16,
+    "guess_period",
+    960,
+    480,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    8,
+    6,
+    "guess_period",
+    112,
+    56,
+    7,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    8,
+    10,
+    "guess_period",
+    1488,
+    744,
+    7,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    8,
+    12,
+    "guess_period",
+    1008,
+    504,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    8,
+    14,
+    "guess_period",
+    1680,
+    840,
+    7,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    6,
+    "guess_period",
+    336,
+    168,
+    1,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    8,
+    "guess_period",
+    672,
+    336,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    10,
+    "guess_period",
+    1488,
+    744,
+    1,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    14,
+    "guess_period",
+    5040,
+    2520,
+    1,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    16,
+    "guess_period",
+    960,
+    480,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    12,
+    10,
+    "guess_period",
+    1488,
+    744,
+    23,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    12,
+    12,
+    "guess_period",
+    2016,
+    1008,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    12,
+    14,
+    "guess_period",
+    3360,
+    1680,
+    3,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    4,
+    "guess_period",
+    336,
+    168,
+    2,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    8,
+    "guess_period",
+    224,
+    112,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    10,
+    "guess_period",
+    31248,
+    15624,
+    1,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    12,
+    "guess_period",
+    1008,
+    504,
+    22,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    14,
+    "guess_period",
+    1680,
+    840,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    16,
+    "guess_period",
+    6720,
+    3360,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    16,
+    6,
+    "guess_period",
+    224,
+    112,
+    15,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    16,
+    10,
+    "guess_period",
+    2976,
+    1488,
+    15,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    16,
+    12,
+    "guess_period",
+    2016,
+    1008,
+    16,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    16,
+    14,
+    "guess_period",
+    3360,
+    1680,
+    15,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    20,
+    6,
+    "guess_period",
+    24,
+    48,
+    2,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    20,
+    10,
+    "guess_period",
+    24,
+    48,
+    2,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    20,
+    12,
+    "guess_period",
+    48,
+    96,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    24,
+    4,
+    "guess_period",
+    8,
+    16,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    24,
+    6,
+    "guess_period",
+    16,
+    32,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    24,
+    8,
+    "guess_period",
+    16,
+    32,
+    8,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    24,
+    12,
+    "guess_period",
+    16,
+    32,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    24,
+    14,
+    "guess_period",
+    112,
+    224,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    24,
+    16,
+    "guess_period",
+    32,
+    64,
+    16,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    28,
+    14,
+    "guess_period",
+    56,
+    112,
+    12,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    32,
+    6,
+    "guess_period",
+    16,
+    32,
+    16,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    32,
+    10,
+    "guess_period",
+    48,
+    96,
+    16,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    32,
+    12,
+    "guess_period",
+    16,
+    32,
+    22,
+    "proved"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    32,
+    14,
+    "guess_period",
+    112,
+    224,
+    16,
+    "proved"
+   ]
+  ],
+  "tally": {
+   "square|plane|period": {
+    "True": 256
+   },
+   "square|plane|divides_period_of_torus": {
+    "True": 256
+   },
+   "square|plane|transient": {
+    "True": 256
+   },
+   "square|cylinder|period": {
+    "True": 224
+   },
+   "square|cylinder|same_period_as_torus": {
+    "True": 106
+   },
+   "square|cylinder|transient": {
+    "True": 224
+   },
+   "square|cylinder|divides_period_of_torus": {
+    "True": 118
+   },
+   "square|mobius|period": {
+    "True": 224
+   },
+   "square|mobius|divides_period_of_torus": {
+    "True": 224
+   },
+   "square|mobius|transient": {
+    "True": 224
+   },
+   "square|klein|period": {
+    "True": 196
+   },
+   "square|klein|same_period_as_torus": {
+    "True": 196
+   },
+   "square|klein|transient": {
+    "True": 196
+   },
+   "square|sphere|period": {
+    "True": 105
+   },
+   "square|sphere|same_period_as_torus": {
+    "True": 54
+   },
+   "square|sphere|multiple_of_period_of_torus": {
+    "True": 105
+   },
+   "square|sphere|transient": {
+    "True": 6
+   },
+   "square|sphere|transient_at_most": {
+    "True": 105
+   },
+   "square|sphere|transient_at_least": {
+    "True": 105
+   },
+   "square|sphere|period_one_of": {
+    "True": 93
+   },
+   "square|projective|period": {
+    "True": 196
+   },
+   "square|projective|same_period_as_torus": {
+    "True": 85
+   },
+   "square|projective|period_one_of": {
+    "True": 187
+   },
+   "square|projective|transient_at_most": {
+    "True": 196
+   },
+   "square|projective|transient_at_least": {
+    "True": 196
+   },
+   "square|projective|multiple_of_period_of_torus": {
+    "True": 111
+   },
+   "square|double-torus|period": {
+    "False": 3,
+    "True": 9
+   },
+   "square|double-torus|transient_at_most": {
+    "True": 182
+   },
+   "square|double-torus|multiple_of_period_of_torus": {
+    "True": 170
+   },
+   "square|double-torus|multiple_of": {
+    "True": 338
+   },
+   "square|double-torus|period_one_of": {
+    "True": 170
+   },
+   "square|double-torus|guess_period": {
+    "True": 83,
+    "False": 87
+   },
+   "square|hyperbolic|period": {
+    "True": 1
+   },
+   "square|hyperbolic|transient": {
+    "True": 1
+   },
+   "hexagon|plane|period": {
+    "True": 31
+   },
+   "hexagon|plane|multiple_of": {
+    "True": 225
+   },
+   "hexagon|plane|divides": {
+    "True": 225
+   },
+   "hexagon|cylinder|period": {
+    "True": 7
+   },
+   "hexagon|cylinder|multiple_of": {
+    "True": 105
+   },
+   "hexagon|cylinder|divides": {
+    "True": 105
+   },
+   "hexagon|mobius|period": {
+    "True": 7
+   },
+   "hexagon|mobius|multiple_of": {
+    "True": 105
+   },
+   "hexagon|mobius|divides": {
+    "True": 105
+   },
+   "hexagon|mobius|same_or_half_of": {
+    "True": 105
+   },
+   "hexagon|klein|period": {
+    "True": 196
+   },
+   "hexagon|klein|same_period_as_torus": {
+    "True": 196
+   },
+   "hexagon|klein|transient_at_most": {
+    "True": 196
+   },
+   "hexagon|double-torus|multiple_of_period_of_torus": {
+    "True": 76
+   },
+   "hexagon|double-torus|multiple_of": {
+    "True": 160
+   },
+   "hexagon|double-torus|period_one_of": {
+    "True": 76
+   },
+   "hexagon|double-torus|transient_at_most": {
+    "True": 98
+   },
+   "hexagon|double-torus|guess_period": {
+    "True": 75,
+    "False": 1
+   },
+   "hexagon|double-torus|period": {
+    "True": 21,
+    "False": 1
+   },
+   "hexagon|hyperbolic|period": {
+    "True": 1
+   },
+   "hexagon|hyperbolic|transient": {
+    "True": 1
+   },
+   "triangle-edge|plane|period": {
+    "True": 31
+   },
+   "triangle-edge|plane|transient": {
+    "True": 16
+   },
+   "triangle-edge|plane|multiple_of": {
+    "True": 225
+   },
+   "triangle-edge|plane|divides": {
+    "True": 225
+   },
+   "triangle-edge|cylinder|period": {
+    "True": 7
+   },
+   "triangle-edge|cylinder|multiple_of": {
+    "True": 105
+   },
+   "triangle-edge|cylinder|divides": {
+    "True": 105
+   },
+   "triangle-edge|mobius|multiple_of": {
+    "True": 113
+   },
+   "triangle-edge|mobius|divides": {
+    "True": 113
+   },
+   "triangle-edge|mobius|same_or_half_of": {
+    "True": 113
+   },
+   "triangle-edge|mobius|period": {
+    "True": 7
+   },
+   "triangle-edge|klein|period": {
+    "True": 64
+   },
+   "triangle-edge|klein|same_period_as_torus": {
+    "True": 64
+   },
+   "triangle-edge|klein|transient_at_most": {
+    "True": 64
+   },
+   "triangle-edge|sphere|period": {
+    "True": 64
+   },
+   "triangle-edge|sphere|divides_period_of_torus": {
+    "True": 32
+   },
+   "triangle-edge|sphere|transient_at_most": {
+    "True": 64
+   },
+   "triangle-edge|sphere|same_period_as_torus": {
+    "True": 32
+   },
+   "triangle-edge|projective|period": {
+    "True": 64
+   },
+   "triangle-edge|projective|divides_period_of_torus": {
+    "True": 2
+   },
+   "triangle-edge|projective|transient_at_most": {
+    "True": 64
+   },
+   "triangle-edge|projective|same_period_as_torus": {
+    "True": 62
+   },
+   "triangle-edge|double-torus|multiple_of_period_of_torus": {
+    "True": 56
+   },
+   "triangle-edge|double-torus|multiple_of": {
+    "True": 104
+   },
+   "triangle-edge|double-torus|period_one_of": {
+    "True": 56
+   },
+   "triangle-edge|double-torus|transient_at_most": {
+    "True": 56
+   },
+   "triangle-edge|double-torus|guess_period": {
+    "True": 49,
+    "False": 7
+   },
+   "triangle-edge|hyperbolic|period": {
+    "True": 1
+   },
+   "triangle-edge|hyperbolic|transient": {
+    "True": 1
+   },
+   "triangle-edge+vertex|plane|period": {
+    "True": 16
+   },
+   "triangle-edge+vertex|cylinder|period": {
+    "True": 6
+   },
+   "triangle-edge+vertex|cylinder|multiple_of": {
+    "True": 90
+   },
+   "triangle-edge+vertex|cylinder|divides": {
+    "True": 90
+   },
+   "triangle-edge+vertex|mobius|period": {
+    "True": 6
+   },
+   "triangle-edge+vertex|mobius|multiple_of": {
+    "True": 90
+   },
+   "triangle-edge+vertex|mobius|divides": {
+    "True": 90
+   },
+   "triangle-edge+vertex|mobius|same_or_half_of": {
+    "True": 90
+   },
+   "triangle-edge+vertex|klein|period": {
+    "True": 42
+   },
+   "triangle-edge+vertex|klein|same_period_as_torus": {
+    "True": 42
+   },
+   "triangle-edge+vertex|klein|transient_at_most": {
+    "True": 42
+   },
+   "triangle-edge+vertex|sphere|period": {
+    "True": 8
+   },
+   "triangle-edge+vertex|sphere|multiple_of": {
+    "True": 16
+   },
+   "triangle-edge+vertex|sphere|period_one_of": {
+    "True": 16
+   },
+   "triangle-edge+vertex|sphere|transient_at_most": {
+    "True": 16
+   },
+   "triangle-edge+vertex|sphere|guess_period": {
+    "False": 14,
+    "True": 2
+   },
+   "triangle-edge+vertex|projective|multiple_of": {
+    "True": 36
+   },
+   "triangle-edge+vertex|projective|period_one_of": {
+    "True": 36
+   },
+   "triangle-edge+vertex|projective|transient_at_most": {
+    "True": 36
+   },
+   "triangle-edge+vertex|projective|guess_period": {
+    "False": 29,
+    "True": 7
+   },
+   "triangle-edge+vertex|projective|period": {
+    "True": 6
+   },
+   "triangle-edge+vertex|double-torus|period": {
+    "True": 6
+   },
+   "triangle-edge+vertex|double-torus|transient_at_most": {
+    "True": 35
+   },
+   "triangle-edge+vertex|double-torus|multiple_of_period_of_torus": {
+    "True": 28
+   },
+   "triangle-edge+vertex|double-torus|multiple_of": {
+    "True": 57
+   },
+   "triangle-edge+vertex|double-torus|period_one_of": {
+    "True": 29
+   },
+   "triangle-edge+vertex|double-torus|guess_period": {
+    "True": 15,
+    "False": 14
+   },
+   "triangle-edge+vertex|hyperbolic|period": {
+    "True": 1
+   },
+   "triangle-edge+vertex|hyperbolic|transient": {
+    "True": 1
+   }
+  }
+ },
+ "b": {
+  "wrong": [
+   [
+    "square",
+    "double-torus",
+    8,
+    3,
+    "guess_period",
+    2,
+    4,
+    2,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    8,
+    6,
+    "guess_period",
+    4,
+    8,
+    4,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    8,
+    10,
+    "guess_period",
+    12,
+    24,
+    4,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    8,
+    12,
+    "guess_period",
+    8,
+    16,
+    6,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    8,
+    14,
+    "guess_period",
+    28,
+    56,
+    4,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    3,
+    "guess_period",
+    8,
+    4,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    5,
+    "guess_period",
+    24,
+    12,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    7,
+    "guess_period",
+    56,
+    28,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    9,
+    "guess_period",
+    56,
+    28,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    10,
+    "guess_period",
+    24,
+    12,
+    2,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    11,
+    "guess_period",
+    248,
+    124,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    13,
+    "guess_period",
+    504,
+    252,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    14,
+    "guess_period",
+    56,
+    28,
+    2,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    12,
+    15,
+    "guess_period",
+    120,
+    60,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    16,
+    3,
+    "guess_period",
+    2,
+    4,
+    4,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    16,
+    6,
+    "guess_period",
+    4,
+    8,
+    8,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    16,
+    12,
+    "guess_period",
+    8,
+    16,
+    8,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    5,
+    "guess_period",
+    252,
+    126,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    10,
+    "guess_period",
+    504,
+    252,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    18,
+    11,
+    "guess_period",
+    131068,
+    65534,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    3,
+    "guess_period",
+    24,
+    12,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    8,
+    "guess_period",
+    24,
+    48,
+    8,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    9,
+    "guess_period",
+    504,
+    252,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    14,
+    "guess_period",
+    252,
+    504,
+    2,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    20,
+    16,
+    "guess_period",
+    48,
+    96,
+    16,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    3,
+    "guess_period",
+    16,
+    8,
+    2,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    8,
+    "guess_period",
+    8,
+    16,
+    8,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    24,
+    16,
+    "guess_period",
+    8,
+    16,
+    16,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    3,
+    "guess_period",
+    56,
+    28,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    8,
+    "guess_period",
+    56,
+    112,
+    8,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    10,
+    "guess_period",
+    252,
+    504,
+    2,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    15,
+    "guess_period",
+    32760,
+    16380,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    28,
+    16,
+    "guess_period",
+    112,
+    224,
+    16,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    5,
+    "guess_period",
+    60,
+    30,
+    2,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    7,
+    "guess_period",
+    16380,
+    8190,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    10,
+    "guess_period",
+    120,
+    60,
+    4,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    11,
+    "guess_period",
+    4194300,
+    2097150,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    13,
+    "guess_period",
+    16380,
+    8190,
+    1,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    30,
+    14,
+    "guess_period",
+    32760,
+    16380,
+    2,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    3,
+    "guess_period",
+    2,
+    4,
+    8,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    6,
+    "guess_period",
+    4,
+    8,
+    16,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    10,
+    "guess_period",
+    48,
+    96,
+    16,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    12,
+    "guess_period",
+    8,
+    16,
+    22,
+    "conjecture"
+   ],
+   [
+    "square",
+    "double-torus",
+    32,
+    14,
+    "guess_period",
+    112,
+    224,
+    16,
+    "conjecture"
+   ],
+   [
+    "hexagon",
+    "double-torus",
+    12,
+    3,
+    "period",
+    1,
+    2,
+    4,
+    "proved"
+   ],
+   [
+    "hexagon",
+    "double-torus",
+    12,
+    3,
+    "guess_period",
+    1,
+    2,
+    4,
+    "proved"
+   ],
+   [
+    "hexagon",
+    "double-torus",
+    24,
+    3,
+    "guess_period",
+    4,
+    2,
+    8,
+    "conjecture"
+   ],
+   [
+    "triangle-edge",
+    "projective",
+    6,
+    2,
+    "period",
+    4,
+    2,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge",
+    "projective",
+    6,
+    2,
+    "same_period_as_torus",
+    [
+     12,
+     4
+    ],
+    2,
+    4,
+    "proved"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    12,
+    2,
+    "guess_period",
+    4,
+    2,
+    4,
+    "conjecture"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    12,
+    4,
+    "guess_period",
+    4,
+    2,
+    8,
+    "conjecture"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    12,
+    8,
+    "guess_period",
+    4,
+    2,
+    16,
+    "conjecture"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    12,
+    16,
+    "guess_period",
+    4,
+    2,
+    32,
+    "conjecture"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    24,
+    4,
+    "guess_period",
+    8,
+    4,
+    8,
+    "conjecture"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    24,
+    8,
+    "guess_period",
+    8,
+    4,
+    16,
+    "conjecture"
+   ],
+   [
+    "triangle-edge",
+    "double-torus",
+    24,
+    16,
+    "guess_period",
+    8,
+    4,
+    32,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    8,
+    6,
+    "guess_period",
+    56,
+    28,
+    4,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    8,
+    10,
+    "guess_period",
+    744,
+    372,
+    4,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    8,
+    12,
+    "guess_period",
+    1008,
+    504,
+    6,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    8,
+    14,
+    "guess_period",
+    840,
+    420,
+    4,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    2,
+    "guess_period",
+    8,
+    4,
+    2,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    4,
+    "guess_period",
+    48,
+    24,
+    4,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    10,
+    "guess_period",
+    744,
+    372,
+    12,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    12,
+    "guess_period",
+    2016,
+    1008,
+    4,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    14,
+    "guess_period",
+    1680,
+    840,
+    2,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    12,
+    16,
+    "guess_period",
+    960,
+    480,
+    16,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    16,
+    6,
+    "guess_period",
+    112,
+    56,
+    8,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    16,
+    10,
+    "guess_period",
+    1488,
+    744,
+    8,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    16,
+    12,
+    "guess_period",
+    1008,
+    504,
+    10,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "sphere",
+    16,
+    14,
+    "guess_period",
+    1680,
+    840,
+    8,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    4,
+    "guess_period",
+    48,
+    24,
+    2,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    6,
+    "guess_period",
+    112,
+    56,
+    1,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    8,
+    "guess_period",
+    224,
+    112,
+    4,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    10,
+    "guess_period",
+    744,
+    372,
+    8,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    12,
+    "guess_period",
+    2016,
+    1008,
+    2,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    14,
+    "guess_period",
+    1680,
+    840,
+    1,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    6,
+    16,
+    "guess_period",
+    960,
+    480,
+    8,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    8,
+    6,
+    "guess_period",
+    112,
+    56,
+    7,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    8,
+    10,
+    "guess_period",
+    1488,
+    744,
+    7,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    8,
+    12,
+    "guess_period",
+    1008,
+    504,
+    8,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    8,
+    14,
+    "guess_period",
+    1680,
+    840,
+    7,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    6,
+    "guess_period",
+    336,
+    168,
+    1,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    8,
+    "guess_period",
+    672,
+    336,
+    4,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    10,
+    "guess_period",
+    1488,
+    744,
+    1,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    14,
+    "guess_period",
+    5040,
+    2520,
+    1,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    10,
+    16,
+    "guess_period",
+    960,
+    480,
+    8,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    12,
+    10,
+    "guess_period",
+    1488,
+    744,
+    23,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    12,
+    12,
+    "guess_period",
+    2016,
+    1008,
+    4,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    12,
+    14,
+    "guess_period",
+    3360,
+    1680,
+    3,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    4,
+    "guess_period",
+    336,
+    168,
+    2,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    8,
+    "guess_period",
+    224,
+    112,
+    4,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    10,
+    "guess_period",
+    31248,
+    15624,
+    1,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    12,
+    "guess_period",
+    1008,
+    504,
+    22,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    14,
+    "guess_period",
+    1680,
+    840,
+    8,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    14,
+    16,
+    "guess_period",
+    6720,
+    3360,
+    8,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    16,
+    6,
+    "guess_period",
+    224,
+    112,
+    15,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    16,
+    10,
+    "guess_period",
+    2976,
+    1488,
+    15,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    16,
+    12,
+    "guess_period",
+    2016,
+    1008,
+    16,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "projective",
+    16,
+    14,
+    "guess_period",
+    3360,
+    1680,
+    15,
+    "proof-sketch"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    16,
+    6,
+    "guess_period",
+    16,
+    8,
+    8,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    16,
+    10,
+    "guess_period",
+    48,
+    24,
+    8,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    16,
+    12,
+    "guess_period",
+    16,
+    8,
+    10,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    16,
+    14,
+    "guess_period",
+    112,
+    56,
+    8,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    20,
+    4,
+    "guess_period",
+    48,
+    24,
+    4,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    20,
+    8,
+    "guess_period",
+    96,
+    48,
+    8,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    20,
+    14,
+    "guess_period",
+    1008,
+    504,
+    2,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    20,
+    16,
+    "guess_period",
+    192,
+    96,
+    16,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    24,
+    10,
+    "guess_period",
+    48,
+    24,
+    24,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    28,
+    4,
+    "guess_period",
+    112,
+    56,
+    4,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    28,
+    6,
+    "guess_period",
+    56,
+    28,
+    12,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    28,
+    8,
+    "guess_period",
+    224,
+    112,
+    8,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    28,
+    10,
+    "guess_period",
+    1008,
+    504,
+    2,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    28,
+    12,
+    "guess_period",
+    112,
+    56,
+    24,
+    "conjecture"
+   ],
+   [
+    "triangle-edge+vertex",
+    "double-torus",
+    28,
+    16,
+    "guess_period",
+    448,
+    224,
+    16,
+    "conjecture"
+   ]
+  ],
+  "tally": {
+   "square|plane|period": {
+    "True": 256
+   },
+   "square|plane|same_period_as_torus": {
+    "True": 232
+   },
+   "square|plane|divides_period_of_torus": {
+    "True": 256
+   },
+   "square|plane|transient": {
+    "True": 256
+   },
+   "square|cylinder|period": {
+    "True": 224
+   },
+   "square|cylinder|same_period_as_torus": {
+    "True": 208
+   },
+   "square|cylinder|divides_period_of_torus": {
+    "True": 224
+   },
+   "square|cylinder|transient": {
+    "True": 224
+   },
+   "square|mobius|period": {
+    "True": 224
+   },
+   "square|mobius|divides_period_of_torus": {
+    "True": 224
+   },
+   "square|mobius|transient_at_most": {
+    "True": 224
+   },
+   "square|mobius|half_or_equal_to": {
+    "True": 224
+   },
+   "square|klein|period": {
+    "True": 196
+   },
+   "square|klein|same_period_as_torus": {
+    "True": 178
+   },
+   "square|klein|divides_period_of_torus": {
+    "True": 196
+   },
+   "square|klein|transient": {
+    "True": 196
+   },
+   "square|sphere|period": {
+    "True": 105
+   },
+   "square|sphere|multiple_of_period_of_torus": {
+    "True": 105
+   },
+   "square|sphere|transient_at_most": {
+    "True": 105
+   },
+   "square|sphere|times_torus": {
+    "True": 105
+   },
+   "square|projective|period": {
+    "True": 196
+   },
+   "square|projective|multiple_of_period_of_torus": {
+    "True": 188
+   },
+   "square|projective|transient_at_most": {
+    "True": 196
+   },
+   "square|projective|divides_period_of": {
+    "True": 196
+   },
+   "square|projective|times_torus": {
+    "True": 188
+   },
+   "square|double-torus|multiple_of_period_of_torus": {
+    "True": 182
+   },
+   "square|double-torus|multiple_of": {
+    "True": 350
+   },
+   "square|double-torus|odd_part": {
+    "True": 182
+   },
+   "square|double-torus|transient_at_most": {
+    "True": 182
+   },
+   "square|double-torus|guess_period": {
+    "False": 44,
+    "True": 129
+   },
+   "square|double-torus|times_torus": {
+    "True": 182
+   },
+   "square|double-torus|period": {
+    "True": 9
+   },
+   "square|hyperbolic|period": {
+    "True": 1
+   },
+   "square|hyperbolic|transient": {
+    "True": 1
+   },
+   "hexagon|plane|period": {
+    "True": 46
+   },
+   "hexagon|plane|divides_period_of": {
+    "True": 225
+   },
+   "hexagon|plane|multiple_of": {
+    "True": 105
+   },
+   "hexagon|plane|divides": {
+    "True": 42
+   },
+   "hexagon|plane|odd_part": {
+    "True": 42
+   },
+   "hexagon|cylinder|period": {
+    "True": 14
+   },
+   "hexagon|cylinder|multiple_of": {
+    "True": 105
+   },
+   "hexagon|cylinder|divides": {
+    "True": 42
+   },
+   "hexagon|cylinder|odd_part": {
+    "True": 42
+   },
+   "hexagon|mobius|period": {
+    "True": 7
+   },
+   "hexagon|mobius|multiple_of": {
+    "True": 105
+   },
+   "hexagon|mobius|half_or_equal_to": {
+    "True": 105
+   },
+   "hexagon|klein|period": {
+    "True": 196
+   },
+   "hexagon|klein|same_period_as_torus": {
+    "True": 196
+   },
+   "hexagon|klein|transient_at_most": {
+    "True": 196
+   },
+   "hexagon|double-torus|multiple_of_period_of_torus": {
+    "True": 98
+   },
+   "hexagon|double-torus|multiple_of": {
+    "True": 182
+   },
+   "hexagon|double-torus|odd_part": {
+    "True": 98
+   },
+   "hexagon|double-torus|transient_at_most": {
+    "True": 98
+   },
+   "hexagon|double-torus|guess_period": {
+    "True": 96,
+    "False": 2
+   },
+   "hexagon|double-torus|times_torus": {
+    "True": 98
+   },
+   "hexagon|double-torus|period": {
+    "True": 21,
+    "False": 1
+   },
+   "hexagon|hyperbolic|period": {
+    "True": 1
+   },
+   "hexagon|hyperbolic|transient": {
+    "True": 1
+   },
+   "triangle-edge|plane|period": {
+    "True": 130
+   },
+   "triangle-edge|plane|transient": {
+    "True": 15
+   },
+   "triangle-edge|plane|multiple_of": {
+    "True": 126
+   },
+   "triangle-edge|plane|divides_period_of": {
+    "True": 126
+   },
+   "triangle-edge|cylinder|period": {
+    "True": 84
+   },
+   "triangle-edge|cylinder|multiple_of": {
+    "True": 28
+   },
+   "triangle-edge|mobius|period": {
+    "True": 64
+   },
+   "triangle-edge|mobius|same_period_as": {
+    "True": 113
+   },
+   "triangle-edge|mobius|multiple_of": {
+    "True": 56
+   },
+   "triangle-edge|klein|period": {
+    "True": 64
+   },
+   "triangle-edge|klein|same_period_as_torus": {
+    "True": 64
+   },
+   "triangle-edge|klein|transient_at_most": {
+    "True": 64
+   },
+   "triangle-edge|sphere|period": {
+    "True": 64
+   },
+   "triangle-edge|sphere|same_period_as_torus": {
+    "True": 32
+   },
+   "triangle-edge|sphere|transient_at_most": {
+    "True": 32
+   },
+   "triangle-edge|projective|period": {
+    "True": 63,
+    "False": 1
+   },
+   "triangle-edge|projective|transient": {
+    "True": 1
+   },
+   "triangle-edge|projective|same_period_as_torus": {
+    "True": 62,
+    "False": 1
+   },
+   "triangle-edge|projective|transient_at_most": {
+    "True": 63
+   },
+   "triangle-edge|double-torus|multiple_of_period_of_torus": {
+    "True": 56
+   },
+   "triangle-edge|double-torus|multiple_of": {
+    "True": 104
+   },
+   "triangle-edge|double-torus|odd_part": {
+    "True": 56
+   },
+   "triangle-edge|double-torus|transient_at_most": {
+    "True": 56
+   },
+   "triangle-edge|double-torus|guess_period": {
+    "True": 49,
+    "False": 7
+   },
+   "triangle-edge|double-torus|times_torus": {
+    "True": 56
+   },
+   "triangle-edge|hyperbolic|period": {
+    "True": 1
+   },
+   "triangle-edge|hyperbolic|transient": {
+    "True": 1
+   },
+   "triangle-edge+vertex|plane|period": {
+    "True": 17
+   },
+   "triangle-edge+vertex|plane|transient": {
+    "True": 2
+   },
+   "triangle-edge+vertex|plane|multiple_of": {
+    "True": 105
+   },
+   "triangle-edge+vertex|cylinder|period": {
+    "True": 6
+   },
+   "triangle-edge+vertex|cylinder|multiple_of": {
+    "True": 90
+   },
+   "triangle-edge+vertex|cylinder|divides": {
+    "True": 30
+   },
+   "triangle-edge+vertex|cylinder|odd_part": {
+    "True": 30
+   },
+   "triangle-edge+vertex|mobius|period": {
+    "True": 6
+   },
+   "triangle-edge+vertex|mobius|multiple_of": {
+    "True": 90
+   },
+   "triangle-edge+vertex|mobius|half_or_equal_to": {
+    "True": 90
+   },
+   "triangle-edge+vertex|klein|period": {
+    "True": 42
+   },
+   "triangle-edge+vertex|klein|same_period_as_torus": {
+    "True": 42
+   },
+   "triangle-edge+vertex|klein|transient_at_most": {
+    "True": 42
+   },
+   "triangle-edge+vertex|sphere|period": {
+    "True": 8
+   },
+   "triangle-edge+vertex|sphere|multiple_of": {
+    "True": 24
+   },
+   "triangle-edge+vertex|sphere|odd_part": {
+    "True": 24
+   },
+   "triangle-edge+vertex|sphere|divides": {
+    "True": 16
+   },
+   "triangle-edge+vertex|sphere|guess_period": {
+    "False": 14,
+    "True": 2
+   },
+   "triangle-edge+vertex|projective|multiple_of": {
+    "True": 42
+   },
+   "triangle-edge+vertex|projective|divides": {
+    "True": 36
+   },
+   "triangle-edge+vertex|projective|odd_part": {
+    "True": 42
+   },
+   "triangle-edge+vertex|projective|guess_period": {
+    "False": 29,
+    "True": 7
+   },
+   "triangle-edge+vertex|projective|period": {
+    "True": 6
+   },
+   "triangle-edge+vertex|double-torus|period": {
+    "True": 6
+   },
+   "triangle-edge+vertex|double-torus|multiple_of_period_of_torus": {
+    "True": 35
+   },
+   "triangle-edge+vertex|double-torus|multiple_of": {
+    "True": 63
+   },
+   "triangle-edge+vertex|double-torus|odd_part": {
+    "True": 35
+   },
+   "triangle-edge+vertex|double-torus|transient_at_most": {
+    "True": 35
+   },
+   "triangle-edge+vertex|double-torus|guess_period": {
+    "True": 20,
+    "False": 15
+   },
+   "triangle-edge+vertex|double-torus|times_torus": {
+    "True": 35
+   },
+   "triangle-edge+vertex|hyperbolic|period": {
+    "True": 1
+   },
+   "triangle-edge+vertex|hyperbolic|transient": {
+    "True": 1
+   }
+  }
+ }
+}
