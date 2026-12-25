@@ -1,0 +1,1882 @@
+[
+ {
+  "lattice": "square",
+  "surface": "torus",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "torus",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "torus",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "torus",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "torus",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "torus",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "plane",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 159,
+  "law_broken": 0,
+  "cells_with_odd_count": 44
+ },
+ {
+  "lattice": "square",
+  "surface": "plane",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 156,
+  "law_broken": 0,
+  "cells_with_odd_count": 48
+ },
+ {
+  "lattice": "square",
+  "surface": "plane",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 141,
+  "law_broken": 0,
+  "cells_with_odd_count": 58
+ },
+ {
+  "lattice": "square",
+  "surface": "plane",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 17,
+  "law_broken": 0,
+  "cells_with_odd_count": 56
+ },
+ {
+  "lattice": "square",
+  "surface": "plane",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 153,
+  "law_broken": 0,
+  "cells_with_odd_count": 48
+ },
+ {
+  "lattice": "square",
+  "surface": "plane",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 143,
+  "law_broken": 0,
+  "cells_with_odd_count": 102
+ },
+ {
+  "lattice": "square",
+  "surface": "cylinder",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 124,
+  "law_broken": 0,
+  "cells_with_odd_count": 24
+ },
+ {
+  "lattice": "square",
+  "surface": "cylinder",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 32
+ },
+ {
+  "lattice": "square",
+  "surface": "cylinder",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 5,
+  "law_broken": 0,
+  "cells_with_odd_count": 48
+ },
+ {
+  "lattice": "square",
+  "surface": "cylinder",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 20,
+  "law_broken": 0,
+  "cells_with_odd_count": 30
+ },
+ {
+  "lattice": "square",
+  "surface": "cylinder",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 174,
+  "law_broken": 0,
+  "cells_with_odd_count": 40
+ },
+ {
+  "lattice": "square",
+  "surface": "cylinder",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 80
+ },
+ {
+  "lattice": "square",
+  "surface": "mobius",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 124,
+  "law_broken": 0,
+  "cells_with_odd_count": 24
+ },
+ {
+  "lattice": "square",
+  "surface": "mobius",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 32
+ },
+ {
+  "lattice": "square",
+  "surface": "mobius",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 5,
+  "law_broken": 0,
+  "cells_with_odd_count": 48
+ },
+ {
+  "lattice": "square",
+  "surface": "mobius",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 20,
+  "law_broken": 0,
+  "cells_with_odd_count": 30
+ },
+ {
+  "lattice": "square",
+  "surface": "mobius",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 174,
+  "law_broken": 0,
+  "cells_with_odd_count": 40
+ },
+ {
+  "lattice": "square",
+  "surface": "mobius",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 80
+ },
+ {
+  "lattice": "square",
+  "surface": "klein",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "klein",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "klein",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "klein",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "klein",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "klein",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "sphere",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "sphere",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "sphere",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "sphere",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "sphere",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "projective",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "projective",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "projective",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "projective",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "projective",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "projective",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "double-torus",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "double-torus",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "double-torus",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "double-torus",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "double-torus",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "double-torus",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "hyperbolic",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 142,
+  "law_broken": 0,
+  "cells_with_odd_count": 52
+ },
+ {
+  "lattice": "square",
+  "surface": "hyperbolic",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 152,
+  "law_broken": 0,
+  "cells_with_odd_count": 74
+ },
+ {
+  "lattice": "square",
+  "surface": "hyperbolic",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 143,
+  "law_broken": 0,
+  "cells_with_odd_count": 76
+ },
+ {
+  "lattice": "square",
+  "surface": "hyperbolic",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 160,
+  "law_broken": 0,
+  "cells_with_odd_count": 116
+ },
+ {
+  "lattice": "square",
+  "surface": "hyperbolic",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 148,
+  "law_broken": 0,
+  "cells_with_odd_count": 52
+ },
+ {
+  "lattice": "square",
+  "surface": "hyperbolic",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 147,
+  "law_broken": 0,
+  "cells_with_odd_count": 234
+ },
+ {
+  "lattice": "square",
+  "surface": "closed-hyperbolic",
+  "w": 30,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "closed-hyperbolic",
+  "w": 40,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "closed-hyperbolic",
+  "w": 90,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "closed-hyperbolic",
+  "w": 330,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "square",
+  "surface": "closed-hyperbolic",
+  "w": 900,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "torus",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "torus",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "torus",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "torus",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "torus",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "plane",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 148,
+  "law_broken": 0,
+  "cells_with_odd_count": 22
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "plane",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 159,
+  "law_broken": 0,
+  "cells_with_odd_count": 30
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "plane",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 162,
+  "law_broken": 0,
+  "cells_with_odd_count": 46
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "plane",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 25,
+  "law_broken": 0,
+  "cells_with_odd_count": 28
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "plane",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 159,
+  "law_broken": 0,
+  "cells_with_odd_count": 38
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "plane",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 159,
+  "law_broken": 0,
+  "cells_with_odd_count": 78
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "cylinder",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 124,
+  "law_broken": 0,
+  "cells_with_odd_count": 24
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "cylinder",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 32
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "cylinder",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 5,
+  "law_broken": 0,
+  "cells_with_odd_count": 48
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "cylinder",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 174,
+  "law_broken": 0,
+  "cells_with_odd_count": 40
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "cylinder",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 80
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "mobius",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 20,
+  "law_broken": 0,
+  "cells_with_odd_count": 30
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "klein",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "klein",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "klein",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "klein",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "klein",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "klein",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "double-torus",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "double-torus",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "double-torus",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "double-torus",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "double-torus",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "hyperbolic",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 148,
+  "law_broken": 0,
+  "cells_with_odd_count": 52
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "hyperbolic",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 133,
+  "law_broken": 0,
+  "cells_with_odd_count": 78
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "hyperbolic",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 156,
+  "law_broken": 0,
+  "cells_with_odd_count": 78
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "hyperbolic",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 140,
+  "law_broken": 0,
+  "cells_with_odd_count": 54
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "hyperbolic",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 140,
+  "law_broken": 0,
+  "cells_with_odd_count": 40
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "hyperbolic",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 136,
+  "law_broken": 0,
+  "cells_with_odd_count": 192
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 12,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 20,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 32,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 56,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 128,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 144,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 220,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 324,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 364,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 480,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 576,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 720,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 816,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 1012,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "hexagon",
+  "surface": "closed-hyperbolic",
+  "w": 1024,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "torus",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 144
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "torus",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 160
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "torus",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 120
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "plane",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 151,
+  "law_broken": 0,
+  "cells_with_odd_count": 112
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "plane",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 164,
+  "law_broken": 0,
+  "cells_with_odd_count": 128
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "plane",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 156,
+  "law_broken": 0,
+  "cells_with_odd_count": 134
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "plane",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 148,
+  "law_broken": 0,
+  "cells_with_odd_count": 184
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "plane",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 92
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "plane",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 146,
+  "law_broken": 0,
+  "cells_with_odd_count": 458
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "cylinder",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 132
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "cylinder",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 144
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "cylinder",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 240,
+  "law_broken": 0,
+  "cells_with_odd_count": 144
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "cylinder",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 100
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "cylinder",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 480
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "mobius",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 132
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "mobius",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 144
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "mobius",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 210
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "mobius",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 100
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "klein",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 144
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "klein",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 160
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "klein",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 120
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "sphere",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 144
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "sphere",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 160
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "sphere",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 168
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "sphere",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 120
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "sphere",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 60,
+  "law_broken": 0,
+  "cells_with_odd_count": 520
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "projective",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 144
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "projective",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 160
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "projective",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 120
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "double-torus",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 144
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "double-torus",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 160
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "double-torus",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 120
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "hyperbolic",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 157,
+  "law_broken": 0,
+  "cells_with_odd_count": 100
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "hyperbolic",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 160,
+  "law_broken": 0,
+  "cells_with_odd_count": 118
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "hyperbolic",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 162,
+  "law_broken": 0,
+  "cells_with_odd_count": 122
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "hyperbolic",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 156,
+  "law_broken": 0,
+  "cells_with_odd_count": 170
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "hyperbolic",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 150,
+  "law_broken": 0,
+  "cells_with_odd_count": 98
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "hyperbolic",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 162,
+  "law_broken": 0,
+  "cells_with_odd_count": 388
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "closed-hyperbolic",
+  "w": 56,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 56
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "closed-hyperbolic",
+  "w": 168,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 168
+ },
+ {
+  "lattice": "triangle-edge",
+  "surface": "closed-hyperbolic",
+  "w": 364,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 60,
+  "law_broken": 0,
+  "cells_with_odd_count": 364
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "torus",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "torus",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "torus",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "plane",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 150,
+  "law_broken": 0,
+  "cells_with_odd_count": 40
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "plane",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 141,
+  "law_broken": 0,
+  "cells_with_odd_count": 44
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "plane",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 158,
+  "law_broken": 0,
+  "cells_with_odd_count": 54
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "plane",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 139,
+  "law_broken": 0,
+  "cells_with_odd_count": 52
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "plane",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 154,
+  "law_broken": 0,
+  "cells_with_odd_count": 44
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "plane",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 161,
+  "law_broken": 0,
+  "cells_with_odd_count": 98
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "cylinder",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 124,
+  "law_broken": 0,
+  "cells_with_odd_count": 24
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "cylinder",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 32
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "cylinder",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 5,
+  "law_broken": 0,
+  "cells_with_odd_count": 48
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "cylinder",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 174,
+  "law_broken": 0,
+  "cells_with_odd_count": 40
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "cylinder",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 80
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "mobius",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 124,
+  "law_broken": 0,
+  "cells_with_odd_count": 24
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "mobius",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 32
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "mobius",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 20,
+  "law_broken": 0,
+  "cells_with_odd_count": 30
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "mobius",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 174,
+  "law_broken": 0,
+  "cells_with_odd_count": 40
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "klein",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "klein",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "klein",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "sphere",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 12
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "sphere",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 142,
+  "law_broken": 0,
+  "cells_with_odd_count": 12
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "sphere",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 155,
+  "law_broken": 0,
+  "cells_with_odd_count": 12
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "sphere",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 144,
+  "law_broken": 0,
+  "cells_with_odd_count": 12
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "sphere",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 158,
+  "law_broken": 0,
+  "cells_with_odd_count": 12
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "projective",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 151,
+  "law_broken": 0,
+  "cells_with_odd_count": 6
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "projective",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 152,
+  "law_broken": 0,
+  "cells_with_odd_count": 6
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "projective",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 134,
+  "law_broken": 0,
+  "cells_with_odd_count": 6
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "double-torus",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "double-torus",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 0,
+  "law_broken": 0,
+  "cells_with_odd_count": 0
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "hyperbolic",
+  "w": 12,
+  "h": 12,
+  "generations": 300,
+  "odd_births": 143,
+  "law_broken": 0,
+  "cells_with_odd_count": 98
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "hyperbolic",
+  "w": 16,
+  "h": 10,
+  "generations": 300,
+  "odd_births": 168,
+  "law_broken": 0,
+  "cells_with_odd_count": 112
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "hyperbolic",
+  "w": 24,
+  "h": 7,
+  "generations": 300,
+  "odd_births": 147,
+  "law_broken": 0,
+  "cells_with_odd_count": 98
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "hyperbolic",
+  "w": 15,
+  "h": 15,
+  "generations": 300,
+  "odd_births": 154,
+  "law_broken": 0,
+  "cells_with_odd_count": 170
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "hyperbolic",
+  "w": 20,
+  "h": 6,
+  "generations": 300,
+  "odd_births": 140,
+  "law_broken": 0,
+  "cells_with_odd_count": 80
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "hyperbolic",
+  "w": 40,
+  "h": 13,
+  "generations": 300,
+  "odd_births": 147,
+  "law_broken": 0,
+  "cells_with_odd_count": 358
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "closed-hyperbolic",
+  "w": 56,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 120,
+  "law_broken": 0,
+  "cells_with_odd_count": 56
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "closed-hyperbolic",
+  "w": 168,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 180,
+  "law_broken": 0,
+  "cells_with_odd_count": 168
+ },
+ {
+  "lattice": "triangle-edge+vertex",
+  "surface": "closed-hyperbolic",
+  "w": 364,
+  "h": 1,
+  "generations": 300,
+  "odd_births": 60,
+  "law_broken": 0,
+  "cells_with_odd_count": 364
+ }
+]
