@@ -203,9 +203,9 @@ PAGES = {
         "protocell",
     ),
     "protocell-chapter-3": (
-        "Protocell chapter 3: both systems grown from nothing",
-        "The swimmer and its second system grown together from random genomes, against the same "
-        "wirings grown onto a finished swimmer: building a part first did better.",
+        "Protocell chapter 3: growing two systems and controlling the senses",
+        "Compare ten evolved cells with a sensory valve. See how controlling the light signal "
+        "changes fitness in four worlds.",
         "protocell",
     ),
     "microwave-background": (
@@ -217,7 +217,7 @@ PAGES = {
     "grid-paths": (
         "Grid paths: what decides a best-path world's limit",
         "An open problem in a best-path grid world: the limit measured in over 130 simulated "
-        "worlds, 237 predictions written first, and a hazard rule held in 53 kinds.",
+        "worlds, 253 predictions, and a hazard rule held in 53 kinds.",
         "grid-paths",
     ),
     "lhc": (
@@ -764,6 +764,10 @@ def build(page: str, html_links: bool = False) -> str:
     if viewer:
         assets = (OUT / "assets/experiments.css", OUT / "assets/js/experiments.js")
         version = hashlib.sha256(b"".join(f.read_bytes() for f in assets)).hexdigest()[:12]
+    comparison = 'class="figure comparison"' in body
+    if comparison:
+        assets = (OUT / "assets/comparison.css", OUT / "assets/js/comparison.js")
+        compare_version = hashlib.sha256(b"".join(f.read_bytes() for f in assets)).hexdigest()[:12]
     head = HEAD.format(
         title=html.escape(title if page == "index" else f"{title} · {SITE_NAME}"),
         og_title=html.escape(title),
@@ -780,7 +784,8 @@ def build(page: str, html_links: bool = False) -> str:
             f'\n<link rel="stylesheet" href="assets/{page}.css{revision}">'
             if style.is_file()
             else ""
-        ) + (f'\n<link id="experiment-style" rel="stylesheet" href="assets/experiments.css?v={version}">' if viewer else ""),
+        ) + (f'\n<link id="experiment-style" rel="stylesheet" href="assets/experiments.css?v={version}">' if viewer else "")
+        + (f'\n<link rel="stylesheet" href="assets/comparison.css?v={compare_version}">' if comparison else ""),
         toggle=TOGGLE,
         structured=""
         if missing
@@ -797,6 +802,8 @@ def build(page: str, html_links: bool = False) -> str:
         scripts.append(f'<script src="assets/js/{page}.js{revision}"></script>')
     if viewer:
         scripts.append(f'<script src="assets/js/experiments.js?v={version}"></script>')
+    if comparison:
+        scripts.append(f'<script src="assets/js/comparison.js?v={compare_version}"></script>')
     notes = ""
     if active == "research":
         notes = f"    {FOOT_RESEARCH}\n"

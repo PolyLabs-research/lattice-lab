@@ -1,0 +1,46 @@
+/* The chart and its source table share a single set of readings. */
+.comparison { scroll-margin-top: 1rem; }
+.comparison .comparison-body { display:grid; gap: 26px; align-items:center; }
+.comparison p { margin:0; }
+.comparison .explain { display:grid; gap:14px; }
+.comparison .note { line-height:1.55; }
+.comparison .plot { display:grid; gap:13px; min-width:0; }
+.comparison .plot:empty { display:none; }
+.comparison .plot-controls { display:flex; flex-wrap:wrap; gap:7px; }
+.comparison .plot-controls button { min-height:40px; padding:7px 11px; }
+.comparison button[aria-pressed=true] { background:var(--cell); border-color:var(--cell); color:var(--paper); font-weight:600; }
+.comparison .reading { display:grid; gap:6px; }
+.comparison .chart-rows { display:grid; gap:12px; background:var(--paper); padding:20px; border-radius:8px; }
+.comparison .chart-row { display:grid; grid-template-columns: 8.7rem minmax(40px,1fr) 5rem; align-items:center; gap:12px; font-size:.92rem; }
+.comparison .chart-row b { text-align:right; font:500 .87rem var(--mono); }
+.comparison .rail { height:10px; border-radius:2px; background:var(--line); position:relative; }
+.comparison .rail span { position:absolute; background:var(--cell); height:100%; border-radius:2px; }
+.comparison .accent .rail span { background:var(--gold); }
+.comparison .rail i { position:absolute; border-left:2px solid var(--ink); top:-5px; bottom:-5px; }
+.comparison .rail em { position:absolute; top:50%; transform:translate(-50%,-50%); width:12px; height:12px; border:2px solid var(--paper); background:var(--ink); border-radius:50%; }
+.comparison tr.selected { background:color-mix(in srgb,var(--cell) 10%,transparent); }
+.comparison .table-box { max-width:100%; }
+.comparison .chart-row.current { color:var(--gold); font-weight:600; }
+.comparison .sub { color:var(--muted); font: .8rem/1.5 var(--mono); }
+.comparison .chart-row.group { border-top:1px solid var(--line); padding-top:12px; }
+.comparison .chart-rows.signed .chart-row { grid-template-columns: 3rem minmax(45px,1fr) 5rem; }
+.comparison .chart-rows.signed .rail { height:4px; }
+.comparison .chart-rows.signed .rail span { height:8px; top:-2px; }
+.comparison .chart-rows.signed .rail em { width:7px; height:7px; border-width:1px; }
+.comparison .chart-rows.signed .rail i { border-color: var(--muted); border-width:1px; top:-10px; bottom:-10px; }
+.comparison canvas { width:min(100%,370px); aspect-ratio:1; justify-self:center; }
+.comparison .surface-view { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+.comparison .surface-view[hidden] { display:none; }
+@media (min-width:850px) {
+  .comparison .comparison-body { grid-template-columns:minmax(0, .86fr) minmax(0, 1.4fr); gap:clamp(20px,4vw,64px); }
+  .comparison .explain h2 { max-width:23ch; line-height:1.2; }
+}
+@media (max-width:540px) {
+  .comparison { padding:16px; }
+  .comparison .chart-rows { padding:14px 10px; }
+  .comparison .chart-row { grid-template-columns: minmax(0,1fr) auto; gap:5px; }
+  .comparison .chart-row .rail { grid-column:1 / -1; grid-row:2; }
+  .comparison .chart-rows.signed .rail { grid-column:2; grid-row:1; }
+  .comparison .chart-rows.signed .chart-row { grid-template-columns:2.1rem minmax(32px,1fr) 4.4rem; }
+  .comparison .chart-row b { font-size:.81rem; }
+}

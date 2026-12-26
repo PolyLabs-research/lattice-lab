@@ -1,6 +1,6 @@
 {
   "_comment": "The commit on each repository's default branch that the website was last checked against. The nightly review (site/REVIEW.md) reads what has been committed since, and moves each commit forward when it opens its pull request. Change by hand only to make the review look again at older work.",
-  "reviewed": "2026-12-05",
+  "reviewed": "2026-12-26",
   "repos": {
     "lattice-lab": {
       "repo": "PolyLabs-research/lattice-lab",
@@ -38,7 +38,7 @@
     "protocell": {
       "repo": "PolyLabs-research/protocell",
       "public": true,
-      "commit": "820d067afe74f68bca7eea25c83000c0833dab85",
+      "commit": "e574b1cc0ea9de2f054695c58b31e177c0c912f4",
       "pages": [
         "protocell",
         "protocell-chapter-2",
@@ -48,7 +48,7 @@
     "microwave-background": {
       "repo": "tripptytrip/cmb_analysis",
       "public": true,
-      "commit": "fd30881053a9d88afea36553fe86213a45293359",
+      "commit": "2d39846c77bc7a934c13f27cbd1b02a9386bfa4f",
       "pages": [
         "microwave-background"
       ]
@@ -56,7 +56,7 @@
     "grid-paths": {
       "repo": "PolyLabs-research/grid-paths",
       "public": true,
-      "commit": "cf390156ce59c5cf86a23f1d0725be43bd4de2ea",
+      "commit": "8ab02de1c899c6e12a4658cb353c40c8555f1d44",
       "pages": [
         "grid-paths"
       ]
@@ -72,7 +72,7 @@
     "research-loop": {
       "repo": "PolyLabs-research/research-loop",
       "public": true,
-      "commit": "33a903ad40e4ac542a6c0935fe0f197c23c339a1",
+      "commit": "bd556a7220f2df51f525fbd5e08f94c2f0fcbea5",
       "pages": [
         "research-loop"
       ],
@@ -89,7 +89,7 @@
     "platos-key": {
       "repo": "PolyLabs-research/platos-key",
       "public": true,
-      "commit": "c8b7d57c3285472a506cb547a01bc8bdb118336c",
+      "commit": "9e1b93245849e2c8a9e9c08756844cf46dec7408",
       "pages": [
         "platos-key"
       ]
@@ -107,11 +107,11 @@
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",
       "public": true,
-      "commit": "e52ab30812b13543d01d75782118491e032eedaa",
+      "commit": "b0b19cb26c662d8c3c4f59b793b4f248cf359388",
       "pages": [
         "geometric-computation"
       ],
-      "note": "Check the three original experiments against explore.html and check.py. The former quantum section now links to Quantum Geometry. Earlier downloads remain available under their published URLs."
+      "note": "Check the three original experiments against explore.html and check.py. The former quantum section now links to Quantum Geometry. Earlier downloads remain available under their published URLs. Compare the lookup prices against costs.py and the public README."
     },
     "quantum-geometry": {
       "repo": "PolyLabs-research/quantum-geometry",
@@ -146,6 +146,15 @@
         "geometric-ai"
       ],
       "note": "Public summaries and the fourth-state illustration from REUSE.md and figures. See EXPERIMENTS.md for the instruction comparison."
+    },
+    "latticelife": {
+      "repo": "PolyLabs-research/gameoflife_advanced",
+      "public": true,
+      "commit": "59081884acf4949a480a694d18233fcce9cef101",
+      "pages": [
+        "lattice"
+      ],
+      "note": "See docs/surfaces.md for the glider comparison on the lattice programme page."
     }
   },
   "local_sources": {

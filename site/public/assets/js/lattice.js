@@ -262,3 +262,82 @@ numbersTable("lt-tests-table", ["Registered, 2026 (UTC)", "Line of work", "Test"
 function drawLatticeCharts() { drawSpread(); drawTests(); }
 drawLatticeCharts();
 onRedraw(drawLatticeCharts);
+
+// Conway's glider on a square sheet. Keep the run in memory for exact scrubbing.
+(() => {
+  const panel = document.querySelector('.surface-view');
+  const slider = $('generation'), play = $('glider-play');
+  const canvas = $('glider'), ctx = canvas.getContext('2d');
+  const n = 50, step = canvas.width / n;
+  const initial = [1, n+2, 2*n, 2*n+1, 2*n+2].map(i => i + 22*n + 22);
+  const buttons = [...panel.querySelectorAll('[data-surface]')];
+  const frames = [initial];
+  const grid = Array.from({length:n*n}, (_,i)=>i);
+  let timer;
+  function run(surface) {
+    frames.length = 1;
+    for (let t = 1; t <= Number(slider.max); t++) {
+      const live = new Set(frames[t-1]), counts = new Map();
+      for (const point of live) {
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          if (!dx && !dy) continue;
+          let x = point % n + dx, y = Math.floor(point/n) + dy;
+          if (surface === 'plane' && (x<0 || x>=n || y<0 || y>=n)) continue;
+          if (surface === 'klein' && (x<0 || x>=n)) y = n-1-y;
+          const i = ((y+n)%n)*n + (x+n)%n;
+          counts.set(i, (counts.get(i) || 0) + 1);
+        }
+      }
+      const next = [];
+      for (const [i, count] of counts) if (count === 3 || (count === 2 && live.has(i))) next.push(i);
+      frames.push(next);
+    }
+    draw();
+  }
+  function draw() {
+    const t = Number(slider.value), cells = frames[t];
+    const styles = getComputedStyle(canvas);
+    const colour = name => styles.getPropertyValue('--' + name);
+    ctx.fillStyle = colour('paper');
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    function paint(points, tone, inset) {
+      ctx.fillStyle = colour(tone);
+      for (const i of points) ctx.fillRect((i%n)*step+inset, Math.floor(i/n)*step+inset, step-inset*2, step-inset*2);
+    }
+    paint(grid, 'line', 3);
+    paint(new Set(frames.slice(0,t).flat()), 'cell-soft', 1);
+    paint(initial, 'gold', 0);
+    paint(cells, 'cell', 1);
+    for (const i of initial) if (cells.includes(i)) paint([i], 'gold', 4);
+    $('frame-number').textContent = t;
+    const same = points => points.length === cells.length && cells.every(i => points.includes(i));
+    const status = !t ? 'Starting position' : same(initial) ? 'Back at the start' :
+      same(frames[t-1]) ? 'Stationary block' : 'Moving glider';
+    $('glider-status').textContent = status + ' · ' + cells.length + ' live cells';
+  }
+  function pause() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = 'Play';
+  }
+  play.addEventListener('click', () => {
+    if (timer) return pause();
+    if (slider.value === slider.max) slider.value = 0;
+    play.textContent = 'Pause';
+    timer = setInterval(() => {
+      slider.stepUp();
+      draw();
+      if (slider.value === slider.max) pause();
+    }, 50);
+  });
+  slider.addEventListener('input', () => { pause(); draw(); });
+  buttons.forEach(button => button.addEventListener('click', () => {
+    pause();
+    buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+    run(button.dataset.surface);
+  }));
+  panel.hidden = false;
+  run('torus');
+  new MutationObserver(draw).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+})();
