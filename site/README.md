@@ -101,6 +101,16 @@ these changes when refreshing the demo. Check its panel
 selectors, controls and full version over HTTP with `preview.py`. Refresh its
 catalogue screenshot if the opening view changes.
 
+## Research comparisons
+
+The comparison figures in `src/` use an ordinary data table inside a disclosure.
+Edit that table to update the chart. The shared renderer in `public/assets/js/comparison.js`
+reads the values and labels from the table. Check the captions and the scale in
+`data-max` when adding measurements. The LatticeLife glider runs locally in
+`public/assets/js/lattice.js`. At generation 200 it should be back at the start on
+the torus, still moving on the Klein bottle and stationary on the flat sheet.
+At generation 400 it should also return on the Klein bottle.
+
 ## The nightly review
 
 Every night at about 2:40 UK time a scheduled Claude Code session checks the site against each

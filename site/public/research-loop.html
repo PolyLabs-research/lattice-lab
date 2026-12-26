@@ -27,6 +27,7 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=1d495b285833">
+<link rel="stylesheet" href="assets/comparison.css?v=e8e0909abb3d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/research-loop", "url": "https://polylabs-research.net/research-loop", "name": "Research loop and Kepler: finding the law in your data", "description": "Fit every candidate law to an experiment, record each prediction before the run that tests it, and say when none fits: the research loop and Kepler.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Research loop", "item": "https://polylabs-research.net/research-loop"}]}]}</script>
 </head>
 <body>
@@ -80,6 +81,34 @@
       logarithm came closest, within 7.8%.</strong></p>
   </header>
 
+  <section class="figure comparison" id="lab-go" aria-labelledby="lab-go-title"
+      data-compare="loop" data-choose="Choose a noise level" data-max="192" data-start="0" data-unit="Settled correctly">
+    <div class="comparison-body">
+      <div class="explain">
+        <div class="eyebrow">Registered benchmark · 25 December</div>
+        <h2 id="lab-go-title">When should a machine run another test?</h2>
+        <p>Give two strategies the same average budget. One spreads its runs over a fixed plan. The other chooses where to measure next and tries to disprove its answer. The second method, <code>lab go</code>, settled 125 of 192 questions correctly, against 93 for the fixed plan.</p>
+        <p class="note">Choose a noise level. A correct answer had to stay within 10% at every integer setting from 8 to 256. Two of the 127 answers the loop settled missed that mark. The single pass used fewer runs, so its score reflects a smaller budget.</p>
+        <a href="https://github.com/PolyLabs-research/research-loop/blob/main/docs/going-on.md#the-registered-run">Read the benchmark ↗</a>
+      </div>
+      <div class="plot"></div>
+    </div>
+    <details class="numbers">
+      <summary>All readings</summary>
+      <div class="table-box" role="region" aria-label="Choose a noise level" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Noise</th><th scope="col">Questions</th><th scope="col">Adaptive</th><th scope="col">Fixed plan</th><th scope="col">Single pass</th></tr></thead>
+          <tbody>
+            <tr data-note="Both main methods averaged 1,801 runs per question. The single pass used only 105."><th scope="row">All</th><td>192</td><td>125</td><td>93</td><td>28</td></tr>
+            <tr data-note="The adaptive and fixed plans each used 1,428 runs per question. The single pass used 230."><th scope="row">Normal</th><td>64</td><td>44</td><td>28</td><td>9</td></tr>
+            <tr data-note="The adaptive plan used 80 runs per question, the fixed plan 79 and the single pass 33."><th scope="row">Precise</th><td>64</td><td>43</td><td>37</td><td>17</td></tr>
+            <tr data-note="The adaptive plan used 3,896 runs per question, the fixed plan 3,897 and the single pass 51."><th scope="row">Very noisy</th><td>64</td><td>38</td><td>28</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
   <dl class="facts" aria-label="The research loop and Kepler in brief">
     <div><dt>Started</dt><dd>Kepler 14 October 2026; the loop 28 November 2026</dd></div>
     <div><dt>A question</dt><dd>How one y depends on one x, from runs of any experiment</dd></div>
@@ -103,7 +132,7 @@
       law's recorded predictions came to the held-out settings' true values, with a bound that
       holds for every law at once.</p>
     <p><strong>Inconclusive</strong> is the common answer on hard cases, and is meant to be. In the
-      loop's latest self-check, on synthetic data from known laws with 20 runs a setting, it named
+      loop's earlier self-check, on synthetic data from known laws with 20 runs a setting, it named
       an exponential in all 20 questions and a logarithm in 8, said inconclusive for the other 12,
       and named no wrong law. The laws come from Kepler's library or are written into the
       question; nothing proposes a new form. The loop is lattice-lab's law-discovery loop with the
@@ -254,8 +283,8 @@
 
   <section class="figure" aria-labelledby="rl-board-title">
     <div class="figure-head">
-      <h2 id="rl-board-title">Every run against what was written first, in order</h2>
-      <span class="eyebrow">28 November to 1 December 2026</span>
+      <h2 id="rl-board-title">How the runs compared with their predictions</h2>
+      <span class="eyebrow">28 November to 25 December 2026</span>
     </div>
     <div class="table-box">
       <table class="stack">
@@ -285,6 +314,11 @@
           <tr id="result-22"><td>Loop, settling times to L = 1024</td><td>The same eight rules on fresh soups at L = 1024, with an eased logarithm added. P1: the easing goes on, in at least 6 of 8 rules. P2: for triangle-edge B123/S012 the time is nearer the eased law's prediction than the logarithm's. P3: the eased law passes over the rules at once, and the plain logarithm fails</td><td><span class="badge bad">P3 failed</span> none fits: every law rejected (p below 0.00025); the closest, the logarithm, came within 7.6% of every tested setting. P2 held. P1 could not be judged as written: in three rules some soups did not repeat within the cap of 8,000 generations, and the loop left those rules out</td></tr>
           <tr id="result-23"><td>Kepler, medians</td><td>Summarised by their runs' medians, do settings get honest held-out tests?</td><td><span class="badge ok">all five marks passed</span> from 10 runs a setting a true law failed at the 1% level 0% to 0.8% of the time, a little cold, once the medians' errors were pooled over the settings; in the first look, with each median's own error taken as known, they had run hot. With normal scatter the median rejects a wrong law less often than the mean: 29% against 68% at 100 runs</td></tr>
           <tr id="result-24"><td>Loop, L = 1024, the three rules completed</td><td>After the verdict: the 37 soups that had not repeated, run again from their seeds with a cap of 256,000 generations, and judged on the predictions recorded before</td><td><span class="badge gold">P1 held at its bar, after the verdict</span> all 37 entered their final cycle at generation 37 to 66; their cycles are 9,240 to 65,520 generations long. Over all eight rules none fits still, the logarithm within 7.8%; the time at 1024 lies below its prediction in 6 of 8 rules, P1's bar. P2 unchanged, P3 still fails. The ledger's verdict stands</td></tr>
+          <tr id="result-25"><td><a href="https://github.com/PolyLabs-research/research-loop/blob/main/docs/missing-law.md">Missing law</a></td><td>Can a final measurement catch a misleading law?</td><td><span class="badge ok">six checks passed</span> When the true law was absent, misleading names fell from 53 to 14 in 360 questions. Adding the same setting to the initial pool left 47. On 300 questions with a listed truth, correct names fell from 102 to 97 with the final check.</td></tr>
+          <tr id="result-26"><td><a href="https://github.com/PolyLabs-research/research-loop/blob/main/docs/relations.md">Relations</a></td><td>Can one measurement predict the answer at a different size?</td><td><span class="badge ok">five checks passed</span> Nine false multipliers in 3,000 synthetic questions. All nine came from noisy cases with a real relation.</td></tr>
+          <tr id="result-27"><td><a href="https://github.com/PolyLabs-research/research-loop/blob/main/examples/ring-machines/README.md">Ring machines</a></td><td>Does the same method work on eleven small machines?</td><td><span class="badge gold">five of six held</span> All 66 predictions that could be checked at new sizes were right. One further prediction could not be verified in time. The nearest measured size would have given five correct answers. The method reached fewer targets than predicted within the time allowed.</td></tr>
+          <tr id="result-28"><td><a href="#lab-go">Adaptive testing</a></td><td>Can the loop choose where to measure next?</td><td><span class="badge ok">five checks passed</span> 125 correct settlements against 93 for the fixed plan. For all 48 questions with local features such as a narrow peak or a jump, the loop concluded that none of its laws fit.</td></tr>
+          <tr id="result-29"><td><a href="https://github.com/PolyLabs-research/research-loop/blob/main/examples/settling-times-go/README.md">Settling times</a></td><td>Can it estimate settling times at fifteen grid sizes from 8 to 512?</td><td><span class="badge gold">two of four held</span> The largest errors were 6.0% for the triangle rule and 7.2% for the square rule. The triangle received a logarithmic fit despite the prediction that no law would fit. The square’s 5.1% band was too narrow.</td></tr>
         </tbody>
       </table>
     </div>
@@ -293,17 +327,21 @@
   <section class="prose" aria-labelledby="rl-next-title">
     <h2 id="rl-next-title">Where it stands</h2>
     <p>The loop has been through self-checks on synthetic laws, real tables with known answers, a
-      question whose answer lattice-lab had, and one new registered question, whose verdict is none
+      question whose answer lattice-lab had, and a first registered question, whose verdict is none
       fits, with the logarithm closest. Each kind of data it handles has had a registered run in
       Kepler's benchmark; the run for errors in x failed a mark and stays failed. Medians came into
       the loop on 1 December, once Kepler's registered run of them had passed.
       <a href="grid-paths">Grid paths</a>, the first real project through the loop, needed
       laws the library could not express, and a question can now write its own.</p>
-    <p>What it does not do yet, by its own account: it asks about one x and one y; it tries only
-      the laws it is given; it does not use times that are only bounds; and its report has no
-      plot. The settling question added a lesson: a run that times out should be run again with a
-      longer cap, as lattice-lab does, and the loop has no way to ask for that. A cap set without
-      looking at earlier records cost three of eight rules their test until the completion.</p>
+    <p>After the first settling experiment, the loop gained a way to estimate how many
+      further runs a question needs. For the square rule it first reported that the budget
+      was too small. With more runs, its estimate came within 7.2% of the fresh measurements.
+      The triangle rule is a warning. The loop called it logarithmic and got close across the
+      tested sizes, even though a logarithm is not the exact law.</p>
+    <p>Only the adaptive report includes a plot. The loop still asks about one input and one output,
+      and cannot use a time known only to exceed a cut-off. A narrow feature can fall between
+      the settings it measures. Of 71 curves named in the benchmark, 19 gave misleading
+      predictions at twice the furthest setting.</p>
   </section>
 </main>
 <footer class="site-foot gutter">
@@ -324,5 +362,6 @@
 </footer>
 <script src="assets/lib.js?v=1d495b285833"></script>
 <script src="assets/js/research-loop.js?v=7e783f90fc7d"></script>
+<script src="assets/js/comparison.js?v=e8e0909abb3d"></script>
 </body>
 </html>

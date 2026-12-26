@@ -121,12 +121,30 @@
 
   <section id="latest" class="aside-split" aria-labelledby="latest-title">
     <div>
-      <div class="eyebrow">As of 21 December 2026</div>
+      <div class="eyebrow">As of 25 December 2026</div>
       <h2 id="latest-title">Latest findings</h2>
       <p>See what stood up to testing, where our predictions failed and how to repeat each check.</p>
       <a href="research">Browse all research</a>
     </div>
     <ol class="ledger" id="findings">
+      <li><span class="when">25 Dec</span><div class="what">
+        <p><a href="research-loop#lab-go">Where should the next measurement go?</a>
+          With the same average number of runs, an adaptive plan settled 125 of 192 questions
+          within tolerance. A fixed plan settled 93. Two of the adaptive answers missed the mark.</p>
+        <div class="receipt"><span class="badge ok">five checks passed</span><a href="https://github.com/PolyLabs-research/research-loop/blob/main/docs/going-on.md#the-registered-run">Registered benchmark</a></div>
+      </div></li>
+      <li><span class="when">24 Dec</span><div class="what">
+        <p><a href="lattice#surfaces">Follow a glider around a Klein bottle.</a>
+          On a 50 × 50 grid, reversing one edge join doubles the return time from
+          200 to 400 generations. Watch the same five cells cross three surfaces.</p>
+        <div class="receipt"><span class="badge muted">simulation</span><a href="https://github.com/PolyLabs-research/gameoflife_advanced/blob/main/docs/surfaces.md">Surface comparisons</a></div>
+      </div></li>
+      <li><span class="when">23 Dec</span><div class="what">
+        <p><a href="protocell-chapter-3#valve">Can a swimmer control what it senses?</a>
+          A valve raised median fitness from 0.502 to 0.589 for a keeper added to a finished swimmer.
+          None of the ten cells met the target in all five unseen worlds.</p>
+        <div class="receipt"><span class="badge gold">five runs per design</span><a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/prereg/stage15.md">Stage 15 results</a></div>
+      </div></li>
       <li><span class="when">21 Dec</span><div class="what">
         <p><a href="golden-families">Which primes belong to just one pair of sequences?</a>
           Three pairs drew almost equal counts of exclusive prime divisors. Cubing the label
@@ -139,6 +157,12 @@
           looked like one until its phase turned almost halfway round.</p>
         <div class="receipt"><span class="badge gold">computed series</span><a href="golden-spectrum#beats">Explore the beat at 521</a><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/site/golden-spectrum">Python checks</a></div>
       </div></li>
+      <li><span class="when">20 Dec</span><div class="what">
+        <p><a href="microwave-background#rings">How much sky makes a ring?</a>
+          Requiring half of each ring to be visible cut the median count of candidate
+          directions from 219 to 164 in simulations.</p>
+        <div class="receipt"><span class="badge muted">exploratory</span><a href="https://github.com/tripptytrip/cmb_analysis/blob/main/docs/decisions.md">Ring comparison · D46</a></div>
+      </div></li>
       <li><span class="when">19 Dec</span><div class="what">
         <p><a href="tiny-alphazero#budgets">What if we train the same chess network for longer?</a>
           With the same 31.9 million positions, two runs improved at both 88 million and 132 million samples against Stockfish at skill 5.</p>
@@ -148,33 +172,6 @@
         <p><a href="geometric-ai">Can three matches predict the fourth?</a>
           A translator passed all 24 checks when two training rules shaped the codes. With scrambled starts and only the range rule it passed none.</p>
         <div class="receipt"><span class="badge gold">exploratory</span><a href="https://github.com/PolyLabs-research/geometric-ai/blob/main/REUSE.md#predicting-a-missing-match">Geometric AI experiments</a></div>
-      </div></li>
-      <li><span class="when">16 Dec</span><div class="what">
-        <p><a href="quantum-geometry">How far can three switches imitate a qubit?</a>
-          Two readers with six shared choices match the singlet probabilities for 36 pairs
-          of settings. One extra measurement shows where the match ends.</p>
-        <div class="receipt"><span class="badge gold">restricted measurements</span><a href="quantum-geometry#bell-limit">Try the Bell comparison</a></div>
-      </div></li>
-      <li><span class="when">16 Dec</span><div class="what">
-        <p><a href="geometric-computation">Geometric computation</a>
-          Two switch readings tell us whether one cycle covers all 400 sites.
-          Try the walk, see how a comparison survives a read and choose where
-          to ask the next question on a cube.</p>
-        <div class="receipt"><span class="badge ok">checked on all inputs in two families</span><a href="https://github.com/PolyLabs-research/geometric-computation">Interactive examples and Python checks</a></div>
-      </div></li>
-      <li><span class="when">16 Dec</span><div class="what">
-        <p><a href="prime-geometry">When does a sum of primes come back?</a>
-          Geometry atlas and Primes follow exchanges along the edges of a cube. With five
-          pairs, no start returns in two turns at 161. At 163 exactly two starts do.
-          The proof gives the threshold for any number of disjoint pairs.</p>
-        <div class="receipt"><span class="badge ok">proved for fixed order</span><a href="prime-geometry#checks">Proof and reproducible counts</a></div>
-      </div></li>
-      <li><span class="when">15 Dec</span><div class="what">
-        <p><a href="geometry-atlas">The rule for every count, proved for hooks and at the top of every Jordan type.</a>
-          Using Kato's theorem, the rule in the lattice of Shoji's modules now holds by proof at every orbit of every
-          hook, at the top orbit of every Jordan type, and on the first block of every Jordan type with two long
-          columns. The top comes down to a two-alphabet form of Jing's theorem.</p>
-        <div class="receipt"><span class="badge gold">proved, using Kato's theorem</span><a href="https://github.com/PolyLabs-research/geometry-atlas/blob/main/docs/symmetry/note/lattice-shoji.pdf">The third note, Sections 6.4 and 6.5</a></div>
       </div></li>
     </ol>
     <button id="more-results" type="button" aria-expanded="false" aria-controls="findings" hidden>Show all findings</button>

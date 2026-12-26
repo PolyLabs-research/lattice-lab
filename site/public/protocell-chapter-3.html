@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Protocell chapter 3: both systems grown from nothing · PolyLabs Research</title>
-<meta name="description" content="The swimmer and its second system grown together from random genomes, against the same wirings grown onto a finished swimmer: building a part first did better.">
+<title>Protocell chapter 3: growing two systems and controlling the senses · PolyLabs Research</title>
+<meta name="description" content="Compare ten evolved cells with a sensory valve. See how controlling the light signal changes fitness in four worlds.">
 <link rel="canonical" href="https://polylabs-research.net/protocell-chapter-3">
 <meta property="og:url" content="https://polylabs-research.net/protocell-chapter-3">
 <meta property="og:site_name" content="PolyLabs Research">
-<meta property="og:title" content="Protocell chapter 3: both systems grown from nothing">
-<meta property="og:description" content="The swimmer and its second system grown together from random genomes, against the same wirings grown onto a finished swimmer: building a part first did better.">
+<meta property="og:title" content="Protocell chapter 3: growing two systems and controlling the senses">
+<meta property="og:description" content="Compare ten evolved cells with a sensory valve. See how controlling the light signal changes fitness in four worlds.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,7 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=1d495b285833">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/protocell-chapter-3", "url": "https://polylabs-research.net/protocell-chapter-3", "name": "Protocell chapter 3: both systems grown from nothing", "description": "The swimmer and its second system grown together from random genomes, against the same wirings grown onto a finished swimmer: building a part first did better.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Protocell", "item": "https://polylabs-research.net/protocell"}, {"@type": "ListItem", "position": 4, "name": "Chapter 3", "item": "https://polylabs-research.net/protocell-chapter-3"}]}]}</script>
+<link rel="stylesheet" href="assets/comparison.css?v=e8e0909abb3d">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/protocell-chapter-3", "url": "https://polylabs-research.net/protocell-chapter-3", "name": "Protocell chapter 3: growing two systems and controlling the senses", "description": "Compare ten evolved cells with a sensory valve. See how controlling the light signal changes fitness in four worlds.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Protocell", "item": "https://polylabs-research.net/protocell"}, {"@type": "ListItem", "position": 4, "name": "Chapter 3", "item": "https://polylabs-research.net/protocell-chapter-3"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -85,13 +86,48 @@
       than a master.</p>
   </header>
 
+  <section class="figure comparison" id="valve" aria-labelledby="valve-title"
+      data-compare="valve" data-choose="Choose a training world" data-max="0.7" data-start="0" data-unit="">
+    <div class="comparison-body">
+      <div class="explain">
+        <div class="eyebrow">Stage 15 · Five runs per design</div>
+        <h2 id="valve-title">What if the cell can turn down the light?</h2>
+        <p>A second network, the keeper, can now turn down or reverse the light signal the swimmer receives. Adding this valve to a finished swimmer raised median fitness from 0.502 to 0.589. Growing both systems together also gave 0.589, but one run scored just 0.359.</p>
+        <p class="note">Switch worlds to compare the ten champions. The target was to close 90% of the gap between standing still and the reference rule. Two met the performance criterion in all four training worlds. None met it in all five unseen worlds. Five runs per design give little evidence about how often a run fails.</p>
+        <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/prereg/stage15.md">Stage 15 test and predictions ↗</a>
+      </div>
+      <div class="plot"></div>
+    </div>
+    <details class="numbers">
+      <summary>All readings</summary>
+      <div class="table-box" role="region" aria-label="Choose a training world" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Champion</th><th scope="col">Mean</th><th scope="col">Home</th><th scope="col">Flicker</th><th scope="col">Spot</th><th scope="col">Shade</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Reference</th><td>0.591</td><td>0.598</td><td>0.609</td><td>0.552</td><td>0.605</td></tr>
+            <tr><th scope="row">Bolted 1</th><td>0.589</td><td>0.604</td><td>0.545</td><td>0.571</td><td>0.635</td></tr>
+            <tr><th scope="row">Bolted 2</th><td>0.593</td><td>0.615</td><td>0.556</td><td>0.564</td><td>0.636</td></tr>
+            <tr><th scope="row">Bolted 3</th><td>0.583</td><td>0.578</td><td>0.545</td><td>0.573</td><td>0.636</td></tr>
+            <tr><th scope="row">Bolted 4</th><td>0.575</td><td>0.576</td><td>0.515</td><td>0.572</td><td>0.636</td></tr>
+            <tr><th scope="row">Bolted 5</th><td>0.589</td><td>0.581</td><td>0.564</td><td>0.574</td><td>0.636</td></tr>
+            <tr><th scope="row">Grown 1</th><td>0.589</td><td>0.613</td><td>0.550</td><td>0.559</td><td>0.636</td></tr>
+            <tr><th scope="row">Grown 2</th><td>0.594</td><td>0.622</td><td>0.550</td><td>0.568</td><td>0.635</td></tr>
+            <tr><th scope="row">Grown 3</th><td>0.591</td><td>0.617</td><td>0.554</td><td>0.556</td><td>0.635</td></tr>
+            <tr><th scope="row">Grown 4</th><td>0.359</td><td>0.382</td><td>0.372</td><td>0.316</td><td>0.366</td></tr>
+            <tr><th scope="row">Grown 5</th><td>0.589</td><td>0.587</td><td>0.574</td><td>0.560</td><td>0.635</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
   <dl class="facts" aria-label="Chapter 3 in brief">
-    <div><dt>Ran</dt><dd>5 December 2026: stage 11</dd></div>
-    <div><dt>The wirings</dt><dd>Grown together, one network, and the master over two swimmers, each from random genomes</dd></div>
-    <div><dt>The world</dt><dd>As chapter 2's cells had it: 800 generations without harm, then both harms eased in, 1,200 generations in all</dd></div>
+    <div><dt>Ran</dt><dd>5 to 23 December 2026 · stages 11–15</dd></div>
+    <div><dt>Stage 11 wirings</dt><dd>Grown together, one network, and the master over two swimmers, each from random genomes</dd></div>
+    <div><dt>Stage 11 training</dt><dd>As chapter 2's cells had it: 800 generations without harm, then both harms eased in, 1,200 generations in all</dd></div>
     <div><dt>Compared with</dt><dd>Chapter 2's cells grown onto a finished swimmer, on the same starts</dd></div>
-    <div><dt>Status</dt><dd>On hold since 6 December 2026, nothing running</dd></div>
-    <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/chapter3.md">docs/chapter3.md</a> and the decisions log, D110 to D114</dd></div>
+    <div><dt>Status</dt><dd>Valve tested in four training worlds and five held back</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/chapter3.md">docs/chapter3.md</a> and the decisions log, D110 to D132</dd></div>
   </dl>
 
   <section class="prose" aria-labelledby="c3-q-title">
@@ -178,7 +214,7 @@
   <section class="figure" aria-labelledby="c3-board-title">
     <div class="figure-head">
       <h2 id="c3-board-title">Stage by stage</h2>
-      <span class="eyebrow">5 December 2026</span>
+      <span class="eyebrow">5 to 23 December 2026</span>
     </div>
     <div class="table-box">
       <table class="stack">
@@ -191,12 +227,17 @@
           <tr id="result-5"><td>11</td><td>Are the systems grown from nothing integrated?</td><td><span class="badge ok">yes, all three</span> told any fixed state, or with their senses held at their means, their champions lose 0.10 to 0.25 on average</td></tr>
           <tr id="result-6"><td>11</td><td>What does a master grown from nothing build?</td><td><span class="badge muted">a swimmer and a modifier</span> in every run one swimmer alone scores 0.44 to 0.60, against 0.605 for chapter 1's generalist, and the other 0.08 to 0.11. The record first gave 0.51 to 0.60 and corrected it on 6 December: one master's is 0.437</td></tr>
           <tr id="result-7"><td>11</td><td>In the five held-back worlds, is the order the same?</td><td><span class="badge muted">the same order</span> medians: grown together 0.338, one network 0.419, the master 0.425; grown together is 0.164 below chapter 2's bolted-on cell there, and every wiring from nothing is below its chapter 2 twin</td></tr>
+          <tr id="result-8"><td>12</td><td>Do the strongest cells need noise?</td><td><span class="badge muted">exploratory</span> Five predictions held and two failed. Turning noise off helped 29 champions and hurt nine. None of the 35 champions from the stronger chapter 2 designs needed it.</td></tr>
+          <tr id="result-9"><td>13</td><td>Does a layer close to the boundary between stable and unstable activity help?</td><td><span class="badge bad">no gain</span> Median fitness was 0.503 with the critical layer, 0.526 without it and 0.490 with matched noise. Two predictions held, three failed and one could not be tested.</td></tr>
+          <tr id="result-10"><td>14 · exploratory</td><td>Where can a second system steer an existing swimmer?</td><td><span class="badge muted">five sites tested</span> Five initial predictions held and six failed. Only reversing the sensory input worked in all four worlds. A hand-written rule there scored 0.561 against 0.179 for the unchanged swimmer.</td></tr>
+          <tr id="result-11"><td>14 · follow-up</td><td>How well does the hand-written rule work across the full test?</td><td><span class="badge gold">two of three held</span> Both swimmers met the criterion in three worlds. The first finished 0.006 below the best chapter 2 cell, outside the predicted tie.</td></tr>
+          <tr id="result-12"><td>15</td><td>Can evolution find a useful way to control the senses?</td><td><span class="badge gold">five of seven held</span> With a valve, the bolted design scored 0.575 to 0.593. It beat the hand-written rule by more than predicted. In one jointly grown run the swimmer changed and the valve went unused. No advantage for growing the systems together emerged.</td></tr>
         </tbody>
       </table>
     </div>
     <p class="note">The record is the
       <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/decisions.md">decisions
-      log</a>, D110 to D114, and the stage's plan,
+      log</a>, D110 to D132, and the initial plan,
       <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/prereg/stage11.md">docs/prereg/stage11.md</a>;
       the chapter so far is written up in
       <a href="https://github.com/PolyLabs-research/protocell/blob/main/docs/chapter3.md">docs/chapter3.md</a>.</p>
@@ -211,11 +252,10 @@
       Grown onto a finished swimmer it is level with bolted on
       (<a href="protocell-chapter-2">chapter 2</a>); grown from nothing it falls furthest
       behind, and the wiring that does best lets evolution build one part first.</p>
-    <p>The work has been on hold since 6 December 2026. The record names the questions it leaves:
-      what separates the grown-together runs that worked from those that failed, what the master's
-      second swimmer does, how often grown together finds a working cell, and whether another
-      search would change the order. Learning within a lifetime, and more than one cell, have not
-      been started.</p>
+    <p>Changing where the keeper acts made a larger difference. With a sensory valve, the
+      two designs finished level. Four of the five jointly grown swimmers retained the original
+      swimmer’s ability on its own. Flickering light still separates the best cells from the rest.
+      The <a href="#valve">ten runs above</a> cover one valve design and one search method.</p>
   </section>
 </main>
 <footer class="site-foot gutter">
@@ -236,5 +276,6 @@
 </footer>
 <script src="assets/lib.js?v=1d495b285833"></script>
 <script src="assets/js/protocell-chapter-3.js?v=084647c42c64"></script>
+<script src="assets/js/comparison.js?v=e8e0909abb3d"></script>
 </body>
 </html>
