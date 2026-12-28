@@ -173,6 +173,12 @@ PAGES = {
         "Explore two waves from the prime 521. See how a detector recovered 24 frequencies and how two pairs of primes connect to the Fibonacci number 1,597.",
         "primes",
     ),
+    "emergent-mathematics": (
+        "Emergent Mathematics | Geometry from yes and no answers",
+        "Rebuild a missing line, hide a clue, count dimensions and try addition modulo three. "
+        "Explore what can be recovered from relationships alone.",
+        "emergent-mathematics",
+    ),
     "geometric-ai": (
         "Geometric AI",
         "Can three matches translate the fourth between two neural networks? See what the networks learned and what still went wrong in a live decoder.",
@@ -290,6 +296,7 @@ PRIMARY = [
 NAV = [
     ("lattice", "lattice-lab"),
     ("primes", "Primes"),
+    ("emergent-mathematics", "Emergent Mathematics"),
     ("geometric-ai", "Geometric AI"),
     ("tiny-alphazero", "Tiny AlphaZero"),
     ("reckoner", "Reckoner"),
@@ -555,7 +562,7 @@ def structured(page: str) -> str:
 # The programmes whose pages hold a table of results, in the order the research catalogue shows them. The
 # research catalogue draws one cell for each row of each table, so it cannot say more than the pages do.
 RECORD_PAGES = [
-    "lattice", "primes", "geometric-ai", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
+    "lattice", "primes", "emergent-mathematics", "geometric-ai", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
     "research-loop", "platos-key", "geometry-atlas", "quantum-geometry", "organisation", "corpus-lens",
 ]
 # A programme's further pages whose tables of results join its own on the research catalogue, after it.

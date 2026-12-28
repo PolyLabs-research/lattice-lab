@@ -138,6 +138,15 @@
         "corpus-lens"
       ]
     },
+    "emergent-mathematics": {
+      "repo": "PolyLabs-research/emergent-mathematics",
+      "public": true,
+      "commit": "368c3bcdc30bca1203bd056b4b2e733dffed1c30",
+      "pages": [
+        "emergent-mathematics"
+      ],
+      "note": "The examples and offline edition share page.html, lab.js and lab.css. Run the repository checker before refreshing the diagrams."
+    },
     "geometric-ai": {
       "repo": "PolyLabs-research/geometric-ai",
       "public": true,
