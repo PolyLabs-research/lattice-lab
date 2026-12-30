@@ -25,6 +25,8 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+import experiment_series
+
 SITE = Path(__file__).resolve().parent
 SRC, OUT = SITE / "src", SITE / "public"
 
@@ -74,6 +76,11 @@ PAGES = {
         "Browse our experiments in mathematics, artificial intelligence, physics and artificial life. "
         "Explore the data, run demonstrations and check our results.",
         "research",
+    ),
+    "experiments": (
+        "The PolyLabs Experiments",
+        "Trace a shared mistake, recover a missing line or steer a cell. Try interactive experiments in maths, science and AI, then compare the research results.",
+        "experiments",
     ),
     "lattice": (
         "lattice-lab: cellular automaton laws, proved in Lean",
@@ -293,6 +300,7 @@ PAGES = {
 PRIMARY = [
     ("products", "Products & services"),
     ("research", "Research"),
+    ("experiments", "Experiments"),
     ("about", "About"),
     ("contact", "Contact"),
 ]
@@ -548,6 +556,9 @@ def structured(page: str) -> str:
                 ],
             },
         ]
+    if page == "experiments":
+        graph[0]["@type"] = "CollectionPage"
+        graph[0]["mainEntity"] = experiment_series.item_list(ORIGIN)
     if page == "investigations":
         media = f"{ORIGIN}/assets/investigations"
         graph[0]["video"] = {
@@ -749,6 +760,8 @@ def build(page: str, html_links: bool = False) -> str:
         body = number_rows(body)
     if page == "research":
         body = fill_record(body)
+    if page == "experiments":
+        body = experiment_series.render(body)
     # The 404 page is served at whatever path was missed, such as /proofs/nope, so its relative
     # links must resolve from the root on Firebase. Local copies use relative links.
     missing = page == "404"
@@ -766,8 +779,10 @@ def build(page: str, html_links: bool = False) -> str:
         (OUT / "assets/site.css").read_bytes() + (OUT / "assets/lib.js").read_bytes()
     ).hexdigest()[:12]
     revision = shell_revision
-    style = OUT / "assets" / f"{page}.css"
-    script = OUT / "assets" / "js" / f"{page}.js"
+    # experiments.js and experiments.css already drive the embedded programme demos.
+    asset_key = "experiment-series" if page == "experiments" else page
+    style = OUT / "assets" / f"{asset_key}.css"
+    script = OUT / "assets" / "js" / f"{asset_key}.js"
     if style.is_file() or script.is_file():
         content = b"".join(asset.read_bytes() for asset in (style, script) if asset.is_file())
         revision = "?v=" + hashlib.sha256(content).hexdigest()[:12]
@@ -787,6 +802,9 @@ def build(page: str, html_links: bool = False) -> str:
     elif page == "experiment-design":
         card = f"{ORIGIN}/assets/experiment-design/seven-gauges.png"
         card_alt = "Would you trust the majority? Five gauges point left and two point right. Their sources are unknown."
+    elif page == "experiments":
+        card = f"{ORIGIN}/assets/experiments/series.png"
+        card_alt = "The PolyLabs Experiments. Seven gauges, a missing line and a pair of waves."
     head = HEAD.format(
         title=html.escape(title if page == "index" else f"{title} · {SITE_NAME}"),
         og_title=html.escape(title),
@@ -797,7 +815,7 @@ def build(page: str, html_links: bool = False) -> str:
         preloads=PRELOADS,
         shell_revision=shell_revision,
         page_style=(
-            f'\n<link rel="stylesheet" href="assets/{page}.css{revision}">'
+            f'\n<link rel="stylesheet" href="assets/{asset_key}.css{revision}">'
             if style.is_file()
             else ""
         ) + (f'\n<link id="experiment-style" rel="stylesheet" href="assets/experiments.css?v={version}">' if viewer else "")
@@ -815,7 +833,7 @@ def build(page: str, html_links: bool = False) -> str:
     scripts = ['<script src="assets/data.js"></script>'] if section == "lattice" else []
     scripts.append(f'<script src="assets/lib.js{shell_revision}"></script>')
     if script.is_file():
-        scripts.append(f'<script src="assets/js/{page}.js{revision}"></script>')
+        scripts.append(f'<script src="assets/js/{asset_key}.js{revision}"></script>')
     if viewer:
         scripts.append(f'<script src="assets/js/experiments.js?v={version}"></script>')
     if comparison:
