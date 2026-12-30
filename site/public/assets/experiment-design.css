@@ -1,0 +1,104 @@
+/* Seven gauges. Position, names and text repeat the meaning of the two colours. */
+.design.wrap {
+  grid-template-columns: minmax(0,1fr);
+  padding: clamp(26px,4vw,54px) var(--gutter) 64px;
+  max-width: calc(1160px + 2 * var(--gutter));
+  gap: clamp(24px,3.5vw,44px);
+}
+.design-heading { display: grid; gap: 13px; }
+.design-heading .eyebrow, .design .notes .eyebrow { color: var(--cell); }
+.design-heading h1 { font-size: clamp(2.3rem,5.4vw,4.35rem); letter-spacing: -.047em; }
+.design-heading .lede { max-width: 73ch; }
+.design #experiment:not([hidden]) {
+  display: grid; grid-template-columns: minmax(0,1.9fr) minmax(19rem,1fr);
+  border: 1px solid var(--edge); border-radius: 16px; background: var(--panel);
+}
+.design .instrument { display: flex; flex-direction: column; min-width: 0; padding: clamp(14px,2.2vw,30px); }
+.design .readout {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 6px; font: 500 .81rem var(--mono); color: var(--muted);
+}
+.design .readout span:first-child { text-transform: uppercase; letter-spacing: .09em; }
+.design #credits { color: var(--gold); }
+.schematic {
+  flex: 1; display: grid; align-items: center;
+  margin: 18px 0; padding: 8px 0;
+  background-image: radial-gradient(circle, var(--edge) .8px, transparent 1px);
+  background-position: center; background-size: 16px 16px;
+}
+#gauges { display: block; width: 100%; overflow: visible; font: 500 20px var(--mono); text-anchor: middle; }
+#gauges .bank-a { color: var(--cell); }
+#gauges .bank-b { color: var(--gold); }
+#gauges .uncertain { color: var(--muted); font-size: 26px; }
+#gauges .count { fill: currentColor; font-size: 21px; }
+#gauges .wires { fill: none; stroke: currentColor; stroke-width: 3; }
+#gauges .wires > *, [data-step="1"] #gauges .uncertain .first,
+:is([data-step="2"],[data-step="3"]) #gauges .uncertain :is(.first,.second),
+[data-step="3"] #gauges .uncertain .third { display: none; }
+[data-step="1"] #gauges .wires .first,
+:is([data-step="2"],[data-step="3"]) #gauges .wires .second,
+[data-step="3"] #gauges .wires.third > * { display: initial; }
+.design .pulse-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; border-top: 1px solid var(--line); padding-top: 18px;
+}
+.design #reading { font-size: 1rem; line-height: 1.45; min-height: 3lh; align-content: center; }
+.design button { min-height: 44px; border-color: var(--edge); }
+.design .actions { display: grid; gap: 8px; flex: none; }
+.design #stop { color: var(--gold); border-color: var(--gold); }
+.design button:disabled { color: var(--muted); cursor: default; background: transparent; }
+.design button:enabled:hover { border-color: var(--cell); }
+.design #pulse {
+  flex: none; font: 600 1rem var(--text); padding: 12px 18px;
+  border-color: var(--cell); background: var(--cell); color: var(--paper);
+}
+.design #pulse:hover { background: color-mix(in srgb, var(--cell) 86%, var(--ink)); }
+.design .decision {
+  padding: clamp(18px,2.2vw,30px); display: grid; align-content: space-between;
+  gap: 20px; border-left: 1px solid var(--edge);
+}
+.design .decision h2 { font-size: 1.3rem; line-height: 1.22; margin: 8px 0 16px; }
+.design :is(.faults,.controls) { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.design .faults [aria-pressed="true"] { color: var(--gold); background: var(--gold-soft); border-color: var(--gold); font-weight: 600; }
+.design .verdict { line-height: 1.5; min-height: 8.6rem; }
+.design strong { font-weight: 600; font-size: 1.08rem; }
+.design p { margin: 0; color: var(--reading); text-wrap: pretty; }
+.design .verdict p { margin-top: 6px; }
+.design .launch {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: 1.25rem 2.5rem;
+}
+.design .launch p { margin-top: 8px; max-width: 62ch; }
+.design .cta a { border-color: var(--edge); padding: 0 15px; }
+.design .notes {
+  border-top: 1px solid var(--edge); padding-top: 36px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px 7%;
+}
+.design .notes .prose { align-content: start; }
+.design .scope { font-size: .95rem; }
+@media (max-width: 1030px) {
+  .design .pulse-row { flex-direction: column; align-items: stretch; }
+  .design .launch { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  .design #experiment:not([hidden]), .design .notes { grid-template-columns: minmax(0,1fr); }
+  .design .decision { border-left: 0; border-top: 1px solid var(--edge); gap: 16px; }
+  .design .verdict { min-height: 0; }
+  .design .schematic { margin: 10px 0; }
+  .design .decision h2 { font-size: 1.16rem; margin: 5px 0 12px; }
+  .design .pulse-row { gap: 12px; padding-top: 12px; }
+  .design .cta a { justify-content: center; }
+}
+@media (max-width: 560px) {
+  .design .cta a { width: 100%; }
+  .design .readout { font-size: .72rem; }
+  .design-heading .lede { font-size: 1.06rem; }
+  #gauges { font-size: 25px; }
+  #gauges .count { font-size: 32px; }
+  #right-count { transform: translateX(-10px); }
+  #gauges .uncertain { font-size: 32px; }
+}
+@media (max-width: 370px) {
+  .design button { padding-inline: 5px; font-size: .77rem; }
+  .design .readout { font-size: .66rem; }
+}

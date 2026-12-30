@@ -173,6 +173,11 @@ PAGES = {
         "Explore two waves from the prime 521. See how a detector recovered 24 frequencies and how two pairs of primes connect to the Fibonacci number 1,597.",
         "primes",
     ),
+    "experiment-design": (
+        "Golden Spectrum Experiment Design | Would you trust the majority?",
+        "Five gauges point left and two point right. Trace their sources, change the fault limit and decide whether one more measurement is worth paying for.",
+        "research",
+    ),
     "emergent-mathematics": (
         "Emergent Mathematics | Geometry from yes and no answers",
         "Rebuild a missing line, hide a clue, count dimensions and try addition modulo three. "
@@ -775,16 +780,20 @@ def build(page: str, html_links: bool = False) -> str:
     if comparison:
         assets = (OUT / "assets/comparison.css", OUT / "assets/js/comparison.js")
         compare_version = hashlib.sha256(b"".join(f.read_bytes() for f in assets)).hexdigest()[:12]
+    card, card_alt = CARD, CARD_ALT
+    if page == "investigations":
+        card = f"{ORIGIN}/assets/investigations/share.png"
+        card_alt = "Corpus Lens. Who approved the £48,600 payment? A fictional investigation in 60 seconds."
+    elif page == "experiment-design":
+        card = f"{ORIGIN}/assets/experiment-design/seven-gauges.png"
+        card_alt = "Would you trust the majority? Five gauges point left and two point right. Their sources are unknown."
     head = HEAD.format(
         title=html.escape(title if page == "index" else f"{title} · {SITE_NAME}"),
         og_title=html.escape(title),
         description=html.escape(description),
         indexing=indexing,
-        card=f"{ORIGIN}/assets/investigations/share.png" if page == "investigations" else CARD,
-        card_alt=html.escape(
-            "Corpus Lens. Who approved the £48,600 payment? A fictional investigation in 60 seconds."
-            if page == "investigations" else CARD_ALT
-        ),
+        card=card,
+        card_alt=html.escape(card_alt),
         preloads=PRELOADS,
         shell_revision=shell_revision,
         page_style=(
