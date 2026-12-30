@@ -87,6 +87,27 @@ its illustration in `figures/fourth-state.svg`.
 
 ## Interactive programmes
 
+### The PolyLabs Experiments
+
+The [collection](https://polylabs-research.net/experiments) links to public activities in
+their original research pages. The catalogue in `site/experiment_series.py` separates
+hands-on questions from comparisons that display saved results. Related exercises
+belong under `FOLLOW_UPS`. Keep the question numbers and existing URLs stable.
+The programme viewer recognises links to its labelled view buttons, including
+`/geometric-ai#view-compare`. The independent collection uses `experiment-series.css`
+and `experiment-series.js` to keep the programme viewer's own assets separate.
+
+For a new entry, include its first action, add a decorative diagram in
+`site/series_illustrations.py` and check the destination in `site/check_series.cjs`.
+The generator supplies the item list, card count and internal links. Rebuild with
+`python3 site/build_pages.py` and run `python3 site/check_site.py`. With Playwright
+and Chromium installed, run `node site/check_series.cjs` against the local preview
+on port 8000 or supply the origin to check as the first argument. To update the
+collection's share image from the three opening questions, run
+`node site/render_series_card.cjs`. Set `CHROME_BIN` to use an installed browser.
+
+### Seven gauges
+
 The [Experiment Design challenge](https://polylabs-research.net/experiment-design) replays
 the seven gauges from [Golden Spectrum Experiment Design 0.3.0](https://huggingface.co/spaces/Polylabs-research/golden-spectrum-experiment-design/tree/v0.3.0).
 It has a separate address from the Golden Spectrum prime-frequency study. Its three

@@ -136,6 +136,13 @@ sub, sup { line-height: 0; }
 }
 .subnav a[aria-current="page"] { box-shadow: inset 0 -2px var(--cell); }
 .site-head [hidden] { display: none; }
+@media (min-width: 801px) and (max-width: 1000px) {
+  .site-head .bar { column-gap: 14px; }
+  .site-head .brand { gap: 8px; }
+  .site-head .brand-name { font-size: 1.13rem; }
+  .primary-nav { column-gap: 14px; font-size: .93rem; }
+  .primary-nav a:last-child { padding-inline: 12px; }
+}
 @media (max-width: 800px) {
   .site-head .bar { flex-wrap: wrap; padding-block: 14px; gap: 8px; }
   .site-head .brand { gap: 8px; }

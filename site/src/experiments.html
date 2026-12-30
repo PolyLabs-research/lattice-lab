@@ -1,0 +1,57 @@
+<main class="wrap gutter collection">
+  <header class="series-intro">
+    <h1>The PolyLabs <span>Experiments</span></h1>
+    <div>
+      <p>Make a prediction, then put it to the test. Explore <a href="#shelf"><!--run-count--> hands-on experiments</a>
+        and <a href="#comparisons"><!--comparison-count--> comparisons</a> from our research.</p>
+      <button id="surprise" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h3c5 0 8 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3-1 5-4M14 9c2-2 2-3 5-3h3m-4-4 4 4-4 4"/></svg>
+        Pick one for me
+      </button>
+    </div>
+  </header>
+
+  <section id="shelf" aria-label="Browse the experiments">
+    <h2 class="series-a11y">Hands-on experiments</h2>
+    <div class="series-tools" hidden>
+      <div class="series-topics" role="group" aria-label="Filter by subject">
+        <button type="button" data-filter="all" aria-pressed="true">All subjects</button>
+        <!--subjects-->
+      </div>
+      <label class="series-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="series-search" type="search" aria-label="Search experiments and comparisons" placeholder="Search experiments" maxlength="80">
+      </label>
+    </div>
+    <div class="series-status" hidden>
+      <span role="status" aria-live="polite"></span>
+      <button type="button" id="clear-series">Clear filters</button>
+    </div>
+    <div id="runs" class="series-grid">
+      <!--experiments-->
+    </div>
+  </section>
+
+  <section id="comparisons" aria-labelledby="comparisons-title">
+    <h2 id="comparisons-title">Compare recorded results</h2>
+    <p>Change the setting to inspect the measurements we saved. These charts let you compare earlier runs without repeating the studies.</p>
+    <div class="comparison-list">
+      <!--comparisons-->
+    </div>
+  </section>
+
+  <section class="series-foot">
+    <div>
+      <h2>What would change your answer?</h2>
+      <p>Tell us which experiment you tried, what you expected and what happened. A counterexample can give us our next experiment.</p>
+      <div class="quick-links">
+        <a href="contact.html">Send a question</a>
+        <a href="research.html#record">Explore the research record</a>
+      </div>
+    </div>
+    <div>
+      <h2>How to use the collection</h2>
+      <p>Each question opens the original study at the activity. The diagrams here illustrate the questions. The activities use simulations, worked examples or data from earlier tests. AI tools helped us research, build and write them.</p>
+    </div>
+  </section>
+</main>
