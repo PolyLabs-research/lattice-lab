@@ -87,6 +87,19 @@ its illustration in `figures/fourth-state.svg`.
 
 ## Interactive programmes
 
+The [Experiment Design challenge](https://polylabs-research.net/experiment-design) replays
+the seven gauges from [Golden Spectrum Experiment Design 0.3.0](https://huggingface.co/spaces/Polylabs-research/golden-spectrum-experiment-design/tree/v0.3.0).
+It has a separate address from the Golden Spectrum prime-frequency study. Its three
+replies and prices come from page one of the [research note](public/assets/experiment-design/when-can-we-stop-measuring.pdf).
+The fault limit is an assumption. Keep changes to it independent of the pulse history.
+The site serves the challenge, PDF and share image locally. The full demo opens on request.
+
+After rebuilding, run `node site/check_experiment_design.cjs` with the local preview
+on port 8000. Pass another origin as the first argument to check a different deployment.
+Run `node site/render_experiment_card.cjs` to refresh the 1200 × 630 preview from the
+opening gauges. Both scripts use Playwright and Chromium. Set `CHROME_BIN` to select
+an installed browser.
+
 Geometry Atlas, Geometric AI and Protocell each have an `#experiment` and a
 `#research` section. Edit the programme in `src/`. Each button names a local
 demo and a panel in that document. Keep the full research record and existing

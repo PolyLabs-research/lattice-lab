@@ -1,0 +1,134 @@
+<main class="wrap gutter design">
+  <header class="design-heading">
+    <div class="eyebrow">Golden Spectrum Experiment Design</div>
+    <h1>Would you trust the majority?</h1>
+    <p class="lede">Five gauges point left. Two point right. If several share a source, one mistake
+      can look like five votes. You have 11 credits to find out which way to go.</p>
+  </header>
+
+  <section id="experiment" aria-label="Seven-gauge simulation" hidden>
+    <div class="instrument">
+      <div class="readout"><span>Signal monitor</span><span id="credits">11 credits left</span></div>
+      <div class="schematic">
+        <svg id="gauges" viewBox="0 0 756 235" role="img" aria-label="Five gauges point left and two point right. Their connections are unknown.">
+          <defs>
+            <g id="dial">
+              <circle r="44" fill="var(--paper)" stroke="var(--edge)" stroke-width="2"/>
+              <path d="M-35 3 A35 35 0 0 1 35 3" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="1.8 5.45"/>
+              <path d="M0 -39V-29 M-33 -16l8 5 M33 -16l-8 5" stroke="currentColor" stroke-width="3"/>
+              <circle r="23" fill="currentColor" opacity=".06"/>
+            </g>
+            <g id="needle" fill="currentColor">
+              <path d="M-29 -20 L3 -4 L10 7 L-4 3Z"/><circle r="6"/>
+              <circle r="2.5" fill="var(--paper)"/>
+            </g>
+            <g id="left"><use href="#dial"/><use href="#needle"/></g>
+            <g id="right"><use href="#dial"/><use href="#needle" transform="scale(-1 1)"/></g>
+            <g id="unknown">
+              <path d="M0 0v45" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/>
+              <text y="67" fill="currentColor">?</text>
+            </g>
+            <g id="terminal">
+              <circle r="10" stroke="currentColor" stroke-width="2" fill="var(--paper)"/>
+              <circle r="5" fill="currentColor"/>
+            </g>
+          </defs>
+          <g class="bank-a">
+            <use href="#left" x="54" y="63"/><use href="#left" x="156" y="63"/><use href="#left" x="258" y="63"/>
+            <use href="#left" x="360" y="63"/><use href="#left" x="462" y="63"/>
+            <g fill="currentColor">
+              <text x="54" y="91">A1</text><text x="156" y="91">A2</text><text x="258" y="91">A3</text>
+              <text x="360" y="91">A4</text><text x="462" y="91">A5</text>
+            </g>
+          </g>
+          <g class="bank-b">
+            <use href="#right" x="600" y="63"/><use href="#right" x="702" y="63"/>
+            <g fill="currentColor"><text x="600" y="91">B1</text><text x="702" y="91">B2</text></g>
+          </g>
+          <g transform="translate(0 108)" class="uncertain">
+            <g class="first"><use href="#unknown" x="54"/><use href="#unknown" x="156"/><use href="#unknown" x="258"/></g>
+            <g class="second"><use href="#unknown" x="360"/><use href="#unknown" x="462"/></g>
+            <g class="third"><use href="#unknown" x="600"/><use href="#unknown" x="702"/></g>
+          </g>
+          <g class="wires bank-a">
+            <g class="first">
+              <path d="M54 108v20q0 12 12 12h78q12 0 12 12v22 M156 108v66 M258 108v20q0 12-12 12h-78q-12 0-12 12v22"/>
+              <use href="#terminal" x="156" y="174"/>
+            </g>
+            <g class="second">
+              <path d="M54 108v20q0 12 12 12h384q12 0 12-12v-20 M156 108v32 M258 108v66 M360 108v32"/>
+              <use href="#terminal" x="258" y="174"/>
+            </g>
+          </g>
+          <g class="wires bank-b third">
+            <path d="M600 108v66 M702 108v66"/>
+            <use href="#terminal" x="600" y="174"/><use href="#terminal" x="702" y="174"/>
+          </g>
+          <text class="bank-a count" id="left-count" x="258" y="221">1–5 sources</text>
+          <text class="bank-b count" id="right-count" x="651" y="221">1–2 sources</text>
+        </svg>
+      </div>
+      <div class="pulse-row">
+        <div id="reading" role="status" aria-atomic="true"></div>
+        <div class="actions">
+          <button type="button" id="pulse">Pulse A1 · 4 credits</button>
+          <button type="button" id="stop" hidden>Stop and save 3</button>
+        </div>
+      </div>
+    </div>
+    <div class="decision">
+      <div>
+        <div class="eyebrow">Your assumption</div>
+        <h2 id="limit-label">How many sources could be wrong at once?</h2>
+        <div class="faults" role="group" aria-labelledby="limit-label">
+          <button type="button" aria-pressed="true" data-limit="1">Up to 1</button>
+          <button type="button" aria-pressed="false" data-limit="2">Up to 2</button>
+        </div>
+      </div>
+      <div class="verdict" role="status" aria-atomic="true">
+        <strong id="verdict"></strong>
+        <p id="reason"></p>
+      </div>
+      <div class="controls"><button type="button" id="undo">Undo check</button><button type="button" id="reset">Start over</button></div>
+    </div>
+  </section>
+
+  <div class="launch">
+    <div>
+      <h2>Try all four experiments</h2>
+      <p>Trace shared errors in Sources, choose the next test in Wiring, lower its price in Design
+        and find the precision you need in Calibration.</p>
+    </div>
+    <div class="cta">
+      <a class="primary" href="https://polylabs-research-golden-spectrum-experiment-design.static.hf.space/">Open the full demo ↗</a>
+      <a href="https://huggingface.co/spaces/Polylabs-research/golden-spectrum-experiment-design">Hugging Face Space ↗</a>
+    </div>
+  </div>
+
+  <section id="research" class="notes" aria-labelledby="note-title">
+    <div class="prose">
+      <div class="eyebrow">Research note · 30 December 2026</div>
+      <h2 id="note-title">When can we stop measuring?</h2>
+      <p>After the first two checks, change the fault limit before you spend the last three credits.
+        The pulse still tells you something about the wiring. Can either possible reply settle the direction?</p>
+      <p>Each gauge copies one stable source. A pulse reaches every gauge on that source.
+        We pay two credits to send it and one per listener. We assume exact responses.
+        The pulse test can reveal a connection, but it cannot establish how many sources might fail together.</p>
+      <div class="quick-links">
+        <a href="assets/experiment-design/when-can-we-stop-measuring.pdf">Read the three-page PDF</a>
+        <a href="https://polylabs-research-golden-spectrum-experiment-design.static.hf.space/research.html">Read online ↗</a>
+      </div>
+    </div>
+    <div class="prose">
+      <div class="eyebrow">Open for independent review</div>
+      <h2>Can you break the assumption?</h2>
+      <p>Suppose two gauges have separate wiring but share one faulty calibration reference.
+        What is the cheapest check that would expose it?</p>
+      <p><a href="https://huggingface.co/spaces/Polylabs-research/golden-spectrum-experiment-design/discussions">Discuss your test on Hugging Face ↗</a></p>
+      <p class="scope">These simulations replay synthetic observations and calculate the consequences in your browser.
+        No live neural network or physical instrument is connected. AI tools helped with the research, code and writing.</p>
+      <p class="scope"><a href="https://huggingface.co/spaces/Polylabs-research/golden-spectrum-experiment-design/tree/v0.3.0">Version 0.3.0 and licences ↗</a>
+        · <a href="research-loop.html#lab-go">Related study in Research Loop</a></p>
+    </div>
+  </section>
+</main>
