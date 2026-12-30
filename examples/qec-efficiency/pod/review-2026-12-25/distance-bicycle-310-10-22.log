@@ -1,0 +1,3 @@
+bicycle-310-10-22 Z basis, 6 cycles: circuit distance at most 19 (by decoding, 63 trials, 433 s)
+bicycle-310-10-22 X basis, 6 cycles: circuit distance at most 24 (by decoding, 62 trials, 429 s)
+exit 0 after 862 s

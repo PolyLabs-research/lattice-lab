@@ -1,0 +1,7 @@
+{"command": "distance", "code": "toric-4", "basis": "Z", "level": "A", "schedule": null, "rounds": 4, "code_distance": 4, "fewest_faults_found": 4, "matching_graph": 4, "seconds": 0.18879251461476088}
+{"command": "distance", "code": "toric-4", "basis": "Z", "level": "B", "schedule": "one-kind-at-a-time", "rounds": 4, "code_distance": 4, "fewest_faults_found": 4, "matching_graph": 4, "seconds": 2.1421056631952524}
+{"command": "distance", "code": "toric-4", "basis": "Z", "level": "B", "schedule": "interleaved", "rounds": 4, "code_distance": 4, "fewest_faults_found": 4, "matching_graph": 4, "seconds": 1.7106658471748233}
+{"command": "distance", "code": "toric-4", "basis": "X", "level": "A", "schedule": null, "rounds": 4, "code_distance": 4, "fewest_faults_found": 4, "matching_graph": 4, "seconds": 0.0035106446593999863}
+{"command": "distance", "code": "toric-4", "basis": "X", "level": "B", "schedule": "one-kind-at-a-time", "rounds": 4, "code_distance": 4, "fewest_faults_found": 4, "matching_graph": 4, "seconds": 2.133332380093634}
+{"command": "distance", "code": "toric-4", "basis": "X", "level": "B", "schedule": "interleaved", "rounds": 4, "code_distance": 4, "fewest_faults_found": 4, "matching_graph": 4, "seconds": 1.374767767265439}
+{"command": "distance", "code": "toric-6", "basis": "Z", "level": "A", "schedule": null, "rounds": 6, "code_distance": 6, "fewest_faults_found": 6, "matching_graph": 6, "seconds": 0.025489386171102524}

@@ -1,0 +1,4 @@
+code            basis code distance  level A  B, one kind  B, interleaved   (matching graph's shortest in brackets)
+toric-4         Z                 4    4 (4)        4 (4)           4 (4)
+toric-4         X                 4    4 (4)        4 (4)           4 (4)
+exit 137 after 568 s

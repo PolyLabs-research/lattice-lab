@@ -1,0 +1,7 @@
+# bicycle-384-12-24-swapped order 12 (A213 B123) basis Z: at most 22 (seeded 22 from 56 seeds, from nothing 22)
+# bicycle-384-12-24-swapped order 12 (A213 B123) basis X: at most 22 (seeded 22 from 51 seeds, from nothing 23)
+# bicycle-384-12-24 order 0 (A123 B123) basis Z: at most 21 (seeded 21 from 46 seeds, from nothing 22)
+# bicycle-384-12-24 order 0 (A123 B123) basis X: at most 23 (seeded 23 from 100 seeds, from nothing 24)
+RESULT Q1 22
+CONTROL Q1 21
+RESULT Q2 1
