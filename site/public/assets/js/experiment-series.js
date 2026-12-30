@@ -74,7 +74,7 @@
     search.focus();
   });
   // Both header links refer to the complete set, even after a narrow search.
-  document.querySelectorAll(".series-intro a").forEach(a => a.addEventListener("click", reset));
+  document.querySelectorAll('.series-intro a[href^="#"]').forEach(a => a.addEventListener("click", reset));
   window.addEventListener("pageshow", restore);
   restore();
 })();

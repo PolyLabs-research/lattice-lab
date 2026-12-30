@@ -97,6 +97,11 @@ The programme viewer recognises links to its labelled view buttons, including
 `/geometric-ai#view-compare`. The independent collection uses `experiment-series.css`
 and `experiment-series.js` to keep the programme viewer's own assets separate.
 
+The [field guide](public/assets/experiments/field-guide.pdf) is the dated 30 December
+2026 edition. Its three pages link to the original 16 activities and 10 comparisons.
+The site catalogue can grow independently. The [first puzzle sheet](public/assets/experiments/seven-gauges.pdf)
+leaves the last test open for discussion. Both handouts have QR codes.
+
 For a new entry, include its first action, add a decorative diagram in
 `site/series_illustrations.py` and check the destination in `site/check_series.cjs`.
 The generator supplies the item list, card count and internal links. Rebuild with
