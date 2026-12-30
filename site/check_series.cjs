@@ -47,6 +47,8 @@ const tests = [
   }],
   ['/digit-maps#explore', async p => {
     await p.click('a[href$="/digit-maps-3d.html"]');
+    // The input exists before the inline explorer finishes streaming and sets its base.
+    await p.waitForFunction(() => Number(document.getElementById('base')?.value) >= 2);
     const previous = Number(await p.inputValue('#base'));
     await p.click('#nextB');
     assert.equal(Number(await p.inputValue('#base')), previous + 1);
