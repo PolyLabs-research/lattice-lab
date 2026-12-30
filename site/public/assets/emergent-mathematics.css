@@ -27,6 +27,25 @@
 .em-heading { gap: 12px; margin-bottom: -12px; }
 .em-heading .quick-links { margin-top: 3px; }
 .em-lab .em-heading .lede { max-width: 68ch; }
+.em-example { display: grid; grid-template-columns: 1fr auto; gap: var(--pad); align-items: center; }
+.em-example p + p { margin-top: 12px; }
+.em-factors { display: grid; justify-items: center; gap: 8px; }
+.em-grids { display: flex; gap: clamp(12px, 2vw, 28px); }
+.em-grids table { min-width: 0; width: auto; }
+.em-grids th, .em-grids td {
+  width: clamp(31px, 8vw, 40px); height: clamp(31px, 8vw, 40px); padding: 0;
+  border: none; vertical-align: middle; text-align: center; font: .9rem var(--mono);
+}
+.em-grids td { border: 1px solid var(--line); background: var(--panel); color: var(--cell); font-size: 1.2rem; }
+.em-factors label {
+  display: flex; align-items: center; gap: 8px; min-height: 42px; cursor: pointer;
+  font: .9rem var(--mono); accent-color: var(--cell);
+}
+.em-factors input { width: 1rem; height: 1rem; margin: 0; cursor: pointer; }
+.em-factors:has(input:checked) th { visibility: hidden; }
+@media (max-width: 840px) {
+  .em-example { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
 .em-lab .quick-links { display: flex; gap: 8px 22px; flex-wrap: wrap; }
 .em-intro { display: flex; align-items: baseline; gap: 14px; }
 .em-no { color: var(--gold); font: 500 1rem var(--mono); }

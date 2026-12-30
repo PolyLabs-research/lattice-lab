@@ -2,8 +2,39 @@
   <header class="em-heading">
     <div class="eyebrow">PolyLabs Research · Golden Spectrum studies</div>
     <h1>Emergent Mathematics</h1>
-    <p class="lede">We erased the names, numbers and coordinates. Could we recover the geometry from a table of yes and no answers?</p>
+    <p class="lede">If we erase the numbers and keep only the relationships, how much mathematics can we recover?</p>
+    <div class="em-example">
+      <div class="em-copy">
+        <p>Suppose every pair in a group of three numbers shares a prime factor. Does one prime have to divide all three?</p>
+        <p>Try <strong>6, 10 and 12</strong>. All three are even. Now swap <strong>12</strong> for <strong>15</strong>. Each pair still shares a prime factor (2, 3 or 5), but no prime divides all three.</p>
+        <p>Each dot means the prime on the left divides the number above it. <strong>Hide the numbers.</strong> Can you still tell which group has a common prime factor?</p>
+      </div>
+      <div class="em-factors">
+        <div class="em-grids">
+          <table aria-label="First group">
+            <thead><tr><th aria-label="Prime"></th><th>6</th><th>10</th><th>12</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2</th><td>●</td><td>●</td><td>●</td></tr>
+              <tr><th scope="row">3</th><td>●</td><td></td><td>●</td></tr>
+              <tr><th scope="row">5</th><td></td><td>●</td><td></td></tr>
+            </tbody>
+          </table>
+          <table aria-label="Second group">
+            <thead><tr><th aria-label="Prime"></th><th>6</th><th>10</th><th>15</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2</th><td>●</td><td>●</td><td></td></tr>
+              <tr><th scope="row">3</th><td>●</td><td></td><td>●</td></tr>
+              <tr><th scope="row">5</th><td></td><td>●</td><td>●</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <label><input type="checkbox"> Hide the numbers</label>
+      </div>
+    </div>
+    <p class="em-copy">Both grids have six dots. Only the first has a full row. You’ve recovered a fact about three numbers without knowing any of them.</p>
+    <p class="em-copy">In the Golden Spectrum studies, we did the same with tables built from sequences of numbers. How much can the pattern of dots tell us about the rule behind a sequence? Can we even recover geometry and arithmetic?</p>
     <div class="quick-links">
+      <a href="#experiment">Missing line</a>
       <a href="#clues">Twenty clues</a>
       <a href="#dimension">Dimension</a>
       <a href="#addition">Addition</a>
@@ -18,7 +49,8 @@
       <span class="em-no">01</span>
       <div>
         <h2 id="em-first">The line nobody saw</h2>
-        <p>Each test picks out the points on one line. One test and one point are missing. In this plane, every line has four points and every point lies on four lines.</p>
+        <p>This time, each column stands for a point and each row for a line. A dot means the point lies on that line. In this geometry, every line contains four points and every point lies on four lines.</p>
+        <p>One row and one column are missing. Which four points belong on the missing line?</p>
       </div>
     </div>
     <div class="em-box em-interactive" id="em-plane" hidden>
@@ -202,7 +234,7 @@
     <div class="quick-links em-sources">
       <a href="assets/emergent-mathematics/summary.pdf">Illustrated summary · PDF</a>
       <a href="https://github.com/PolyLabs-research/emergent-mathematics">GitHub &amp; verification code</a>
-      <a href="https://github.com/PolyLabs-research/emergent-mathematics/releases/download/v0.1.0/explore.html">Download the experiments</a>
+      <a href="https://github.com/PolyLabs-research/emergent-mathematics/releases/download/v0.1.1/explore.html">Download the experiments</a>
       <a href="https://github.com/tripptytrip/golden-spectrum/tree/v0.25.0">Original studies</a>
     </div>
   </section>
