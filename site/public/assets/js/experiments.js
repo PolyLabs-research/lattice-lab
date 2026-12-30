@@ -95,7 +95,8 @@
 
   choices.forEach(button => button.addEventListener('click', () => show(button)));
   stage.hidden = false;
-  show(choices[0]);
+  const linkedChoice = () => choices.find(button => button.id && button.id === location.hash.slice(1));
+  show(linkedChoice() || choices[0]);
 
   function updateExpand() {
     expand.textContent = readers.every(d => d.open) ? 'Collapse all' : 'Expand all';
@@ -115,10 +116,12 @@
   function reveal() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
+    const choice = linkedChoice();
+    if (choice && choice !== current) show(choice);
     for (let node = target.parentElement; node; node = node.parentElement) {
       if (node.tagName === 'DETAILS') node.open = true;
     }
-    requestAnimationFrame(() => target.scrollIntoView());
+    requestAnimationFrame(() => (choice ? stage : target).scrollIntoView());
   }
   window.addEventListener('hashchange', reveal);
   window.addEventListener('load', reveal);

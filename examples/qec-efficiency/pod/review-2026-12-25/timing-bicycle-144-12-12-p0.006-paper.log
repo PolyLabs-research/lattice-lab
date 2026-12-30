@@ -1,0 +1,2 @@
+bicycle-144-12-12 p=0.006 basis both, 12 cycles: 24 of 60 failed (by kind (17, 16)); per cycle 4.168e-02 +- 8.5e-03; a shot: sample 0.012 ms, decode 2538.30 ms; settled by belief propagation 51, repaired 69; model 1.1 s
+exit 0 after 154 s

@@ -26,8 +26,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-sans-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/site.css?v=1d495b285833">
-<link id="experiment-style" rel="stylesheet" href="assets/experiments.css?v=9a4588af2703">
+<link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
+<link id="experiment-style" rel="stylesheet" href="assets/experiments.css?v=b945acd13829">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/geometric-ai", "url": "https://polylabs-research.net/geometric-ai", "name": "Geometric AI", "description": "Can three matches translate the fourth between two neural networks? See what the networks learned and what still went wrong in a live decoder.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometric AI", "item": "https://polylabs-research.net/geometric-ai"}]}]}</script>
 </head>
 <body>
@@ -52,6 +52,7 @@
     <nav class="nav primary-nav" id="navigation" aria-label="Main">
       <a href="products">Products &amp; services</a>
       <a href="research" aria-current="true">Research</a>
+      <a href="experiments">Experiments</a>
       <a href="about">About</a>
       <a href="contact">Contact</a>
     </nav>
@@ -81,9 +82,9 @@
         <button type="button" aria-pressed="true" data-demo="assets/experiments/geometric-ai.html" data-panel="#stamps"
           data-view="stamps" data-anchor="#stamps" data-help="Switch from Stamps to Depth to compare the ink. Flip clue A or B and watch the odds change.">Visual clues</button>
         <button type="button" aria-pressed="false" data-demo="assets/experiments/geometric-ai.html" data-panel="#compare"
-          data-view="compare" data-anchor="#compare" data-help="Each learner must predict whether a walk visits every point in one cycle. Pick a square to inspect a hidden example, or retrain the networks.">Learners</button>
+          id="view-compare" data-view="compare" data-anchor="#compare" data-help="Each learner must predict whether a walk visits every point in one cycle. Pick a square to inspect a hidden example, or retrain the networks.">Learners</button>
         <button type="button" aria-pressed="false" data-demo="assets/experiments/geometric-ai.html" data-panel="#learner"
-          data-view="learner" data-anchor="#learner" data-help="Hide some switch settings. Can a learner decide whether a walk forms one cycle by reading only two switches?">Rules</button>
+          id="view-learner" data-view="learner" data-anchor="#learner" data-help="Hide some switch settings. Can a learner decide whether a walk forms one cycle by reading only two switches?">Rules</button>
       </div>
       <a class="full-version" href="assets/experiments/geometric-ai.html" target="_blank" rel="noopener">Open full version ↗</a>
     </div>
@@ -206,7 +207,7 @@
     <p class="colophon">No tracking. Fonts served locally. <a href="https://github.com/PolyLabs-research/lattice-lab/commits/main/site/src/geometric-ai.html">This page's history</a> is public.</p>
   </div>
 </footer>
-<script src="assets/lib.js?v=1d495b285833"></script>
-<script src="assets/js/experiments.js?v=9a4588af2703"></script>
+<script src="assets/lib.js?v=c513d23d2adf"></script>
+<script src="assets/js/experiments.js?v=b945acd13829"></script>
 </body>
 </html>

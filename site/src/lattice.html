@@ -27,6 +27,40 @@
     </figure>
   </section>
 
+  <section class="figure comparison" id="surfaces" aria-labelledby="surface-title">
+    <div class="comparison-body">
+      <div class="explain">
+        <div class="eyebrow">LatticeLife · Surface explorer</div>
+        <h2 id="surface-title">Where does the glider go when it reaches the edge?</h2>
+        <p>Five live squares form a glider. Each generation follows the same rule. Change
+          how the edges meet and the same glider can come back reversed, return unchanged
+          or settle into a block.</p>
+        <p>On a 50 × 50 torus the pattern returns after 200 generations. A Klein bottle
+          joins the left and right edges in reverse order. It takes 400 generations
+          to return to the same position and orientation.</p>
+        <p class="note">Choose a surface and scrub through the generations. Gold marks the
+          starting cells. The blue trail records past positions. This browser simulation
+          uses one start on three of LatticeLife’s nine surfaces.</p>
+        <a href="https://github.com/PolyLabs-research/gameoflife_advanced/blob/main/docs/surfaces.md">Read the 100-start comparison ↗</a>
+      </div>
+      <div class="surface-view" hidden>
+        <div class="plot-controls" role="group" aria-label="Join the edges">
+          <button type="button" data-surface="torus" aria-pressed="true">Torus</button>
+          <button type="button" data-surface="klein" aria-pressed="false">Klein bottle</button>
+          <button type="button" data-surface="plane" aria-pressed="false">Flat sheet</button>
+        </div>
+        <canvas id="glider" width="600" height="600" role="img" aria-label="Glider positions on a 50 by 50 grid" aria-describedby="glider-status"></canvas>
+        <div class="row">
+          <button type="button" id="glider-play">Play</button>
+          <label class="field" style="flex:1" for="generation"><span>Generation <output id="frame-number">200</output></span>
+            <input type="range" id="generation" min="0" max="400" value="200">
+          </label>
+        </div>
+        <div id="glider-status" role="status"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="prose" aria-labelledby="model-title">
     <div class="eyebrow">The model</div>
     <h2 id="model-title">A loop in which nobody marks their own work</h2>

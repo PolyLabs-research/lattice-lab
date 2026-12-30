@@ -99,6 +99,32 @@
     </details>
   </section>
 
+  <section class="figure comparison" id="read-cost" aria-labelledby="read-cost-title"
+      data-compare="cost" data-choose="Choose the lookup cost" data-max="140000" data-start="1" data-unit="Expected cost · observation units">
+    <div class="comparison-body">
+      <div class="explain">
+        <div class="eyebrow">Three branches · 12,000 decisions</div>
+        <h2 id="read-cost-title">When do fewer reads cost more?</h2>
+        <p>Suppose the first switch tells you which local reading to use, but checking that switch requires a remote lookup. With equally priced observations, the fitted two-read rule saves a third of the cost. At ten units per lookup, a fixed order costs less than the two-read rule. A decision tree costs less than either.</p>
+        <p class="note">Change the price of the lookup. Each local read costs one unit. All three strategies answer all 24 equally likely inputs correctly. The decision tree can change its next question after every answer. These totals exclude training, computation and latency.</p>
+        <a href="https://github.com/PolyLabs-research/geometric-computation/blob/main/costs.py">Run the cost calculator ↗</a>
+      </div>
+      <div class="plot"></div>
+    </div>
+    <details class="numbers">
+      <summary>All readings</summary>
+      <div class="table-box" role="region" aria-label="Choose the lookup cost" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Lookup price</th><th scope="col">Fixed order</th><th scope="col">Two-read rule</th><th scope="col">Best tree</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1 unit</th><td>36,000</td><td>24,000</td><td>24,000</td></tr>
+            <tr><th scope="row">10 units</th><td>126,000</td><td>132,000</td><td>122,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
   <section class="figure" id="memory" aria-labelledby="memory-title">
     <div class="figure-head">
       <h2 id="memory-title">Can a comparison survive a read?</h2>

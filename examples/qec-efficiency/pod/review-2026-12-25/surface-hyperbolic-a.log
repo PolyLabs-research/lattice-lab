@@ -1,0 +1,51 @@
+
+Level A, hyperbolic squares, rounds = distance, phase flips (the published kind): the block's failure rate per round
+       p    hyperbolic-30    hyperbolic-90   hyperbolic-330   hyperbolic-900
+  0.0100  1.171e-02 ( 1841)  2.482e-03 (  494)  2.006e-03 (  255)  1.257e-03 (   75)
+  0.0120  1.801e-02 ( 2805)  5.332e-03 ( 1055)  5.406e-03 (  679)  4.837e-03 (  284)
+  0.0130  2.116e-02 ( 3280)  6.905e-03 ( 1362)  8.424e-03 ( 1047)  8.772e-03 (  506)
+  0.0140  2.518e-02 ( 3879)  9.686e-03 ( 1900)  1.399e-02 ( 1706)  1.622e-02 (  905)
+  0.0160  3.391e-02 ( 5156)  1.731e-02 ( 3344)  2.891e-02 ( 3347)  4.150e-02 ( 2073)
+  0.0180  4.587e-02 ( 6849)  2.742e-02 ( 5191)  5.653e-02 ( 5955)  9.620e-02 ( 3818)
+  hyperbolic-30 and hyperbolic-90 cross at no p in this range
+  hyperbolic-90 and hyperbolic-330 cross at p = 0.0119
+  hyperbolic-330 and hyperbolic-900 cross at p = 0.0127
+
+  the same runs: the block's failure rate in all
+       p    hyperbolic-30    hyperbolic-90   hyperbolic-330   hyperbolic-900
+  0.0100  4.603e-02 ( 1841)  1.235e-02 (  494)  1.594e-02 (  255)  1.250e-02 (   75)
+  0.0120  7.013e-02 ( 2805)  2.637e-02 ( 1055)  4.244e-02 (  679)  4.733e-02 (  284)
+  0.0130  8.200e-02 ( 3280)  3.405e-02 ( 1362)  6.544e-02 ( 1047)  8.433e-02 (  506)
+  0.0140  9.698e-02 ( 3879)  4.750e-02 ( 1900)  1.066e-01 ( 1706)  1.508e-01 (  905)
+  0.0160  1.289e-01 ( 5156)  8.360e-02 ( 3344)  2.092e-01 ( 3347)  3.455e-01 ( 2073)
+  0.0180  1.712e-01 ( 6849)  1.298e-01 ( 5191)  3.722e-01 ( 5955)  6.363e-01 ( 3818)
+  hyperbolic-30 and hyperbolic-90 cross at no p in this range
+  hyperbolic-90 and hyperbolic-330 cross at no p in this range
+  hyperbolic-330 and hyperbolic-900 cross at p = 0.0114
+
+Level A, hyperbolic squares, rounds = distance, bit flips: the block's failure rate per round
+       p    hyperbolic-30    hyperbolic-90   hyperbolic-330   hyperbolic-900
+  0.0100  1.221e-03 (  195)  5.656e-04 (  113)  4.688e-05 (    6)  3.334e-05 (    2)
+  0.0120  2.201e-03 (  351)  1.384e-03 (  276)  2.346e-04 (   30)  1.167e-04 (    7)
+  0.0130  2.843e-03 (  453)  1.983e-03 (  395)  4.460e-04 (   57)  3.171e-04 (   19)
+  0.0140  3.361e-03 (  535)  2.624e-03 (  522)  7.049e-04 (   90)  3.840e-04 (   23)
+  0.0160  5.686e-03 (  902)  4.170e-03 (  827)  1.824e-03 (  232)  1.190e-03 (   71)
+  0.0180  8.155e-03 ( 1289)  6.756e-03 ( 1333)  4.452e-03 (  561)  3.556e-03 (  210)
+  hyperbolic-30 and hyperbolic-90 cross at no p in this range
+  hyperbolic-90 and hyperbolic-330 cross at no p in this range
+  hyperbolic-330 and hyperbolic-900 cross at no p in this range
+
+  the same runs: the block's failure rate in all
+       p    hyperbolic-30    hyperbolic-90   hyperbolic-330   hyperbolic-900
+  0.0100  4.875e-03 (  195)  2.825e-03 (  113)  3.750e-04 (    6)  3.333e-04 (    2)
+  0.0120  8.775e-03 (  351)  6.900e-03 (  276)  1.875e-03 (   30)  1.167e-03 (    7)
+  0.0130  1.132e-02 (  453)  9.875e-03 (  395)  3.563e-03 (   57)  3.167e-03 (   19)
+  0.0140  1.337e-02 (  535)  1.305e-02 (  522)  5.625e-03 (   90)  3.833e-03 (   23)
+  0.0160  2.255e-02 (  902)  2.067e-02 (  827)  1.450e-02 (  232)  1.183e-02 (   71)
+  0.0180  3.222e-02 ( 1289)  3.333e-02 ( 1333)  3.506e-02 (  561)  3.500e-02 (  210)
+  hyperbolic-30 and hyperbolic-90 cross at p = 0.0174
+  hyperbolic-90 and hyperbolic-330 cross at p = 0.0177
+  hyperbolic-330 and hyperbolic-900 cross at no p in this range
+
+49 s
+exit 0 after 49 s

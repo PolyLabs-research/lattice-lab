@@ -1,0 +1,98 @@
+RESULT D1 0.00313   # toric crossing 0.1061
+RESULT G1 0.07000
+CONTROL G1 0.10613
+RESULT G2 0.06962
+CONTROL G2 0.67293
+RESULT G3 21.3333
+CONTROL G3 1.0000
+RESULT G4 0.97809
+CONTROL G4 1.01484
+RESULT G5 21.5472
+CONTROL G5 1.0164
+RESULT G6 0.72606
+CONTROL G6 0.96743
+RESULT G7 0.00091
+CONTROL G7 0.99010
+
+# every point: code, p, decoder, scaling, seed, role, failed blocks, shots, rate per stored qubit, decoding seconds per shot
+# bicycle-108-8-10 0.05 bposd 0.5 1 rate 216 4000 6.930e-03 1.10e-04
+# bicycle-108-8-10 0.05 bposd 0.625 1 rate 262 4000 8.447e-03 7.39e-05
+# bicycle-108-8-10 0.06 bposd 0.5 1 rate 281 2000 1.877e-02 1.69e-04
+# bicycle-108-8-10 0.06 bposd 0.625 1 rate 295 2000 1.978e-02 1.20e-04
+# bicycle-144-12-12 0.05 bposd 0.5 1 rate 214 4000 4.581e-03 1.78e-04
+# bicycle-144-12-12 0.05 bposd 0.5 1 timing-0 1141 20000 4.885e-03 1.78e-04
+# bicycle-144-12-12 0.05 bposd 0.5 1 timing-1 1141 20000 4.885e-03 1.79e-04
+# bicycle-144-12-12 0.05 bposd 0.5 1 timing-2 1141 20000 4.885e-03 1.77e-04
+# bicycle-144-12-12 0.05 bposd 0.5 2 timing-0 1165 20000 4.991e-03 1.77e-04
+# bicycle-144-12-12 0.05 bposd 0.5 2 timing-1 1165 20000 4.991e-03 1.75e-04
+# bicycle-144-12-12 0.05 bposd 0.5 2 timing-2 1165 20000 4.991e-03 1.75e-04
+# bicycle-144-12-12 0.05 bposd 0.625 1 rate 250 4000 5.373e-03 1.07e-04
+# bicycle-144-12-12 0.06 bposd 0.5 1 rate 290 2000 1.299e-02 2.75e-04
+# bicycle-144-12-12 0.06 bposd 0.625 1 rate 294 2000 1.318e-02 1.72e-04
+# bicycle-288-12-18 0.06 bposd 0.5 1 rate 226 4000 4.845e-03 1.17e-03
+# bicycle-288-12-18 0.06 bposd 0.625 1 rate 250 5000 4.273e-03 5.89e-04
+# bicycle-294-10-20 0.06 bposd 0.5 1 rate 208 4000 5.338e-03 1.22e-03
+# bicycle-294-10-20 0.06 bposd 0.625 1 rate 211 5000 4.312e-03 6.28e-04
+# bicycle-310-10-22 0.06 bposd 0.5 1 rate 207 5000 4.229e-03 1.40e-03
+# bicycle-310-10-22 0.06 bposd 0.625 1 rate 217 6000 3.685e-03 6.88e-04
+# bicycle-360-12-24 0.05 bposd 0.5 1 rate 200 37000 4.527e-04 1.18e-03
+# bicycle-360-12-24 0.05 bposd 0.625 1 rate 205 53000 3.237e-04 5.21e-04
+# bicycle-360-12-24 0.06 bposd 0.5 1 rate 226 5000 3.855e-03 1.83e-03
+# bicycle-360-12-24 0.06 bposd 0.5 2 rate 225 5000 3.838e-03 1.86e-03
+# bicycle-360-12-24 0.06 bposd 0.625 1 rate 218 6000 3.086e-03 8.81e-04
+# bicycle-360-12-24 0.06 bposd 0.625 2 rate 211 6000 2.986e-03 9.02e-04
+# bicycle-384-12-24 0.05 bposd 0.5 1 rate 201 36000 4.676e-04 1.43e-03
+# bicycle-384-12-24 0.05 bposd 0.625 1 rate 202 53000 3.189e-04 5.88e-04
+# bicycle-384-12-24 0.06 bposd 0.5 1 rate 224 6000 3.172e-03 2.22e-03
+# bicycle-384-12-24 0.06 bposd 0.625 1 rate 212 8000 2.241e-03 9.93e-04
+# bicycle-72-12-6 0.06 bposd 0.5 1 rate 414 1000 4.357e-02 8.95e-05
+# bicycle-72-12-6 0.06 bposd 0.625 1 rate 436 1000 4.661e-02 6.46e-05
+# bicycle-90-8-10 0.05 bposd 0.5 1 rate 238 3000 1.030e-02 8.65e-05
+# bicycle-90-8-10 0.05 bposd 0.625 1 rate 283 3000 1.233e-02 6.15e-05
+# bicycle-90-8-10 0.06 bposd 0.5 1 rate 342 2000 2.319e-02 1.22e-04
+# bicycle-90-8-10 0.06 bposd 0.625 1 rate 351 2000 2.386e-02 8.98e-05
+# hyperbolic-330 0.01 matching None 1 rate 401 549000 1.076e-05 3.09e-06
+# hyperbolic-330 0.015 matching None 1 rate 405 80000 7.473e-05 4.85e-06
+# hyperbolic-330 0.02 matching None 1 rate 404 21000 2.860e-04 6.95e-06
+# hyperbolic-330 0.025 matching None 1 rate 454 8000 8.597e-04 9.47e-06
+# hyperbolic-330 0.03 matching None 1 rate 482 4000 1.888e-03 1.28e-05
+# hyperbolic-330 0.035 matching None 1 rate 506 2000 4.283e-03 1.68e-05
+# hyperbolic-330 0.04 matching None 1 rate 740 2000 6.773e-03 2.10e-05
+# hyperbolic-330 0.045 matching None 1 rate 547 1000 1.158e-02 2.69e-05
+# hyperbolic-330 0.05 matching None 1 rate 684 1000 1.679e-02 3.36e-05
+# hyperbolic-330 0.06 matching None 1 rate 911 1000 3.488e-02 4.87e-05
+# hyperbolic-900 0.01 matching None 1 rate 400 959000 2.295e-06 9.52e-06
+# hyperbolic-900 0.015 matching None 1 rate 402 105000 2.110e-05 1.45e-05
+# hyperbolic-900 0.02 matching None 1 rate 403 22000 1.017e-04 2.07e-05
+# hyperbolic-900 0.025 matching None 1 rate 406 6000 3.853e-04 2.85e-05
+# hyperbolic-900 0.03 matching None 1 rate 514 3000 1.033e-03 3.85e-05
+# hyperbolic-900 0.035 matching None 1 rate 726 2000 2.475e-03 5.20e-05
+# hyperbolic-900 0.04 matching None 1 rate 607 1000 5.117e-03 6.97e-05
+# hyperbolic-900 0.045 matching None 1 rate 778 1000 8.229e-03 9.27e-05
+# hyperbolic-900 0.05 matching None 1 rate 925 1000 1.410e-02 1.20e-04
+# hyperbolic-900 0.06 matching None 1 rate 995 1000 2.819e-02 1.83e-04
+# toric-10 0.05 matching None 1 rate 413 24000 8.652e-03 5.78e-06
+# toric-12 0.05 matching None 1 rate 406 41000 4.970e-03 8.35e-06
+# toric-12 0.05 matching None 1 timing-0 203 20000 5.100e-03 8.26e-06
+# toric-12 0.05 matching None 1 timing-1 203 20000 5.100e-03 8.34e-06
+# toric-12 0.05 matching None 1 timing-2 203 20000 5.100e-03 8.25e-06
+# toric-12 0.05 matching None 2 rate 403 39000 5.186e-03 8.21e-06
+# toric-16 0.05 matching None 1 rate 400 185000 1.083e-03 1.47e-05
+# toric-16 0.07 matching None 1 rate 436 9000 2.455e-02 3.30e-05
+# toric-16 0.08 matching None 1 rate 404 3000 6.983e-02 4.40e-05
+# toric-16 0.09 matching None 1 rate 518 2000 1.393e-01 5.76e-05
+# toric-16 0.1 matching None 1 rate 401 1000 2.261e-01 6.84e-05
+# toric-16 0.11 matching None 1 rate 609 1000 3.746e-01 8.50e-05
+# toric-16 0.12 matching None 1 rate 723 1000 4.735e-01 7.91e-05
+# toric-4 0.01 matching None 1 rate 401 80000 2.512e-03 1.19e-07
+# toric-4 0.01 matching None 2 rate 402 81000 2.488e-03 1.19e-07
+# toric-6 0.05 matching None 1 rate 443 6000 3.766e-02 2.15e-06
+# toric-8 0.05 matching None 1 rate 439 13000 1.705e-02 3.67e-06
+# toric-8 0.07 matching None 1 rate 445 3000 7.721e-02 7.64e-06
+# toric-8 0.08 matching None 1 rate 485 2000 1.297e-01 9.26e-06
+# toric-8 0.09 matching None 1 rate 722 2000 2.007e-01 1.06e-05
+# toric-8 0.1 matching None 1 rate 453 1000 2.604e-01 1.32e-05
+# toric-8 0.11 matching None 1 rate 568 1000 3.427e-01 1.44e-05
+# toric-8 0.12 matching None 1 rate 665 1000 4.211e-01 1.47e-05
+# two-block-384-14-16 0.05 bposd 0.5 1 rate 202 33000 4.396e-04 1.35e-03
+# two-block-384-14-16 0.05 bposd 0.625 1 rate 200 46000 3.120e-04 6.27e-04

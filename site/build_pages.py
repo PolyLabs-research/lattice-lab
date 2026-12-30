@@ -25,6 +25,8 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+import experiment_series
+
 SITE = Path(__file__).resolve().parent
 SRC, OUT = SITE / "src", SITE / "public"
 
@@ -74,6 +76,11 @@ PAGES = {
         "Browse our experiments in mathematics, artificial intelligence, physics and artificial life. "
         "Explore the data, run demonstrations and check our results.",
         "research",
+    ),
+    "experiments": (
+        "The PolyLabs Experiments",
+        "Trace a shared mistake, recover a missing line or steer a cell. Try interactive experiments in maths, science and AI, then compare the research results.",
+        "experiments",
     ),
     "lattice": (
         "lattice-lab: cellular automaton laws, proved in Lean",
@@ -173,6 +180,17 @@ PAGES = {
         "Explore two waves from the prime 521. See how a detector recovered 24 frequencies and how two pairs of primes connect to the Fibonacci number 1,597.",
         "primes",
     ),
+    "experiment-design": (
+        "Golden Spectrum Experiment Design | Would you trust the majority?",
+        "Five gauges point left and two point right. Trace their sources, change the fault limit and decide whether one more measurement is worth paying for.",
+        "research",
+    ),
+    "emergent-mathematics": (
+        "Emergent Mathematics | Geometry from yes and no answers",
+        "Rebuild a missing line, hide a clue, count dimensions and try addition modulo three. "
+        "Explore what can be recovered from relationships alone.",
+        "emergent-mathematics",
+    ),
     "geometric-ai": (
         "Geometric AI",
         "Can three matches translate the fourth between two neural networks? See what the networks learned and what still went wrong in a live decoder.",
@@ -203,9 +221,9 @@ PAGES = {
         "protocell",
     ),
     "protocell-chapter-3": (
-        "Protocell chapter 3: both systems grown from nothing",
-        "The swimmer and its second system grown together from random genomes, against the same "
-        "wirings grown onto a finished swimmer: building a part first did better.",
+        "Protocell chapter 3: growing two systems and controlling the senses",
+        "Compare ten evolved cells with a sensory valve. See how controlling the light signal "
+        "changes fitness in four worlds.",
         "protocell",
     ),
     "microwave-background": (
@@ -217,7 +235,7 @@ PAGES = {
     "grid-paths": (
         "Grid paths: what decides a best-path world's limit",
         "An open problem in a best-path grid world: the limit measured in over 130 simulated "
-        "worlds, 237 predictions written first, and a hazard rule held in 53 kinds.",
+        "worlds, 253 predictions, and a hazard rule held in 53 kinds.",
         "grid-paths",
     ),
     "lhc": (
@@ -282,6 +300,7 @@ PAGES = {
 PRIMARY = [
     ("products", "Products & services"),
     ("research", "Research"),
+    ("experiments", "Experiments"),
     ("about", "About"),
     ("contact", "Contact"),
 ]
@@ -290,6 +309,7 @@ PRIMARY = [
 NAV = [
     ("lattice", "lattice-lab"),
     ("primes", "Primes"),
+    ("emergent-mathematics", "Emergent Mathematics"),
     ("geometric-ai", "Geometric AI"),
     ("tiny-alphazero", "Tiny AlphaZero"),
     ("reckoner", "Reckoner"),
@@ -536,6 +556,9 @@ def structured(page: str) -> str:
                 ],
             },
         ]
+    if page == "experiments":
+        graph[0]["@type"] = "CollectionPage"
+        graph[0]["mainEntity"] = experiment_series.item_list(ORIGIN)
     if page == "investigations":
         media = f"{ORIGIN}/assets/investigations"
         graph[0]["video"] = {
@@ -555,7 +578,7 @@ def structured(page: str) -> str:
 # The programmes whose pages hold a table of results, in the order the research catalogue shows them. The
 # research catalogue draws one cell for each row of each table, so it cannot say more than the pages do.
 RECORD_PAGES = [
-    "lattice", "primes", "geometric-ai", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
+    "lattice", "primes", "emergent-mathematics", "geometric-ai", "tiny-alphazero", "reckoner", "protocell", "microwave-background", "grid-paths", "lhc",
     "research-loop", "platos-key", "geometry-atlas", "quantum-geometry", "organisation", "corpus-lens",
 ]
 # A programme's further pages whose tables of results join its own on the research catalogue, after it.
@@ -737,6 +760,8 @@ def build(page: str, html_links: bool = False) -> str:
         body = number_rows(body)
     if page == "research":
         body = fill_record(body)
+    if page == "experiments":
+        body = experiment_series.render(body)
     # The 404 page is served at whatever path was missed, such as /proofs/nope, so its relative
     # links must resolve from the root on Firebase. Local copies use relative links.
     missing = page == "404"
@@ -754,8 +779,10 @@ def build(page: str, html_links: bool = False) -> str:
         (OUT / "assets/site.css").read_bytes() + (OUT / "assets/lib.js").read_bytes()
     ).hexdigest()[:12]
     revision = shell_revision
-    style = OUT / "assets" / f"{page}.css"
-    script = OUT / "assets" / "js" / f"{page}.js"
+    # experiments.js and experiments.css already drive the embedded programme demos.
+    asset_key = "experiment-series" if page == "experiments" else page
+    style = OUT / "assets" / f"{asset_key}.css"
+    script = OUT / "assets" / "js" / f"{asset_key}.js"
     if style.is_file() or script.is_file():
         content = b"".join(asset.read_bytes() for asset in (style, script) if asset.is_file())
         revision = "?v=" + hashlib.sha256(content).hexdigest()[:12]
@@ -764,23 +791,35 @@ def build(page: str, html_links: bool = False) -> str:
     if viewer:
         assets = (OUT / "assets/experiments.css", OUT / "assets/js/experiments.js")
         version = hashlib.sha256(b"".join(f.read_bytes() for f in assets)).hexdigest()[:12]
+    comparison = 'class="figure comparison"' in body
+    if comparison:
+        assets = (OUT / "assets/comparison.css", OUT / "assets/js/comparison.js")
+        compare_version = hashlib.sha256(b"".join(f.read_bytes() for f in assets)).hexdigest()[:12]
+    card, card_alt = CARD, CARD_ALT
+    if page == "investigations":
+        card = f"{ORIGIN}/assets/investigations/share.png"
+        card_alt = "Corpus Lens. Who approved the £48,600 payment? A fictional investigation in 60 seconds."
+    elif page == "experiment-design":
+        card = f"{ORIGIN}/assets/experiment-design/seven-gauges.png"
+        card_alt = "Would you trust the majority? Five gauges point left and two point right. Their sources are unknown."
+    elif page == "experiments":
+        card = f"{ORIGIN}/assets/experiments/series.png"
+        card_alt = "The PolyLabs Experiments. Seven gauges, a missing line and a pair of waves."
     head = HEAD.format(
         title=html.escape(title if page == "index" else f"{title} · {SITE_NAME}"),
         og_title=html.escape(title),
         description=html.escape(description),
         indexing=indexing,
-        card=f"{ORIGIN}/assets/investigations/share.png" if page == "investigations" else CARD,
-        card_alt=html.escape(
-            "Corpus Lens. Who approved the £48,600 payment? A fictional investigation in 60 seconds."
-            if page == "investigations" else CARD_ALT
-        ),
+        card=card,
+        card_alt=html.escape(card_alt),
         preloads=PRELOADS,
         shell_revision=shell_revision,
         page_style=(
-            f'\n<link rel="stylesheet" href="assets/{page}.css{revision}">'
+            f'\n<link rel="stylesheet" href="assets/{asset_key}.css{revision}">'
             if style.is_file()
             else ""
-        ) + (f'\n<link id="experiment-style" rel="stylesheet" href="assets/experiments.css?v={version}">' if viewer else ""),
+        ) + (f'\n<link id="experiment-style" rel="stylesheet" href="assets/experiments.css?v={version}">' if viewer else "")
+        + (f'\n<link rel="stylesheet" href="assets/comparison.css?v={compare_version}">' if comparison else ""),
         toggle=TOGGLE,
         structured=""
         if missing
@@ -794,9 +833,11 @@ def build(page: str, html_links: bool = False) -> str:
     scripts = ['<script src="assets/data.js"></script>'] if section == "lattice" else []
     scripts.append(f'<script src="assets/lib.js{shell_revision}"></script>')
     if script.is_file():
-        scripts.append(f'<script src="assets/js/{page}.js{revision}"></script>')
+        scripts.append(f'<script src="assets/js/{asset_key}.js{revision}"></script>')
     if viewer:
         scripts.append(f'<script src="assets/js/experiments.js?v={version}"></script>')
+    if comparison:
+        scripts.append(f'<script src="assets/js/comparison.js?v={compare_version}"></script>')
     notes = ""
     if active == "research":
         notes = f"    {FOOT_RESEARCH}\n"

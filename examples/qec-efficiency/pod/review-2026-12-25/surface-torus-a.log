@@ -1,0 +1,16 @@
+
+Level A, torus, rounds = side, bit flips: either stored qubit changed (failures in brackets)
+       p          toric-6          toric-8         toric-10         toric-12
+  0.0250  5.599e-02 ( 4479)  3.845e-02 ( 3076)  2.786e-02 ( 2229)  2.119e-02 ( 1695)
+  0.0270  7.354e-02 ( 5883)  5.974e-02 ( 4779)  5.091e-02 ( 4073)  4.294e-02 ( 3435)
+  0.0290  9.717e-02 ( 7774)  8.910e-02 ( 7128)  8.324e-02 ( 6659)  7.719e-02 ( 6175)
+  0.0310  1.254e-01 (10029)  1.229e-01 ( 9834)  1.266e-01 (10126)  1.308e-01 (10462)
+  0.0330  1.557e-01 (12454)  1.672e-01 (13373)  1.852e-01 (14817)  2.074e-01 (16589)
+  toric-6 and toric-8 cross at p = 0.0314
+  toric-8 and toric-10 cross at p = 0.0304
+  toric-10 and toric-12 cross at p = 0.0304
+
+toric-8 at p = 0.029, phase flips instead: 0.0884 (bit flips: 0.0891)
+
+98 s
+exit 0 after 98 s

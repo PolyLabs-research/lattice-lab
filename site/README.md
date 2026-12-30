@@ -87,6 +87,45 @@ its illustration in `figures/fourth-state.svg`.
 
 ## Interactive programmes
 
+### The PolyLabs Experiments
+
+The [collection](https://polylabs-research.net/experiments) links to public activities in
+their original research pages. The catalogue in `site/experiment_series.py` separates
+hands-on questions from comparisons that display saved results. Related exercises
+belong under `FOLLOW_UPS`. Keep the question numbers and existing URLs stable.
+The programme viewer recognises links to its labelled view buttons, including
+`/geometric-ai#view-compare`. The independent collection uses `experiment-series.css`
+and `experiment-series.js` to keep the programme viewer's own assets separate.
+
+The [field guide](public/assets/experiments/field-guide.pdf) is the dated 30 December
+2026 edition. Its three pages link to the original 16 activities and 10 comparisons.
+The site catalogue can grow independently. The [first puzzle sheet](public/assets/experiments/seven-gauges.pdf)
+leaves the last test open for discussion. Both handouts have QR codes.
+
+For a new entry, include its first action, add a decorative diagram in
+`site/series_illustrations.py` and check the destination in `site/check_series.cjs`.
+The generator supplies the item list, card count and internal links. Rebuild with
+`python3 site/build_pages.py` and run `python3 site/check_site.py`. With Playwright
+and Chromium installed, run `node site/check_series.cjs` against the local preview
+on port 8000 or supply the origin to check as the first argument. To update the
+collection's share image from the three opening questions, run
+`node site/render_series_card.cjs`. Set `CHROME_BIN` to use an installed browser.
+
+### Seven gauges
+
+The [Experiment Design challenge](https://polylabs-research.net/experiment-design) replays
+the seven gauges from [Golden Spectrum Experiment Design 0.3.0](https://huggingface.co/spaces/Polylabs-research/golden-spectrum-experiment-design/tree/v0.3.0).
+It has a separate address from the Golden Spectrum prime-frequency study. Its three
+replies and prices come from page one of the [research note](public/assets/experiment-design/when-can-we-stop-measuring.pdf).
+The fault limit is an assumption. Keep changes to it independent of the pulse history.
+The site serves the challenge, PDF and share image locally. The full demo opens on request.
+
+After rebuilding, run `node site/check_experiment_design.cjs` with the local preview
+on port 8000. Pass another origin as the first argument to check a different deployment.
+Run `node site/render_experiment_card.cjs` to refresh the 1200 × 630 preview from the
+opening gauges. Both scripts use Playwright and Chromium. Set `CHROME_BIN` to select
+an installed browser.
+
 Geometry Atlas, Geometric AI and Protocell each have an `#experiment` and a
 `#research` section. Edit the programme in `src/`. Each button names a local
 demo and a panel in that document. Keep the full research record and existing
@@ -100,6 +139,16 @@ Protocell uses local fonts and renders network labels as text nodes. Preserve
 these changes when refreshing the demo. Check its panel
 selectors, controls and full version over HTTP with `preview.py`. Refresh its
 catalogue screenshot if the opening view changes.
+
+## Research comparisons
+
+The comparison figures in `src/` use an ordinary data table inside a disclosure.
+Edit that table to update the chart. The shared renderer in `public/assets/js/comparison.js`
+reads the values and labels from the table. Check the captions and the scale in
+`data-max` when adding measurements. The LatticeLife glider runs locally in
+`public/assets/js/lattice.js`. At generation 200 it should be back at the start on
+the torus, still moving on the Klein bottle and stationary on the flat sheet.
+At generation 400 it should also return on the Klein bottle.
 
 ## The nightly review
 

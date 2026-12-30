@@ -1,0 +1,13 @@
+code, p: failed blocks; rate per stored qubit by the formula; share of stored qubits corrupted; stored qubits lost in a failed block, on average
+toric-12               p=0.05: 181/20000 blocks; formula 0.0045; corrupted share 0.0048; lost per failed block 1.06 of 2
+toric-12               p=0.03: 7/20000 blocks; formula 0.0002; corrupted share 0.0002; lost per failed block 1.00 of 2
+bicycle-144-12-12      p=0.05: 366/6000 blocks; formula 0.0052; corrupted share 0.0306; lost per failed block 6.03 of 12
+bicycle-144-12-12      p=0.03: 14/6000 blocks; formula 0.0002; corrupted share 0.0011; lost per failed block 5.79 of 12
+bicycle-384-12-24      p=0.06: 183/6000 blocks; formula 0.0026; corrupted share 0.0148; lost per failed block 5.83 of 12
+two-block-384-14-16    p=0.05: 21/6000 blocks; formula 0.0003; corrupted share 0.0019; lost per failed block 7.57 of 14
+hyperbolic-900         p=0.06: 19910/20000 blocks; formula 0.0292; corrupted share 0.3201; lost per failed block 58.53 of 182
+hyperbolic-900         p=0.03: 3339/20000 blocks; formula 0.0010; corrupted share 0.0169; lost per failed block 18.47 of 182
+hyperbolic-900         p=0.02: 378/20000 blocks; formula 0.0001; corrupted share 0.0016; lost per failed block 14.99 of 182
+hyperbolic-330         p=0.06: 18202/20000 blocks; formula 0.0348; corrupted share 0.2759; lost per failed block 20.61 of 68
+hyperbolic-330         p=0.03: 2586/20000 blocks; formula 0.0020; corrupted share 0.0209; lost per failed block 10.98 of 68
+hyperbolic-330         p=0.02: 390/20000 blocks; formula 0.0003; corrupted share 0.0028; lost per failed block 9.92 of 68

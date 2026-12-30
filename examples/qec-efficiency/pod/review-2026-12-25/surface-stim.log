@@ -1,0 +1,20 @@
+      p      torus, one kind   torus, interleaved  Stim, flat patch   failures of one stored qubit in 6 rounds (failures in brackets)
+ 0.0030      7.49e-03 (2984)       1.03e-03 (413)    2.02e-03 (404)
+ 0.0050     5.43e-02 (21132)      8.73e-03 (3477)   1.30e-02 (2593)
+ 0.0070     1.62e-01 (59556)     3.39e-02 (13333)   4.09e-02 (8177)
+
+places a fault can strike, per round:
+  torus of side 6, one-kind-at-a-time: {'DEPOLARIZE1': 444.0, 'DEPOLARIZE2': 288.0, 'X_ERROR': 72.0, 'Z_ERROR': 72.0}
+  torus of side 6, interleaved: {'DEPOLARIZE1': 144.0, 'DEPOLARIZE2': 288.0, 'X_ERROR': 72.0, 'Z_ERROR': 72.0}
+  Stim's flat patch of distance 6: {'DEPOLARIZE1': 121.0, 'DEPOLARIZE2': 220.0, 'X_ERROR': 150.3}
+
+how often a detector of round 3 fires, in units of p/15 (how many detectors):
+  torus, one-kind-at-a-time, cells: 460 (11), 476 (16), 492 (8), 524 (1)
+  torus, one-kind-at-a-time, corners: 476 (36)
+  torus, interleaved, cells: 316 (36)
+  torus, interleaved, corners: 316 (36)
+  Stim's flat patch, Z-type: 186 (2), 194 (2), 202 (6), 260 (8), 276 (12)  (the largest are away from the edges)
+  Stim's flat patch, X-type: 234 (4), 242 (6), 308 (8), 316 (12)  (the largest are away from the edges)
+
+19 s
+exit 0 after 19 s

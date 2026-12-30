@@ -1,0 +1,14 @@
+{
+ "note": "One undetected error of weight d for each published bicycle code and each two-block code of catalogue.py: flips of the given kind on the qubits of `support`. Made by find_witnesses.py, which says where each comes from; catalogue.check tests every one from the definition.",
+ "witnesses": {
+  "bicycle-72-12-6": {"kind": "Z", "support": [0, 1, 4, 5, 21, 23], "from": "examples/qec-distance/records.jsonl: the registered study's exhaustive search, which ended with d = 6"},
+  "bicycle-90-8-10": {"kind": "Z", "support": [0, 1, 2, 9, 28, 29, 57, 72, 81, 87], "from": "examples/qec-distance/records.jsonl: the registered study's exhaustive search, which ended with d = 10"},
+  "bicycle-108-8-10": {"kind": "Z", "support": [0, 5, 21, 29, 38, 45, 57, 66, 73, 88], "from": "examples/qec-distance/records.jsonl: the registered study's exhaustive search, which ended with d = 10"},
+  "bicycle-144-12-12": {"kind": "Z", "support": [0, 1, 2, 3, 4, 5, 19, 22, 91, 94, 97, 100], "from": "examples/qec-distance/records.jsonl: the registered study's exhaustive search, which ended with d = 12"},
+  "bicycle-288-12-18": {"kind": "Z", "support": [0, 2, 3, 5, 7, 8, 9, 10, 37, 39, 41, 43, 73, 77, 78, 82, 111, 119], "from": "examples/qec-distance/records.jsonl: the registered study's exhaustive search, which ended with d = 18"},
+  "bicycle-360-12-24": {"kind": "Z", "support": [7, 21, 37, 65, 74, 117, 133, 134, 135, 148, 149, 159, 163, 164, 169, 190, 243, 247, 280, 301, 328, 338, 347, 353], "from": "examples/qec-open-distance/records.jsonl, line 1: the registered study's search"},
+  "two-block-384-14-16": {"kind": "Z", "support": [1, 2, 18, 28, 67, 69, 127, 129, 132, 185, 220, 235, 259, 287, 319, 358], "from": "found by examples/qec-distance/search.c from every qubit (twoblock.exact): the search for Z flips ran to its end with d = 16"},
+  "two-block-336-10-14": {"kind": "Z", "support": [0, 5, 12, 18, 39, 40, 63, 64, 150, 166, 176, 180, 199, 334], "from": "found by examples/qec-distance/search.c from every qubit (twoblock.exact): the search for Z flips ran to its end with d = 14"},
+  "two-block-240-4-16": {"kind": "Z", "support": [4, 7, 11, 19, 40, 47, 71, 84, 128, 137, 138, 174, 175, 186, 218, 228], "from": "found by examples/qec-distance/search.c from every qubit (twoblock.exact): the search for Z flips ran to its end with d = 16"}
+ }
+}

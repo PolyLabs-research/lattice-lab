@@ -1,0 +1,94 @@
+RESULT D4 0
+RESULT R1 0.79245
+CONTROL R1 0.41509
+RESULT R2 1
+RESULT R3 0.75000
+CONTROL R3 0.45833
+
+# every group: code, its distance, pair, step, the count, its fault set (holds or not), the search (seeded, from nothing), fresh or searched before, and how the two compare
+# bicycle-72-12-6      d= 6  A1A2  step (3, 1)     count  6 (holds)  search  6 (6, 6)  fresh  same
+# bicycle-72-12-6      d= 6  A1A3  step (3, 2)     count  6 (holds)  search  6 (6, 6)  fresh  same
+# bicycle-72-12-6      d= 6  A2A3  step (0, 1)     count  6 (holds)  search  6 (6, 6)  fresh  same
+# bicycle-72-12-6      d= 6  B1B2  step (1, 3)     count  6 (holds)  search  6 (6, 6)  fresh  same
+# bicycle-72-12-6      d= 6  B1B3  step (2, 3)     count  6 (holds)  search  6 (6, 6)  fresh  same
+# bicycle-72-12-6      d= 6  B2B3  step (1, 0)     count  6 (holds)  search  6 (6, 6)  fresh  same
+# bicycle-90-8-10      d=10  A1A2  step (6, 1)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-90-8-10      d=10  A1A3  step (6, 2)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-90-8-10      d=10  A2A3  step (0, 1)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-90-8-10      d=10  B1B2  step (2, 0)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-90-8-10      d=10  B1B3  step (7, 0)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-90-8-10      d=10  B2B3  step (5, 0)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-108-8-10     d=10  A1A2  step (6, 1)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-108-8-10     d=10  A1A3  step (6, 2)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-108-8-10     d=10  A2A3  step (0, 1)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-108-8-10     d=10  B1B2  step (1, 3)     count 10 (holds)  search  9 (9, 9)  fresh  search 1 lower
+# bicycle-108-8-10     d=10  B1B3  step (2, 3)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-108-8-10     d=10  B2B3  step (1, 0)     count 10 (holds)  search  9 (9, 9)  fresh  search 1 lower
+# bicycle-144-12-12    d=12  A1A2  step (9, 1)     count 11 (holds)  search 10 (11, 10)  before  search 1 lower
+# bicycle-144-12-12    d=12  A1A3  step (9, 2)     count 10 (holds)  search 10 (10, 10)  before  same
+# bicycle-144-12-12    d=12  A2A3  step (0, 1)     count  8 (holds)  search  8 (8, 8)  before  same
+# bicycle-144-12-12    d=12  B1B2  step (1, 3)     count 11 (holds)  search 11 (11, 11)  fresh  same
+# bicycle-144-12-12    d=12  B1B3  step (2, 3)     count  8 (holds)  search  8 (8, 8)  fresh  same
+# bicycle-144-12-12    d=12  B2B3  step (1, 0)     count 10 (holds)  search 10 (10, 10)  fresh  same
+# bicycle-240-8-18     d=18  A1A2  step (0, 1)     count 17 (holds)  search 16 (16, 17)  fresh  search 1 lower
+# bicycle-240-8-18     d=18  A1A3  step (1, 2)     count 17 (holds)  search 17 (17, 18)  fresh  same
+# bicycle-240-8-18     d=18  A2A3  step (1, 1)     count 16 (holds)  search 16 (16, 17)  fresh  same
+# bicycle-240-8-18     d=18  B1B2  step (0, 5)     count 16 (holds)  search 15 (16, 15)  fresh  search 1 lower
+# bicycle-240-8-18     d=18  B1B3  step (1, 19)    count 17 (holds)  search 16 (16, 17)  fresh  search 1 lower
+# bicycle-240-8-18     d=18  B2B3  step (1, 14)    count 17 (holds)  search 16 (16, 17)  fresh  search 1 lower
+# bicycle-288-12-18    d=18  A1A2  step (9, 2)     count 18 (holds)  search 18 (18, 20)  before  same
+# bicycle-288-12-18    d=18  A1A3  step (9, 7)     count 18 (holds)  search 18 (18, 20)  before  same
+# bicycle-288-12-18    d=18  A2A3  step (0, 5)     count 18 (holds)  search 18 (18, 19)  before  same
+# bicycle-288-12-18    d=18  B1B2  step (1, 9)     count 18 (holds)  search 18 (18, 20)  fresh  same
+# bicycle-288-12-18    d=18  B1B3  step (2, 9)     count 18 (holds)  search 18 (18, 19)  fresh  same
+# bicycle-288-12-18    d=18  B2B3  step (1, 0)     count 18 (holds)  search 18 (18, 18)  fresh  same
+# bicycle-288-8-22     d=22  A1A2  step (0, 1)     count 20 (holds)  search 20 (20, 22)  fresh  same
+# bicycle-288-8-22     d=22  A1A3  step (0, 8)     count 18 (holds)  search 18 (18, 21)  fresh  same
+# bicycle-288-8-22     d=22  A2A3  step (0, 7)     count 20 (holds)  search 20 (20, 22)  fresh  same
+# bicycle-288-8-22     d=22  B1B2  step (1, 3)     count 20 (holds)  search 20 (20, 21)  fresh  same
+# bicycle-288-8-22     d=22  B1B3  step (2, 27)    count 20 (holds)  search 19 (19, 22)  fresh  search 1 lower
+# bicycle-288-8-22     d=22  B2B3  step (1, 24)    count 18 (holds)  search 18 (18, 20)  fresh  same
+# bicycle-294-10-20    d=20  A1A2  step (1, 1)     count 17 (holds)  search 16 (17, 16)  before  search 1 lower
+# bicycle-294-10-20    d=20  A1A3  step (2, 3)     count 20 (holds)  search 19 (20, 19)  before  search 1 lower
+# bicycle-294-10-20    d=20  A2A3  step (1, 2)     count 16 (holds)  search 16 (16, 17)  before  same
+# bicycle-294-10-20    d=20  B1B2  step (1, 3)     count 18 (holds)  search 18 (18, 18)  fresh  same
+# bicycle-294-10-20    d=20  B1B3  step (2, 22)    count 17 (holds)  search 16 (16, 19)  fresh  search 1 lower
+# bicycle-294-10-20    d=20  B2B3  step (1, 19)    count 19 (holds)  search 19 (19, 20)  fresh  same
+# bicycle-310-10-22    d=22  A1A2  step (0, 1)     count 18 (holds)  search 18 (18, 21)  before  same
+# bicycle-310-10-22    d=22  A1A3  step (1, 13)    count 19 (holds)  search 18 (18, 20)  before  search 1 lower
+# bicycle-310-10-22    d=22  A2A3  step (1, 12)    count 18 (holds)  search 18 (18, 19)  before  same
+# bicycle-310-10-22    d=22  B1B2  step (1, 27)    count 20 (holds)  search 20 (20, 22)  fresh  same
+# bicycle-310-10-22    d=22  B1B3  step (3, 17)    count 19 (holds)  search 19 (19, 21)  fresh  same
+# bicycle-310-10-22    d=22  B2B3  step (2, 21)    count 18 (holds)  search 18 (18, 20)  fresh  same
+# bicycle-336-10-22    d=22  A1A2  step (1, 1)     count 19 (holds)  search 19 (19, 21)  fresh  same
+# bicycle-336-10-22    d=22  A1A3  step (2, 3)     count 18 (holds)  search 18 (18, 23)  fresh  same
+# bicycle-336-10-22    d=22  A2A3  step (1, 2)     count 20 (holds)  search 20 (20, 23)  fresh  same
+# bicycle-336-10-22    d=22  B1B2  step (1, 20)    count 21 (holds)  search 20 (20, 21)  fresh  search 1 lower
+# bicycle-336-10-22    d=22  B1B3  step (2, 9)     count 21 (holds)  search 21 (21, 21)  fresh  same
+# bicycle-336-10-22    d=22  B2B3  step (1, 45)    count 20 (holds)  search 19 (19, 21)  fresh  search 1 lower
+# bicycle-360-12-24    d=24  A1A2  step (21, 1)    count 19 (holds)  search 19 (19, 23)  before  same
+# bicycle-360-12-24    d=24  A1A3  step (21, 2)    count 21 (holds)  search 21 (21, 23)  before  same
+# bicycle-360-12-24    d=24  A2A3  step (0, 1)     count 20 (holds)  search 20 (20, 25)  before  same
+# bicycle-360-12-24    d=24  B1B2  step (25, 3)    count 20 (holds)  search 20 (20, 24)  fresh  same
+# bicycle-360-12-24    d=24  B1B3  step (26, 3)    count 19 (holds)  search 19 (19, 19)  fresh  same
+# bicycle-360-12-24    d=24  B2B3  step (1, 0)     count 21 (holds)  search 21 (21, 22)  fresh  same
+# bicycle-384-12-24    d=24  A1A2  step (0, 1)     count 21 (holds)  search 20 (20, 21)  before  search 1 lower
+# bicycle-384-12-24    d=24  A1A3  step (1, 2)     count 21 (holds)  search 21 (21, 26)  before  same
+# bicycle-384-12-24    d=24  A2A3  step (1, 1)     count 21 (holds)  search 21 (21, 26)  before  same
+# bicycle-384-12-24    d=24  B1B2  step (0, 17)    count 22 (holds)  search 21 (21, 25)  fresh  search 1 lower
+# bicycle-384-12-24    d=24  B1B3  step (3, 37)    count 22 (holds)  search 22 (22, 22)  fresh  same
+# bicycle-384-12-24    d=24  B2B3  step (3, 20)    count 23 (holds)  search 22 (22, 26)  before  search 1 lower
+
+# seeds: code, operators found, their smallest size (the code's distance if the hunt reached it), used
+# bicycle-72-12-6      found   32  smallest  6 (d = 6)  used 32
+# bicycle-90-8-10      found  200  smallest 10 (d = 10)  used 94
+# bicycle-108-8-10     found   65  smallest 10 (d = 10)  used 65
+# bicycle-144-12-12    found  229  smallest 12 (d = 12)  used 110
+# bicycle-240-8-18     found  143  smallest 18 (d = 18)  used 90
+# bicycle-288-12-18    found   13  smallest 18 (d = 18)  used 13
+# bicycle-288-8-22     found  309  smallest 22 (d = 22)  used 120
+# bicycle-294-10-20    found  228  smallest 20 (d = 20)  used 96
+# bicycle-310-10-22    found  255  smallest 22 (d = 22)  used 173
+# bicycle-336-10-22    found  118  smallest 22 (d = 22)  used 102
+# bicycle-360-12-24    found  322  smallest 24 (d = 24)  used 222
+# bicycle-384-12-24    found   67  smallest 24 (d = 24)  used 67

@@ -4,6 +4,9 @@
   position: relative; isolation: isolate; padding-block: clamp(22px, 2.2vw, 34px);
 }
 .pitch { z-index: 1; padding-block: 24px; }
+.try-series { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; min-height: 44px; font-weight: 500; text-decoration: none; }
+.try-series span { font: 1.3rem var(--mono); color: var(--gold); }
+.try-series:hover { text-decoration: underline; }
 .pitch h1 { font-size: clamp(2.4rem, 4.87vw, 3.96rem); letter-spacing: -.052em; font-weight: 600; line-height: 1.115; }
 .pitch h1 span { color: var(--cell); }
 .pitch p { font-size: clamp(1.08rem, 1.57vw, 1.27rem); color: var(--reading); line-height: 1.55; margin: 23px 0 31px; max-width: 45ch; text-wrap: pretty; }

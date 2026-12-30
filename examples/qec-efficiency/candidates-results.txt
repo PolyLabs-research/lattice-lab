@@ -1,0 +1,9 @@
+# [[372,10,24]] on 2x93, pair B2B3, basis Z: at most 24 (seeded 24 from 87 seeds of smallest size 24, from nothing 26)
+# [[372,10,24]] on 2x93, pair B2B3, basis X: at most 24 (seeded 24 from 87 seeds of smallest size 24, from nothing 24)
+RESULT C1 24
+# [[378,12,22]] on 7x27, pair B1B2, basis Z: at most 21 (seeded 21 from 47 seeds of smallest size 22, from nothing 21)
+# [[378,12,22]] on 7x27, pair B1B2, basis X: at most 22 (seeded 22 from 50 seeds of smallest size 22, from nothing 24)
+RESULT C2 21
+# [[384,12,24]] on 12x16, pair A1A2, basis Z: at most 23 (seeded 23 from 91 seeds of smallest size 24, from nothing 24)
+# [[384,12,24]] on 12x16, pair A1A2, basis X: at most 24 (seeded 24 from 26 seeds of smallest size 24, from nothing 24)
+RESULT C3 23
