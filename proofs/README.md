@@ -55,9 +55,19 @@ The cache download is optional. Without it the first build can take much longer.
 
 [The script](check.sh) builds the [library and its seven additional roots](lakefile.toml)
 and then asks Lean to [print the axioms of 70 selected results](Axioms.lean).
-Check the printed lists for any axiom outside `propext`, `Classical.choice` and
-`Quot.sound`. A result that uses an unfinished proof would list `sorryAx`.
-The script leaves this last check to the reader.
+The [Lean 4.35.0 output](axiom-report.txt) records all 70 replies from 30 December 2026.
+Each line names a declaration and the axioms used in its proof. Every listed
+axiom is one of `propext`, `Classical.choice` and `Quot.sound`. A result that
+depended on an unfinished proof would list `sorryAx`.
+
+After the build, compare your own output with the published report.
+
+```sh
+lake env lean Axioms.lean | diff -u axiom-report.txt -
+```
+
+The report covers these 70 statements and their dependencies. Read each
+statement to check what it assumes about the rule and the size of the grid.
 
 [The separate Python tests](../tests/test_proofs.py) compare the generated Lean
 definitions with the atlas code and check examples numerically.
