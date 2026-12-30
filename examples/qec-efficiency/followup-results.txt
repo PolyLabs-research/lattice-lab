@@ -1,0 +1,37 @@
+RESULT G8 1.74134
+CONTROL G8 0.98953
+RESULT G9 5.3333
+CONTROL G9 1.7778
+RESULT G10 0.02752
+CONTROL G10 0.10636
+
+# every new point: code, p, decoder, scaling, seed, role, failed blocks, shots, then rate per stored qubit and seconds per shot, or the share of stored qubits corrupted
+# bicycle-144-12-12 0.04 bposd 0.5 1 share 202 12000 share 8.549e-03
+# bicycle-144-12-12 0.04 bposd 0.625 1 share 213 9000 share 1.172e-02
+# bicycle-384-12-24 0.04 bposd 0.5 1 rate 201 753000 2.230e-05 8.19e-04
+# bicycle-384-12-24 0.04 bposd 0.5 2 rate 200 768000 2.176e-05 7.96e-04
+# bicycle-384-12-24 0.04 bposd 0.625 1 rate 200 1229000 1.360e-05 4.08e-04
+# bicycle-384-12-24 0.04 bposd 0.625 2 rate 200 1242000 1.345e-05 4.00e-04
+# hyperbolic-3720 0.01 matching None 1 rate 103 2000000 6.937e-08 6.35e-05
+# hyperbolic-3720 0.015 matching None 1 rate 400 340000 1.580e-06 1.12e-04
+# hyperbolic-3720 0.02 matching None 1 rate 407 41000 1.339e-05 1.69e-04
+# hyperbolic-3720 0.025 matching None 1 rate 421 8000 7.254e-05 3.03e-04
+# hyperbolic-3720 0.03 matching None 1 rate 439 2000 3.324e-04 4.86e-04
+# hyperbolic-3720 0.035 matching None 1 rate 567 1000 1.121e-03 6.42e-04
+# hyperbolic-3720 0.04 matching None 1 rate 870 1000 2.727e-03 9.42e-04
+# hyperbolic-3720 0.045 matching None 1 rate 984 1000 5.488e-03 1.15e-03
+# hyperbolic-3720 0.05 matching None 1 rate 1000 1000 1.014e-02 1.43e-03
+# hyperbolic-3720 0.06 matching None 1 rate 1000 1000 1.014e-02 2.68e-03
+# toric-10 0.04 matching None 1 share 401 82000 share 2.549e-03
+# toric-12 0.04 matching None 1 rate 400 222000 9.024e-04 7.81e-06
+# toric-12 0.04 matching None 1 share 401 195000 share 1.054e-03
+# toric-12 0.04 matching None 2 share 400 207000 share 9.952e-04
+# toric-16 0.04 matching None 1 share 400 1362000 share 1.487e-04
+# toric-20 0.04 matching None 1 share 75 2000000 share 1.875e-05
+# toric-6 0.04 matching None 1 share 409 11000 share 2.023e-02
+# toric-8 0.04 matching None 1 share 404 31000 share 6.839e-03
+# two-block-384-14-16 0.04 bposd 0.5 1 rate 200 527000 2.718e-05 9.15e-04
+# two-block-384-14-16 0.04 bposd 0.625 1 rate 200 605000 2.368e-05 5.25e-04
+
+# the share sampler's failed blocks against capacity.py's, same code and noise
+# toric-12 p=0.04: share sampler 401/195000 = 0.00206; capacity.py 400/222000 = 0.00180

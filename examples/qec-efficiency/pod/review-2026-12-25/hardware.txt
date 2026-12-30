@@ -1,0 +1,6 @@
+Fri Dec 25 22:47:59 UTC 2026
+model name	: AMD EPYC 9575F 64-Core Processor
+cpu quota:   nproc: 32
+               total        used        free      shared  buff/cache   available
+Mem:             755          43         382           0         334         711
+Python 3.12.3

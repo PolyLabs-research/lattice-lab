@@ -1,0 +1,6 @@
+Sat Dec 26 15:22:11 UTC 2026
+model name	: AMD EPYC 4564P 16-Core Processor
+cpu quota:   nproc: 32
+               total        used        free      shared  buff/cache   available
+Mem:             124          12          89           0          23         112
+Python 3.12.3

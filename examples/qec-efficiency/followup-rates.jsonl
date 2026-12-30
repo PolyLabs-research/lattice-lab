@@ -1,0 +1,26 @@
+{"key": ["bicycle-384-12-24", 0.04, "bposd", 0.5, 1, "rate"], "shots": 753000, "failures": 201, "x": 89, "z": 112, "seconds_per_shot": 0.0008193112065839973, "k": 12, "n": 384}
+{"key": ["bicycle-384-12-24", 0.04, "bposd", 0.5, 2, "rate"], "shots": 768000, "failures": 200, "x": 99, "z": 101, "seconds_per_shot": 0.0007963298412335765, "k": 12, "n": 384}
+{"key": ["bicycle-384-12-24", 0.04, "bposd", 0.625, 1, "rate"], "shots": 1229000, "failures": 200, "x": 97, "z": 103, "seconds_per_shot": 0.0004077620990240933, "k": 12, "n": 384}
+{"key": ["bicycle-384-12-24", 0.04, "bposd", 0.625, 2, "rate"], "shots": 1242000, "failures": 200, "x": 93, "z": 107, "seconds_per_shot": 0.0004002225541925109, "k": 12, "n": 384}
+{"key": ["hyperbolic-3720", 0.01, "matching", null, 1, "rate"], "shots": 2000000, "failures": 103, "x": 1, "z": 102, "seconds_per_shot": 6.348316297121346e-05, "k": 746, "n": 7440}
+{"key": ["hyperbolic-3720", 0.015, "matching", null, 1, "rate"], "shots": 340000, "failures": 400, "x": 4, "z": 396, "seconds_per_shot": 0.0001116852799540057, "k": 746, "n": 7440}
+{"key": ["hyperbolic-3720", 0.02, "matching", null, 1, "rate"], "shots": 41000, "failures": 407, "x": 9, "z": 398, "seconds_per_shot": 0.00016914943669263908, "k": 746, "n": 7440}
+{"key": ["hyperbolic-3720", 0.025, "matching", null, 1, "rate"], "shots": 8000, "failures": 421, "x": 6, "z": 415, "seconds_per_shot": 0.00030281745351385325, "k": 746, "n": 7440}
+{"key": ["hyperbolic-3720", 0.03, "matching", null, 1, "rate"], "shots": 2000, "failures": 439, "x": 3, "z": 436, "seconds_per_shot": 0.00048588897241279484, "k": 746, "n": 7440}
+{"key": ["hyperbolic-3720", 0.035, "matching", null, 1, "rate"], "shots": 1000, "failures": 567, "x": 15, "z": 561, "seconds_per_shot": 0.0006420291801914573, "k": 746, "n": 7440}
+{"key": ["hyperbolic-3720", 0.04, "matching", null, 1, "rate"], "shots": 1000, "failures": 870, "x": 51, "z": 863, "seconds_per_shot": 0.0009418540336191654, "k": 746, "n": 7440}
+{"key": ["hyperbolic-3720", 0.045, "matching", null, 1, "rate"], "shots": 1000, "failures": 984, "x": 176, "z": 980, "seconds_per_shot": 0.0011459934068843722, "k": 746, "n": 7440}
+{"key": ["hyperbolic-3720", 0.05, "matching", null, 1, "rate"], "shots": 1000, "failures": 1000, "x": 389, "z": 1000, "seconds_per_shot": 0.0014342752369120716, "k": 746, "n": 7440}
+{"key": ["hyperbolic-3720", 0.06, "matching", null, 1, "rate"], "shots": 1000, "failures": 1000, "x": 890, "z": 1000, "seconds_per_shot": 0.0026819140426814557, "k": 746, "n": 7440}
+{"key": ["toric-12", 0.04, "matching", null, 1, "rate"], "shots": 222000, "failures": 400, "x": 185, "z": 215, "seconds_per_shot": 7.81013955873949e-06, "k": 2, "n": 288}
+{"key": ["two-block-384-14-16", 0.04, "bposd", 0.5, 1, "rate"], "shots": 527000, "failures": 200, "x": 116, "z": 85, "seconds_per_shot": 0.0009145922978431608, "k": 14, "n": 384}
+{"key": ["two-block-384-14-16", 0.04, "bposd", 0.625, 1, "rate"], "shots": 605000, "failures": 200, "x": 95, "z": 105, "seconds_per_shot": 0.0005247699880726205, "k": 14, "n": 384}
+{"key": ["bicycle-144-12-12", 0.04, "bposd", 0.5, 1, "share"], "shots": 12000, "failures": 202, "lost": 1231, "k": 12, "n": 144}
+{"key": ["bicycle-144-12-12", 0.04, "bposd", 0.625, 1, "share"], "shots": 9000, "failures": 213, "lost": 1266, "k": 12, "n": 144}
+{"key": ["toric-10", 0.04, "matching", null, 1, "share"], "shots": 82000, "failures": 401, "lost": 418, "k": 2, "n": 200}
+{"key": ["toric-12", 0.04, "matching", null, 1, "share"], "shots": 195000, "failures": 401, "lost": 411, "k": 2, "n": 288}
+{"key": ["toric-12", 0.04, "matching", null, 2, "share"], "shots": 207000, "failures": 400, "lost": 412, "k": 2, "n": 288}
+{"key": ["toric-16", 0.04, "matching", null, 1, "share"], "shots": 1362000, "failures": 400, "lost": 405, "k": 2, "n": 512}
+{"key": ["toric-20", 0.04, "matching", null, 1, "share"], "shots": 2000000, "failures": 75, "lost": 75, "k": 2, "n": 800}
+{"key": ["toric-6", 0.04, "matching", null, 1, "share"], "shots": 11000, "failures": 409, "lost": 445, "k": 2, "n": 72}
+{"key": ["toric-8", 0.04, "matching", null, 1, "share"], "shots": 31000, "failures": 404, "lost": 424, "k": 2, "n": 128}

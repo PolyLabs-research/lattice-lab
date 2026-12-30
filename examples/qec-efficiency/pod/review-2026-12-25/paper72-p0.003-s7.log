@@ -1,0 +1,3 @@
+[[72,12,6]] p=0.003, 6 cycles and one noiseless: 196 of 8000 failed (by kind (98, 102)); per cycle 4.126e-03 +- 2.9e-04; a shot: sample 0.002 ms, decode 12.28 ms; settled by belief propagation 15854, repaired 145; model 0.4 s
+    the paper: {'fit': 0.004582910643888499, 'point': 0.00569, 'd_circ_at_most': 6}
+exit 0 after 100 s

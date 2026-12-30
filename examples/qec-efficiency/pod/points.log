@@ -1,0 +1,232 @@
+115 points with 30 workers
+# hyperbolic-3720 p=0.035 matching None seed 1 rate: 567 of 1000
+      2 s    1 of 115       2 s  followup rate hyperbolic-3720 0.035 matching None 1
+# hyperbolic-3720 p=0.03 matching None seed 1 rate: 439 of 2000
+      2 s    2 of 115       2 s  frontier rate hyperbolic-3720 0.03 matching None 1
+# hyperbolic-3720 p=0.04 matching None seed 1 rate: 870 of 1000
+      3 s    3 of 115       3 s  followup rate hyperbolic-3720 0.04 matching None 1
+# hyperbolic-3720 p=0.045 matching None seed 1 rate: 984 of 1000
+      3 s    4 of 115       3 s  followup rate hyperbolic-3720 0.045 matching None 1
+# hyperbolic-3720 p=0.05 matching None seed 1 rate: 1000 of 1000
+      3 s    5 of 115       3 s  followup rate hyperbolic-3720 0.05 matching None 1
+# hyperbolic-3720 p=0.03 matching None seed 1 rate: 439 of 2000
+      3 s    6 of 115       3 s  followup rate hyperbolic-3720 0.03 matching None 1
+# hyperbolic-3720 p=0.06 matching None seed 1 rate: 1000 of 1000
+      4 s    7 of 115       4 s  followup rate hyperbolic-3720 0.06 matching None 1
+# hyperbolic-3720 p=0.025 matching None seed 1 rate: 421 of 8000
+      6 s    8 of 115       5 s  followup rate hyperbolic-3720 0.025 matching None 1
+# hyperbolic-3720 p=0.02 matching None seed 1 rate: 407 of 41000
+     17 s    9 of 115      17 s  followup rate hyperbolic-3720 0.02 matching None 1
+# hyperbolic-3720 p=0.02 matching None seed 1 rate: 407 of 41000
+     18 s   10 of 115      17 s  frontier rate hyperbolic-3720 0.02 matching None 1
+# bicycle-384-12-24 p=0.01 bposd 0.5 seed 1 rate: 0 of 1000000
+     66 s   11 of 115      66 s  frontier rate bicycle-384-12-24 0.01 bposd 0.5 1
+# share bicycle-144-12-12 p=0.04 bposd 0.5 seed 1: 202 blocks, 1231 stored qubits, of 12000
+     68 s   12 of 115       2 s  followup share bicycle-144-12-12 0.04 bposd 0.5 1
+# bicycle-294-10-20 p=0.01 bposd 0.5 seed 1 rate: 0 of 1000000
+     68 s   13 of 115      66 s  frontier rate bicycle-294-10-20 0.01 bposd 0.5 1
+# bicycle-288-12-18 p=0.01 bposd 0.5 seed 1 rate: 0 of 1000000
+     70 s   14 of 115      64 s  frontier rate bicycle-288-12-18 0.01 bposd 0.5 1
+# bicycle-310-10-22 p=0.01 bposd 0.5 seed 1 rate: 0 of 1000000
+     71 s   15 of 115      71 s  frontier rate bicycle-310-10-22 0.01 bposd 0.5 1
+# bicycle-294-10-20 p=0.02 bposd 0.5 seed 1 rate: 0 of 1000000
+     78 s   16 of 115      75 s  frontier rate bicycle-294-10-20 0.02 bposd 0.5 1
+# bicycle-360-12-24 p=0.01 bposd 0.5 seed 1 rate: 0 of 1000000
+     85 s   17 of 115      85 s  frontier rate bicycle-360-12-24 0.01 bposd 0.5 1
+# two-block-336-10-14 p=0.01 bposd 0.5 seed 1 rate: 0 of 1000000
+     90 s   18 of 115      90 s  frontier rate two-block-336-10-14 0.01 bposd 0.5 1
+# two-block-384-14-16 p=0.01 bposd 0.5 seed 1 rate: 0 of 1000000
+     95 s   19 of 115      95 s  frontier rate two-block-384-14-16 0.01 bposd 0.5 1
+# hyperbolic-900 p=0.02 matching None seed 1 rate: 403 of 22000
+     97 s   20 of 115       2 s  frontier rate hyperbolic-900 0.02 matching None 1
+# hyperbolic-900 p=0.03 matching None seed 1 rate: 514 of 3000
+     97 s   21 of 115       0 s  frontier rate hyperbolic-900 0.03 matching None 1
+# hyperbolic-3720 p=0.015 matching None seed 1 rate: 400 of 340000
+    104 s   22 of 115     104 s  followup rate hyperbolic-3720 0.015 matching None 1
+# hyperbolic-900 p=0.01 matching None seed 1 rate: 400 of 959000
+    133 s   23 of 115      43 s  frontier rate hyperbolic-900 0.01 matching None 1
+# bicycle-288-12-18 p=0.02 bposd 0.5 seed 1 rate: 1 of 1000000
+    140 s   24 of 115     123 s  frontier rate bicycle-288-12-18 0.02 bposd 0.5 1
+# bicycle-310-10-22 p=0.02 bposd 0.5 seed 1 rate: 0 of 1000000
+    143 s   25 of 115     143 s  frontier rate bicycle-310-10-22 0.02 bposd 0.5 1
+# bicycle-384-12-24 p=0.01 bposd 0.625 seed 1 rate: 0 of 1000000
+    158 s   26 of 115      90 s  frontier rate bicycle-384-12-24 0.01 bposd 0.625 1
+# two-block-384-14-16 p=0.01 bposd 0.625 seed 1 rate: 0 of 1000000
+    160 s   27 of 115      90 s  frontier rate two-block-384-14-16 0.01 bposd 0.625 1
+# bicycle-360-12-24 p=0.01 bposd 0.625 seed 1 rate: 0 of 1000000
+    178 s   28 of 115      81 s  frontier rate bicycle-360-12-24 0.01 bposd 0.625 1
+# bicycle-360-12-24 p=0.02 bposd 0.5 seed 1 rate: 0 of 1000000
+    180 s   29 of 115     180 s  frontier rate bicycle-360-12-24 0.02 bposd 0.5 1
+# two-block-384-14-16 p=0.02 bposd 0.625 seed 1 rate: 1 of 1000000
+    194 s   30 of 115     116 s  frontier rate two-block-384-14-16 0.02 bposd 0.625 1
+# two-block-336-10-14 p=0.02 bposd 0.5 seed 1 rate: 0 of 1000000
+    200 s   31 of 115     200 s  frontier rate two-block-336-10-14 0.02 bposd 0.5 1
+# bicycle-384-12-24 p=0.02 bposd 0.5 seed 1 rate: 0 of 1000000
+    205 s   32 of 115     205 s  frontier rate bicycle-384-12-24 0.02 bposd 0.5 1
+# two-block-384-14-16 p=0.02 bposd 0.5 seed 1 rate: 0 of 1000000
+    208 s   33 of 115     208 s  frontier rate two-block-384-14-16 0.02 bposd 0.5 1
+# bicycle-310-10-22 p=0.01 bposd 0.625 seed 1 rate: 0 of 1000000
+    219 s   34 of 115      59 s  frontier rate bicycle-310-10-22 0.01 bposd 0.625 1
+# two-block-336-10-14 p=0.01 bposd 0.625 seed 1 rate: 0 of 1000000
+    222 s   35 of 115      82 s  frontier rate two-block-336-10-14 0.01 bposd 0.625 1
+# bicycle-294-10-20 p=0.01 bposd 0.625 seed 1 rate: 1 of 1000000
+    228 s   36 of 115      34 s  frontier rate bicycle-294-10-20 0.01 bposd 0.625 1
+# bicycle-384-12-24 p=0.02 bposd 0.625 seed 1 rate: 0 of 1000000
+    229 s   37 of 115     160 s  frontier rate bicycle-384-12-24 0.02 bposd 0.625 1
+# bicycle-144-12-12 p=0.03 bposd 0.5 seed 1 rate: 201 of 92000
+    229 s   38 of 115       8 s  frontier rate bicycle-144-12-12 0.03 bposd 0.5 1
+# bicycle-144-12-12 p=0.01 bposd 0.5 seed 1 rate: 2 of 1000000
+    234 s   39 of 115      26 s  frontier rate bicycle-144-12-12 0.01 bposd 0.5 1
+# share bicycle-144-12-12 p=0.04 bposd 0.625 seed 1: 213 blocks, 1266 stored qubits, of 9000
+    235 s   40 of 115       1 s  followup share bicycle-144-12-12 0.04 bposd 0.625 1
+# bicycle-144-12-12 p=0.02 bposd 0.5 seed 1 rate: 163 of 1000000
+    243 s   41 of 115      24 s  frontier rate bicycle-144-12-12 0.02 bposd 0.5 1
+# bicycle-360-12-24 p=0.02 bposd 0.625 seed 1 rate: 0 of 1000000
+    246 s   42 of 115     142 s  frontier rate bicycle-360-12-24 0.02 bposd 0.625 1
+# bicycle-108-8-10 p=0.03 bposd 0.5 seed 1 rate: 203 of 57000
+    249 s   43 of 115       3 s  frontier rate bicycle-108-8-10 0.03 bposd 0.5 1
+# hyperbolic-hexagon-324 p=0.01 matching None seed 1 rate: 405 of 31000
+    250 s   44 of 115       1 s  frontier rate hyperbolic-hexagon-324 0.01 matching None 1
+# hyperbolic-hexagon-324 p=0.02 matching None seed 1 rate: 599 of 3000
+    250 s   45 of 115       0 s  frontier rate hyperbolic-hexagon-324 0.02 matching None 1
+# hyperbolic-hexagon-324 p=0.03 matching None seed 1 rate: 628 of 1000
+    250 s   46 of 115       0 s  frontier rate hyperbolic-hexagon-324 0.03 matching None 1
+# bicycle-108-8-10 p=0.01 bposd 0.5 seed 1 rate: 3 of 1000000
+    251 s   47 of 115      16 s  frontier rate bicycle-108-8-10 0.01 bposd 0.5 1
+# bicycle-90-8-10 p=0.02 bposd 0.5 seed 1 rate: 201 of 270000
+    254 s   48 of 115       4 s  frontier rate bicycle-90-8-10 0.02 bposd 0.5 1
+# bicycle-90-8-10 p=0.03 bposd 0.5 seed 1 rate: 206 of 31000
+    255 s   49 of 115       1 s  frontier rate bicycle-90-8-10 0.03 bposd 0.5 1
+# bicycle-108-8-10 p=0.02 bposd 0.5 seed 1 rate: 200 of 760000
+    259 s   50 of 115      16 s  frontier rate bicycle-108-8-10 0.02 bposd 0.5 1
+# bicycle-288-12-18 p=0.03 bposd 0.5 seed 1 rate: 33 of 1000000
+    260 s   51 of 115     242 s  frontier rate bicycle-288-12-18 0.03 bposd 0.5 1
+# bicycle-90-8-10 p=0.01 bposd 0.5 seed 1 rate: 17 of 1000000
+    264 s   52 of 115      14 s  frontier rate bicycle-90-8-10 0.01 bposd 0.5 1
+# bicycle-72-12-6 p=0.01 bposd 0.5 seed 1 rate: 201 of 106000
+    266 s   53 of 115       1 s  frontier rate bicycle-72-12-6 0.01 bposd 0.5 1
+# bicycle-72-12-6 p=0.02 bposd 0.5 seed 1 rate: 201 of 12000
+    266 s   54 of 115       0 s  frontier rate bicycle-72-12-6 0.02 bposd 0.5 1
+# bicycle-72-12-6 p=0.03 bposd 0.5 seed 1 rate: 253 of 4000
+    266 s   55 of 115       0 s  frontier rate bicycle-72-12-6 0.03 bposd 0.5 1
+# bicycle-288-12-18 p=0.01 bposd 0.625 seed 1 rate: 0 of 1000000
+    289 s   56 of 115      60 s  frontier rate bicycle-288-12-18 0.01 bposd 0.625 1
+# bicycle-144-12-12 p=0.01 bposd 0.625 seed 1 rate: 192 of 1000000
+    290 s   57 of 115      24 s  frontier rate bicycle-144-12-12 0.01 bposd 0.625 1
+# bicycle-310-10-22 p=0.02 bposd 0.625 seed 1 rate: 0 of 1000000
+    291 s   58 of 115     113 s  frontier rate bicycle-310-10-22 0.02 bposd 0.625 1
+# bicycle-144-12-12 p=0.03 bposd 0.625 seed 1 rate: 201 of 36000
+    292 s   59 of 115       2 s  frontier rate bicycle-144-12-12 0.03 bposd 0.625 1
+# hyperbolic-330 p=0.02 matching None seed 1 rate: 404 of 21000
+    293 s   60 of 115       0 s  frontier rate hyperbolic-330 0.02 matching None 1
+# hyperbolic-330 p=0.03 matching None seed 1 rate: 482 of 4000
+    293 s   61 of 115       0 s  frontier rate hyperbolic-330 0.03 matching None 1
+# bicycle-144-12-12 p=0.02 bposd 0.625 seed 1 rate: 203 of 134000
+    293 s   62 of 115       5 s  frontier rate bicycle-144-12-12 0.02 bposd 0.625 1
+# bicycle-294-10-20 p=0.03 bposd 0.5 seed 1 rate: 21 of 1000000
+    295 s   63 of 115     292 s  frontier rate bicycle-294-10-20 0.03 bposd 0.5 1
+# bicycle-108-8-10 p=0.02 bposd 0.625 seed 1 rate: 203 of 79000
+    295 s   64 of 115       2 s  frontier rate bicycle-108-8-10 0.02 bposd 0.625 1
+# bicycle-108-8-10 p=0.03 bposd 0.625 seed 1 rate: 209 of 25000
+    296 s   65 of 115       1 s  frontier rate bicycle-108-8-10 0.03 bposd 0.625 1
+# bicycle-310-10-22 p=0.03 bposd 0.5 seed 1 rate: 11 of 1000000
+    297 s   66 of 115     295 s  frontier rate bicycle-310-10-22 0.03 bposd 0.5 1
+# hyperbolic-330 p=0.01 matching None seed 1 rate: 401 of 549000
+    297 s   67 of 115       7 s  frontier rate hyperbolic-330 0.01 matching None 1
+# bicycle-90-8-10 p=0.02 bposd 0.625 seed 1 rate: 201 of 61000
+    299 s   68 of 115       1 s  frontier rate bicycle-90-8-10 0.02 bposd 0.625 1
+# bicycle-90-8-10 p=0.03 bposd 0.625 seed 1 rate: 213 of 18000
+    299 s   69 of 115       1 s  frontier rate bicycle-90-8-10 0.03 bposd 0.625 1
+# bicycle-294-10-20 p=0.02 bposd 0.625 seed 1 rate: 0 of 1000000
+    300 s   70 of 115     100 s  frontier rate bicycle-294-10-20 0.02 bposd 0.625 1
+# bicycle-72-12-6 p=0.01 bposd 0.625 seed 1 rate: 200 of 78000
+    301 s   71 of 115       1 s  frontier rate bicycle-72-12-6 0.01 bposd 0.625 1
+# bicycle-72-12-6 p=0.02 bposd 0.625 seed 1 rate: 222 of 11000
+    301 s   72 of 115       0 s  frontier rate bicycle-72-12-6 0.02 bposd 0.625 1
+# bicycle-72-12-6 p=0.03 bposd 0.625 seed 1 rate: 216 of 3000
+    301 s   73 of 115       0 s  frontier rate bicycle-72-12-6 0.03 bposd 0.625 1
+# two-block-336-10-14 p=0.02 bposd 0.625 seed 1 rate: 1 of 1000000
+    302 s   74 of 115     158 s  frontier rate two-block-336-10-14 0.02 bposd 0.625 1
+# hyperbolic-90 p=0.01 matching None seed 1 rate: 401 of 205000
+    302 s   75 of 115       1 s  frontier rate hyperbolic-90 0.01 matching None 1
+# hyperbolic-90 p=0.02 matching None seed 1 rate: 413 of 20000
+    302 s   76 of 115       0 s  frontier rate hyperbolic-90 0.02 matching None 1
+# hyperbolic-90 p=0.03 matching None seed 1 rate: 493 of 5000
+    302 s   77 of 115       0 s  frontier rate hyperbolic-90 0.03 matching None 1
+# bicycle-90-8-10 p=0.01 bposd 0.625 seed 1 rate: 200 of 437000
+    303 s   78 of 115       6 s  frontier rate bicycle-90-8-10 0.01 bposd 0.625 1
+# share toric-12 p=0.04 matching None seed 1: 401 blocks, 411 stored qubits, of 195000
+    304 s   79 of 115       2 s  followup share toric-12 0.04 matching None 1
+# bicycle-108-8-10 p=0.01 bposd 0.625 seed 1 rate: 200 of 697000
+    305 s   80 of 115      12 s  frontier rate bicycle-108-8-10 0.01 bposd 0.625 1
+# share toric-12 p=0.04 matching None seed 2: 400 blocks, 412 stored qubits, of 207000
+    305 s   81 of 115       2 s  followup share toric-12 0.04 matching None 2
+# share toric-8 p=0.04 matching None seed 1: 404 blocks, 424 stored qubits, of 31000
+    306 s   82 of 115       0 s  followup share toric-8 0.04 matching None 1
+# hyperbolic-30 p=0.01 matching None seed 1 rate: 402 of 35000
+    306 s   83 of 115       0 s  frontier rate hyperbolic-30 0.01 matching None 1
+# hyperbolic-30 p=0.02 matching None seed 1 rate: 406 of 8000
+    306 s   84 of 115       0 s  frontier rate hyperbolic-30 0.02 matching None 1
+# hyperbolic-30 p=0.03 matching None seed 1 rate: 499 of 4000
+    306 s   85 of 115       0 s  frontier rate hyperbolic-30 0.03 matching None 1
+# share toric-6 p=0.04 matching None seed 1: 409 blocks, 445 stored qubits, of 11000
+    306 s   86 of 115       0 s  followup share toric-6 0.04 matching None 1
+# share toric-10 p=0.04 matching None seed 1: 401 blocks, 418 stored qubits, of 82000
+    306 s   87 of 115       1 s  followup share toric-10 0.04 matching None 1
+# toric-12 p=0.04 matching None seed 1 rate: 400 of 222000
+    307 s   88 of 115       3 s  followup rate toric-12 0.04 matching None 1
+# toric-20 p=0.01 matching None seed 1 rate: 0 of 4000000
+    312 s   89 of 115      57 s  frontier rate toric-20 0.01 matching None 1
+# two-block-384-14-16 p=0.04 bposd 0.625 seed 1 rate: 200 of 605000
+    325 s   90 of 115     322 s  followup rate two-block-384-14-16 0.04 bposd 0.625 1
+# bicycle-288-12-18 p=0.02 bposd 0.625 seed 1 rate: 1 of 1000000
+    325 s   91 of 115      96 s  frontier rate bicycle-288-12-18 0.02 bposd 0.625 1
+# share toric-16 p=0.04 matching None seed 1: 400 blocks, 405 stored qubits, of 1362000
+    329 s   92 of 115      28 s  followup share toric-16 0.04 matching None 1
+# toric-20 p=0.02 matching None seed 1 rate: 0 of 4000000
+    330 s   93 of 115      71 s  frontier rate toric-20 0.02 matching None 1
+# bicycle-310-10-22 p=0.03 bposd 0.625 seed 1 rate: 11 of 1000000
+    335 s   94 of 115     155 s  frontier rate bicycle-310-10-22 0.03 bposd 0.625 1
+# share toric-20 p=0.04 matching None seed 1: 75 blocks, 75 stored qubits, of 2000000
+    349 s   95 of 115      50 s  followup share toric-20 0.04 matching None 1
+# toric-20 p=0.03 matching None seed 1 rate: 6 of 4000000
+    352 s   96 of 115      93 s  frontier rate toric-20 0.03 matching None 1
+# bicycle-360-12-24 p=0.03 bposd 0.625 seed 1 rate: 11 of 1000000
+    355 s   97 of 115     222 s  frontier rate bicycle-360-12-24 0.03 bposd 0.625 1
+# toric-16 p=0.02 matching None seed 1 rate: 2 of 4000000
+    359 s   98 of 115      64 s  frontier rate toric-16 0.02 matching None 1
+# bicycle-384-12-24 p=0.03 bposd 0.625 seed 1 rate: 3 of 1000000
+    360 s   99 of 115     290 s  frontier rate bicycle-384-12-24 0.03 bposd 0.625 1
+# bicycle-294-10-20 p=0.03 bposd 0.625 seed 1 rate: 31 of 1000000
+    361 s  100 of 115     156 s  frontier rate bicycle-294-10-20 0.03 bposd 0.625 1
+# bicycle-288-12-18 p=0.03 bposd 0.625 seed 1 rate: 35 of 1000000
+    366 s  101 of 115     137 s  frontier rate bicycle-288-12-18 0.03 bposd 0.625 1
+# toric-16 p=0.03 matching None seed 1 rate: 65 of 4000000
+    376 s  102 of 115      81 s  frontier rate toric-16 0.03 matching None 1
+# two-block-384-14-16 p=0.03 bposd 0.625 seed 1 rate: 17 of 1000000
+    380 s  103 of 115     296 s  frontier rate two-block-384-14-16 0.03 bposd 0.625 1
+# two-block-336-10-14 p=0.03 bposd 0.625 seed 1 rate: 37 of 1000000
+    388 s  104 of 115     230 s  frontier rate two-block-336-10-14 0.03 bposd 0.625 1
+# bicycle-360-12-24 p=0.03 bposd 0.5 seed 1 rate: 8 of 1000000
+    401 s  105 of 115     401 s  frontier rate bicycle-360-12-24 0.03 bposd 0.5 1
+# two-block-336-10-14 p=0.03 bposd 0.5 seed 1 rate: 22 of 1000000
+    420 s  106 of 115     420 s  frontier rate two-block-336-10-14 0.03 bposd 0.5 1
+# two-block-384-14-16 p=0.03 bposd 0.5 seed 1 rate: 4 of 1000000
+    425 s  107 of 115     425 s  frontier rate two-block-384-14-16 0.03 bposd 0.5 1
+# bicycle-384-12-24 p=0.03 bposd 0.5 seed 1 rate: 7 of 1000000
+    438 s  108 of 115     438 s  frontier rate bicycle-384-12-24 0.03 bposd 0.5 1
+# hyperbolic-3720 p=0.01 matching None seed 1 rate: 103 of 2000000
+    456 s  109 of 115     456 s  followup rate hyperbolic-3720 0.01 matching None 1
+# two-block-384-14-16 p=0.04 bposd 0.5 seed 1 rate: 200 of 527000
+    485 s  110 of 115     485 s  followup rate two-block-384-14-16 0.04 bposd 0.5 1
+# bicycle-384-12-24 p=0.04 bposd 0.625 seed 2 rate: 200 of 1242000
+    509 s  111 of 115     504 s  followup rate bicycle-384-12-24 0.04 bposd 0.625 2
+# bicycle-384-12-24 p=0.04 bposd 0.625 seed 1 rate: 200 of 1229000
+    511 s  112 of 115     508 s  followup rate bicycle-384-12-24 0.04 bposd 0.625 1
+# bicycle-384-12-24 p=0.04 bposd 0.5 seed 2 rate: 200 of 768000
+    616 s  113 of 115     616 s  followup rate bicycle-384-12-24 0.04 bposd 0.5 2
+# bicycle-384-12-24 p=0.04 bposd 0.5 seed 1 rate: 201 of 753000
+    621 s  114 of 115     621 s  followup rate bicycle-384-12-24 0.04 bposd 0.5 1
+# hyperbolic-3720 p=0.01 matching None seed 1 rate: 221 of 4000000
+    803 s  115 of 115     803 s  frontier rate hyperbolic-3720 0.01 matching None 1
+all 115 points done in 803 s

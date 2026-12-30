@@ -1,0 +1,2 @@
+two-block-384-14-16 p=0.004 basis both, 16 cycles: 0 of 60 failed (by kind (0, 0)); per cycle 0.000e+00 +- 0.0e+00; a shot: sample 0.039 ms, decode 5661.60 ms; settled by belief propagation 99, repaired 21; model 6.7 s
+exit 0 after 347 s

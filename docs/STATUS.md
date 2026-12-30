@@ -28,8 +28,10 @@ is on the branch **`ccr-ab9f0bb1-qb20sx`** in each repository. Merging it is a d
   into lattice-lab on GitHub, at `main`.
 - **Licences.** lattice-lab's code is under Apache-2.0 and everything else under CC BY 4.0
   ([README](../README.md#licence)). Kepler and LatticeLife have no licence yet.
-- **Pins.** lattice-lab pins LatticeLife `f0ee136` and Kepler `0af9b28` (`pyproject.toml`,
-  `uv.lock`). LatticeLife's pin is its branch `competition`: the working branch, whose commits
+- **Pins.** lattice-lab pins LatticeLife `6244fec` and Kepler `0af9b28` (`pyproject.toml`,
+  `uv.lock`). The [error correction study](../examples/qec-efficiency/) uses the LatticeLife
+  surface API at `6244fec`. Its previous pin `f0ee136` is on the branch
+  `competition`: the working branch, whose commits
   after `256450b` change only the README, plus three commits of the scale-up plan
   (2026-11-23): the zoom-out module (`coarse-graining`, `d690cae`), the birth tie-break as a
   setting (`tie-break`, `456e044`) and several species without the app. Kepler's is current for

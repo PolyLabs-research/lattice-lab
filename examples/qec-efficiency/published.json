@@ -1,0 +1,124 @@
+{
+  "about": "Published numbers that this directory's simulators are checked against. Each entry is explained, with its source and how it was read, in VALIDATION.md. Nothing here was simulated in this repository.",
+  "bicycle_circuit_noise": {
+    "source": "Bravyi, Cross, Gambetta, Maslov, Rall, Yoder, arXiv:2308.07915v2 (Nature 627, 778, 2024): Table 1, Table 3, Table 5, Table 6, sections 6 and 8",
+    "rate_is": "per syndrome cycle, for the whole block of k stored qubits, any change to any of them by X or Z: 1 - (1 - P)^(1/cycles), cycles = d",
+    "fit": "rate = p^(d_circ/2) * exp(c0 + c1*p + c2*p^2), with d_circ the tabulated upper bound",
+    "decoder": {
+      "paper": "min-sum belief propagation, at most 10000 iterations, then ordered-statistics repair by combination sweep; X-type and Z-type errors decoded apart",
+      "authors_script": {"bp_method": "ms", "max_iter": 10000, "ms_scaling_factor": 0, "osd_method": "osd_cs", "osd_order": 7}
+    },
+    "schedule_rounds": [
+      {"round": 1, "x_checks": "prepare in |+>", "z_checks": "CNOT from right-block qubit A1^T(i) onto Z-check i", "idle": "left block"},
+      {"round": 2, "x_checks": "CNOT from X-check i onto left-block qubit A2(i)", "z_checks": "CNOT from right-block qubit A3^T(i) onto Z-check i", "idle": "none"},
+      {"round": 3, "x_checks": "CNOT from X-check i onto right-block qubit B2(i)", "z_checks": "CNOT from left-block qubit B1^T(i) onto Z-check i", "idle": "none"},
+      {"round": 4, "x_checks": "CNOT from X-check i onto right-block qubit B1(i)", "z_checks": "CNOT from left-block qubit B2^T(i) onto Z-check i", "idle": "none"},
+      {"round": 5, "x_checks": "CNOT from X-check i onto right-block qubit B3(i)", "z_checks": "CNOT from left-block qubit B3^T(i) onto Z-check i", "idle": "none"},
+      {"round": 6, "x_checks": "CNOT from X-check i onto left-block qubit A1(i)", "z_checks": "CNOT from right-block qubit A2^T(i) onto Z-check i", "idle": "none"},
+      {"round": 7, "x_checks": "CNOT from X-check i onto left-block qubit A3(i)", "z_checks": "measure in Z", "idle": "right block"},
+      {"round": 8, "x_checks": "measure in X", "z_checks": "prepare in |0>", "idle": "left block and right block"}
+    ],
+    "authors_script_order": {"sX": ["idle", 1, 4, 3, 5, 0, 2], "sZ": [3, 5, 0, 1, 2, 4, "idle"],
+      "neighbours_of_an_x_check": ["A1 left", "A2 left", "A3 left", "B1 right", "B2 right", "B3 right"],
+      "neighbours_of_a_z_check": ["B1^T left", "B2^T left", "B3^T left", "A1^T right", "A2^T right", "A3^T right"]},
+    "locations_per_cycle": {"cnot": "6n", "idle": "2n", "prepare": "n", "measure": "n"},
+    "measured_points": {
+      "how_read": "the centres of the markers in the paper's own vector figure (small_ldpc.pdf in the arXiv source), with the grid lines as the ruler; the four that the paper also prints in Table 1 agree with it",
+      "columns": ["p", "rate"],
+      "72-12-6": [[0.0002, 8.33e-7], [0.0005, 7.83e-6], [0.001, 7.13e-5], [0.002, 9.2e-4], [0.003, 5.69e-3], [0.004, 1.50e-2], [0.005, 3.36e-2], [0.006, 6.78e-2]],
+      "90-8-10": [[0.0005, 3.40e-7], [0.001, 5.13e-6], [0.002, 1.29e-4], [0.003, 1.33e-3], [0.004, 6.73e-3], [0.005, 2.26e-2], [0.006, 6.39e-2]],
+      "108-8-10": [[0.0005, 1.00e-7], [0.001, 3.15e-6], [0.002, 6.70e-5], [0.003, 9.41e-4], [0.004, 5.36e-3], [0.005, 1.80e-2], [0.006, 5.81e-2]],
+      "144-12-12": [[0.001, 2.43e-7], [0.002, 2.00e-5], [0.003, 4.01e-4], [0.004, 3.47e-3], [0.005, 1.39e-2], [0.006, 5.30e-2]],
+      "288-12-18": [[0.0035, 3.89e-5], [0.004, 2.69e-4], [0.005, 4.42e-3], [0.006, 3.16e-2]]
+    },
+    "surface_code_in_the_same_paper": {
+      "what": "twelve separate rotated surface code patches [[d^2, 1, d]], d cycles, rate per cycle that any of the twelve fails; total qubits 12 (2 d^2 - 1)",
+      "how_read": "marker centres in ldpc_vs_surface.pdf of the arXiv source; the d = 9 markers were not read",
+      "columns": ["p", "rate"],
+      "d=11": [[0.001, 8.84e-7], [0.002, 5.06e-5], [0.003, 6.72e-4]],
+      "d=13": [[0.002, 1.16e-5], [0.003, 2.06e-4], [0.004, 2.01e-3]],
+      "d=15": [[0.002, 2.51e-6], [0.003, 7.72e-5], [0.004, 7.98e-4]]
+    },
+    "codes": [
+      {"name": "72-12-6", "n": 72, "k": 12, "d": 6, "l": 6, "m": 6, "A": "x^3 + y + y^2", "B": "y^3 + x + x^2",
+       "d_circ_at_most": 6, "pseudo_threshold": 0.0048, "rate_at_1e-3": 7e-5, "rate_at_1e-4": 7e-8,
+       "c0": 11.09, "c1": 365.6, "c2": -16088},
+      {"name": "90-8-10", "n": 90, "k": 8, "d": 10, "l": 15, "m": 3, "A": "x^9 + y + y^2", "B": "1 + x^2 + x^7",
+       "d_circ_at_most": 8, "pseudo_threshold": 0.0053, "rate_at_1e-3": 5e-6, "rate_at_1e-4": 4e-10,
+       "c0": 15.08, "c1": 524.8, "c2": -12670},
+      {"name": "108-8-10", "n": 108, "k": 8, "d": 10, "l": 9, "m": 6, "A": "x^3 + y + y^2", "B": "y^3 + x + x^2",
+       "d_circ_at_most": 8, "pseudo_threshold": 0.0058, "rate_at_1e-3": 3e-6, "rate_at_1e-4": 1e-10,
+       "c0": 13.91, "c1": 895, "c2": -46137},
+      {"name": "144-12-12", "n": 144, "k": 12, "d": 12, "l": 12, "m": 6, "A": "x^3 + y + y^2", "B": "y^3 + x + x^2",
+       "d_circ_at_most": 10, "pseudo_threshold": 0.0065, "rate_at_1e-3": 2e-7, "rate_at_1e-4": 8e-13,
+       "c0": 18.04, "c1": 1337, "c2": -96007},
+      {"name": "288-12-18", "n": 288, "k": 12, "d": 18, "l": 12, "m": 12, "A": "x^3 + y^2 + y^7", "B": "y^3 + x + x^2",
+       "d_circ_at_most": 18, "pseudo_threshold": 0.0069, "rate_at_1e-3": 2e-12, "rate_at_1e-4": 1e-22,
+       "c0": 32.04, "c1": 3522, "c2": -294482}
+    ]
+  },
+  "bicycle_circuit_noise_one_basis": {
+    "source": "Gong, Cammerer, Renes, arXiv:2403.18901, Fig. 3, the dotted curves: the tables inside LER.tex of the arXiv source",
+    "conditions": "memory in the Z basis only (bit flips of the stored qubits); the same order of CNOTs; n idle places per cycle where Bravyi et al. have 2n; d cycles of which the first prepares the data qubits with noise; min-sum belief propagation, flooding, scaling factor 1.0, 1000 iterations, then combination sweep of order 10 over the whole history",
+    "rate_is": "per cycle, for the block: 1 - (1 - failures/shots)^(1/d)",
+    "columns": ["p", "rate", "shots", "failures"],
+    "rows": {
+      "72-12-6": [[0.005, 0.014, 10000, 812], [0.004, 0.00493, 10000, 292], [0.003, 0.00155, 100000, 927], [0.002, 0.00026, 500000, 780], [0.001, 2.23e-5, 1000000, 119]],
+      "90-8-10": [[0.005, 0.00737, 10000, 713], [0.004, 0.00183, 50000, 907], [0.003, 0.000389, 100000, 388], [0.002, 3.62e-5, 500000, 181], [0.001, 1.055e-6, 20000000, 211]],
+      "108-8-10": [[0.005, 0.00608, 10000, 592], [0.004, 0.00138, 50000, 686], [0.003, 2.15e-4, 200000, 430], [0.002, 1.93e-5, 1000000, 193], [0.001, 8.75e-7, 20000000, 175]],
+      "144-12-12": [[0.005, 0.00396, 10000, 465], [0.004, 7.4e-4, 20000, 177], [0.003, 8.08e-5, 200000, 194], [0.002, 4.33e-6, 2000000, 104]],
+      "288-12-18": [[0.005, 0.000659, 10000, 118], [0.004, 4.22e-5, 100000, 76]]
+    },
+    "d": {"72-12-6": 6, "90-8-10": 10, "108-8-10": 10, "144-12-12": 12, "288-12-18": 18}
+  },
+  "bicycle_perfect_checks": {
+    "source": "Gong, Cammerer, Renes, arXiv:2403.18901, Fig. 4: the tables inside data_noise.tex of the arXiv source",
+    "conditions": "each data qubit flipped (X only) with probability p, checks read perfectly, one decoding; min-sum belief propagation, flooding, 100 iterations, scaling factor 0.5 for n up to 144 and 0.625 for n = 288, then ordered-statistics repair",
+    "rate_is": "failures/shots: the block fails when the leftover bit flips change any stored qubit",
+    "columns": ["p", "rate", "shots", "failures"],
+    "combination_sweep_order_10": {
+      "72-12-6": [[0.06, 0.252, 1000, 252], [0.05, 0.1475, 10000, 1475], [0.04, 0.0764, 10000, 764], [0.03, 0.0362, 10000, 362], [0.02, 0.0086, 20000, 172], [0.01, 0.001006, 500000, 503]],
+      "90-8-10": [[0.06, 0.098, 2000, 196], [0.05, 0.0418, 10000, 418], [0.04, 0.01445, 20000, 289], [0.03, 0.00345, 100000, 345], [0.02, 4.67e-4, 300000, 140], [0.01, 9.87e-6, 30000000, 296]],
+      "108-8-10": [[0.06, 0.06, 2000, 120], [0.05, 0.03, 10000, 300], [0.04, 0.00795, 20000, 159], [0.03, 0.001595, 200000, 319], [0.02, 0.000132, 2000000, 264], [0.01, 2.2e-6, 50000000, 110]],
+      "144-12-12": [[0.06, 0.0805, 2000, 161], [0.05, 0.03, 10000, 300], [0.04, 0.0079, 20000, 158], [0.03, 0.00112, 200000, 224], [0.02, 8.43e-5, 3000000, 253], [0.01, 8.8125e-7, 160000000, 141]],
+      "288-12-18": [[0.06, 0.0232, 5000, 116], [0.05, 0.00392, 50000, 196], [0.04, 3.47e-4, 1000000, 347], [0.03, 1.46e-5, 8000000, 117], [0.02, 8.82e-7, 1600000000, 141]]
+    },
+    "order_0": {
+      "72-12-6": [[0.06, 0.260, 1000, 260], [0.05, 0.1496, 10000, 1496], [0.04, 0.0767, 10000, 767], [0.03, 0.0364, 10000, 364], [0.02, 0.0086, 20000, 172], [0.01, 0.001006, 500000, 503]],
+      "90-8-10": [[0.06, 0.143, 2000, 286], [0.05, 0.0644, 10000, 644], [0.04, 0.02415, 20000, 483], [0.03, 0.00633, 100000, 633], [0.02, 0.00093, 300000, 279], [0.01, 2.18e-5, 30000000, 656]],
+      "108-8-10": [[0.06, 0.111, 2000, 222], [0.05, 0.0573, 10000, 573], [0.04, 0.01855, 20000, 371], [0.03, 0.003715, 200000, 743], [0.02, 0.000349, 2000000, 698], [0.01, 5.82e-6, 50000000, 291]],
+      "144-12-12": [[0.06, 0.1345, 2000, 269], [0.05, 0.0544, 10000, 544], [0.04, 0.01535, 20000, 307], [0.03, 0.002605, 200000, 521], [0.02, 0.00019, 3000000, 572], [0.01, 2.0625e-6, 160000000, 330]],
+      "288-12-18": [[0.06, 0.0552, 5000, 276], [0.05, 0.01428, 50000, 714], [0.04, 0.001945, 1000000, 1945], [0.03, 1.77e-4, 3000000, 530], [0.02, 2.06e-6, 160000000, 330]]
+    },
+    "combination_sweep_order_10_scaling_0.625_not_plotted": {
+      "144-12-12": [[0.06, 0.089, 2000, 178], [0.05, 0.0333, 10000, 333], [0.04, 0.01075, 20000, 215], [0.03, 0.00282, 100000, 282], [0.02, 0.000718, 1000000, 718], [0.01, 8.25e-5, 20000000, 165]]
+    }
+  },
+  "hyperbolic_squares": {
+    "source": "Breuckmann, Vuillot, Campbell, Krishna, Terhal, arXiv:1703.00590: Table 1, Table B1, sections 2 and 3; Breuckmann and Terhal, arXiv:1506.04029",
+    "convention": "five squares at every corner; Z-type checks on the squares (weight 4), X-type checks on the corners (weight 5)",
+    "columns": ["n", "k", "least weight of a logical Z", "least weight of a logical X", "number of least-weight logical Z", "number of least-weight logical X"],
+    "codes": [[60, 8, 4, 6, 30, 90], [160, 18, 6, 8, 320, 500], [360, 38, 8, 8, 5670, 90], [1800, 182, 10, 10, 31320, 180]],
+    "crossing_perfect_checks": {"value": "around 2.5%", "first_paper_says": "between 1% and 5%"},
+    "crossing_noisy_checks": {"value": 0.013, "largest_three_cross_between": [0.013, 0.0155]},
+    "largest_p_for_block_failure_1e-5_after_d_rounds": {"60": 1.5e-4, "160": 9.5e-4, "360": 1.5e-3},
+    "toric_at_p_0.0015_noisy_checks_19_tori": [
+      {"lattice": "L=3", "qubits": 342, "rounds": 3, "any_of_38_fails": 6.8e-3, "plus_minus": 0.7e-3},
+      {"lattice": "L=4", "qubits": 608, "rounds": 4, "any_of_38_fails": 9.3e-3, "plus_minus": 0.6e-3},
+      {"lattice": "rotated L=4", "qubits": 304, "rounds": 4, "any_of_38_fails": 2.3e-2, "plus_minus": 0.1e-2},
+      {"lattice": "rotated L=6", "qubits": 684, "rounds": 6, "any_of_38_fails": 7.0e-4, "plus_minus": 0.2e-4}
+    ]
+  },
+  "toric_and_surface_thresholds": [
+    {"what": "toric, perfect checks, matching", "value": 0.1031, "plus_minus": 0.0001, "source": "Wang, Harrington, Preskill, arXiv:quant-ph/0207088, eq. (46)"},
+    {"what": "toric, perfect checks, best possible decoder", "value": 0.1093, "plus_minus": 0.0002, "source": "Merz and Chalker, as quoted by Wang, Harrington, Preskill, eq. (48)"},
+    {"what": "toric, perfect checks, belief propagation with combination sweep", "value": 0.099, "plus_minus": 0.002, "source": "Roffe, White, Burton, Campbell, arXiv:2005.07016, Table III"},
+    {"what": "toric, perfect checks, belief propagation with order-0 repair", "value": 0.092, "plus_minus": 0.002, "source": "Roffe, White, Burton, Campbell, arXiv:2005.07016, Table III"},
+    {"what": "toric, noisy checks, matching", "value": 0.0293, "plus_minus": 0.0002, "source": "Wang, Harrington, Preskill, arXiv:quant-ph/0207088, eq. (52)"},
+    {"what": "planar, perfect checks, matching", "value": 0.1030, "plus_minus": 0.0001, "source": "Stephens, arXiv:1311.5003, eq. (6)"},
+    {"what": "planar, noisy checks, matching", "value": 0.0290, "plus_minus": 0.0001, "source": "Stephens, arXiv:1311.5003, eq. (8)"},
+    {"what": "planar, circuit noise, eight-step cycle, matching", "value": 0.00502, "plus_minus": 0.00001, "source": "Stephens, arXiv:1311.5003, eq. (10)"},
+    {"what": "planar, circuit noise, six-step cycle, matching", "value": 0.00672, "plus_minus": 0.00001, "source": "Stephens, arXiv:1311.5003, eq. (12)"},
+    {"what": "planar, circuit noise, five-step cycle, matching", "value": 0.00846, "plus_minus": 0.00001, "source": "Stephens, arXiv:1311.5003, eq. (14)"}
+  ]
+}
