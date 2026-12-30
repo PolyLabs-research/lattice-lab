@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The geometry of prime fingerprints · Golden Spectrum 17</title>
+<style>
+  :root {
+    --foreground:#143637; --background:#fff; --line:#c7d3cd; --font-size-base:1rem;
+    --viz-series-1:#006c66; --viz-series-2:#ad4818; --viz-series-3:#624398;
+    font:16px/1.5 system-ui,sans-serif; color:var(--foreground); background:#f7f6f0;
+  }
+  * {box-sizing:border-box}
+  body {margin:0}
+  main {max-width:920px;margin:auto;padding:24px clamp(12px,4vw,36px)}
+  header {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5em;
+    padding-bottom:12px;border-bottom:2px solid;font-size:.76rem;font-weight:700;
+    color:var(--viz-series-1);letter-spacing:.1em;text-transform:uppercase}
+  h1 {font:normal clamp(2rem,5vw,3.2rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:24px 0 12px}
+  h2 {font:normal clamp(1.45rem,3.5vw,1.8rem)/1.18 Georgia,serif;margin:20px 0 8px}
+  h3,p {margin:0}
+  p {max-width:78ch}
+  button,select {font:600 .91rem/1.35 system-ui,sans-serif;color:inherit;background:#fff;
+    cursor:pointer;padding:.66em .84em;border:1px solid #a8bdb5;border-radius:7px}
+  button:hover,select:hover {border-color:var(--viz-series-1)}
+  button[aria-selected=true],button[aria-pressed=true] {color:white;background:var(--viz-series-1);border-color:var(--viz-series-1)}
+  :focus-visible {outline:3px solid #db7c36;outline-offset:3px}
+  #gs17-compare {margin:20px 0 14px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:clamp(12px,3vw,25px)}
+  .nav,.viz-row,.viz-controls,.form-label {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+  .nav {border-bottom:1px solid var(--line);padding-bottom:16px}
+  .viz-row,.viz-controls {border-top:1px solid var(--line);padding-top:16px}
+  .viz-row button {flex:auto}
+  .viz-controls {justify-content:space-between;gap:12px}
+  .gs17-legend {font-size:.9rem;font-weight:550;font-variant-numeric:tabular-nums}
+  footer {font-size:.85rem;color:#496568}
+  footer a {color:inherit}
+</style>
+</head>
+<body>
+<main>
+<header><span>Golden Spectrum · GS17</span><span>21 December 2026</span></header>
+<h1>The geometry of prime fingerprints</h1>
+<p>Each prime asks whether it divides any term in a sequence. In this catalogue, it takes 18 fixed tests to identify a pair of sequences when one answer is wrong and another is missing from a known position. Where does geometry enter the argument?</p>
+<noscript>Enable JavaScript to compare the diagrams.</noscript>
+<div id="gs17-compare">
+  <div class="nav nav-pills" role="tablist" aria-label="Geometric comparisons">
+    <button id="gs17-one" type="button" class="nav-link active" role="tab" aria-controls="gs17-flat" aria-selected="true">Nine-point plane</button>
+    <button id="gs17-two" type="button" class="nav-link" role="tab" aria-controls="gs17-solid" aria-selected="false">18-prime list</button>
+  </div>
+  <div id="gs17-flat" role="tabpanel" aria-labelledby="gs17-one">
+    <h2>Where does the nine-point plane appear?</h2>
+    <p>One case in the proof groups nine test positions into triples. Choose a direction below. The lines wrap around the grid. Adding one to each point number gives exactly the triples in the proof.</p>
+    <div class="gs17-figures">
+      <div><h3>Atlas points</h3><svg id="gs17-left" role="img" aria-label="Nine Atlas points"></svg></div>
+      <div><h3>GS16 positions</h3><svg id="gs17-right" role="img" aria-label="Nine test positions from the proof"></svg></div>
+    </div>
+    <div class="viz-row" id="gs17-directions" role="group" aria-label="Line direction">
+      <button type="button" class="btn" aria-pressed="false">Rows</button>
+      <button type="button" class="btn" aria-pressed="false">Columns</button>
+      <button type="button" class="btn" aria-pressed="true">Diagonals ↘</button>
+      <button type="button" class="btn" aria-pressed="false">Diagonals ↙</button>
+    </div>
+    <div class="gs17-legend tabular-nums" id="gs17-blocks" aria-live="polite"></div>
+  </div>
+  <div id="gs17-solid" role="tabpanel" aria-labelledby="gs17-two" hidden>
+    <h2>How do the 18 tests fit together?</h2>
+    <p>Look at the six numbered tests. Exactly two give a yes for each fingerprint. Each cube corner shows three possible pairs that together cover all six tests. Choose a corner and watch the highlighted tetrahedron. The answer for prime 372,121 tells you which tetrahedron contains the corner.</p>
+    <div class="gs17-figures">
+      <div><h3>Cube of pairings</h3><svg id="gs17-cube" role="img" aria-label="Cube with one inscribed tetrahedron"></svg></div>
+      <div><h3>Six unit tests</h3><svg id="gs17-octa" role="img" aria-label="Octahedron with three paired edges"></svg></div>
+    </div>
+    <div class="viz-controls">
+      <label class="form-label">Cube corner
+        <select id="gs17-vertex" class="form-select">
+          <option value="0">000</option><option value="1">001</option>
+          <option value="2">010</option><option value="3">011</option>
+          <option value="4">100</option><option value="5">101</option>
+          <option value="6">110</option><option value="7">111</option>
+        </select>
+      </label>
+      <div id="gs17-prime" aria-live="polite"></div>
+    </div>
+    <div id="gs17-pairs" class="gs17-legend tabular-nums" aria-live="polite"></div>
+  </div>
+</div>
+<footer>For the 1,536 reflection pairs in GS14. Diagrams adapted from
+<a href="https://github.com/PolyLabs-research/geometry-atlas/tree/2527e45f6f7f4eac2a9931bae88a82455dd4fda0">Geometry Atlas</a>
+data © 2026 PolyLabs Research, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+</main>
+<style>
+  #gs17-compare { container-type:inline-size; --thin:color-mix(in srgb,var(--foreground) 28%,var(--background)); }
+  #gs17-compare .gs17-figures {display:grid; grid-template-columns:1fr 1fr; gap:.5rem; text-align:center; margin:1.1rem 0 .7rem;}
+  #gs17-compare .gs17-figures>div {min-width:0}
+  #gs17-compare .gs17-figures h3 {font-size:var(--font-size-base);font-weight:500}
+  #gs17-compare svg {display:block; width:100%; margin:.35rem auto;overflow:visible}
+  #gs17-compare svg text {fill:var(--foreground);font-variant-numeric:tabular-nums;text-anchor:middle;dominant-baseline:central}
+  #gs17-compare .gs17-legend {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;margin-top:.75rem}
+  #gs17-compare .gs17-legend span {display:inline-flex;align-items:center;gap:.38rem}
+  #gs17-compare .gs17-legend i {height:.76rem;width:.76rem;display:inline-block;background:var(--series)}
+  #gs17-compare .gs17-legend span:first-child i {border-radius:50%}
+  #gs17-compare .gs17-legend span:nth-child(3) i {transform:rotate(45deg);height:.66rem;width:.66rem}
+  @container (max-width: 454px) {
+    #gs17-solid .gs17-figures {grid-template-columns:1fr;gap:.45rem}
+    #gs17-compare .gs17-legend {font-size:.9em;gap:.4rem 1rem;}
+  }
+</style>
+<script>
+(()=>{
+  const root=document.getElementById('gs17-compare')
+  const get=id=>root.querySelector('#gs17-'+id)
+  const directions=[...get('directions').querySelectorAll('button')]
+  const families=[
+    [[0,1,2],[3,4,5],[6,7,8]],
+    [[0,3,6],[1,4,7],[2,5,8]],
+    [[0,4,8],[1,5,6],[2,3,7]],
+    [[0,5,7],[1,3,8],[2,4,6]]
+  ]
+  const foreground='var(--foreground)', bg='var(--background)', thin='var(--thin)'
+  const color=i=>'var(--viz-series-'+(i+1)+')'
+  const tint=(v,n)=>'color-mix(in srgb,'+v+' '+n+'%,'+bg+')'
+  const bits=i=>i.toString(2).padStart(3,'0')
+  const parity=i=>((i>>2)^(i>>1)^i)&1
+  const ns='http://www.w3.org/2000/svg'
+  function shape(s,kind,attrs,txt){
+    const obj=document.createElementNS(ns,kind)
+    for(const [k,v] of Object.entries(attrs))obj.setAttribute(k,v)
+    if(txt!=null)obj.textContent=txt
+    s.appendChild(obj)
+    return obj
+  }
+  function setup(s,max){
+    const w=s.parentElement.clientWidth
+    if(!w)return null
+    const size=Math.min(w-8,max), h=size+4
+    s.setAttribute('viewBox','0 0 '+w+' '+h)
+    s.setAttribute('height',h)
+    s.replaceChildren()
+    return (x,y)=>[w/2+size*(x-.5),h/2+size*(y-.5)]
+  }
+  function edge(s,p,q,c,w,dash='none'){
+    shape(s,'line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:c,'stroke-width':w,'stroke-dasharray':dash,'stroke-linecap':'round'})
+  }
+  function node(s,x,y,r,form,col,txt,fs){
+    const a={fill:tint(col,13),stroke:tint(col,85),'stroke-width':1.75}
+    if(form===0)shape(s,'circle',{cx:x,cy:y,r,...a})
+    if(form===1)shape(s,'rect',{x:x-r,y:y-r,width:2*r,height:2*r,rx:r*.23,...a})
+    if(form===2)shape(s,'rect',{x:x-r*.84,y:y-r*.84,width:1.68*r,height:1.68*r,rx:r*.14,transform:'rotate(45 '+x+' '+y+')',...a})
+    shape(s,'text',{x,y,'font-size':fs,'font-weight':500},txt)
+  }
+  function legend(id,items){
+    const host=get(id)
+    host.replaceChildren()
+    items.forEach((label,i)=>{
+      const t=document.createElement('span'), icon=document.createElement('i')
+      icon.style.setProperty('--series',color(i))
+      t.append(icon,document.createTextNode(label))
+      host.append(t)
+    })
+  }
+  let dir=2, corner=0
+  function plane(id,shift){
+    const s=get(id),xy=setup(s,210)
+    if(!xy)return
+    const at=(r,c)=>xy((c+.5)/3,(r+.5)/3)
+    const dx=[1,0,1,-1][dir],dy=[0,1,1,1][dir]
+    const r=Math.min(17,s.parentElement.clientWidth*.086)
+    families[dir].forEach((block,i)=>{
+      for(const j of block){
+        const row=Math.floor(j/3), col=j%3
+        const p=at(row-.46*dy,col-.46*dx), q=at(row+.46*dy,col+.46*dx)
+        edge(s,p,q,tint(color(i),55),3)
+      }
+    })
+    families[dir].forEach((block,i)=>block.forEach(j=>{
+      const [x,y]=at(Math.floor(j/3),j%3)
+      node(s,x,y,r,i,color(i),j+shift,Math.min(15,r))
+    }))
+    s.setAttribute('aria-label',(shift?'GS16 test positions. ':'Atlas points. ')+families[dir].map(b=>b.map(i=>i+shift).join(', ')).join('. '))
+  }
+  function solids(){
+    const cube=get('cube'), octa=get('octa'), cxy=setup(cube,219), oxy=setup(octa,219)
+    if(!cxy||!oxy)return
+    const parityBit=parity(corner), active=color(parityBit)
+    const points=Array.from({length:8},(_,i)=>cxy(.108+((i>>2)&1)*.54+(i&1)*.245,.32+((i>>1)&1)*.55-(i&1)*.204))
+    for(let a=0;a<8;a++)for(let b=0;b<a;b++){
+      if([1,2,4].includes(a^b))edge(cube,points[a],points[b],thin,1.6)
+    }
+    for(let a=0;a<8;a++)for(let b=0;b<a;b++){
+      if(parity(a)===parityBit && parity(b)===parityBit){
+        const on=corner===a||corner===b
+        edge(cube,points[a],points[b],on?active:tint(active,60),on?2.6:1.6,on?'none':'4 4')
+      }
+    }
+    points.forEach(([x,y],i)=>{
+      if(i===corner)shape(cube,'circle',{cx:x,cy:y,r:19,stroke:active,'stroke-width':1.6,fill:bg})
+      if(parity(i)===parityBit)node(cube,x,y,15,0,active,bits(i),11.5)
+      else shape(cube,'circle',{cx:x,cy:y,r:4,stroke:thin,fill:bg,'stroke-width':1.5})
+    })
+    const q=[[.5,.09],[.5,.91],[.09,.445],[.91,.555],[.64,.334],[.36,.666]].map(p=>oxy(...p))
+    const [a,b,c]=bits(corner).split('').map(Number)
+    const m=[[a,2+b],[1-a,4+c],[3-b,5-c]], positions=[12,13,14,15,16,18]
+    for(let i=0;i<6;i++)for(let j=0;j<i;j++)if((i>>1)!==(j>>1))edge(octa,q[i],q[j],thin,1.45)
+    m.forEach(([u,v],i)=>{edge(octa,q[u],q[v],bg,7);edge(octa,q[u],q[v],color(i),3.5)})
+    m.forEach((pair,i)=>pair.forEach(k=>node(octa,...q[k],14,i,color(i),positions[k],13)))
+    const labels=m.map(p=>p.map(i=>positions[i]).join('–'))
+    legend('pairs',labels.map(t=>'Tests '+t))
+    get('prime').textContent='Prime 372,121 · '+(parityBit?'Yes':'No')+' · 64 triples at this corner'
+    cube.setAttribute('aria-label','Selected corner '+bits(corner)+'. Tetrahedron '+parityBit)
+    octa.setAttribute('aria-label','Unit positions paired as '+labels.join(', '))
+  }
+  function draw(){
+    directions.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===dir)))
+    plane('left',0);plane('right',1)
+    legend('blocks',[0,1,2].map(i=>'Block '+([9,0,3,6][dir]+i)+' · '+['A','B','C'][i]))
+    get('vertex').value=String(corner)
+    solids()
+  }
+  const tabs=[get('one'),get('two')]
+  function show(index){
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('aria-selected',String(i===index))
+      tab.tabIndex=i===index ? 0 : -1
+      document.getElementById(tab.getAttribute('aria-controls')).hidden=i!==index
+    })
+    draw()
+  }
+  tabs.forEach((tab,i)=>{
+    tab.addEventListener('click',()=>show(i))
+    tab.addEventListener('keydown',event=>{
+      const next={ArrowLeft:1-i,ArrowRight:1-i,Home:0,End:1}[event.key]
+      if(next===undefined)return
+      event.preventDefault()
+      show(next)
+      tabs[next].focus()
+    })
+  })
+  directions.forEach((btn,i)=>btn.addEventListener('click',()=>{dir=i;draw()}))
+  get('vertex').addEventListener('change',e=>{corner=Number(e.target.value);draw()})
+  show(0)
+  const resize=new ResizeObserver(draw)
+  for(const id of ['flat','solid'])resize.observe(get(id))
+})()
+</script>
+</body>
+</html>

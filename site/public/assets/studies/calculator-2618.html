@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base 2.618 calculator</title>
+<style>
+*{box-sizing:border-box}
+html{
+  color-scheme:light;
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --accent:#257de0; --accent-text:#1b64be; --wash:rgba(37,125,224,.10); --mark:rgba(37,125,224,.20); --err:#c0302f;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+    --accent:#338ced; --accent-text:#84b9f3; --wash:rgba(51,140,237,.14); --mark:rgba(51,140,237,.30); --err:#eb6263;
+  }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+  --accent:#338ced; --accent-text:#84b9f3; --wash:rgba(51,140,237,.14); --mark:rgba(51,140,237,.30); --err:#eb6263;
+}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:38px;line-height:1.12;margin:0 0 8px;font-weight:650}
+h2{font-size:21px;margin:0 0 6px;font-weight:620}
+h3{font-size:16px;margin:16px 0 4px;font-weight:620}
+p{margin:6px 0 10px}
+.lede{color:var(--ink2);font-size:18px;max-width:680px}
+.card{background:var(--surface);border-radius:14px;box-shadow:0 0 0 1px var(--border);padding:22px;margin:18px 0}
+.muted{color:var(--ink2)} .small{font-size:14px} .err{color:var(--err)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+a{color:var(--accent-text)}
+button.theme{background:var(--surface);color:var(--ink);border:0;box-shadow:0 0 0 1px var(--border);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+@media (max-width:760px){h1{font-size:32px} .card{padding:18px 16px}}
+label{font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
+input[type=text]{font:inherit;font-size:19px;padding:9px 12px;border-radius:8px;border:0;box-shadow:0 0 0 1px var(--border);background:var(--page);color:var(--ink);width:340px;max-width:100%}
+input[type=text]:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+select{font:inherit;font-size:16px;padding:9px 10px;border-radius:8px;border:0;box-shadow:0 0 0 1px var(--border);background:var(--page);color:var(--ink)}
+button.go{font:inherit;font-size:15px;border:0;border-radius:999px;padding:7px 16px;background:var(--accent);color:#fff;cursor:pointer}
+button.go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.steps{list-style:none;padding:0;margin:8px 0}
+.steps li{padding:6px 0;border-bottom:1px solid var(--grid)} .steps li:last-child{border-bottom:0}
+.chip{font:inherit;font-size:14px;border:0;border-radius:999px;padding:4px 11px;background:var(--page);color:var(--ink);box-shadow:0 0 0 1px var(--border);cursor:pointer}
+.chip:hover{background:var(--wash)} .chip:focus-visible,button.theme:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pal{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;font-size:40px;font-weight:600;line-height:1.35;padding:14px 8px;border-radius:10px;background:var(--page);box-shadow:0 0 0 1px var(--border);margin:12px 0 6px;min-height:82px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+.pal.mid{font-size:26px;min-height:0;padding:8px 6px} .pal.small{font-size:19px;min-height:0;padding:6px 6px;margin:4px 0}
+.pal.tiny{font-size:12px;font-weight:500;line-height:1.5;min-height:0;padding:8px 6px;justify-content:flex-start;max-height:420px;overflow:auto} .pal.tiny span{padding:0 .5px} .pal.tiny .u{padding:0 4px;margin:0 2px}
+.pal span{padding:0 2px;border-radius:6px}
+.pal .u{box-shadow:inset 0 0 0 2px var(--accent);padding:0 7px;margin:0 3px}
+.pal .pt{color:var(--ink2)}
+.cap{display:flex;justify-content:center;gap:10px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.cap i{display:inline-block;width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--accent);vertical-align:-2px;margin-right:5px}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0 4px}
+.pair .op{font-size:26px;color:var(--ink2);text-align:center}
+.pair .lab{font-size:13px;color:var(--ink2);text-align:center;margin-top:2px}
+@media (max-width:600px){.pair{grid-template-columns:1fr} .pair .op{padding:0}}
+table.data{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+table.data th,table.data td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--grid);vertical-align:top}
+table.data th{color:var(--ink2);font-weight:560;font-size:14px}
+table.data td.num{text-align:right;padding-right:18px}
+.ok{color:var(--accent-text)}
+footer{color:var(--ink2);font-size:14px;margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Base 2.618 calculator</h1>
+    <p class="lede">Type a whole number. The page writes it in base 2.618, where every whole number is a palindrome around its units digit, and finds its <b>mirror factors</b>: the ways it equals a number with finite digits times that number's mirror image. The <a href="#h-rev">last card</a> goes the other way: type factors and see the number they make.</p>
+  </div>
+  <button class="theme" id="themeBtn" type="button">Dark</button>
+</header>
+
+<section class="card" aria-labelledby="h-in">
+  <h2 id="h-in">The number</h2>
+  <div class="row">
+    <label>Whole number<input type="text" id="num" value="209" inputmode="numeric" spellcheck="false" autocomplete="off" aria-describedby="status"></label>
+    <span class="row" role="group" aria-label="examples">
+      <button class="chip" type="button" data-n="5">5</button>
+      <button class="chip" type="button" data-n="7">7</button>
+      <button class="chip" type="button" data-n="11">11</button>
+      <button class="chip" type="button" data-n="19">19</button>
+      <button class="chip" type="button" data-n="121">121</button>
+      <button class="chip" type="button" data-n="209">209</button>
+      <button class="chip" type="button" data-n="2026">2026</button>
+      <button class="chip" type="button" data-n="999983">999983</button>
+      <button class="chip" type="button" data-n="1000000000039">10<sup>12</sup>+39</button>
+    </span>
+  </div>
+  <p class="small muted" id="status"></p>
+  <div class="pal" id="palN" aria-live="polite"></div>
+  <div class="cap"><span><i></i>units digit</span><span>·</span><span>the string reads the same both ways from it</span></div>
+  <p class="small muted" id="sum"></p>
+</section>
+
+<section class="card" aria-labelledby="h-pairs">
+  <h2 id="h-pairs">Mirror factors</h2>
+  <p class="small muted">A mirror pair is a + b·x and a + b/x (x = 2.618…). Written in base 2.618 the second is the first reflected in its units digit, and their product is a² + 3ab + b². Each pair below is checked in whole-number arithmetic.</p>
+  <div id="pairs"></div>
+</section>
+
+<section class="card" aria-labelledby="h-fac">
+  <h2 id="h-fac">Ordinary factors</h2>
+  <p class="small muted">Primes ending in 1 or 9 have mirror factors of their own; primes ending in 3 or 7, and 2, stay prime: they are palindromes with no mirror factors. 5 is 11 × 1.1. A number has mirror factors exactly when every prime of the second kind appears an even number of times; the number of pairs follows from the factors, and the page compares it with what it found.</p>
+  <div id="factors"></div>
+</section>
+
+<section class="card" aria-labelledby="h-rev">
+  <h2 id="h-rev">The other way round: from factors to the number</h2>
+  <p class="small muted">Type factors separated by ×. Written in base 2.618 they may be any strings of the digits 0, 1, 2 with or without a point (a string that is not the standard spelling is carried for you). As ordinary numbers they are whole numbers, with ^ for a power. The product is worked out exactly.</p>
+  <div class="row">
+    <label>Factors are written<select id="revMode"><option value="base">in base 2.618</option><option value="plain">as ordinary numbers</option></select></label>
+    <label>Factors<input type="text" id="revIn" value="201.21 × 121.02" spellcheck="false" autocomplete="off" aria-describedby="revStatus"></label>
+  </div>
+  <div class="row" role="group" aria-label="examples and tools">
+    <button class="chip" type="button" id="revMirror" title="appends the mirror image of the last factor">× mirror of the last factor</button>
+    <button class="chip" type="button" data-rev="201.21 × 121.02" data-mode="base">201.21 × 121.02</button>
+    <button class="chip" type="button" data-rev="12 × 2.1" data-mode="base">12 × 2.1</button>
+    <button class="chip" type="button" data-rev="12 × 12" data-mode="base">12 × 12</button>
+    <button class="chip" type="button" data-rev="22" data-mode="base">22</button>
+    <button class="chip" type="button" data-rev="11 × 19" data-mode="plain">11 × 19</button>
+    <button class="chip" type="button" data-rev="5^3 × 11^2" data-mode="plain">5^3 × 11^2</button>
+  </div>
+  <p class="small muted" id="revStatus"></p>
+  <div id="revOut"></div>
+</section>
+
+<footer><p><b>See also:</b> <a href="mirror-bases.html">mirror bases</a> (why whole numbers are palindromes here), <a href="primes-in-base-2618.html">primes in base 2.618</a>, <a href="order-in-bases.html">which bases make order</a> and <a href="base-pi.html">base π</a>. Everything runs in your browser; nothing is sent anywhere.</p></footer>
+</main>
+
+<script>
+"use strict";
+// ENGINE START ---------------------------------------------------------------
+// Exact arithmetic for a mirror base x = m - 1/x. A number is a pair of whole numbers [a, b] meaning (a + b x) / q.
+// Nothing is rounded: a + b x > 0 is decided by comparing squares of whole numbers (BigInt).
+function makeMirror(m) {
+  const M = BigInt(m), D = M * M - 4n;
+  const pos = [[1n, 0n], [0n, 1n]], neg = [[1n, 0n], [M, -1n]];
+  function pw(k) { const L = k >= 0 ? pos : neg; k = Math.abs(k); while (L.length <= k) { const a = L[L.length - 1], b = L[L.length - 2]; L.push([M * a[0] - b[0], M * a[1] - b[1]]); } return L[k]; }
+  function sign(a, b) {
+    const u = 2n * a + b * M, v = b;                       // a + b x = (u + v sqrt(D)) / 2
+    if (u >= 0n && v >= 0n) return u > 0n || v > 0n ? 1 : 0;
+    if (u <= 0n && v <= 0n) return -1;
+    const big = u * u > v * v * D;                         // never equal: D is not a square
+    return u > 0n ? (big ? 1 : -1) : (big ? -1 : 1);
+  }
+  function take(x, p, q) {                                 // largest digit d with x - d q p >= 0, and what is left
+    let lo = 0n, hi = M - 1n;
+    while (lo < hi) { const mid = (lo + hi + 1n) >> 1n; if (sign(x[0] - mid * q * p[0], x[1] - mid * q * p[1]) >= 0) lo = mid; else hi = mid - 1n; }
+    return [Number(lo), [x[0] - lo * q * p[0], x[1] - lo * q * p[1]]];
+  }
+  // Greedy digits of (a + b x)/q >= 0: I before the point (high to low), F after; kind "stops", "repeats" (from F[start]) or "runs on".
+  function expand(a, b, q, places) {
+    a = BigInt(a); b = BigInt(b || 0); q = BigInt(q || 1); if (places === undefined) places = 4000;
+    let x = [a, b], k = 0;
+    while (sign(x[0] - q * pw(k + 1)[0], x[1] - q * pw(k + 1)[1]) >= 0) k++;
+    const I = [], F = [], seen = new Map();
+    for (let i = k; i >= 0; i--) { const t = take(x, pw(i), q); I.push(t[0]); x = t[1]; }
+    for (let j = 0; ; j++) {
+      if (x[0] === 0n && x[1] === 0n) return { I, F, kind: "stops" };
+      const key = x[0] + "," + x[1];
+      if (seen.has(key)) return { I, F, kind: "repeats", start: seen.get(key) };
+      seen.set(key, j);
+      if (j >= places) return { I, F, kind: "runs on" };
+      x = [-x[1], x[0] + M * x[1]];                        // times x
+      const t = take(x, [1n, 0n], q); F.push(t[0]); x = t[1];
+    }
+  }
+  function T(k) { let a = 2n, b = M; for (let i = 0; i < k; i++) [a, b] = [b, M * b - a]; return a; }   // pair value x^k + x^-k
+  const twin = (a, b) => [BigInt(a) + BigInt(b) * M, -BigInt(b)];                                        // swap x for 1/x
+  function order(q) { q = BigInt(q); let a = 0n, b = 1n % q, k = 1; while (!(a === 1n % q && b === 0n)) { [a, b] = [((-b) % q + q) % q, (a + M * b) % q]; k++; } return k; }
+  const x = (m + Math.sqrt(m * m - 4)) / 2;
+  return { m, x, pw, sign, expand, T, twin, order, approx: (a, b) => Number(a) + Number(b) * x };
+}
+// ENGINE END -----------------------------------------------------------------
+
+// CALC START -----------------------------------------------------------------
+const X = makeMirror(3);                                   // x = 3 - 1/x = 2.618..., the golden ratio squared
+const FULL = 1e15;                                         // below this every factor and every mirror pair is found; above, digits only
+
+function parseWhole(s) { s = String(s).replace(/[\s,_]/g, ""); return /^\d+$/.test(s) ? BigInt(s) : null; }
+function textOf(r) {
+  const g = d => String(d), F = r.F.map(g);
+  let tail = F.join("");
+  if (r.kind === "repeats") tail = F.slice(0, r.start).join("") + "(" + F.slice(r.start).join("") + ")"; else if (r.kind !== "stops") tail += "…";
+  return r.I.map(g).join("") + (tail ? "." + tail : "");
+}
+function stringOf(a, b) { const r = X.expand(a, b, 1n, 8000); if (r.kind !== "stops") throw new Error("does not stop: " + a + " + " + b + " x"); return textOf(r); }   // 8,000 places covers 1,000 decimal digits
+function mirrorStrings(a, b) { const t = X.twin(a, b); return [stringOf(a, b), stringOf(t[0], t[1])]; }   // a + b x and a + b/x
+
+// Prime factors of a whole number below FULL (Number arithmetic): [[p, e], ...].
+function factor(n) {
+  const f = []; let m = n;
+  for (const p of [2, 3]) { let e = 0; while (m % p === 0) { m /= p; e++; } if (e) f.push([p, e]); }
+  for (let d = 5, step = 2; d * d <= m; d += step, step = 6 - step) { let e = 0; while (m % d === 0) { m /= d; e++; } if (e) f.push([d, e]); }
+  if (m > 1) f.push([m, 1]);
+  return f;
+}
+function kindOf(p) { if (p === 5) return "five"; const r = p % 5; return r === 1 || r === 4 ? "split" : "inert"; }
+
+// Every a >= b >= 0 with a^2 + 3ab + b^2 = n (n a Number below FULL), smallest b first. Exact: 5 b^2 + 4 n < 2^53.
+function mirrorPairs(n) {
+  const out = [], bmax = Math.floor(Math.sqrt(n / 5)) + 1;
+  for (let b = 0; b <= bmax; b++) {
+    const s = 5 * b * b + 4 * n; let r = Math.floor(Math.sqrt(s));
+    while (r * r > s) r--; while ((r + 1) * (r + 1) <= s) r++;
+    if (r * r !== s) continue;
+    const u = r - 3 * b; if (u < 0 || u % 2) continue;
+    const a = u / 2; if (a >= b) out.push([a, b]);
+  }
+  return out;
+}
+// How many pairs the factors predict: product of (e + 1) over primes ending in 1 or 9, none if a prime ending in 3 or 7 (or 2)
+// has an odd exponent; pairs {a, b} are unordered, and the one self-mirrored pair exists when every split exponent is even.
+function predictedPairs(f) {
+  let R = 1, allEven = true;
+  for (const [p, e] of f) { const k = kindOf(p); if (k === "inert" && e % 2) return 0; if (k === "split") { R *= e + 1; if (e % 2) allEven = false; } }
+  return (R + (allEven ? 1 : 0)) / 2;
+}
+function describe(nBig) {
+  const d = { n: nBig, text: stringOf(nBig, 0n), full: nBig < BigInt(FULL) };
+  if (!d.full) return d;
+  const n = Number(nBig);
+  d.factors = n >= 2 ? factor(n) : [];
+  d.prime = d.factors.length === 1 && d.factors[0][1] === 1;
+  d.pairs = (n === 0 ? [] : mirrorPairs(n)).map(([a, b]) => { const [s, t] = mirrorStrings(BigInt(a), BigInt(b)); return { a, b, s, t, exact: BigInt(a) * BigInt(a) + 3n * BigInt(a) * BigInt(b) + BigInt(b) * BigInt(b) === nBig }; });
+  d.predicted = n === 0 ? 0 : predictedPairs(d.factors);
+  return d;
+}
+
+// The other way round. A base-2.618 string is read as the exact pair sum of digit times x^place (x^-k is a whole-number
+// pair too), so any string of the digits 0, 1, 2 has an exact value, standard spelling or not.
+const mulPair = (p, q) => [p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0] + 3n * p[1] * q[1]];   // x^2 = 3x - 1
+function tidy(s) { s = s.replace(/^0+(?=\d)/, ""); if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, ""); return s; }
+function parseDigits(s) {
+  s = s.trim(); if (!/^[012]*(\.[012]*)?$/.test(s) || !/[012]/.test(s)) return null;
+  const [I = "", F = ""] = s.split("."); let A = 0n, B = 0n;
+  for (let i = 0; i < I.length; i++) { const d = BigInt(I[i]), p = X.pw(I.length - 1 - i); A += d * p[0]; B += d * p[1]; }
+  for (let j = 0; j < F.length; j++) { const d = BigInt(F[j]), p = X.pw(-(j + 1)); A += d * p[0]; B += d * p[1]; }
+  const std = textOf(X.expand(A, B));
+  return { pair: [A, B], std, standard: std === tidy(s) };
+}
+function reflectString(s) {                                // place i -> place -i: the mirror image about the units digit
+  const t = tidy(s.trim()), [I = "0", F = ""] = t.split("."), rev = u => [...u].reverse().join("");
+  return tidy((rev(F) + I.slice(-1)) + (I.length > 1 ? "." + rev(I.slice(0, -1)) : ""));
+}
+// text like "201.21 × 121.02" or "5^3 × 11^2"; mode "base" (strings) or "plain" (ordinary whole numbers)
+function evalFactors(text, mode) {
+  const parts = text.split(/[×*·xX\s]+/).filter(Boolean);
+  if (!parts.length) return { error: "Type one or more factors." };
+  const factors = []; let prod = [1n, 0n];
+  for (const part of parts) {
+    const m = part.match(/^([^^]+)(?:\^(\d{1,2}))?$/); if (!m) return { error: "Could not read \"" + part + "\"." };
+    const e = m[2] === undefined ? 1 : +m[2];
+    let f;
+    if (mode === "plain") { if (!/^\d+$/.test(m[1]) || m[1].length > 60) return { error: "\"" + m[1] + "\" is not a whole number (up to 60 digits)." }; f = { text: part, pair: [BigInt(m[1]), 0n], std: textOf(X.expand(BigInt(m[1]), 0n)), standard: true }; }
+    else { const p = parseDigits(m[1]); if (!p) return { error: "\"" + m[1] + "\" is not a string of the digits 0, 1, 2." }; f = Object.assign({ text: part }, p); }
+    let pw = [1n, 0n]; for (let i = 0; i < e; i++) pw = mulPair(pw, f.pair);
+    f.e = e; f.value = pw; prod = mulPair(prod, pw);
+    if (prod[0].toString().length > 400) return { error: "That product is too long for this page." };
+    factors.push(f);
+  }
+  const whole = prod[1] === 0n;
+  return { factors, product: prod, whole, text: textOf(X.expand(prod[0], prod[1])), twinPositive: X.sign(...X.twin(prod[0], prod[1])) > 0 };
+}
+// CALC END -------------------------------------------------------------------
+
+if (typeof document !== "undefined") (function page() {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  function palHTML(str) {                                  // digits with the units digit boxed
+    const [I, F] = str.split("."); let h = "";
+    for (let i = 0; i < I.length; i++) h += '<span class="' + (i === I.length - 1 ? "u dg" : "dg") + '">' + I[i] + "</span>";
+    if (F !== undefined) { h += '<span class="pt">.</span>'; for (const c of F) h += '<span class="dg">' + c + "</span>"; }
+    return h;
+  }
+  const fmt = v => BigInt(v).toLocaleString("en-GB");
+  function render() {
+    const raw = $("num").value, n = parseWhole(raw);
+    if (n === null) { $("status").innerHTML = raw.trim() ? '<span class="err">Whole numbers only: digits 0 to 9.</span>' : "Type a whole number."; $("palN").innerHTML = ""; $("sum").textContent = ""; $("pairs").innerHTML = ""; $("factors").innerHTML = ""; return; }
+    if (n.toString().length > 1000) { $("status").innerHTML = '<span class="err">Up to 1,000 digits, please (about 4,800 digits in base 2.618).</span>'; return; }
+    const t0 = performance.now(), d = describe(n), ms = performance.now() - t0;
+    history.replaceState(null, "", "#" + n);
+    $("palN").className = "pal" + (d.text.length > 400 ? " tiny" : d.text.length > 26 ? " small" : d.text.length > 13 ? " mid" : "");
+    $("palN").innerHTML = palHTML(d.text);
+    // how the digits add up: n = d0 + 3 d1 + 7 d2 + 18 d3 + ...
+    const I = d.text.split(".")[0], terms = [];
+    for (let k = 0; k < I.length; k++) { const dig = +I[I.length - 1 - k]; if (!dig) continue; terms.push(k === 0 ? String(dig) : (dig > 1 ? dig + "×" : "") + fmt(X.T(k))); }
+    $("sum").innerHTML = "<b>" + fmt(n) + "</b> = " + esc(terms.join(" + ")) + (I.length > 1 ? ' <span class="muted">(each digit left of the units digit stands for a pair value 3, 7, 18, 47, 123, … = x<sup>k</sup> + x<sup>−k</sup>, which is why the same digit sits k places right of it too)</span>' : "");
+    if (!d.full) {
+      $("status").textContent = fmt(n).length > 60 ? n.toString().length + " decimal digits: " + d.text.replace(".", "").length + " digits in base 2.618, a palindrome. Digits only above 10^15 (" + ms.toFixed(0) + " ms)." : "Digits only above 10^15 (" + ms.toFixed(0) + " ms).";
+      $("pairs").innerHTML = '<p class="muted">Mirror factors are searched for numbers below 10<sup>15</sup>.</p>';
+      $("factors").innerHTML = '<p class="muted">Ordinary factors are found for numbers below 10<sup>15</sup>.</p>'; return;
+    }
+    let what = d.n === 0n ? "zero" : d.n === 1n ? "one, with no prime factors" : d.prime ? "a prime" : "not prime";
+    $("status").textContent = fmt(n) + " is " + what + ". " + d.text.replace(".", "").length + " digits in base 2.618, a palindrome. Computed in " + ms.toFixed(ms < 10 ? 1 : 0) + " ms.";
+    // mirror pairs
+    let h = "";
+    if (d.pairs.length === 0) {
+      h = '<p class="muted">' + (d.n === 0n ? "Zero has no factors." : d.prime ? (kindOf(Number(n)) === "inert" ? "<b>None.</b> This prime ends in " + (Number(n) % 10) + ", so it is a prime of the golden lattice too: a palindrome that does not split." : "<b>None found.</b>") : "<b>None.</b> A prime ending in 3 or 7 (or 2) appears an odd number of times, so no mirror pair exists.") + "</p>";
+    } else {
+      for (const p of d.pairs) {
+        const note = p.b === 0 ? "the plain square " + fmt(p.a) + " × " + fmt(p.a) : p.a === p.b ? fmt(p.a) + "·(1 + x) and " + fmt(p.a) + "·(1 + 1/x)" : "a = " + fmt(p.a) + ", b = " + fmt(p.b) + ": a + b·x and a + b/x";
+        h += '<div class="pair"><div><div class="pal mid">' + palHTML(p.s) + '</div><div class="lab">' + esc(p.s) + "</div></div>" +
+             '<div class="op">×</div>' +
+             '<div><div class="pal mid">' + palHTML(p.t) + '</div><div class="lab">' + esc(p.t) + "</div></div></div>" +
+             '<p class="small muted" style="text-align:center;margin-top:0">= ' + fmt(n) + " &nbsp;·&nbsp; " + esc(note) + " &nbsp;·&nbsp; a² + 3ab + b² = " + fmt(n) + (p.exact ? ' <span class="ok">✓ exact</span>' : ' <span class="err">✗</span>') + "</p>";
+      }
+    }
+    if (d.n !== 0n) h += '<p class="small muted">Pairs found by searching every b from 0 to √(n/5): <b>' + d.pairs.length + "</b>. Pairs the factors predict: <b>" + d.predicted + "</b>. " + (d.pairs.length === d.predicted ? '<span class="ok">Agree.</span>' : '<span class="err">Disagree: please report this number.</span>') + "</p>";
+    $("pairs").innerHTML = h;
+    // ordinary factors
+    if (d.factors.length === 0) { $("factors").innerHTML = '<p class="muted">' + (d.n === 0n ? "Zero" : "One") + " has no prime factors.</p>"; return; }
+    let rows = "";
+    for (const [p, e] of d.factors) {
+      const k = kindOf(p), ps = stringOf(BigInt(p), 0n);
+      let how;
+      if (k === "five") how = "5 = 11 × 1.1";
+      else if (k === "inert") how = "ends in " + (p % 10) + ": stays prime, a palindrome with no mirror factors";
+      else { const q = mirrorPairs(p)[0]; const [s, t] = mirrorStrings(BigInt(q[0]), BigInt(q[1])); how = "ends in " + (p % 10) + ": " + s + " × " + t; }
+      rows += "<tr><td class=\"num mono\">" + fmt(p) + (e > 1 ? "<sup>" + e + "</sup>" : "") + '</td><td class="mono">' + esc(ps) + "</td><td>" + esc(how) + "</td></tr>";
+    }
+    $("factors").innerHTML = "<p><b>" + fmt(n) + "</b> = " + d.factors.map(([p, e]) => fmt(p) + (e > 1 ? "<sup>" + e + "</sup>" : "")).join(" × ") + '</p><table class="data"><thead><tr><th>prime</th><th>in base 2.618</th><th>mirror factors</th></tr></thead><tbody>' + rows + "</tbody></table>";
+  }
+  // the other way round
+  const pairText = p => p[1] === 0n ? fmt(p[0]) : (p[1] < 0n ? fmt(p[0]) + " − " + (p[1] === -1n ? "" : fmt(-p[1]) + "·") + "x" : (p[0] === 0n ? "" : fmt(p[0]) + " + ") + (p[1] === 1n ? "" : fmt(p[1]) + "·") + "x");
+  const approx = p => { const v = Number(p[0]) + Number(p[1]) * X.x; return Number.isFinite(v) && Math.abs(v) < 1e21 ? v.toLocaleString("en-GB", { maximumFractionDigits: 4 }) : ""; };
+  function renderRev() {
+    const mode = $("revMode").value, r = evalFactors($("revIn").value, mode);
+    $("revMirror").style.display = mode === "base" ? "" : "none";
+    if (r.error) { $("revStatus").innerHTML = '<span class="err">' + esc(r.error) + "</span>"; $("revOut").innerHTML = ""; return; }
+    const nF = r.factors.length;
+    let h = '<ul class="steps">';
+    for (const f of r.factors) {
+      const v = f.pair;
+      h += "<li><b class=\"mono\">" + esc(f.text) + "</b>" + (mode === "base" ? " = " + esc(pairText(v)) + (v[1] !== 0n && approx(v) ? " ≈ " + approx(v) : "") + (f.standard ? "" : ' <span class="muted">(not the standard spelling, which is <span class="mono">' + esc(f.std) + "</span>)</span>") : ' <span class="muted">= <span class="mono">' + esc(f.std) + "</span> in base 2.618</span>") + (f.e > 1 ? ' <span class="muted">· to the power ' + f.e + " = " + esc(pairText(f.value)) + "</span>" : "") + "</li>";
+    }
+    h += "</ul>";
+    const P = r.product;
+    if (r.whole) {
+      const n = P[0];
+      h += "<p><b>Product: " + fmt(n) + "</b>, a whole number" + (nF === 2 && mode === "base" && reflectString(r.factors[0].text.split("^")[0]) === tidy(r.factors[1].text.split("^")[0]) && r.factors[0].e === 1 && r.factors[1].e === 1 ? ": the two factors are mirror images, so the product had to be whole" : "") + ".</p>";
+      h += '<div class="pal' + (r.text.length > 26 ? " small" : " mid") + '">' + palHTML(r.text) + "</div>";
+      h += '<p class="row"><button class="go" type="button" id="revGo">Open ' + fmt(n) + " in the calculator above</button></p>";
+    } else {
+      h += "<p><b>Product: " + esc(pairText(P)) + "</b>" + (approx(P) ? " ≈ " + approx(P) : "") + ", not a whole number" + (nF >= 2 ? " (so these are not mirror images of each other)" : "") + ". In base 2.618 it is</p>";
+      h += '<div class="pal' + (r.text.length > 26 ? " small" : " mid") + '">' + palHTML(r.text) + "</div>";
+      h += '<p class="small muted">Its mirror image (x swapped for 1/x) is ' + esc(pairText(X.twin(P[0], P[1]))) + ", " + (r.twinPositive ? "positive, so the digits stop." : "negative, so the digits never stop.") + "</p>";
+    }
+    $("revStatus").textContent = nF + (nF === 1 ? " factor" : " factors") + ", multiplied exactly as pairs a + b·x.";
+    $("revOut").innerHTML = h;
+    const go = $("revGo"); if (go) go.addEventListener("click", () => { $("num").value = P[0].toString(); render(); $("h-in").scrollIntoView({ behavior: "smooth" }); });
+  }
+  $("revMirror").addEventListener("click", () => {
+    const parts = $("revIn").value.split(/[×*·xX\s]+/).filter(Boolean); if (!parts.length) return;
+    const last = parts[parts.length - 1].split("^")[0]; if (!parseDigits(last)) { renderRev(); return; }
+    $("revIn").value = $("revIn").value.trim() + " × " + reflectString(last); renderRev();
+  });
+  document.querySelectorAll(".chip[data-rev]").forEach(b => b.addEventListener("click", () => { $("revMode").value = b.dataset.mode; $("revIn").value = b.dataset.rev; renderRev(); }));
+  let tr = 0;
+  $("revIn").addEventListener("input", () => { clearTimeout(tr); tr = setTimeout(renderRev, 120); });
+  $("revMode").addEventListener("change", renderRev);
+  renderRev();
+  let tm = 0;
+  $("num").addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(render, 120); });
+  document.querySelectorAll(".chip[data-n]").forEach(b => b.addEventListener("click", () => { $("num").value = b.dataset.n; render(); }));
+  (function theme() { const b = $("themeBtn"), root = document.documentElement, dark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, label = () => (b.textContent = dark() ? "Light" : "Dark"); b.addEventListener("click", () => { root.dataset.theme = dark() ? "light" : "dark"; label(); }); label(); })();
+  const hash = location.hash.replace(/^#/, ""); if (/^\d+$/.test(hash)) $("num").value = hash;
+  render();
+})();
+</script>
+</body>
+</html>

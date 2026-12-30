@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which prime pairs made the cut? · The PolyLabs Experiments</title>
+<style>
+:root{
+  --paper:#f7f7ef;--white:#fffefa;--ink:#10363b;--dim:#415f63;--rule:#bdcec7;--green:#006754;
+  --lime:#d1f585;--peach:#ffb287;--blue:#96dbfa;--neutral:#284f54;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;margin:auto;width:min(1140px,93%)}
+header,footer,.row,.actions,.tabs,.keys{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid var(--rule);font-size:1.14rem;letter-spacing:-.035em}
+header b{display:flex;align-items:center;gap:.5rem}
+footer{color:var(--dim);padding:1.2rem 0 1.8rem;font-size:.86rem;border-top:1px solid var(--rule)}
+.tag,small{font:650 .76rem/1.35 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.tag{color:var(--green)}
+h1,h2{font:400 clamp(1.7rem,3vw,2.24rem)/1.12 Georgia,serif;margin:.23em 0 .28em;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:.37em 0 .12em}
+p{margin:.5em 0 .92em;max-width:80ch}
+#lead{color:var(--dim);font-size:1.12rem;max-width:84ch}
+button,select{font:650 .94rem/1.25 system-ui,sans-serif;min-height:44px;cursor:pointer;max-width:100%;padding:.6rem .82rem;
+ border:1px solid #8da7a3;background:var(--white);color:var(--ink);border-radius:9px}
+button:hover,.tabs button[aria-pressed=true],button.main{color:white;background:var(--green);border-color:var(--green)}
+button.main:hover{background:var(--ink)}
+:focus-visible{outline:3px solid #df6b25;outline-offset:3px}
+.toolbar{margin:1.18rem 0 1rem}
+.toolbar .tabs{gap:.38rem}
+.tabs b{font-size:.94rem;margin-right:.3rem}
+.tabs button{min-width:3.1rem}
+#draw{margin-left:.4rem;display:flex;gap:.45rem;align-items:center}
+#draw svg{flex:none}
+#reset{margin-left:auto}
+.panel{background:var(--white);border:1px solid var(--rule);border-radius:18px;display:grid;grid-template-columns:50% 50%;overflow:hidden}
+.panel>section{min-width:0;padding:clamp(18px,2.1vw,28px)}
+.panel p{font-size:.96rem;line-height:1.45}
+#map{background:var(--ink);color:var(--white)}
+#map .tag,.keys{color:#d7ebe8}
+#map p{color:#e1f0ee;margin-bottom:.6rem}
+#map b{color:var(--lime)}
+#map .toggle{display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.88rem;margin:.5rem 0 0;min-height:40px}
+#show{accent-color:var(--lime);width:18px;height:18px;flex:none}
+#map #constant{font-size:.83rem;margin:0;color:#bedad8}
+#field{display:block;width:100%;touch-action:manipulation;font:550 16px var(--mono);user-select:none}
+#field text{fill:#e6f2f0}
+#field .axis{font:650 16px system-ui,sans-serif}
+#field .held{fill:var(--blue)}
+#pick{cursor:crosshair;fill:transparent}
+.keys{gap:.4em 1.05em;font:600 .8rem/1.5 var(--mono);margin-top:.5rem;justify-content:center}
+.keys span{display:inline-flex;align-items:center;gap:.4em}
+.keys span:before{content:"";height:11px;width:11px;border-radius:2px;background:var(--mark)}
+.keys span:last-child:before{border-radius:50%;height:8px;width:8px}
+#ribbon{display:flex;align-items:center;gap:.55em}
+#ribbon i{flex:1;height:11px;border-radius:3px;background:linear-gradient(90deg,var(--lime),var(--neutral),var(--peach))}
+#ribbon span{font:600 .82rem var(--mono)}
+#map .tip{font-size:.875rem;color:#c4e1df;margin:1rem 0 0}
+#work{display:flex;flex-direction:column}
+#work p{margin-top:0}
+#inspect{border-bottom:1px solid var(--rule);padding-bottom:1.24rem}
+#inspect p{color:var(--dim);margin-bottom:.85rem}
+label,.row strong{font-weight:650;font-size:.91rem}
+.badge{padding:.26rem .53rem;border-radius:.42rem;font:650 .78rem var(--mono);background:#dfefe0}
+.badge[data-withheld=true]{background:#d6edfb}
+.adj{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:.7rem;align-items:center;margin:.34rem 0}
+.adj button{padding:0;font:600 1.25rem var(--mono);line-height:1}
+input[type=range]{width:100%;height:36px;cursor:pointer;accent-color:var(--green);margin:0}
+output{font:650 1rem var(--mono);color:var(--green)}
+#slice{background:var(--ink);color:#f7fdf7;border-radius:12px;margin:1rem 0;padding:12px}
+#strip{display:block;width:100%;cursor:crosshair;touch-action:manipulation;min-height:46px;margin:.45rem 0}
+#slice .row{font:550 .8rem var(--mono);gap:.33rem;color:#d8eeea}
+#slice .row .probe{color:var(--lime)}
+#slice .row i{display:inline-block;width:9px;height:9px;background:var(--white);margin-right:.45em}
+#slice .row i.dot{border-radius:50%}
+#slice .row i.diamond{transform:rotate(45deg)}
+#slice .row i.target{border:1px solid var(--lime);background:transparent}
+#read{padding:.7rem .85rem;background:#edf4ee;border-radius:9px;margin-top:.7rem}
+#read strong{font:650 1rem var(--mono)}
+#read #interpret{margin:.34rem 0 0;font-size:.88rem;color:var(--ink)}
+#quiz{margin-top:1.32rem}
+.choices{display:grid;gap:.5rem;margin:.8rem 0 .1rem}
+.choices button{display:flex;gap:.8rem;align-items:center;text-align:left;padding:.74rem .87rem;font-weight:600}
+.choices span{font:600 .92rem var(--mono);opacity:.84}
+#status{background:#e5f1db;padding:.62rem .8rem;margin:.85rem 0;border-radius:.56rem;font-size:.95rem}
+#status[data-correct=no]{background:#ffe7d5}
+#explain{margin-bottom:.7rem}
+#inside{font-size:.87rem;color:var(--dim);margin-bottom:.85rem}
+#heldVerdict{padding:.66rem .85rem;background:#eff2f6;border-radius:9px;font-size:.92rem;margin-bottom:.8rem}
+#heldVerdict #auditText{font-size:.86rem;margin:.28rem 0 0}
+#value{font-size:.82rem;color:var(--dim)}
+#hint{font-size:.86rem;color:var(--dim);margin:.7rem 0 0!important}
+#progress{font:600 .8rem var(--mono);margin-top:auto;padding-top:1rem;color:var(--dim)}
+.notes{padding:1.3rem 0}
+#twins{margin-top:1rem;background:var(--white);border:1px solid var(--rule);border-radius:18px;padding:clamp(14px,2.1vw,28px)}
+#twins p{max-width:84ch}
+#twins .pairlabel{font:600 clamp(.78rem,2.9vw,1rem)/1.4 var(--mono);margin:.8rem 0 .25rem}
+.rawbits{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;max-width:740px}
+.rawbits i{height:18px;background:#e2e8df;border-radius:3px}
+.rawbits .survive{background:#357264}
+.rawbits .actual{background:#d46324}
+#showActual{margin:1rem 0 .4rem}
+summary{cursor:pointer;font-weight:650;padding:.6rem 0}
+details p{color:var(--dim);font-size:.95rem;max-width:90ch}
+#heldRows{font-family:var(--mono);color:var(--ink)}
+@media(max-width:930px){
+ body{max-width:640px}
+ .panel{grid-template-columns:1fr}
+ .panel>section{padding:18px}
+}
+@media(max-width:550px){
+ header{gap:4px}
+ body{width:94%}
+ .tag,small{font-size:.69rem}
+ #lead{font-size:1rem}
+ .toolbar{margin:.8rem 0;gap:.4rem}
+ .tabs b{flex-basis:100%;margin:0 0 .1rem}
+ .tabs{flex:1;min-width:0}
+ .tabs button{min-width:40px}
+ button{font-size:.88rem;padding:.5rem}
+ #draw{margin:0;flex:1;justify-content:center}
+ #draw svg{display:none}
+ .toolbar{align-items:end}
+ .panel p{font-size:.92rem}
+ .panel>section{padding:15px}
+ #map #field{width:calc(100% + 16px);margin:0 -8px;font-size:19px}
+ #map #field .axis{font-size:19px}
+ .keys,#ribbon span{font-size:.72rem}
+ #slice{padding:.7rem}
+ #slice .row{font-size:.72rem}
+ .adj{gap:.4rem}
+ #read{padding:.65rem}
+ .choices button{padding:.7rem}
+}
+@media(max-width:365px){
+ .tabs{gap:4px!important}
+ .tabs button{min-width:35px}
+ #slice .row{font-size:.65rem}
+ label,.row strong{font-size:.83rem}
+ .badge{font-size:.7rem}
+ #read strong,output{font-size:.9rem}
+ .panel>section{padding:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <b><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><path d="M5 21L14 5L23 21H5Z" fill="none" stroke="#006754" stroke-width="2"/><g fill="#006754"><circle cx="5" cy="21" r="4"/><circle cx="23" cy="21" r="4"/></g><circle cx="14" cy="5" r="4" fill="#d1f585" stroke="#006754" stroke-width="1.5"/></svg>The PolyLabs Experiments</b>
+ <small>Prime pairs · 241</small>
+</header>
+<main>
+<h1>Which prime pairs made the cut?</h1>
+<p id="lead">We hid the rule for choosing pairs of primes. We gave the network clues about where another prime could occur. Can you recognise the rule from the pattern it learned?</p>
+<div class="row toolbar">
+ <div role="group" aria-labelledby="catLabel" class="tabs"><b id="catLabel">Catalogue</b>
+  <button data-cat="A" aria-pressed="true">A</button><button data-cat="B" aria-pressed="false">B</button><button data-cat="C" aria-pressed="false">C</button>
+  <button id="draw"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18"><path d="M1 5H4C9 5 9 13 14 13H17M14 10L17 13L14 16M1 13H4C9 13 9 5 14 5H17M14 2L17 5L14 8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Shuffle</button>
+ </div>
+ <button id="reset">Reset</button>
+</div>
+<div class="panel">
+<section id="map" aria-labelledby="mapTitle">
+ <div class="tag">01 · Follow the pattern</div>
+ <h2 id="mapTitle" tabindex="-1">What did the network learn?</h2>
+ <p>Put the first prime at the origin. Rows locate the second prime. Columns test nearby numbers for small divisors. <b>Look for green.</b> Green marks positions selected by the fitted rule. This review shows only the recorded yes or no decisions.</p>
+ <svg id="field" role="img" aria-label="Recorded decision by second prime and nearby position. Use the controls to inspect any cell." viewBox="0 0 570 568">
+  <g transform="translate(68 18)">
+   <g id="pixels"></g>
+   <g id="ticks" text-anchor="middle"></g>
+   <path id="boundary" fill="none" stroke="#fffefa" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 4"></path>
+   <rect id="row" width="490" height="10" stroke="#fffefa" stroke-width="1.6" fill="none"></rect>
+   <rect id="probe" width="12" height="12" stroke="#fffefa" stroke-width="2.4" fill="none"></rect>
+   <rect id="pick" width="490" height="490"></rect>
+  </g>
+ </svg>
+ <div class="keys"><span style="--mark:#d1f585">Marked</span><span style="--mark:#284f54">Unmarked</span><span style="--mark:#96dbfa">Held out</span></div>
+ <p class="tip" id="legend">Tap a cell or use the controls. Blue dots mark distances hidden during training. The dark line and diagonal mark the two primes.</p>
+ <label class="toggle"><input type="checkbox" id="show"> Show outputs at positions blocked by 3</label>
+ <p class="tip" id="constant">The extra dark cells are forced by arithmetic. They contribute no evidence.</p>
+</section>
+<section id="work" aria-labelledby="inspectTitle">
+ <div id="inspect">
+  <div class="tag">02 · Inspect one row</div>
+  <h2 id="inspectTitle">Move the second prime</h2>
+  <p id="pair"></p>
+  <div class="row"><label for="distance">Second prime <output id="d" for="distance"></output></label><span id="tag" class="badge"></span></div>
+  <div class="adj">
+   <button id="back" aria-label="Second prime one step left">←</button>
+   <input id="distance" type="range" min="0" max="47" value="44">
+   <button id="forward" aria-label="Second prime one step right">→</button>
+  </div>
+  <div id="slice">
+   <div class="row"><span>−48</span><span>0</span><span>+48</span></div>
+   <svg id="strip" role="img" aria-label="Decisions at the selected separation" viewBox="0 0 490 46" preserveAspectRatio="none"></svg>
+   <div class="row"><span><i class="dot"></i>First prime</span><span><i class="diamond"></i>Second prime</span><span class="probe"><i class="target"></i>Probe</span></div>
+  </div>
+  <div class="row"><label for="position">Probe position <output id="j" for="position"></output></label><span id="value"></span></div>
+  <div class="adj">
+   <button id="left" aria-label="Probe one step left">←</button>
+   <input id="position" type="range" min="0" max="47" value="29">
+   <button id="right" aria-label="Probe one step right">→</button>
+  </div>
+  <div id="read" role="status"><strong id="decision"></strong><p id="interpret"></p></div>
+ </div>
+ <div id="quiz">
+  <div class="tag">03 · Try a prediction</div>
+  <h2 id="question">Which rule made catalogue <span id="id">A</span>?</h2>
+  <div id="ask">
+   <div class="choices" role="group" aria-labelledby="question">
+    <button data-guess="between"><span>01</span>No other prime between the pair</button>
+    <button data-guess="opposite"><span>02</span>No prime in the same stretch on the opposite side of 0</button>
+    <button data-guess="random"><span>03</span>Random selection</button>
+   </div>
+   <p id="hint">Try switching the second prime from a positive to a negative position. Watch where the green moves.</p>
+  </div>
+  <div id="answer" hidden>
+   <div id="status" role="status" tabindex="-1"></div>
+   <p id="explain"></p>
+   <p id="inside"></p>
+   <div id="heldVerdict"><strong id="auditTitle"></strong><p id="auditText"></p></div>
+   <div class="actions"><button id="next" class="main">Next catalogue</button><button id="hide">Hide rule</button><button id="try42" hidden>Inspect +42</button></div>
+  </div>
+ </div>
+ <div id="progress" aria-live="polite"></div>
+</section>
+</div>
+<section id="twins" aria-labelledby="tTitle">
+ <div class="tag">04 · Try a real pair</div>
+ <h2 id="tTitle">Can these clues tell two cases apart?</h2>
+ <p>Each strip shows the 20 even steps between two primes 42 apart. Green positions survived every small divisor through 31. All 48 readings in the wider neighbourhood agree too. Which pair has another prime inside?</p>
+ <div class="pairlabel">349,518,276,529 → 349,518,276,571</div>
+ <div id="firstStrip" class="rawbits" aria-label="First gap"></div>
+ <div class="pairlabel">349,095,574,249 → 349,095,574,291</div>
+ <div id="secondStrip" class="rawbits" aria-label="Second gap"></div>
+ <button id="showActual" aria-expanded="false" class="main" aria-controls="actualAnswer">Check the prime list</button>
+ <div id="actualAnswer" hidden role="status">
+  <p><b>Only the second pair has primes inside.</b> The orange marks are primes at +4, +10 and +30. The first pair is consecutive. Both strips gave the learner exactly the same clues.</p>
+  <p>We let a second learner choose a comparison from 16 measurements, including exact prime counts in the regions the first learner found. For the consecutive catalogue it chose a count of zero inside. After 64 examples and 64 more checks it correctly picked out all 15,539 consecutive pairs in a sample of 196,608 longer pairs. There were no false positives.</p>
+ </div>
+</section>
+<div class="notes">
+ <details><summary>Where did the network fail?</summary>
+  <p>The second prime is present by definition. Its location gives us no variation to learn from. For five signed separations, applying the raw map to that location removed every genuine consecutive pair. In the ring test this cost 2,539,131 pairs. A short rule fitted to the informative positions avoided that mistake. A simpler statistical model with the same rule extraction also succeeded.</p>
+  <p>The three catalogues shared a threshold. Forcing a separate split into two groups on the random catalogue alone marked 554 of 934 test positions. The later check against real counts rejected the proposed rule for that catalogue.</p>
+ </details>
+ <details><summary>What information reached the learner?</summary>
+  <p>At each even position around the first prime, the clue was whether the number there escaped division by every prime through 31. A number that passes can still be composite. The model saw summaries of how often positions passed and how those clues varied together. It saw the two coordinates for each cell. It never saw which nearby numbers were actually prime.</p>
+  <p>The original analysis applied a common cut to the output averaged over five fits. The map records which positions fell below that cut. The comparison counts each variable position once per signed separation. The two original primes are excluded.</p>
+ </details>
+ <details><summary>Which separations were hidden?</summary>
+  <p id="heldRows"></p>
+  <p>The same distances were hidden in both directions. Those rows show how the model extends a pattern to separations it did not see in training. The outline revealed by your guess comes from the actual selection rule. Shading comes from the trained model. Agreement on this map alone cannot establish that the same rule holds on another sample.</p>
+ </details>
+</div>
+</main>
+<footer><span>PolyLabs Research · 30 December 2026</span><span>Offline experiment</span></footer>
+<script>
+'use strict';
+const data={"offsets":[-48,-46,-44,-42,-40,-38,-36,-34,-32,-30,-28,-26,-24,-22,-20,-18,-16,-14,-12,-10,-8,-6,-4,-2,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48],"train":[2,4,6,10,12,16,20,24,26,30,34],"kinds":{"A":"opposite","B":"between","C":"random"},"names":{"A":"Opposite side","B":"Consecutive primes","C":"Random selection"},"marks":{"A":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"B":[[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0]],"C":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]}};
+
+const $=id=>document.getElementById(id);
+const offsets=data.offsets;
+const cats=Object.keys(data.marks);
+const training=new Set(data.train.map(Math.abs));
+const held=offsets.filter(n=>n>0&&!training.has(n));
+const x=j=>245+5*j;
+const y=d=>245-5*d;
+const signed=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+const at=n=>offsets.indexOf(n);
+const isConstant=(d,j)=>d===j || (d%3!==0 && (d+j)%3===0);
+const markedAt=(d,j)=>data.marks[cat][at(d)][at(j)];
+const valid=(d,j)=>j!==d&&(!isConstant(d,j)||$('show').checked)&&Number.isFinite(markedAt(d,j));
+const options=[...document.querySelectorAll('[data-guess]')];
+const chosen=new Map();
+let cat='A',d=42,j=12;
+function tint(mark){ return mark?'#d1f585':'#284f54'; }
+function cells(dist,strip){
+ const height=strip?27:9,top=strip?9:y(dist)-4.5;
+ return offsets.map(probe=>{
+  if(probe===dist)return '';
+  const t=valid(dist,probe)?tint(markedAt(dist,probe)):'#1a4045';
+  return '<rect x="'+(x(probe)-4.5)+'" y="'+top+'" width="9" height="'+height+'" rx=".75" fill="'+t+'"/>';
+ }).join('');
+}
+function axes(){
+ const labels=[];
+ for(let t=-48;t<=48;t+=12){
+  labels.push('<text x="'+x(t)+'" y="514">'+signed(t)+'</text>');
+  labels.push('<text x="-29" y="'+(y(t)+5)+'">'+signed(t)+'</text>');
+ }
+ for(const t of held){
+  for(const s of [-1,1])labels.push('<circle class="held" cx="-7" cy="'+y(s*t)+'" r="3.4"/>');
+ }
+ labels.push('<text class="axis" x="245" y="541">Probe position</text>');
+ labels.push('<text class="axis" transform="translate(-51 245) rotate(-90)">Second prime</text>');
+ $('ticks').innerHTML=labels.join('');
+ $('heldRows').textContent='Training · '+data.train.join(', ')+'. Held out · '+held.join(', ')+'.';
+}
+function region(){
+ const kind=data.kinds[cat];
+ if(!chosen.has(cat)||kind==='random')return 0;
+ return kind==='between'?1:-1;
+}
+function included(dist,probe){
+ const stop=dist*region();
+ return Math.sign(probe)===Math.sign(stop)&&Math.abs(probe)<Math.abs(stop);
+}
+function draw(){
+ $('pixels').innerHTML=offsets.map(t=>cells(t,false)).join('');
+ const dir=region();
+ const paths=[];
+ if(dir){
+  for(const side of [-1,1]){
+   const outer=side*dir;
+   const corner=x(outer*2)-5*outer;
+   const start=y(side*4)+5*side;
+   const end=y(side*48)-5*side;
+   // Trace the exact staircase around every offset strictly inside the rule.
+   let path='M'+corner+' '+start;
+   for(let k=4;k<=48;k+=2){
+    path+=' H'+(x(outer*(k-2))+5*outer)+' V'+(y(side*k)-5*side);
+   }
+   paths.push(path+' L'+corner+' '+end+' Z');
+  }
+ }
+ $('boundary').setAttribute('d',paths.join(' '));
+ if(chosen.has(cat))audit();
+ $('constant').textContent=$('show').checked?'Decisions shown at positions blocked by 3 cannot affect selection.':'Extra dark cells are blocked by 3. They contribute no evidence.';
+ $('legend').textContent='Tap a cell or use the controls. Blue dots mark distances hidden during training. The centre column and diagonal mark the two primes.'+
+    (dir?' The dashed outlines show where the real rule excludes primes.':'');
+ $('field').setAttribute('aria-label','Catalogue '+cat+'. Horizontal positions mark the probe and rows mark the second prime. Select the two coordinates below to read each decision.');
+ inspect();
+}
+function drawStrip(){
+ const a=x(0),b=x(d),c=x(j);
+ let html=cells(d,true);
+ html+='<circle cx="'+a+'" cy="22.5" r="5" fill="#fffefa"/>';
+ html+='<path d="M'+b+' 15l6 7.5-6 7.5-6-7.5Z" fill="#fffefa"/>';
+ if(region()&&Math.abs(d)>2){
+  const start=x(2*Math.sign(d)*region()),end=x(d*region());
+  html+='<path d="M'+start+' 4 H'+(end-Math.sign(d)*region()*10)+'" stroke="#fffefa" stroke-width="3" stroke-linecap="square"/>';
+ }
+ html+='<rect x="'+(c-6)+'" y="6" width="12" height="33" fill="none" stroke="#10363b" stroke-width="3"/>';
+ html+='<rect x="'+(c-5)+'" y="7" width="10" height="31" fill="none" stroke="#fffefa" stroke-width="2"/>';
+ html+='<path d="M'+(c-5)+' 46 L'+c+' 39 L'+(c+5)+' 46Z" fill="#d1f585"/>';
+ $('strip').innerHTML=html;
+}
+function audit(){
+ let hits=0,wanted=0,extra=0,total=0;
+ for(const dist of offsets){
+  if(training.has(Math.abs(dist)))continue;
+  for(const pos of offsets){
+   if(isConstant(dist,pos))continue;
+   total++;
+   const mark=markedAt(dist,pos);
+   if(included(dist,pos)){
+    wanted++;
+    if(mark)hits++;
+   }else if(mark)extra++;
+  }
+ }
+ $('auditTitle').textContent='On the hidden rows';
+ $('auditText').textContent=(wanted?
+  'The network marked '+hits+' of '+wanted+' positions in the rule and '+extra+' of '+(total-wanted)+' outside it.':
+  'The network marked '+extra+' of '+total+' positions. The rule required none.')+' Positions blocked by 3 are excluded.';
+}
+function answer(){
+ if(!chosen.has(cat))return;
+ const kind=data.kinds[cat];
+ $('try42').hidden=d===42;
+ const right=chosen.get(cat)===kind;
+ $('status').dataset.correct=right?'yes':'no';
+ $('status').textContent=(right?'Correct. ':'Look again. ')+data.names[cat];
+ const validOffsets=offsets.filter(t=>!isConstant(d,t)&&Number.isFinite(markedAt(d,t)));
+
+ if(kind==='random'){
+  $('explain').textContent='Pairs were sampled at random. No position had to be free of primes. Any pattern in the marked positions here needs a check against chance.';
+  $('inside').textContent='At '+signed(d)+', '+validOffsets.filter(t=>markedAt(d,t)).length+' of '+validOffsets.length+' possible probe positions were marked.';
+ }else{
+  const selected=validOffsets.filter(t=>included(d,t));
+  const others=validOffsets.filter(t=>!included(d,t));
+  const actual=kind==='between'?'The two primes had to be consecutive.':'The interval on the opposite side had to be clear. Primes between the pair were allowed.';
+  $('explain').textContent=actual+' At '+signed(d)+', no prime could lie strictly between 0 and '+signed(d*region())+'. The dashed outlines show the true rule.';
+  const marked=selected.filter(t=>markedAt(d,t)).length;
+  $('inside').textContent=selected.length?
+   'Of the positions that could pass, the network marked '+marked+' of '+selected.length+' inside and '+others.filter(t=>markedAt(d,t)).length+' of '+others.length+' elsewhere.':
+   'Here no interior position could pass the checks, even before applying this rule. Try a wider separation.';
+ }
+}
+function inspect(){
+ const hidden=!training.has(Math.abs(d)),masked=isConstant(d,j);
+ $('d').textContent=signed(d);
+ $('j').textContent=signed(j);
+ $('tag').textContent=hidden?'Held out':'Training';
+ $('tag').dataset.withheld=String(hidden);
+ $('pair').textContent='The two primes are '+Math.abs(d)+' apart. The second lies to the '+(d>0?'right':'left')+' of 0. '+(hidden?'The model never trained at this distance.':'This distance was used in training.');
+ for(const [name,n] of [['distance',d],['position',j]]){
+  $(name).value=at(n);
+  $(name).setAttribute('aria-valuetext',signed(n)+' relative to the first prime');
+ }
+ $('row').setAttribute('y',y(d)-5);
+ $('probe').setAttribute('x',x(j)-6);
+ $('probe').setAttribute('y',y(d)-6);
+ drawStrip();
+ const hit=markedAt(d,j),use=valid(d,j);
+ $('decision').textContent=use?(hit?'Marked':'Unmarked'):j===d?'Second prime':'Blocked by 3';
+ $('interpret').textContent=j===d?'The second prime is known, so this position cannot help distinguish rules.':
+   masked?'The endpoints force this number to be divisible by 3. This position contributes no evidence.':
+   hit?'The learner selected this position as a clue to the rule.':'The learner left this position out of its rule.';
+ $('value').textContent=masked?'':hit?'Marked':'Unmarked';
+ answer();
+}
+function screen(){
+ $('id').textContent=cat;
+ for(const b of document.querySelectorAll('[data-cat]'))b.setAttribute('aria-pressed',String(b.dataset.cat===cat));
+ $('answer').hidden=!chosen.has(cat);
+ $('ask').hidden=chosen.has(cat);
+ const right=Array.from(chosen).filter(([id,pred])=>pred===data.kinds[id]).length;
+ $('progress').textContent=chosen.size+' of 3 revealed'+(chosen.size?' · '+right+' correct':'');
+ $('next').textContent=chosen.size===cats.length?'Play again':'Next catalogue';
+ draw();
+}
+function next(){
+ const pool=cats.filter(n=>n!==cat&&!chosen.has(n));
+ if(!pool.length)pool.push(...cats.filter(n=>n!==cat));
+ cat=pool[Math.floor(Math.random()*pool.length)];
+ screen();
+}
+function revealTwins(open){
+ for(const [row,p] of [349518276529,349095574249].entries()){
+  const strip=$(row?'secondStrip':'firstStrip'),marks=[];
+  strip.replaceChildren();
+  for(let step=2;step<42;step+=2){
+   const cell=document.createElement('i');
+   const possible=[2,3,5,7,11,13,17,19,23,29,31].every(q=>(p+step)%q!==0);
+   const prime=open && row===1 && [4,10,30].includes(step);
+   if(possible) marks.push(step);
+   cell.className=prime?'actual':possible?'survive':'';
+   cell.title='+'+step+' · '+(open?(prime?'Prime':'Composite'):(possible?'Possible':'Blocked'));
+   strip.append(cell);
+  }
+  strip.setAttribute('aria-label','Surviving offsets '+marks.join(', '));
+ }
+ $('actualAnswer').hidden=!open;
+ $('showActual').setAttribute('aria-expanded',String(open));
+ $('showActual').textContent=open?'Hide actual primes':'Check the prime list';
+}
+$('showActual').onclick=()=>revealTwins($('actualAnswer').hidden);
+revealTwins(false);
+function reset(){
+ revealTwins(false);
+ cat='A'; d=42; j=12;
+ chosen.clear();$('show').checked=false;
+ screen();
+}
+for(const b of document.querySelectorAll('[data-cat]'))b.onclick=()=>{cat=b.dataset.cat;screen()};
+for(const b of options)b.onclick=()=>{
+ chosen.set(cat,b.dataset.guess);screen();$('status').focus({preventScroll:true});
+};
+$('reset').onclick=reset;
+$('draw').onclick=next;
+$('next').onclick=()=>{
+ if(chosen.size===cats.length)reset();else next();
+ $('mapTitle').focus({preventScroll:true});$('map').scrollIntoView({block:'start'});
+};
+$('hide').onclick=()=>{chosen.delete(cat);screen();options[0].focus({preventScroll:true})};
+$('show').onchange=draw;
+$('try42').onclick=()=>{d=42;j=12;inspect();$('distance').focus({preventScroll:true});$('inspect').scrollIntoView({block:'start'})};
+$('distance').oninput=e=>{d=offsets[+e.target.value];inspect()};
+$('position').oninput=e=>{j=offsets[+e.target.value];inspect()};
+for(const [id,control,n] of [['back','distance',-1],['forward','distance',1],['left','position',-1],['right','position',1]]){
+ $(id).onclick=()=>{
+  $(control).value=+$(control).value+n;
+  $(control).dispatchEvent(new Event('input'));
+ };
+}
+function selectCell(ev){
+ const r=ev.currentTarget.getBoundingClientRect();
+ const nearest=f=>Math.max(-48,Math.min(48,2*Math.floor(f*49)-48));
+ const col=nearest((ev.clientX-r.left)/r.width);
+ const row=-nearest((ev.clientY-r.top)/r.height);
+ if(ev.currentTarget.id==='pick'&&row)d=row;
+ if(col)j=col;
+ inspect();
+}
+$('pick').onclick=selectCell;
+$('strip').onclick=selectCell;
+axes();reset();
+</script>
+</body>
+</html>

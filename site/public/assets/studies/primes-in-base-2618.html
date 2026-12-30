@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primes in base 2.618</title>
+<style>
+*{box-sizing:border-box}
+html{
+  color-scheme:light;
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --accent-text:#1b64be; --wash:rgba(37,125,224,.10); --mark:rgba(37,125,224,.20);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --other:#c4c4c4;
+  --d0:#b6d5f8; --d1:#338ced; --d2:#0e3d7e; --err:#c0302f;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+    --accent-text:#84b9f3; --wash:rgba(51,140,237,.14); --mark:rgba(51,140,237,.30);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --other:#4a4a4a;
+    --d0:#0f4a96; --d1:#338ced; --d2:#cce3fd; --err:#eb6263;
+  }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+  --accent-text:#84b9f3; --wash:rgba(51,140,237,.14); --mark:rgba(51,140,237,.30);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --other:#4a4a4a;
+  --d0:#0f4a96; --d1:#338ced; --d2:#cce3fd; --err:#eb6263;
+}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:38px;line-height:1.1;margin:0 0 6px;font-weight:650}
+h2{font-size:21px;margin:0 0 6px;font-weight:620}
+h3{font-size:16px;margin:16px 0 6px;font-weight:620}
+p{margin:6px 0 10px}
+.lede{color:var(--ink2);font-size:18px;max-width:700px}
+.card{background:var(--surface);border-radius:14px;box-shadow:0 0 0 1px var(--border);padding:22px;margin:18px 0}
+.muted{color:var(--ink2)} .small{font-size:14px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+a{color:var(--accent-text)}
+button.theme{background:var(--surface);color:var(--ink);border:0;box-shadow:0 0 0 1px var(--border);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button{font:inherit;font-size:15px;border:0;border-radius:999px;padding:6px 14px;background:var(--page);color:var(--ink);box-shadow:0 0 0 1px var(--border);cursor:pointer}
+.tabs button[aria-selected="true"]{box-shadow:0 0 0 2px var(--s1);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:0 0 10px}
+.controls label{display:flex;flex-direction:column;font-size:13px;color:var(--ink2);gap:4px}
+.controls .row{display:flex;align-items:center;gap:8px}
+input[type=number],input[type=text],select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:0;box-shadow:0 0 0 1px var(--border);background:var(--page);color:var(--ink)}
+input[type=number]{width:110px} input[type=text]{width:150px}
+input[type=range]{width:220px}
+@media (max-width:600px){h1{font-size:30px}input[type=range]{width:150px}input[type=number]{width:92px}.card{padding:16px}}
+.check{flex-direction:row!important;align-items:center;gap:6px!important;font-size:14px!important;color:var(--ink)!important}
+.plot{position:relative}
+.plot canvas{display:block}
+.plot canvas.over{position:absolute;left:0;top:0}
+.tip{position:absolute;pointer-events:none;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--border),0 4px 14px rgba(0,0,0,.16);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .08s;z-index:5;max-width:320px}
+.tip b{font-size:15px}
+.tip .k{display:inline-block;width:12px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:4px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.note{font-size:14px;color:var(--ink2);margin-top:8px}
+.explain p{max-width:820px}
+.two{display:grid;grid-template-columns:1fr 1.45fr;gap:18px}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+@media (max-width:760px){.two,.half{grid-template-columns:1fr}}
+.two svg{width:100%;height:auto;display:block}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+th{color:var(--ink2);font-weight:560} th:first-child,td:first-child{text-align:left}
+tr.total td{font-weight:650;border-bottom:0}
+details summary{cursor:pointer;color:var(--accent-text);font-size:14px;margin:6px 0}
+.pred{border-left:3px solid var(--axis);padding:2px 0 2px 14px;margin:14px 0}
+.pred.held{border-color:var(--s3)} .pred.found{border-color:var(--s2)} .pred.failed{border-color:var(--err)}
+.pred .tag{font-size:12px;font-weight:650;letter-spacing:.02em;text-transform:uppercase;color:var(--ink2)}
+.hit{fill:transparent;outline:none} .hit:focus-visible{stroke:var(--s1);stroke-width:2}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.t-ink{fill:var(--ink)} .t-ink2{fill:var(--ink2)}
+.s-axis{stroke:var(--axis)} .s-grid{stroke:var(--grid)}
+.f-s1{fill:var(--s1)} .f-s2{fill:var(--s2)} .f-s3{fill:var(--s3)}
+.tree{display:grid;grid-template-columns:auto auto auto auto;justify-content:center;column-gap:0;row-gap:1px;font-size:17px;line-height:1.35}
+.tree .n{color:var(--ink2);text-align:right;padding-right:18px;font-family:system-ui,sans-serif;font-size:13px;align-self:center;font-variant-numeric:tabular-nums}
+.tree .h{text-align:right} .tree .t{text-align:left} .tree .u{background:var(--mark);border-radius:4px;padding:0 3px;margin:0 1px}
+.err{color:var(--err)}
+.lk{display:inline-block;width:16px;height:0;border-top:2px solid var(--ink)}
+table.heat th,table.heat td{text-align:center;padding:7px 6px} table.heat th:first-child,table.heat td:first-child{text-align:left}
+.pred-group{font-size:16px;font-weight:620;margin:18px 0 0}
+#facTable th,#facTable td{text-align:left}
+footer{color:var(--ink2);font-size:14px;margin-top:26px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Primes in base 2.618</h1>
+    <p class="lede">Every whole number up to 1,000,000 written in base 2.618, with the primes picked out. In this base every whole number reads the same both ways from its units digit, so every prime is a palindrome, and some primes split into a number times its own mirror image. See <a href="mirror-bases.html">mirror bases</a> for why.</p>
+  </div>
+  <button class="theme" id="themeBtn" type="button">Dark</button>
+</header>
+
+<section class="card" aria-labelledby="h-tree">
+  <div class="half">
+    <div>
+      <h2 id="h-tree">The first primes</h2>
+      <p>Lined up on the units digit, they make a tree. It gets one digit wider on each side at 7, 18, 47, 123, 322 … (every other Lucas number), because those are this base's round numbers: 7 is <span class="mono">100.01</span> and 18 is <span class="mono">1000.001</span>.</p>
+      <p>The digits right of the point are the digits left of the units, reversed. So a prime here is fully described by its left half.</p>
+    </div>
+    <div class="tree mono" id="tree" aria-label="The first primes in base 2.618, aligned on the units digit"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="tab-digits" aria-controls="p-digits" aria-selected="true">Digits written out</button>
+    <button role="tab" id="tab-tail" aria-controls="p-tail" aria-selected="false">The part after the point</button>
+    <button role="tab" id="tab-last" aria-controls="p-last" aria-selected="false">Last digit: base 10 vs base 2.618</button>
+    <button role="tab" id="tab-tests" aria-controls="p-tests" aria-selected="false">Hidden tests for 2, 3 and 5</button>
+    <button role="tab" id="tab-twins" aria-controls="p-twins" aria-selected="false">Mirror twins</button>
+    <button role="tab" id="tab-follows" aria-controls="p-follows" aria-selected="false">Who follows whom</button>
+  </div>
+
+  <div class="controls" id="controls">
+    <label>From
+      <span class="row"><input type="range" id="startR" min="0" max="999700" step="1" value="0"><input type="number" id="startN" min="0" max="1000000" value="0"></span>
+    </label>
+    <label>How many numbers
+      <select id="width">
+        <option value="100">100</option>
+        <option value="300" selected>300</option>
+        <option value="1000">1,000</option>
+        <option value="3000">3,000</option>
+        <option value="10000">10,000</option>
+        <option value="100000">100,000</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="others"> Show the other whole numbers too</label>
+  </div>
+
+  <div id="p-digits" role="tabpanel" aria-labelledby="tab-digits">
+    <div class="legend" aria-hidden="true"><span>Digit</span><span><i class="sw" style="background:var(--d0)"></i>0</span><span><i class="sw" style="background:var(--d1)"></i>1</span><span><i class="sw" style="background:var(--d2)"></i>2</span><span id="lgFaded">Faded rows are not prime</span></div>
+    <div class="plot" id="rsWrap"><canvas id="rs" role="img" aria-label="Each number as a row of base 2.618 digits, centred on the units digit. Every row is symmetric."></canvas><canvas id="rsOver" class="over" aria-hidden="true"></canvas><div class="tip" id="rsTip"></div></div>
+    <p class="note" id="rsNote"></p>
+    <div class="explain">
+      <h3>What you are seeing</h3>
+      <p>Each row is one prime, with its units digit in the framed middle column. The darker the cell, the bigger the digit. Every row is its own mirror image. Tick the box to add the other whole numbers as faded rows.</p>
+      <p>Reading inward from either edge, the digits change more and more quickly: the outer columns hold long bands, and the columns next to the units flicker. The units column itself runs 0, 1, 2 in triples, with a lone 0 now and then. Nothing in the picture marks out the primes, and yet three simple sums over these digits can tell you whether a number divides by 2, 3 or 5 (last tab).</p>
+    </div>
+  </div>
+
+  <div id="p-tail" role="tabpanel" aria-labelledby="tab-tail" hidden>
+    <div class="legend" aria-hidden="true"><span><i class="dot" style="background:var(--s1)"></i>Prime</span><span id="lgOther"><i class="dot" style="background:var(--other)"></i>Other whole number</span></div>
+    <p class="small muted" style="margin:0 0 4px">Across: the number. Up: the part after the point, from 0 to 1 of the units place. The darker level marks 0.618. Hover a dot to see its digits and its line.</p>
+    <div class="plot" id="scWrap"><canvas id="sc" role="img" aria-label="Scatter of each whole number against the part of its base 2.618 expansion after the point"></canvas><canvas id="scOver" class="over" aria-hidden="true"></canvas><div class="tip" id="scTip"></div></div>
+    <div class="explain">
+      <h3>What you are seeing</h3>
+      <p><b>Dashes of three, and single dots.</b> Numbers that differ only in the units digit share everything after the point: 3, 4 and 5 are <span class="mono">10.1</span>, <span class="mono">11.1</span> and <span class="mono">12.1</span>. <span id="groupText"></span></p>
+      <p><b>Rising lines.</b> 7 is written <span class="mono">100.01</span>, so adding 7 usually just adds 1 two places left and two places right, and the part after the point rises by exactly 1/x² = 0.1459. <span id="lagText"></span> In base π the level terraces were a near miss (π³ is almost 31). Here they are exact, because 7, 18, 47 and 123 are worth exactly what their digits say.</p>
+      <p><b>The primes</b> sit on the same dashes and lines as every other whole number. A dash of three can hold two primes, at its two ends. <span id="twinText"></span></p>
+    </div>
+    <details><summary>Show the primes in this window as a table</summary><table id="tailTable"></table></details>
+  </div>
+
+  <div id="p-last" role="tabpanel" aria-labelledby="tab-last" hidden>
+    <p>In base 10 the last digit gives primes away: above 5 a prime can only end in 1, 3, 7 or 9. In base 2.618 the units digit alone gives nothing away. These charts use every whole number from 5 to 1,000,000.</p>
+    <div class="legend" aria-hidden="true"><span><i class="sw" style="background:var(--s1)"></i>Primes</span><span><i class="sw" style="background:var(--s2)"></i>No factor 2 or 3</span><span><i class="sw" style="background:var(--s3)"></i>All whole numbers</span></div>
+    <div class="two">
+      <div><h3 style="margin-top:4px">Base 2.618: units digit</h3><div class="plot" id="chMWrap"><svg id="chM" role="img"></svg><div class="tip" id="chMTip"></div></div></div>
+      <div><h3 style="margin-top:4px">Base 10: last digit</h3><div class="plot" id="ch10Wrap"><svg id="ch10" role="img"></svg><div class="tip" id="ch10Tip"></div></div></div>
+    </div>
+    <div class="explain" id="lastText"></div>
+    <details><summary>Show both charts as tables</summary><div id="lastTables"></div></details>
+  </div>
+
+  <div id="p-tests" role="tabpanel" aria-labelledby="tab-tests" hidden>
+    <p>Base π cannot see divisibility at all. Base 2.618 can, though not in the units digit. Each pair of mirrored places is worth a whole number (3, 7, 18, 47, 123 …), and those values cycle when you divide them by 2, 3 or 5. That gives three tests, like the base 10 rule that a number divides by 3 when its digit sum does.</p>
+    <div class="controls"><label>Try a whole number up to 1,000,000<input type="text" id="testN" value="997" inputmode="numeric" spellcheck="false" autocomplete="off"></label></div>
+    <p class="mono" id="testWritten" style="font-size:20px;margin:4px 0 8px"></p>
+    <div style="overflow-x:auto"><table id="testTable"></table></div>
+    <p id="testVerdict" aria-live="polite"></p>
+    <p class="small muted" id="testAll"></p>
+  </div>
+
+  <div id="p-twins" role="tabpanel" aria-labelledby="tab-twins" hidden>
+    <p>Some primes are a number times its own mirror image: 11 is <span class="mono">12 × 2.1</span> and 19 is <span class="mono">20.1 × 10.2</span>. Call the two factors twins. A prime splits into twins exactly when it ends in 1 or 9 in base 10. The prime 5 splits into <span class="mono">11 × 1.1</span>, and every other prime stays prime. So this base has primes of its own: 2, 3, 7, 13 … and the twins. <span id="twinsCount"></span></p>
+    <div class="controls"><label>Split a whole number into this base's primes (up to 1,000,000,000,000)<input type="text" id="facN" value="2090" inputmode="numeric" spellcheck="false" autocomplete="off"></label></div>
+    <p class="mono" id="facOut" style="font-size:19px;margin:4px 0 8px;overflow-wrap:anywhere" aria-live="polite"></p>
+    <div style="overflow-x:auto"><table id="facTable"></table></div>
+    <p class="small muted">Moving the point of one twin left and of the other right gives the same product, so 12 × 2.1 is also 1.2 × 21. Written without the point, each twin is the other backwards. Apart from that sliding, a whole number splits into this base's primes in only one way.</p>
+    <h3>The twin map</h3>
+    <p class="small muted">Each dot is a prime that splits. Its twins are a + b·x and a + b/x, with a across and b up. Swapping a and b swaps the twins, so the map is its own mirror image in the diagonal. Only 5 sits on the diagonal itself. Hover a dot to read it.</p>
+    <div class="controls"><label>Show a and b up to<select id="mapSize"><option value="40">40</option><option value="120" selected>120</option><option value="440">440</option></select></label></div>
+    <div class="plot" id="tmWrap"><canvas id="tm" role="img" aria-label="Map of the pairs a, b for which a squared plus 3ab plus b squared is prime. It is symmetric about the diagonal."></canvas><canvas id="tmOver" class="over" aria-hidden="true"></canvas><div class="tip" id="tmTip"></div></div>
+    <h3>The race</h3>
+    <p class="small muted">How far the primes that stay prime are ahead of the primes that split, counting up to each number.</p>
+    <div class="plot" id="raceWrap"><svg id="race" role="img"></svg><div class="tip" id="raceTip"></div></div>
+    <p id="raceText"></p>
+  </div>
+
+  <div id="p-follows" role="tabpanel" aria-labelledby="tab-follows" hidden>
+    <p>Take each prime and the one after it. In base 10 the next prime avoids repeating the last digit. In base 2.618 the matching question is about position: a single, or the first, middle or last of a triple. These tables use the primes from 5 to 1,000,000.</p>
+    <div class="half">
+      <div><h3 style="margin-top:4px">Base 2.618: position of the next prime</h3><div style="overflow-x:auto"><table class="heat" id="fwM"></table></div></div>
+      <div><h3 style="margin-top:4px">Base 10: last digit of the next prime</h3><div style="overflow-x:auto"><table class="heat" id="fw10"></table></div></div>
+    </div>
+    <p class="small muted">Each row shows where the next prime lands, as a share of that row. Darker cells are commoner; the framed cells are repeats.</p>
+    <div class="explain"><p id="followsText"></p></div>
+    <h3>The gap decides</h3>
+    <p class="small muted">How often a prime and the next one share a position, by the gap between them.</p>
+    <div class="legend" aria-hidden="true"><span><i class="sw" style="background:var(--s1)"></i>Consecutive primes with that gap</span><span><i class="lk"></i>All whole numbers that far apart</span></div>
+    <div class="plot" id="gapWrap"><svg id="gapChart" role="img"></svg><div class="tip" id="gapTip"></div></div>
+    <div class="explain"><p id="gapText"></p></div>
+    <details><summary>Show the gap chart as a table</summary><table id="gapTable"></table></details>
+  </div>
+</section>
+
+<section class="card">
+  <h2>What I predicted, and what came out</h2>
+  <p class="small muted">Written down before computing (24 December 2026), in three rounds. The numbers below are computed live by this page unless a separate, larger count is named.</p>
+  <div id="preds"></div>
+</section>
+
+<footer>
+  <p><b>How this page computes.</b> It steps through the legal palindromes in order, like an odometer, using whole numbers only, and gets 0, 1, 2, 3 … up to 1,000,000. <span id="selfCheck"></span> The same digits were checked against a separate exact-arithmetic engine in Python. The χ² tests are approximate, since the primes are part of the group they are compared with. Nothing is sent anywhere.</p>
+  <p><b>See also:</b> <a href="calculator-2618.html">the base 2.618 calculator</a> (type a number, see its mirror factors), <a href="mirror-bases.html">mirror bases</a>, <a href="primes-in-base-pi.html">primes in base π</a>, <a href="order-in-bases.html">which bases make order</a>.</p>
+</footer>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+// DATA START ---------------------------------------------------------------
+// Every whole number up to NMAX in base x = 2.618... (x = 3 - 1/x), by stepping through the legal palindromes in order.
+// A palindrome is given by its left half (the "head": units digit first here). It is legal when the head, read from
+// the top, has no block 2 1...1 2 and does not end in 2 1...1 with at least one 1.
+const NMAX = 1000000, NN = NMAX + 3, X = (3 + Math.sqrt(5)) / 2;
+const XI = Array.from({ length: 24 }, (_, k) => X ** -k), P3 = Array.from({ length: 20 }, (_, k) => 3 ** k);
+const TK = [2, 3]; while (TK.length < 24) TK.push(3 * TK[TK.length - 1] - TK[TK.length - 2]);     // pair values 3, 7, 18, 47 ...
+const code = new Uint32Array(NN + 1), tail = new Float64Array(NN + 1), len = new Uint8Array(NN + 1);
+let SELF_BAD = 0;
+(function () {
+  const h = [0];
+  const ok = () => { let run = false; for (let i = h.length - 1; i >= 0; i--) { const d = h[i]; if (d === 2) { if (run) return false; run = true; } else if (d !== 1) run = false; } return !(run && h[0] === 1); };
+  for (let n = 0; ; n++) {
+    let c = 0, t = 0, v = h[0];
+    for (let i = h.length - 1; i >= 0; i--) { c = c * 3 + h[i]; if (i) { t += h[i] * XI[i]; v += h[i] * TK[i]; } }
+    code[n] = c; tail[n] = t; len[n] = h.length; if (v !== n) SELF_BAD++;
+    if (n === NN) break;
+    for (let j = 0; ; j++) { if (j === h.length) h.push(0); if (h[j] < 2) { h[j]++; if (ok()) break; h[j]--; } h[j] = 0; }
+  }
+})();
+const digit = (n, k) => Math.floor(code[n] / P3[k]) % 3;                     // digit k places left (or right) of the units
+const headStr = n => { let s = ""; for (let k = len[n] - 1; k >= 0; k--) s += digit(n, k); return s; };
+const tailStr = n => { let s = ""; for (let k = 1; k < len[n]; k++) s += digit(n, k); return s; };
+const expStr = n => headStr(n) + (len[n] > 1 ? "." + tailStr(n) : "");
+const isPrime = new Uint8Array(NN + 1).fill(1); isPrime[0] = isPrime[1] = 0;
+for (let i = 2; i * i <= NN; i++) if (isPrime[i]) for (let j = i * i; j <= NN; j += i) isPrime[j] = 0;
+// groups: numbers sharing everything but the units digit. pos: 0 single, 1 first, 2 middle, 3 last of a triple
+const pos = new Uint8Array(NN + 1), GROUPSIZES = [0, 0, 0, 0]; let RULE_OK = true;
+(function () {
+  const sizes = [];
+  for (let n = 0; n <= NN;) { let k = n; const pre = Math.floor(code[n] / 3); while (k + 1 <= NN && Math.floor(code[k + 1] / 3) === pre && len[k + 1] === len[n]) k++; const size = k - n + 1; if (k < NN) { sizes.push(size); GROUPSIZES[Math.min(3, size)]++; } for (let q = n; q <= k; q++) pos[q] = size === 1 ? 0 : q - n + 1; n = k + 1; }
+  let word = [3]; while (word.length < sizes.length) { const w = []; for (const s of word) { if (s === 3) w.push(3, 3, 1); else w.push(3, 1); } word = w; }
+  for (let i = 0; i < sizes.length; i++) if (sizes[i] !== word[i]) { RULE_OK = false; break; }
+})();
+// the three tests: sums over the head digits
+function testSums(n) {
+  let s2 = digit(n, 0), s3 = s2, s5 = s2;
+  for (let k = 1; k < len[n]; k++) { const d = digit(n, k); if (k % 3) s2 += d; if (k % 2 === 0) { s3 += k % 4 === 2 ? d : -d; s5 += 2 * d; } else s5 -= 2 * d; }
+  return [s2, s3, s5];
+}
+const GOLD = (Math.sqrt(5) - 1) / 2;                                         // 0.618...
+// Adding the pair value TK[k]: how often the part after the point rises by exactly x^-k, how often no digit carries,
+// and whether every other case is a wrap (a fall of 0.618 or of 1 on top of the rise).
+function lineStats(k) {
+  const L = TK[k]; let exact = 0, c = 0, pe = 0, pc = 0, nocarry = 0, broken = 0, odd = 0;
+  for (let n = 0; n + L <= NMAX; n++) {
+    c++; const d = tail[n + L] - tail[n] - XI[k], hit = Math.abs(d) < 1e-9, simple = code[n + L] === code[n] + P3[k] && digit(n, k) < 2;
+    if (hit) exact++; else if (Math.abs(d + GOLD) > 1e-9 && Math.abs(d + 1) > 1e-9) odd++;
+    if (simple) { nocarry++; if (!hit) broken++; }
+    if (isPrime[n]) { pc++; if (hit) pe++; }
+  }
+  return { exact: exact / c, primes: pe / pc, nocarry: nocarry / c, broken, odd, law: 1 - 3 / (Math.sqrt(5) * X ** k) };
+}
+// DATA END -----------------------------------------------------------------
+
+// ---------------- helpers ----------------
+const fmtInt = n => n.toLocaleString("en-US");
+const pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
+const SUP = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+const sup = n => String(n).split("").map(c => SUP[c]).join("");
+const css = () => { const s = getComputedStyle(document.documentElement); const g = k => s.getPropertyValue(k).trim(); return { ink: g("--ink"), ink2: g("--ink2"), grid: g("--grid"), axis: g("--axis"), s1: g("--s1"), other: g("--other"), surface: g("--surface"), d: [g("--d0"), g("--d1"), g("--d2")] }; };
+function setupCanvas(cv, w, h) { const dpr = window.devicePixelRatio || 1; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + "px"; cv.style.height = h + "px"; const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); return g; }
+function niceTicks(a, b, count) { const span = b - a, raw = span / Math.max(1, count), mag = 10 ** Math.floor(Math.log10(raw)); const step = [1, 2, 5, 10].map(m => m * mag).find(s => span / s <= count) || 10 * mag; const out = []; for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(Math.round(v)); return out; }
+function placeTip(tip, wrap, px, py) { tip.style.opacity = 1; const W = wrap.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight; let x = px + 14, y = py - th - 10; if (x + tw > W) x = px - tw - 14; if (x < 0) x = Math.max(0, Math.min(W - tw, px - tw / 2)); if (y < 0) y = py + 16; tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function addLine(tip, parts) { const div = document.createElement("div"); for (const [t, cls] of parts) { const s = document.createElement(cls === "b" ? "b" : "span"); if (cls && cls !== "b") s.className = cls; s.textContent = t; div.appendChild(s); } tip.appendChild(div); }
+const POSNAME = ["a single", "first of a triple", "middle of a triple", "last of a triple"];
+
+// ---------------- the small tree ----------------
+(function () {
+  const box = $("tree"); let k = 0;
+  for (let n = 2; k < 15; n++) if (isPrime[n]) { k++; const h = headStr(n), a = document.createElement("span"), b = document.createElement("span"), u = document.createElement("span"), c = document.createElement("span");
+    a.className = "n"; a.textContent = n; b.className = "h"; b.textContent = h.slice(0, -1); u.className = "u"; u.textContent = h.slice(-1); c.className = "t"; c.textContent = len[n] > 1 ? "." + tailStr(n) : ""; box.append(a, b, u, c); }
+})();
+
+// ---------------- state ----------------
+const TABS = ["digits", "tail", "last", "tests", "twins", "follows"];
+const state = { tab: "digits", start: 0, width: 300, othersD: false, othersT: true };
+const showOthers = () => (state.tab === "tail" ? state.othersT : state.othersD);
+function readHash() { const h = new URLSearchParams(location.hash.slice(1)); if (TABS.includes(h.get("view"))) state.tab = h.get("view"); if (h.has("from")) state.start = Math.max(0, Math.min(NMAX, parseInt(h.get("from"), 10) || 0)); if (["100", "300", "1000", "3000", "10000", "100000"].includes(h.get("n"))) state.width = +h.get("n"); if (h.has("others")) state[state.tab === "tail" ? "othersT" : "othersD"] = h.get("others") !== "0"; }
+function writeHash() { history.replaceState(null, "", "#" + new URLSearchParams({ view: state.tab, from: state.start, n: state.width, others: showOthers() ? 1 : 0 })); }
+function windowRange() { const b = Math.min(NMAX, state.start + state.width); return [Math.max(0, b - state.width), b]; }
+
+// ---------------- view: digits written out ----------------
+let RS = null;
+function drawRaster() {
+  const wrap = $("rsWrap"), W = wrap.clientWidth, c = css(), [a, b] = windowRange();
+  let list = []; for (let n = Math.max(a, 1); n <= b; n++) if (isPrime[n] || state.othersD) list.push(n);
+  const total = list.length, MAXR = 360; list = list.slice(0, MAXR);
+  const NI = list.length ? len[list[list.length - 1]] : 1, cols = 2 * NI - 1;
+  const L = W < 560 ? 46 : 62, R = 6, T = 22, GAP = 8;
+  const cw = Math.min(26, (W - L - R - GAP) / cols), x0 = L + (W - L - R - GAP - cols * cw) / 2;
+  const rh = Math.max(2, Math.min(14, Math.floor(560 / Math.max(1, list.length)))), H = T + rh * list.length + 6;
+  const g = setupCanvas($("rs"), W, H); setupCanvas($("rsOver"), W, H);
+  const xc = i => x0 + i * cw + (i >= NI ? GAP : 0), pad = cw > 5 ? 1 : 0, vpad = rh > 4 ? 1 : 0;
+  g.font = "12px system-ui, sans-serif"; g.fillStyle = c.ink2;
+  g.textAlign = "center"; g.fillText("units", xc(NI - 1) + cw / 2, 13);
+  if (NI > 3 && cw * (NI - 1) > 120) { g.textAlign = "left"; g.fillText("before the point", xc(0), 13); g.textAlign = "right"; g.fillText("after the point", xc(cols - 1) + cw, 13); }
+  list.forEach((n, i) => {
+    const y = T + i * rh, Ln = len[n];
+    g.globalAlpha = isPrime[n] ? 1 : 0.22;
+    for (let k = 0; k < Ln; k++) { g.fillStyle = c.d[digit(n, k)]; g.fillRect(xc(NI - 1 - k), y, cw - pad, rh - vpad); if (k) g.fillRect(xc(NI - 1 + k), y, cw - pad, rh - vpad); }
+    g.globalAlpha = 1;
+    if (rh >= 11) { g.fillStyle = isPrime[n] ? c.ink : c.ink2; g.textAlign = "right"; g.font = "11px system-ui, sans-serif"; g.fillText(fmtInt(n), Math.max(L - 6, 0) + Math.min(0, x0 - L), y + rh - 3); }
+  });
+  g.strokeStyle = c.ink2; g.lineWidth = 1; const ux = Math.round(xc(NI - 1)) - 1.5; g.strokeRect(ux, T - 2.5, Math.round(cw - pad) + 3, rh * list.length + 4 - vpad);
+  RS = { list, T, rh, cw, NI, GAP, W, H, x0, cols };
+  $("lgFaded").hidden = !state.othersD;
+  $("rsNote").textContent = (total > MAXR ? "Showing the first " + MAXR + " of " + fmtInt(total) + " rows in this window. Pick fewer numbers, or untick the other whole numbers, to see more primes. " : "") + (state.othersD ? "" : "Primes only. ") + (rh < 11 ? "Hover a row to read it." : "");
+}
+function rasterHover(e) {
+  if (!RS) return;
+  const cv = $("rsOver"), rect = cv.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const { list, T, rh, cw, NI, GAP, W, H, x0, cols } = RS, c = css(), g = cv.getContext("2d"), tip = $("rsTip");
+  g.clearRect(0, 0, W, H);
+  const i = Math.floor((my - T) / rh);
+  if (i < 0 || i >= list.length || mx < 0) { tip.style.opacity = 0; return; }
+  const n = list[i];
+  g.strokeStyle = c.ink; g.lineWidth = 1.5; g.strokeRect(1, T + i * rh - 1, W - 2, rh + 1);
+  let col = mx < x0 + NI * cw + GAP / 2 ? Math.floor((mx - x0) / cw) : NI + Math.floor((mx - x0 - GAP - NI * cw) / cw), place = "";
+  if (col >= 0 && col < cols) { const k = Math.abs(col - (NI - 1)); if (k < len[n]) place = (k === 0 ? "units digit " : k + (k === 1 ? " place " : " places ") + (col < NI - 1 ? "left" : "right") + " of the units: digit ") + digit(n, k); }
+  tip.textContent = "";
+  addLine(tip, [[fmtInt(n), "b"], [isPrime[n] ? "  prime" : "  not prime", "muted"]]);
+  addLine(tip, [[expStr(n), "mono"]]);
+  if (place) addLine(tip, [[place, "muted"]]);
+  placeTip(tip, $("rsWrap"), mx, T + i * rh);
+}
+
+// ---------------- view: the part after the point ----------------
+let SC = null;
+const lineStep = () => { let k = 2; while (k < 12 && TK[k] < state.width / 16) k++; return k; };
+function drawScatter() {
+  const wrap = $("scWrap"), W = wrap.clientWidth, H = Math.round(Math.max(300, Math.min(520, W * 0.56)));
+  const g = setupCanvas($("sc"), W, H); setupCanvas($("scOver"), W, H);
+  const c = css(), [a, b] = windowRange();
+  const L = 44, R = 12, T = 10, B = 34, pw = W - L - R, ph = H - T - B;
+  const Xp = n => L + (n - a) / (b - a) * pw, Y = t => T + (1 - t) * ph;
+  g.font = "12px system-ui, sans-serif"; g.lineWidth = 1;
+  for (const t of [0, 0.25, 0.5, 0.75, 1]) { g.strokeStyle = t === 0 ? c.axis : c.grid; g.beginPath(); g.moveTo(L, Math.round(Y(t)) + 0.5); g.lineTo(W - R, Math.round(Y(t)) + 0.5); g.stroke(); g.fillStyle = c.ink2; g.textAlign = "right"; g.fillText(t === 0 ? "0" : t === 1 ? "1" : String(t).replace(/^0/, ""), L - 8, Y(t) + 4); }
+  g.textAlign = "center";
+  for (const v of niceTicks(a, b, Math.max(3, Math.floor(pw / 110)))) { g.fillStyle = c.ink2; const tw = g.measureText(fmtInt(v)).width; g.fillText(fmtInt(v), Math.min(Xp(v), W - 2 - tw / 2), H - B + 20); g.strokeStyle = c.axis; g.beginPath(); g.moveTo(Math.round(Xp(v)) + 0.5, Y(0)); g.lineTo(Math.round(Xp(v)) + 0.5, Y(0) + 4); g.stroke(); }
+  g.strokeStyle = c.ink2; g.beginPath(); g.moveTo(L, Math.round(Y(GOLD)) + 0.5); g.lineTo(W - R, Math.round(Y(GOLD)) + 0.5); g.stroke();
+  g.fillStyle = c.ink2; g.textAlign = "right"; g.fillText(".618", L - 8, Y(GOLD) + 4);
+  const per = (b - a) / pw, rp = per > 40 ? 1.1 : per > 8 ? 1.6 : per > 2 ? 2.6 : 4;
+  const dots = (col, r, keep) => { g.fillStyle = col; g.beginPath(); for (let n = a; n <= b; n++) { if (!keep(n)) continue; const x = Xp(n), y = Y(tail[n]); if (r < 2) g.rect(x - r, y - r, 2 * r, 2 * r); else { g.moveTo(x + r, y); g.arc(x, y, r, 0, 2 * Math.PI); } } g.fill(); };
+  if (state.othersT) dots(c.other, Math.max(1, rp * 0.7), n => !isPrime[n]);
+  dots(c.s1, rp, n => isPrime[n]);
+  SC = { a, b, Xp, Y, L, T, pw, ph, W, H, rp };
+  $("lgOther").hidden = !state.othersT;
+  fillTailTable(a, b);
+}
+function fillTailTable(a, b) {
+  const t = $("tailTable"); t.textContent = "";
+  const hr = t.insertRow(); ["Prime", "In base 2.618", "Part after the point", "Position"].forEach(h => { const th = document.createElement("th"); th.textContent = h; hr.appendChild(th); });
+  let k = 0;
+  for (let n = a; n <= b && k < 200; n++) if (isPrime[n]) { const r = t.insertRow(); [fmtInt(n), expStr(n), tail[n].toFixed(4), POSNAME[pos[n]]].forEach((v, i) => { const td = r.insertCell(); td.textContent = v; if (i === 1) td.className = "mono"; }); k++; }
+  if (k === 200) { const r = t.insertRow(); const td = r.insertCell(); td.colSpan = 4; td.className = "muted"; td.textContent = "First 200 primes in the window."; }
+}
+function scatterHover(e) {
+  if (!SC) return;
+  const cv = $("scOver"), rect = cv.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
+  const { a, b, Xp, Y, L, pw, W, H, rp } = SC;
+  const g = cv.getContext("2d"); g.clearRect(0, 0, W, H);
+  const n0 = a + (mx - L) / pw * (b - a), span = Math.ceil(16 / pw * (b - a)) + 1;
+  let best = null;
+  for (let n = Math.max(a, Math.floor(n0) - span); n <= Math.min(b, Math.ceil(n0) + span); n++) { if (!isPrime[n] && !state.othersT) continue; const d = Math.hypot(Xp(n) - mx, Y(tail[n]) - my); if (d < 16 && (!best || d < best.d - (isPrime[n] ? 1 : 0))) best = { n, d }; }
+  const tip = $("scTip");
+  if (!best) { tip.style.opacity = 0; return; }
+  const n = best.n, c = css(), comp = [], k = lineStep(), step = TK[k];
+  for (let j = -14; j <= 14; j++) { const q = n + step * j; if (j && q >= 0 && q <= NMAX && Math.abs(tail[q] - tail[n] - j * XI[k]) < 1e-9) comp.push(q); }
+  g.lineWidth = 2; g.strokeStyle = c.ink;
+  for (const q of comp) if (q >= a && q <= b) { g.beginPath(); g.arc(Xp(q), Y(tail[q]), Math.max(4, rp + 3), 0, 2 * Math.PI); g.stroke(); }
+  g.lineWidth = 2.5; g.beginPath(); g.arc(Xp(n), Y(tail[n]), Math.max(5, rp + 4), 0, 2 * Math.PI); g.stroke();
+  tip.textContent = "";
+  addLine(tip, [[fmtInt(n), "b"], [isPrime[n] ? "  prime" : "  not prime", "muted"]]);
+  addLine(tip, [[expStr(n), "mono"]]);
+  addLine(tip, [["after the point: " + tail[n].toFixed(4) + ", " + POSNAME[pos[n]], "muted"]]);
+  if (comp.length) addLine(tip, [["Same line, " + fmtInt(step) + " apart: " + comp.slice(0, 8).map(fmtInt).join(", ") + (comp.length > 8 ? " …" : ""), "muted"]]);
+  placeTip(tip, $("scWrap"), Xp(n), Y(tail[n]));
+}
+
+// ---------------- view: last digit ----------------
+const GROUPS = [
+  { name: "Primes", cls: "f-s1", key: "--s1", test: n => isPrime[n] === 1 },
+  { name: "No factor 2 or 3", cls: "f-s2", key: "--s2", test: n => n % 2 !== 0 && n % 3 !== 0 },
+  { name: "All whole numbers", cls: "f-s3", key: "--s3", test: () => true },
+];
+const LAST = (() => {
+  const mir = GROUPS.map(() => [0, 0, 0]), ten = GROUPS.map(() => Array(10).fill(0)), bins = GROUPS.map(() => Array(10).fill(0)), posn = GROUPS.map(() => [0, 0, 0, 0]), tot = GROUPS.map(() => 0);
+  for (let n = 5; n <= NMAX; n++) { const u = code[n] % 3, t = Math.min(9, Math.floor(tail[n] * 10)), p = pos[n]; for (let i = 0; i < 3; i++) { if (i === 0 ? !isPrime[n] : i === 1 ? (n % 2 === 0 || n % 3 === 0) : false) continue; tot[i]++; mir[i][u]++; ten[i][n % 10]++; bins[i][t]++; posn[i][p]++; } }
+  return { mir, ten, bins, posn, tot };
+})();
+function lgamma(x) { const c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]; if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x); x -= 1; let s = c[0]; const t = x + 7.5; for (let i = 1; i < 9; i++) s += c[i] / (x + i); return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(s); }
+function log10ChiP(chi, df) { const a = df / 2, x = chi / 2; if (x < a + 1) { let sum = 1 / a, del = sum, ap = a; for (let i = 0; i < 1000; i++) { ap++; del *= x / ap; sum += del; if (Math.abs(del) < Math.abs(sum) * 1e-15) break; } return Math.log10(Math.max(1e-300, 1 - sum * Math.exp(-x + a * Math.log(x) - lgamma(a)))); } let b = x + 1 - a, cc = 1e300, d = 1 / b, h = d; for (let i = 1; i < 1000; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; cc = b + an / cc; if (Math.abs(cc) < 1e-300) cc = 1e-300; d = 1 / d; const del = d * cc; h *= del; if (Math.abs(del - 1) < 1e-15) break; } return (-x + a * Math.log(x) - lgamma(a) + Math.log(h)) / Math.LN10; }
+function chiVs(obs, ref) { const no = obs.reduce((s, v) => s + v, 0), nr = ref.reduce((s, v) => s + v, 0); let chi = 0, df = -1; obs.forEach((o, i) => { const e = ref[i] / nr * no; if (e > 0) { chi += (o - e) ** 2 / e; df++; } else if (o > 0) chi = Infinity; }); return { chi, df }; }
+const fmtP = l => (l > -3 ? "p = " + (10 ** l).toFixed(2) : "p ≈ 10" + sup(Math.round(l)));
+function groupChart(svgId, tipId, wrapId, nDigits, counts, ymax, what) {
+  const svg = $(svgId), tip = $(tipId), W = Math.round(Math.max(280, $(wrapId).clientWidth || 400)), H = 250;
+  const L = 42, R = 8, T = 12, B = 36, pw = W - L - R, ph = H - T - B;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.textContent = "";
+  const NS = "http://www.w3.org/2000/svg", el = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; };
+  const y = v => T + ph - v / ymax * ph;
+  for (let v = 0; v <= ymax + 1e-9; v += 0.1) { el("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v === 0 ? "s-axis" : "s-grid", "stroke-width": 1 }); el("text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 12, class: "t-ink2" }, Math.round(v * 100) + "%"); }
+  const band = pw / nDigits, bw = Math.min(16, (band * 0.78 - 4) / 3);
+  const shares = counts.map((row, i) => row.map(cnt => cnt / LAST.tot[i]));
+  for (let d = 0; d < nDigits; d++) {
+    const cx = L + band * (d + 0.5), x0 = cx - (3 * bw + 4) / 2;
+    shares.forEach((row, i) => { const h = row[d] / ymax * ph, top = T + ph - h, x = x0 + i * (bw + 2), r = Math.min(3, h); if (h > 0) el("path", { d: `M${x},${T + ph}V${top + r}Q${x},${top} ${x + r},${top}H${x + bw - r}Q${x + bw},${top} ${x + bw},${top + r}V${T + ph}Z`, class: GROUPS[i].cls }); });
+    el("text", { x: cx, y: T + ph + 20, "text-anchor": "middle", "font-size": 13, class: "t-ink2" }, String(d));
+    const hit = el("rect", { x: L + band * d, y: T, width: band, height: ph + 24, class: "hit", tabindex: 0, "aria-label": what + " " + d + ": " + GROUPS.map((G, i) => G.name + " " + pct(shares[i][d])).join(", ") });
+    const show = () => { tip.textContent = ""; addLine(tip, [[what + " " + d, "b"]]); GROUPS.forEach((G, i) => { const div = document.createElement("div"); const k = document.createElement("span"); k.className = "k"; k.style.borderColor = "var(" + G.key + ")"; const v = document.createElement("b"); v.textContent = pct(shares[i][d]); const s = document.createElement("span"); s.className = "muted"; s.textContent = " " + G.name.toLowerCase() + " (" + fmtInt(counts[i][d]) + ")"; div.append(k, v, s); tip.appendChild(div); }); const sb = svg.getBoundingClientRect(), wb = $(wrapId).getBoundingClientRect(); placeTip(tip, $(wrapId), (cx / W) * sb.width + sb.left - wb.left, (T / H) * sb.height + 40); };
+    hit.addEventListener("pointermove", show); hit.addEventListener("focus", show);
+    hit.addEventListener("pointerleave", () => (tip.style.opacity = 0)); hit.addEventListener("blur", () => (tip.style.opacity = 0));
+  }
+  svg.setAttribute("aria-label", "Share of each " + what.toLowerCase() + " for primes, numbers with no factor 2 or 3, and all whole numbers");
+  return shares;
+}
+const andList = a => a.join(", ").replace(/, ([^,]*)$/, " and $1");
+function drawLast() {
+  const sM = groupChart("chM", "chMTip", "chMWrap", 3, LAST.mir, 0.5, "Units digit"), s10 = groupChart("ch10", "ch10Tip", "ch10Wrap", 10, LAST.ten, 0.5, "Last digit");
+  const tM = chiVs(LAST.mir[0], LAST.mir[1]), t10 = chiVs(LAST.ten[0], LAST.ten[1]);
+  let banned = 0, above5 = 0; for (let n = 7; n <= NMAX; n++) if (isPrime[n]) { above5++; if ([0, 2, 4, 5, 6, 8].includes(n % 10)) banned++; }
+  const box = $("lastText"); box.textContent = "";
+  const p1 = document.createElement("p");
+  p1.textContent = "Base 2.618: primes end in 0, 1 and 2 " + andList(sM[0].map(v => pct(v))) + " of the time, against " + andList(sM[1].map(v => pct(v))) + " for numbers with no factor 2 or 3 (χ² = " + tM.chi.toFixed(1) + " on " + tM.df + " degrees of freedom, " + fmtP(log10ChiP(tM.chi, tM.df)) + "). The 0 is commoner for everyone, because the lone numbers between triples all end in 0.";
+  const p2 = document.createElement("p");
+  p2.textContent = "Base 10, for contrast: " + fmtInt(banned) + " of the " + fmtInt(above5) + " primes above 5 end in 0, 2, 4, 5, 6 or 8, and primes differ sharply from numbers with no factor 2 or 3 (χ² = " + fmtInt(Math.round(t10.chi)) + ", " + fmtP(log10ChiP(t10.chi, t10.df)) + "), because base 10 shows the factor 5 in the last digit. Base 2.618 hides its factors in sums over several digits: see the next tab.";
+  box.append(p1, p2);
+  const tb = $("lastTables"); tb.textContent = "";
+  for (const [title, shares, counts, nd] of [["Base 2.618", sM, LAST.mir, 3], ["Base 10", s10, LAST.ten, 10]]) {
+    const h = document.createElement("h3"); h.textContent = title; tb.appendChild(h);
+    const t = document.createElement("table"); tb.appendChild(t);
+    const hr = t.insertRow(); ["Last digit", ...GROUPS.map(G => G.name)].forEach(x => { const th = document.createElement("th"); th.textContent = x; hr.appendChild(th); });
+    for (let d = 0; d < nd; d++) { const r = t.insertRow(); r.insertCell().textContent = d; GROUPS.forEach((G, i) => (r.insertCell().textContent = pct(shares[i][d]) + " (" + fmtInt(counts[i][d]) + ")")); }
+  }
+}
+
+// ---------------- view: hidden tests ----------------
+const TESTS_ALL = (() => { let b2 = 0, b3 = 0, b5 = 0, pass = 0; for (let n = 0; n <= NMAX; n++) { const [s2, s3, s5] = testSums(n); if ((s2 % 2 === 0) !== (n % 2 === 0)) b2++; if ((s3 % 3 === 0) !== (n % 3 === 0)) b3++; if ((s5 % 5 === 0) !== (n % 5 === 0)) b5++; if (n > 5 && isPrime[n] && (s2 % 2 === 0 || s3 % 3 === 0 || s5 % 5 === 0)) pass++; } return { b2, b3, b5, pass }; })();
+function drawTests() {
+  const t = $("testTable"), out = $("testVerdict"), w = $("testWritten"); t.textContent = ""; out.className = "";
+  const s = $("testN").value.replace(/[\s,]/g, "");
+  if (!/^\d{1,7}$/.test(s) || +s > NMAX) { w.textContent = ""; out.textContent = "Type a whole number from 0 to 1,000,000."; out.className = "err"; return; }
+  const n = +s, K = len[n];
+  w.textContent = fmtInt(n) + " = " + expStr(n);
+  const hr = t.insertRow(); ["Places left of the units", "Digit", "Test for 2", "Test for 3", "Test for 5"].forEach(h => { const th = document.createElement("th"); th.textContent = h; hr.appendChild(th); });
+  const sg = (w, d) => (w === 0 ? "·" : w * d > 0 ? "+" + w * d : w * d < 0 ? "−" + -w * d : "0");
+  for (let k = 0; k < K; k++) { const d = digit(n, k), w2 = k === 0 || k % 3 ? 1 : 0, w3 = k === 0 ? 1 : k % 2 ? 0 : k % 4 === 2 ? 1 : -1, w5 = k === 0 ? 1 : k % 2 ? -2 : 2; const r = t.insertRow(); [k === 0 ? "0 (units)" : String(k), String(d), sg(w2, d), sg(w3, d), sg(w5, d)].forEach(v => (r.insertCell().textContent = v)); }
+  const [s2, s3, s5] = testSums(n), r = t.insertRow(); r.className = "total"; ["Sum", "", String(s2).replace("-", "−"), String(s3).replace("-", "−"), String(s5).replace("-", "−")].forEach(v => (r.insertCell().textContent = v));
+  const says = [s2 % 2 === 0 ? "even" : "odd", s3 % 3 === 0 ? "a multiple of 3" : "not a multiple of 3", s5 % 5 === 0 ? "a multiple of 5" : "not a multiple of 5"];
+  out.textContent = "The sums say " + fmtInt(n) + " is " + says[0] + ", " + says[1] + " and " + says[2] + ". " + (n < 2 ? "" : n <= 5 ? (isPrime[n] ? "It is one of the three primes these tests are built on." : "So it is not prime.") : s2 % 2 && s3 % 3 && s5 % 5 ? "So it has no factor 2, 3 or 5" + (isPrime[n] ? ", and it is in fact prime." : ". It is still not prime: its smallest factor is " + (() => { for (let f = 7; ; f += 2) if (n % f === 0) return f; })() + ".") : "So it is not prime.");
+  $("testAll").textContent = "How to read it: a dot means that place is left out of that test. Test for 2: add the units and every digit except those 3, 6, 9 … places up. Test for 3: units, plus the digit 2 places up, minus the one 4 up, plus the one 6 up, and so on. Test for 5: units, plus twice the digits an even number of places up, minus twice the others. Checked for every whole number up to 1,000,000: " + (TESTS_ALL.b2 + TESTS_ALL.b3 + TESTS_ALL.b5) + " wrong answers. No prime above 5 is called even, or a multiple of 3 or 5 (" + TESTS_ALL.pass + " cases).";
+}
+
+// ---------------- view: mirror twins ----------------
+// Exact digits of a + b·x for whole a, b >= 0: put a in the units place and b in the place above, then carry.
+// Carrying: 3 in a place = 1 in each neighbouring place; a block 2 1…1 2 = a 1 just above it and a 1 just below it.
+function spell(a, b) {
+  const d = new Map([[0, a], [1, b]]);
+  for (let guard = 0; guard < 100000; guard++) {
+    let moved = false;
+    const places = [...d.keys()].filter(p => d.get(p)).sort((u, v) => v - u);
+    for (const p of places) {
+      const v = d.get(p) || 0;
+      if (v >= 3) { const q = Math.floor(v / 3); d.set(p, v - 3 * q); d.set(p + 1, (d.get(p + 1) || 0) + q); d.set(p - 1, (d.get(p - 1) || 0) + q); moved = true; break; }
+      if (v === 2) { let q = p - 1; while ((d.get(q) || 0) === 1) q--; if ((d.get(q) || 0) === 2) { for (let r = q; r <= p; r++) d.set(r, 0); d.set(p + 1, (d.get(p + 1) || 0) + 1); d.set(q - 1, (d.get(q - 1) || 0) + 1); moved = true; break; } }
+    }
+    if (!moved) break;
+  }
+  const ks = [...d.keys()].filter(p => d.get(p)), hi = Math.max(0, ...ks), lo = Math.min(0, ...ks);
+  let head = "", tl = ""; for (let p = hi; p >= 0; p--) head += d.get(p) || 0; for (let p = -1; p >= lo; p--) tl += d.get(p) || 0;
+  return { head, tail: tl };
+}
+const mirrorOf = z => ({ head: [...z.tail].reverse().join("") + z.head.slice(-1), tail: [...z.head.slice(0, -1)].reverse().join("") });
+const written = z => z.head + (z.tail ? "." + z.tail : "");
+// The one pair a >= b >= 1 with a² + 3ab + b² = p, if there is one: then p = (a + b·x) × (a + b/x).
+function twinPair(p) {
+  for (let b = 1; 5 * b * b <= p; b++) { const disc = 5 * b * b + 4 * p, s = Math.round(Math.sqrt(disc)); if (s * s === disc && (s - 3 * b) % 2 === 0) { const a = (s - 3 * b) / 2; if (a >= b) return [a, b]; } }
+  return null;
+}
+let TWINS = null;
+function twinsData() {
+  if (TWINS) return TWINS;
+  const diff = new Int32Array(NMAX + 1), pi = new Int32Array(NMAX + 1); let stay = 0, split = 0, d = 0, c = 0, aheadN = 0, maxLead = 0, maxAt = 0, minLead = 0;
+  for (let n = 2; n <= NMAX; n++) { if (isPrime[n]) { c++; const r = n % 5; if (r === 2 || r === 3) { stay++; d++; } else if (r === 1 || r === 4) { split++; d--; } } diff[n] = d; pi[n] = c; if (d > 0) aheadN++; if (d > maxLead) { maxLead = d; maxAt = n; } if (d < minLead) minLead = d; }
+  let pairBad = 0, revBad = 0, spellBad = 0, checked = 0;
+  for (let p = 2; p <= 100000; p++) if (isPrime[p]) { const t = twinPair(p), want = p === 5 || p % 5 === 1 || p % 5 === 4; if (!!t !== want) pairBad++; if (t) { checked++; const z = spell(t[0], t[1]), w = spell(t[1], t[0]), s1 = (z.head + z.tail).replace(/^0+|0+$/g, ""), s2 = (w.head + w.tail).replace(/^0+|0+$/g, ""); if (s1 !== [...s2].reverse().join("")) revBad++; } }
+  for (let n = 0; n <= 3000; n++) if (written(spell(n, 0)) !== expStr(n)) spellBad++;
+  return (TWINS = { diff, pi, stay, split, ahead: aheadN / (NMAX - 1), maxLead, maxAt, minLead, pairBad, revBad, spellBad, checked });
+}
+function drawFactor() {
+  const out = $("facOut"), t = $("facTable"); t.textContent = ""; out.className = "mono";
+  const s = $("facN").value.replace(/[\s,]/g, "");
+  if (!/^\d{1,13}$/.test(s) || +s < 2 || +s > 1e12) { out.textContent = "Type a whole number from 2 to 1,000,000,000,000."; out.className = "err"; return; }
+  const N0 = +s; let n = N0; const fs = [];
+  for (let p = 2; p <= NMAX && p * p <= n; p++) if (isPrime[p] && n % p === 0) { let e = 0; while (n % p === 0) { n /= p; e++; } fs.push([p, e]); }
+  if (n > 1) fs.push([n, 1]);
+  const hr = t.insertRow(); ["Ordinary prime factor", "In base 2.618", "What happens to it"].forEach(h => { const th = document.createElement("th"); th.textContent = h; hr.appendChild(th); });
+  const parts = [];
+  for (const [p, e] of fs) {
+    const pw = e > 1 ? sup(e) : ""; let text, what;
+    if (p === 5) { text = "11 × 1.1"; what = "splits into twins with the same digits"; }
+    else if (p % 5 === 1 || p % 5 === 4) { const ab = twinPair(p), z = spell(ab[0], ab[1]); text = written(z) + " × " + written(mirrorOf(z)); what = "splits into twins"; }
+    else { text = written(spell(p, 0)); what = "stays prime"; }
+    parts.push(what === "stays prime" ? text + pw : "(" + text + ")" + pw);
+    const r = t.insertRow(); [fmtInt(p) + pw, text, what].forEach((v, i) => { const td = r.insertCell(); td.textContent = v; if (i === 1) td.className = "mono"; if (i) td.style.textAlign = "left"; });
+  }
+  out.textContent = fmtInt(N0) + " = " + (parts.length === 1 ? parts[0].replace(/^\((.*)\)$/, "$1") : parts.join(" × "));
+}
+let TM = null;
+function drawTwinMap() {
+  const wrap = $("tmWrap"), W = wrap.clientWidth, M = +$("mapSize").value, c = css();
+  const L = 36, R = 8, T = 8, B = 30, side = Math.min(W - L - R, 540), cell = side / (M + 1), H = T + side + B;
+  const g = setupCanvas($("tm"), W, H); setupCanvas($("tmOver"), W, H);
+  const X = a => L + a * cell, Y = b => T + side - (b + 1) * cell;
+  g.strokeStyle = c.grid; g.lineWidth = 1; g.strokeRect(L - 0.5, T - 0.5, side + 1, side + 1);
+  g.strokeStyle = c.axis; g.beginPath(); g.moveTo(L, T + side); g.lineTo(L + side, T); g.stroke();
+  g.font = "12px system-ui, sans-serif"; g.fillStyle = c.ink2;
+  for (const v of niceTicks(0, M, 5)) { g.textAlign = "center"; g.fillText(String(v), X(v) + cell / 2, T + side + 16); g.textAlign = "right"; g.fillText(String(v), L - 6, Y(v) + cell / 2 + 4); }
+  g.textAlign = "center"; g.fillText("a", L + side / 2, H - 2); g.textAlign = "left"; g.fillText("b", 4, T + side / 2);
+  const r = Math.max(1, cell - (cell > 4 ? 1 : 0)); g.fillStyle = c.s1;
+  for (let a = 0; a <= M; a++) for (let b = 0; b <= M; b++) { const v = a * a + 3 * a * b + b * b; if (v <= NMAX && isPrime[v]) g.fillRect(X(a), Y(b), r, r); }
+  TM = { M, L, T, side, cell, X, Y, W, H, r };
+}
+function twinMapHover(e) {
+  if (!TM) return;
+  const cv = $("tmOver"), rect = cv.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top, { M, L, T, side, cell, X, Y, W, H, r } = TM, g = cv.getContext("2d"), tip = $("tmTip"), c = css();
+  g.clearRect(0, 0, W, H);
+  let a0 = Math.floor((mx - L) / cell), b0 = Math.floor((T + side - my) / cell), best = null;
+  const reach = Math.max(1, Math.ceil(7 / cell));                                  // nearest prime cell within a few pixels
+  for (let a = a0 - reach; a <= a0 + reach; a++) for (let b = b0 - reach; b <= b0 + reach; b++) { if (a < 0 || b < 0 || a > M || b > M) continue; const v = a * a + 3 * a * b + b * b; if (v > NMAX || !isPrime[v]) continue; const d = Math.hypot(X(a) + cell / 2 - mx, Y(b) + cell / 2 - my); if (!best || d < best.d) best = { a, b, v, d }; }
+  if (!best) { tip.style.opacity = 0; return; }
+  const { a, b, v } = best, hi = Math.max(a, b), lo = Math.min(a, b), z = spell(hi, lo);
+  g.strokeStyle = c.ink; g.lineWidth = 2;
+  for (const [u, w] of [[a, b], [b, a]]) g.strokeRect(X(u) - 2, Y(w) - 2, r + 4, r + 4);
+  tip.textContent = "";
+  addLine(tip, [[fmtInt(v), "b"], ["  prime", "muted"]]);
+  addLine(tip, [[written(z) + " × " + written(mirrorOf(z)), "mono"]]);
+  addLine(tip, [[a === b ? "a = b = 1: on the mirror line" : "a = " + hi + ", b = " + lo + (a < b ? " (this is the mirror dot)" : ""), "muted"]]);
+  placeTip(tip, $("tmWrap"), X(a) + cell / 2, Y(b));
+}
+const NS = "http://www.w3.org/2000/svg";
+const svgEl = (svg, t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt !== undefined) e.textContent = txt; svg.appendChild(e); return e; };
+function drawRace() {
+  const D = twinsData(), svg = $("race"), tip = $("raceTip"), wrap = $("raceWrap"), W = Math.round(Math.max(280, wrap.clientWidth)), H = 230, L = 44, R = 16, T = 14, B = 36, pw = W - L - R, ph = H - T - B;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.width = "100%"; svg.style.display = "block"; svg.textContent = "";
+  const top = Math.max(40, Math.ceil(D.maxLead / 40) * 40), bot = Math.min(0, Math.floor(D.minLead / 40) * 40), X = n => L + n / NMAX * pw, Y = v => T + (top - v) / (top - bot) * ph;
+  for (let v = bot; v <= top; v += (top - bot) / 4) { svgEl(svg, "line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: v === 0 ? "s-axis" : "s-grid", "stroke-width": 1 }); svgEl(svg, "text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end", "font-size": 12, class: "t-ink2" }, String(Math.round(v))); }
+  for (const v of [0, 250000, 500000, 750000, 1000000]) svgEl(svg, "text", { x: v === 1000000 ? W - 2 : X(v), y: H - B + 18, "text-anchor": v === 1000000 ? "end" : "middle", "font-size": 12, class: "t-ink2" }, fmtInt(v));
+  svgEl(svg, "text", { x: L + pw / 2, y: H - 3, "text-anchor": "middle", "font-size": 12, class: "t-ink2" }, "counting up to");
+  let path = ""; const steps = Math.min(700, pw * 2);
+  for (let i = 0; i <= steps; i++) { const n = Math.round(i * NMAX / steps); path += (i ? "L" : "M") + X(n).toFixed(1) + "," + Y(D.diff[n]).toFixed(1); }
+  svgEl(svg, "path", { d: path, fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round" });
+  const hair = svgEl(svg, "line", { y1: T, y2: T + ph, stroke: "var(--ink2)", "stroke-width": 1, opacity: 0 }), dot = svgEl(svg, "circle", { r: 4, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 2, opacity: 0 });
+  const hit = svgEl(svg, "rect", { x: L, y: T, width: pw, height: ph, fill: "transparent" });
+  svg.setAttribute("aria-label", "Lead of the primes that stay prime over the primes that split, counting up to 1,000,000. The lead is positive all the way and reaches " + D.maxLead + ".");
+  const show = e => { const sb = svg.getBoundingClientRect(), n = Math.max(2, Math.min(NMAX, Math.round((((e.clientX - sb.left) / sb.width * W) - L) / pw * NMAX))), all = D.pi[n] - (n >= 5 ? 1 : 0), st = (all + D.diff[n]) / 2, sp = (all - D.diff[n]) / 2;
+    hair.setAttribute("x1", X(n)); hair.setAttribute("x2", X(n)); hair.setAttribute("opacity", 1); dot.setAttribute("cx", X(n)); dot.setAttribute("cy", Y(D.diff[n])); dot.setAttribute("opacity", 1);
+    tip.textContent = ""; addLine(tip, [["Lead " + D.diff[n], "b"], ["  up to " + fmtInt(n), "muted"]]); addLine(tip, [[fmtInt(st) + " stay prime, " + fmtInt(sp) + " split", "muted"]]);
+    placeTip(tip, wrap, X(n) / W * sb.width, Y(D.diff[n]) / H * sb.height); };
+  hit.addEventListener("pointermove", show); hit.addEventListener("pointerleave", () => { tip.style.opacity = 0; hair.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); });
+}
+function drawTwins() {
+  const D = twinsData();
+  $("twinsCount").textContent = "Up to 1,000,000, " + fmtInt(D.stay) + " primes stay prime and " + fmtInt(D.split) + " split into twins.";
+  $("raceText").textContent = "The primes that stay prime have been ahead for " + pct(D.ahead, D.ahead === 1 ? 0 : 2) + " of the way to 1,000,000, with a largest lead of " + D.maxLead + " at " + fmtInt(D.maxAt) + ". In a separate count to 10,000,000 they were never behind (332,442 against 332,136 at the end). This is the old race between primes ending in 3 or 7 and primes ending in 1 or 9: the lean is real and well known (Chebyshev's bias), and it is expected to change hands only rarely.";
+  drawFactor(); drawTwinMap(); drawRace();
+}
+
+// ---------------- view: who follows whom ----------------
+const POSLAB = ["single", "first", "middle", "last"];
+let FOLLOWS = null;
+function followsData() {
+  if (FOLLOWS) return FOLLOWS;
+  const T = new Float64Array(16), T10 = new Float64Array(16), gaps = new Map(), lut = { 1: 0, 3: 1, 7: 2, 9: 3 }; let prev = 5, pairs = 0, maxGap = 0;
+  for (let q = 7; q <= NMAX; q++) if (isPrime[q]) { const g = q - prev; T[pos[prev] * 4 + pos[q]]++; pairs++; if (prev >= 7) T10[lut[prev % 10] * 4 + lut[q % 10]]++; let G = gaps.get(g); if (!G) gaps.set(g, (G = { n: 0, same: 0, from: [0, 0, 0, 0] })); G.n++; G.from[pos[prev]]++; if (pos[prev] === pos[q]) G.same++; if (g > maxGap) maxGap = g; prev = q; }
+  const E = new Float64Array(16), whole = new Map(), need = new Set(gaps.keys()); for (let g = 2; g <= 40; g += 2) need.add(g);
+  for (const g of need) {                                                     // any two whole numbers g apart
+    const J = new Float64Array(16); for (let n = 0; n + g <= NMAX; n++) J[pos[n] * 4 + pos[n + g]]++;
+    let same = 0, tot = 0; const row = [0, 0, 0, 0]; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { tot += J[i * 4 + j]; row[i] += J[i * 4 + j]; if (i === j) same += J[i * 4 + j]; }
+    whole.set(g, same / tot); const G = gaps.get(g); if (G) for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) E[i * 4 + j] += G.from[i] * J[i * 4 + j] / row[i];
+  }
+  let chi = 0, impossible = 0, rep = 0, rep10 = 0, tot10 = 0, repE = 0; const share = [0, 0, 0, 0];
+  for (let k = 0; k < 16; k++) { if (E[k] > 0) chi += (T[k] - E[k]) ** 2 / E[k]; else impossible += T[k]; tot10 += T10[k]; share[k >> 2] += T[k]; }
+  for (let i = 0; i < 4; i++) { rep += T[i * 5]; rep10 += T10[i * 5]; repE += E[i * 5]; }
+  // found after looking: a repeat is possible exactly when the gap itself is the first or middle number of a triple
+  let ruleBad = 0, ruledOut = 0; for (const [g, v] of whole) { const never = pos[g] === 0 || pos[g] === 3; if ((v === 0) !== never) ruleBad++; if (never && gaps.get(g)) ruledOut += gaps.get(g).n; }
+  return (FOLLOWS = { T, T10, E, gaps, whole, pairs, maxGap, chi, impossible, ruleBad, ruledOut: ruledOut / pairs, repeat: rep / pairs, repeat10: rep10 / tot10, repeatModel: repE / pairs, indep: share.reduce((s, v) => s + (v / pairs) ** 2, 0) });
+}
+function heatTable(id, labels, T, colTitle, rowTitle) {
+  const t = $(id); t.textContent = ""; let mx = 0, mn = 1; const sh = [];
+  for (let i = 0; i < 4; i++) { let row = 0; for (let j = 0; j < 4; j++) row += T[i * 4 + j]; for (let j = 0; j < 4; j++) { const v = T[i * 4 + j] / row; sh.push(v); mx = Math.max(mx, v); mn = Math.min(mn, v); } }
+  const h0 = t.insertRow(); h0.appendChild(document.createElement("th")); const span = document.createElement("th"); span.colSpan = 4; span.textContent = colTitle; h0.appendChild(span);
+  const h1 = t.insertRow(); [rowTitle, ...labels].forEach(x => { const th = document.createElement("th"); th.textContent = x; h1.appendChild(th); });
+  for (let i = 0; i < 4; i++) { const r = t.insertRow(); r.insertCell().textContent = labels[i]; for (let j = 0; j < 4; j++) { const td = r.insertCell(), v = sh[i * 4 + j]; td.textContent = pct(v); td.style.background = "color-mix(in srgb, var(--s1) " + Math.round(6 + 50 * (v - mn) / (mx - mn || 1)) + "%, transparent)"; if (i === j) td.style.boxShadow = "inset 0 0 0 2px var(--ink2)"; } }
+}
+function drawGapChart() {
+  const F = followsData(), svg = $("gapChart"), tip = $("gapTip"), wrap = $("gapWrap"), W = Math.round(Math.max(280, wrap.clientWidth)), H = 250, L = 42, R = 8, T = 14, B = 40, pw = W - L - R, ph = H - T - B;
+  svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.width = "100%"; svg.style.display = "block"; svg.textContent = "";
+  const y = v => T + ph - v * ph, gs = []; for (let g = 2; g <= 40; g += 2) gs.push(g);
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) { svgEl(svg, "line", { x1: L, x2: W - R, y1: y(v), y2: y(v), class: v === 0 ? "s-axis" : "s-grid", "stroke-width": 1 }); svgEl(svg, "text", { x: L - 6, y: y(v) + 4, "text-anchor": "end", "font-size": 12, class: "t-ink2" }, Math.round(v * 100) + "%"); }
+  const band = pw / gs.length, bw = Math.min(22, band - 6);
+  gs.forEach((g, i) => {
+    const cx = L + band * (i + 0.5), G = F.gaps.get(g), v = G ? G.same / G.n : 0, w = F.whole.get(g), h = v * ph, top = y(v), x0 = cx - bw / 2, r = Math.min(4, h);
+    if (h > 0.5) svgEl(svg, "path", { d: `M${x0},${y(0)}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x0 + bw - r}Q${x0 + bw},${top} ${x0 + bw},${top + r}V${y(0)}Z`, class: "f-s1" });
+    svgEl(svg, "line", { x1: cx - bw / 2 - 3, x2: cx + bw / 2 + 3, y1: y(w), y2: y(w), stroke: "var(--surface)", "stroke-width": 5, "stroke-linecap": "round" });
+    svgEl(svg, "line", { x1: cx - bw / 2 - 3, x2: cx + bw / 2 + 3, y1: y(w), y2: y(w), stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round" });
+    if (band > 20 || i % 2 === 0) svgEl(svg, "text", { x: cx, y: y(0) + 18, "text-anchor": "middle", "font-size": 12, class: "t-ink2" }, String(g));
+    if (v > 0.55) svgEl(svg, "text", { x: cx, y: Math.min(top, y(w)) - 7, "text-anchor": "middle", "font-size": 12, class: "t-ink" }, Math.round(v * 100) + "%");
+    const hit = svgEl(svg, "rect", { x: L + band * i, y: T, width: band, height: ph + 22, class: "hit", tabindex: 0, "aria-label": "Gap " + g + ": " + (G ? pct(v) + " of " + fmtInt(G.n) + " prime pairs share a position; " : "") + "all whole numbers this far apart " + pct(w) });
+    const show = () => { tip.textContent = ""; addLine(tip, [["Gap " + g, "b"]]); if (G) addLine(tip, [[pct(v), "b"], [" of " + fmtInt(G.n) + " prime pairs share a position", "muted"]]); addLine(tip, [[pct(w), "b"], [" of all whole numbers this far apart", "muted"]]); const sb = svg.getBoundingClientRect(); placeTip(tip, wrap, cx / W * sb.width, Math.min(top, y(w)) / H * sb.height); };
+    hit.addEventListener("pointermove", show); hit.addEventListener("focus", show); hit.addEventListener("pointerleave", () => (tip.style.opacity = 0)); hit.addEventListener("blur", () => (tip.style.opacity = 0));
+  });
+  svgEl(svg, "text", { x: L + pw / 2, y: H - 3, "text-anchor": "middle", "font-size": 12, class: "t-ink2" }, "gap to the next prime");
+  svg.setAttribute("aria-label", "Share of consecutive primes in the same position, for each gap from 2 to 40. Zero at gaps 2 and 6, 58% at gap 4, 90% at gap 18.");
+  const t = $("gapTable"); t.textContent = ""; const hr = t.insertRow(); ["Gap", "Prime pairs", "Same position, primes", "Same position, all whole numbers"].forEach(x => { const th = document.createElement("th"); th.textContent = x; hr.appendChild(th); });
+  for (const g of gs) { const G = F.gaps.get(g), r = t.insertRow(); [String(g), G ? fmtInt(G.n) : "0", G ? pct(G.same / G.n) : "", pct(F.whole.get(g))].forEach(v => (r.insertCell().textContent = v)); }
+}
+function drawFollows() {
+  const F = followsData(), g = k => F.gaps.get(k), w = k => pct(F.whole.get(k));
+  heatTable("fwM", POSLAB, F.T, "The next prime is", "This prime is"); heatTable("fw10", ["1", "3", "7", "9"], F.T10, "The next prime ends in", "This prime ends in");
+  $("followsText").textContent = "In base 2.618 a prime and the next one share a position " + pct(F.repeat) + " of the time. Independent draws would give " + pct(F.indep) + ", so repeats are rarer than chance here too, though less so than in base 10 (" + pct(F.repeat10) + " against 25%). The commonest moves on the left make a loop: first to last, last to middle, middle to first.";
+  $("gapText").textContent = "In base 10 the gap settles it outright: the last digit repeats exactly when the gap is 10, 20, 30 … In base 2.618 the gap settles it softly, by how far it turns the dial. Gaps of 2 and 6, the commonest of all, can never bring a prime back to the same position. In fact a repeat is ruled out exactly when the gap itself, written in this base, is the last number of a triple or a single: 2, 6, 12, 16, 20, 24, 30 … That covers " + pct(F.ruledOut) + " of the prime pairs here. When the gap is a first or a middle, the chance depends on how round it is: a gap of 4 repeats " + w(4) + " of the time, and a gap of 18, which is written 1000.001 and barely turns the dial, " + w(18) + " of the time. Primes follow these rates just as any two whole numbers that far apart do (gap 4: " + pct(g(4).same / g(4).n) + " of " + fmtInt(g(4).n) + " pairs; gap 18: " + pct(g(18).same / g(18).n) + " of " + fmtInt(g(18).n) + "). Predicting the whole left-hand table from whole numbers alone, gap by gap, misses by no more than chance (χ² = " + F.chi.toFixed(1) + " on 12, " + fmtP(log10ChiP(F.chi, 12)) + ").";
+  drawGapChart();
+}
+
+// ---------------- predictions, computed live ----------------
+function drawPreds() {
+  const g = GROUPSIZES, tr = [2, 3, 4, 5].map(lineStats), tP = chiVs(LAST.posn[0], LAST.posn[1]), tB = chiVs(LAST.bins[0], LAST.bins[1]);
+  let goldBad = 0; for (let n = 0; n <= NMAX; n++) if ((pos[n] === 0) !== (tail[n] > GOLD)) goldBad++;
+  let twins = 0, alike = 0; const ex = []; for (let p = 3; p + 2 <= NMAX; p++) if (isPrime[p] && isPrime[p + 2]) { twins++; if (pos[p] === 1) { alike++; if (ex.length < 4) ex.push(p); } }
+  const shP = LAST.posn[0].map(v => v / LAST.tot[0]), shC = LAST.posn[1].map(v => v / LAST.tot[1]);
+  $("groupText").textContent = "Up to 1,000,000 there are " + fmtInt(g[3]) + " triples and " + fmtInt(g[1]) + " singles, and " + (g[2] ? g[2] : "no") + " pairs. Triples outnumber singles by " + (g[3] / g[1]).toFixed(4) + " to 1, the golden ratio. And the level 0.618 (one over the golden ratio) splits them: every dash of three lies below it and every single dot above it (" + goldBad + " exceptions).";
+  $("lagText").textContent = "It does for " + pct(tr[0].exact) + " of whole numbers. The rest of the time the rise would carry it past the end of its slot, and it wraps round: it falls by 0.618 or by 1 as well. Adding 18 raises it by exactly 0.0557 (" + pct(tr[1].exact) + "), adding 47 by 0.0213 (" + pct(tr[2].exact) + ") and adding 123 by 0.0081 (" + pct(tr[3].exact) + "), so at every zoom some step gives gently rising lines.";
+  $("twinText").textContent = "When it does, the two primes are twins that look alike: " + ex.slice(0, 3).map(p => fmtInt(p) + " and " + fmtInt(p + 2) + " are " + expStr(p) + " and " + expStr(p + 2)).join("; ") + ". " + pct(alike / twins) + " of the " + fmtInt(twins) + " twin pairs up to 1,000,000 look alike.";
+  const items = [
+    ["held", "R1. Triples and singles: held", "Predicted: grouped by everything but the units digit, whole numbers come in threes or alone, never in pairs, in the order 3 3 1 3 3 1 3 1 … (start with 3; replace each 3 by 3 3 1 and each 1 by 3 1). Result: " + fmtInt(g[3]) + " triples, " + fmtInt(g[1]) + " singles, " + g[2] + " pairs; the order follows the rule: " + (RULE_OK ? "yes" : "no") + "; ratio " + (g[3] / g[1]).toFixed(5) + " against the golden ratio 1.61803."],
+    ["held", "R2. Three hidden tests: held", "Predicted: three sums over the digits tell whether a number divides by 2, 3 or 5. Result: " + (TESTS_ALL.b2 + TESTS_ALL.b3 + TESTS_ALL.b5) + " wrong answers among all whole numbers to 1,000,000."],
+    ["held", "R3. Exact lines: held", "Predicted: when adding 7, 18, 47 or 123 needs no carry, the part after the point rises by exactly 0.1459, 0.0557, 0.0213 or 0.0081. Result: " + tr.reduce((s, v) => s + v.broken, 0) + " exceptions. But this undersells it: see H3."],
+    ["held", "H1. Primes use the four positions like other numbers: held", "Guess: single, first, middle and last of a triple are as common among primes as among numbers with no factor 2 or 3. Result: primes " + shP.map(v => pct(v)).join(", ") + "; the others " + shC.map(v => pct(v)).join(", ") + " (χ² = " + tP.chi.toFixed(1) + " on " + tP.df + ", " + fmtP(log10ChiP(tP.chi, tP.df)) + ")."],
+    ["held", "H2. Look-alike twins: held, just", "Guess: 27.6% of twin prime pairs sit in one triple, give or take 1.5 points. Result: " + fmtInt(alike) + " of " + fmtInt(twins) + " pairs, " + pct(alike / twins, 2) + ". That is 1.4 points above the guess, where chance alone usually gives about 0.5, so I counted further in a separate run: up to 10,000,000 it is 28.0% of 58,980 pairs. The early excess has mostly faded, which is what chance looks like."],
+    ["failed", "H3. How often the lines hold: failed", "Guess: between 45% and 65% of whole numbers, for each of 7, 18, 47 and 123. Result: " + tr.map(v => pct(v.exact)).join(", ") + ". I had counted only the cases where no digit carries (" + tr.map(v => pct(v.nocarry)).join(", ") + "). But a carry among the digits doesn't change what they add up to, so the rise stays exact through most carries."],
+    ["found", "Found after looking: the part after the point works like a dial", "Adding 7 always turns it forward by 0.1459. When that would take it past the end of its slot it wraps, falling by 0.618 or by 1 (other outcomes: " + tr.reduce((s, v) => s + v.odd, 0) + "). The share that does not wrap is 1 − 3/(√5·xᵏ) for the k-th pair value: " + tr.map(v => pct(v.law)).join(", ") + " predicted by that formula, " + tr.map(v => pct(v.exact)).join(", ") + " measured. The same holds among primes (" + tr.map(v => pct(v.primes)).join(", ") + ")."],
+    ["held", "H4. Tails: held", "Guess: split into ten equal bins, the part after the point is spread among primes as among numbers with no factor 2 or 3. Result: χ² = " + tB.chi.toFixed(1) + " on " + tB.df + ", " + fmtP(log10ChiP(tB.chi, tB.df)) + "."],
+  ];
+  const TW = twinsData(), FW = followsData(), w = k => pct(FW.whole.get(k));
+  let best = 2; for (let k = 2; k <= 40; k += 2) if (FW.whole.get(k) > FW.whole.get(best)) best = k;
+  const itemsT = [
+    ["held", "T1. Which primes split: held", "Predicted: a prime is a stopping number times its mirror image exactly when it ends in 1 or 9 in base 10, or is 5. Result, from a separate count to 10,000,000: 332,137 primes split, 332,442 do not, no exceptions. This page checks every prime to 100,000: " + TW.pairBad + " exceptions."],
+    ["held", "T2. The twins are each other backwards: held", "Predicted: each splitting prime is a² + 3ab + b² for exactly one pair a > b ≥ 1; its twins are a + b·x and a + b/x; written without the point, one is the other reversed; only 5 has a = b. Result to 10,000,000: exactly one pair every time, and reversed digits in all 41,211 primes checked. This page: " + TW.revBad + " failures in " + fmtInt(TW.checked) + "."],
+    ["held", "T3. Counting the ways: held", "Predicted: the number of ways to write n as a² + 3ab + b² equals the number of its divisors that leave 1 or 4 on dividing by 5, minus the number that leave 2 or 3. Result: no disagreement for any n up to 200,000."],
+    ["held", "T4. The base's own primes: held", "Predicted: counted by value × mirror value up to 100 there are 24 of them, the same count as in the golden spectrum notes. Result: 24 (twenty twins, the factor of 5, and 2, 3 and 7)."],
+    ["held", "U1. The race: held", "Guess: the primes that stay prime are ahead of the primes that split for at least 95% of the way to 10,000,000, and the two finish within 1%. Result: ahead the whole way, never behind; 332,442 against 332,136 at the end."],
+    ["held", "U2. No favoured proportion: held", "Guess: on a logarithmic scale the ratio of the two twins is spread evenly between 1 and 2.618. Result to 10,000,000: ten equal bins, each within 0.04 points of 10% (χ² = 1.2 on 9, p = 1.00)."],
+  ];
+  const itemsF = [
+    ["held", "F1. Gaps 2, 4 and 6: held", "Predicted: two whole numbers 2 apart, or 6 apart, are never in the same position; 4 apart they are 57.8% of the time. Result: " + w(2) + ", " + w(6) + " and " + w(4) + "."],
+    ["held", "G1. Gap 18: held", "Guess: two whole numbers 18 apart share a position more than 85% of the time, the most of any even gap up to 40. Result: " + w(18) + ", and the highest is gap " + best + "."],
+    ["held", "G2. No leftover bias: held", "Guess: for each gap, primes move between positions just as any whole numbers that far apart do. Result to 10,000,000: χ² = 2.6 on 12, p = 1.00. This page, to 1,000,000: χ² = " + FW.chi.toFixed(1) + " on 12, " + fmtP(log10ChiP(FW.chi, 12)) + "; pairs the prediction calls impossible: " + FW.impossible + "."],
+    ["found", "Found after looking: the gap's own position decides", "In base 10 a repeat needs a gap ending in 0. Here a repeat is possible exactly when the gap itself, written in base 2.618, is the first or middle number of a triple, and impossible when it is a last or a single. A separate check of every gap from 2 to 1,000 found no exception; this page checks the " + FW.whole.size + " gaps it uses: " + FW.ruleBad + " exceptions. " + pct(FW.ruledOut) + " of consecutive prime pairs up to 1,000,000 have a gap that rules a repeat out."],
+    ["held", "G3. The repeat rate: held, just", "Guess: consecutive primes share a position between 21% and 27% of the time, against 25.8% for independent draws, and repeat their last digit in base 10 less than 20% of the time. Result to 10,000,000: 21.4%, and 16.3% in base 10. This page's count to 1,000,000 gives " + pct(FW.repeat) + " and " + pct(FW.repeat10) + ", a shade under my range: the rate is still creeping up as the gaps grow."],
+  ];
+  const box = $("preds"); box.textContent = "";
+  for (const [title, list] of [["Digits, tails and tests", items], ["Mirror twins", itemsT], ["Who follows whom", itemsF]]) {
+    const h3 = document.createElement("div"); h3.className = "pred-group"; h3.textContent = title; box.appendChild(h3);
+    for (const [cls, head, body] of list) { const d = document.createElement("div"); d.className = "pred " + cls; const h = document.createElement("div"); h.className = "tag"; h.textContent = head; const p = document.createElement("p"); p.textContent = body; p.style.margin = "4px 0 0"; d.append(h, p); box.appendChild(d); }
+  }
+  $("selfCheck").textContent = "As a check, every number's digits are added back up with the pair values 3, 7, 18, 47 …: " + SELF_BAD + " mismatches. The separate carrying routine used for the twins spells every whole number to 3,000 the same way (" + TW.spellBad + " mismatches).";
+  return { twins, alike, tr, chiPos: tP.chi, chiBins: tB.chi, goldBad, groups: g, rule: RULE_OK, tests: TESTS_ALL, self: SELF_BAD, units: LAST.mir, ten: LAST.ten[0], posn: LAST.posn,
+    tw: { stay: TW.stay, split: TW.split, ahead: TW.ahead, maxLead: TW.maxLead, pairBad: TW.pairBad, revBad: TW.revBad, spellBad: TW.spellBad },
+    fw: { ruleBad: FW.ruleBad, ruledOut: FW.ruledOut, pairs: FW.pairs, T: Array.from(FW.T), T10: Array.from(FW.T10), chi: FW.chi, impossible: FW.impossible, repeat: FW.repeat, repeat10: FW.repeat10, model: FW.repeatModel, indep: FW.indep, whole: Object.fromEntries(FW.whole), maxGap: FW.maxGap } };
+}
+
+// ---------------- wiring ----------------
+const startR = $("startR"), startN = $("startN"), widthSel = $("width"), others = $("others");
+function syncControls() {
+  startR.max = String(NMAX - state.width); startN.max = String(NMAX - state.width);
+  state.start = Math.min(state.start, NMAX - state.width);
+  startR.value = state.start; startN.value = state.start; widthSel.value = String(state.width); others.checked = showOthers();
+  $("controls").hidden = !(state.tab === "digits" || state.tab === "tail");
+  for (const t of TABS) { $("tab-" + t).setAttribute("aria-selected", String(state.tab === t)); $("p-" + t).hidden = state.tab !== t; }
+}
+function render() { syncControls(); writeHash(); for (const id of ["scTip", "rsTip", "tmTip", "raceTip", "gapTip"]) $(id).style.opacity = 0; if (state.tab === "tail") drawScatter(); else if (state.tab === "digits") drawRaster(); else if (state.tab === "last") drawLast(); else if (state.tab === "tests") drawTests(); else if (state.tab === "twins") drawTwins(); else drawFollows(); }
+startR.addEventListener("input", () => { state.start = +startR.value; render(); });
+startN.addEventListener("change", () => { state.start = Math.max(0, Math.min(NMAX, parseInt(startN.value, 10) || 0)); render(); });
+widthSel.addEventListener("change", () => { state.width = +widthSel.value; render(); });
+others.addEventListener("change", () => { state[state.tab === "tail" ? "othersT" : "othersD"] = others.checked; render(); });
+for (const t of TABS) $("tab-" + t).addEventListener("click", () => { state.tab = t; render(); });
+document.querySelector('[role="tablist"]').addEventListener("keydown", e => { const i = TABS.indexOf(state.tab); if (e.key === "ArrowRight" || e.key === "ArrowLeft") { state.tab = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length]; render(); $("tab-" + state.tab).focus(); } });
+$("testN").addEventListener("input", drawTests);
+$("facN").addEventListener("input", drawFactor);
+$("mapSize").addEventListener("change", () => { $("tmTip").style.opacity = 0; drawTwinMap(); });
+$("tmOver").addEventListener("pointermove", twinMapHover);
+$("tmOver").addEventListener("pointerleave", () => { $("tmTip").style.opacity = 0; const cv = $("tmOver"); cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); });
+$("scOver").addEventListener("pointermove", scatterHover);
+$("scOver").addEventListener("pointerleave", () => { $("scTip").style.opacity = 0; const cv = $("scOver"); cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); });
+$("rsOver").addEventListener("pointermove", rasterHover);
+$("rsOver").addEventListener("pointerleave", () => { $("rsTip").style.opacity = 0; const cv = $("rsOver"); cv.getContext("2d").clearRect(0, 0, cv.width, cv.height); });
+let rz = 0, lastW = innerWidth;
+addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(render, 150); });
+(function theme() { const btn = $("themeBtn"); const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; const label = () => (btn.textContent = isDark() ? "Light" : "Dark"); btn.addEventListener("click", () => { document.documentElement.dataset.theme = isDark() ? "light" : "dark"; label(); render(); }); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { label(); render(); }); label(); })();
+readHash();
+let LIVE = null;
+render();
+setTimeout(() => { LIVE = drawPreds(); }, 20);          // the predictions need every count, so they fill in just after the first picture
+</script>
+</body>
+</html>

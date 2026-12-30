@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One question, two explanations · The PolyLabs Experiments</title>
+<style>
+:root{
+ --ink:#10363b;--paper:#f7f7ef;--card:#fffefa;--green:#006754;--lime:#d1f585;
+ --line:#bdcec7;--soft:#e6efe8;--muted:#415f63;--peach:#ffb287;--ice:#96dbfa;
+ --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font:16px/1.46 system-ui,sans-serif;
+ font-variant-numeric:tabular-nums;margin:auto;width:min(1120px,93%)}
+header,footer,.row,.controls,.actions,.key{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,footer,.row,.controls{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid var(--line);font-size:1.14rem;letter-spacing:-.035em}
+header b{display:flex;align-items:center;gap:.5rem}
+footer{color:var(--muted);padding:1.2rem 0 1.8rem;font-size:.86rem;border-top:1px solid var(--line)}
+.mark,small{font:650 .76rem/1.35 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.mark{color:var(--green)}
+h1,h2{font:400 clamp(1.7rem,3vw,2.2rem)/1.12 Georgia,serif;margin:.3em 0;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.25rem,5.2vw,4.25rem);margin:.39em 0 .16em}
+p{margin:.5em 0 .92em;max-width:76ch}
+#lead{color:var(--muted);font-size:1.12rem;max-width:77ch}
+button{font:650 .94rem/1.25 system-ui,sans-serif;min-height:44px;cursor:pointer;padding:.61rem .85rem;
+ border:1px solid #8da7a3;background:var(--card);color:var(--ink);border-radius:9px}
+button:disabled{cursor:default}
+button:not(:disabled):hover,[aria-pressed=true],#model{color:white;background:var(--green);border-color:var(--green)}
+#model{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+#model:not(:disabled):hover{background:white;border-color:white}
+:focus-visible{outline:3px solid #df6b25;outline-offset:3px}
+.controls{margin:1.35rem 0 1rem}
+.legend{color:var(--muted);font-size:.9rem}
+#badge{padding:.43rem .62rem;border-radius:.45rem;background:#e7f0dc;font:600 .8rem var(--mono)}
+#badge[data-empty=true]{background:#f6dfcc}
+main{margin-bottom:1.3rem}
+.experiment{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;
+ grid-template-columns:49% 51%}
+section{min-width:0;padding:clamp(17px,2.3vw,30px)}
+section p{font-size:.96rem}
+#hypotheses{display:flex;flex-direction:column}
+#hypotheses>p{color:var(--muted)}
+#cases{display:grid;gap:.7rem;margin:.25rem 0 1rem}
+.record{padding:.94rem .98rem;border:1px solid var(--line);border-radius:12px}
+.record .row{gap:.4rem}
+.name{font-size:.99rem;font-weight:700}
+.letter{display:inline-grid;place-items:center;margin-right:.43rem;font:700 .77rem var(--mono);border-radius:50%;width:23px;height:23px;background:var(--ink);color:white}
+.record .numbers{color:var(--muted);font:550 clamp(.78rem,1.35vw,.91rem)/1.5 var(--mono);margin:.55rem 0}
+.record p{font-size:.86rem;margin:.5rem 0 0}
+.record[data-state=keep]{background:#f1f7ec;border-color:var(--green)}
+.record[data-state=out]{background:#f0f2ef}
+.tag{font:600 .75rem/1.3 var(--mono);color:var(--green)}
+.record[data-state=out] .tag{color:#934320}
+.strip{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin:.63rem 0 0}
+.strip span{height:19px;border-radius:3px;background:#dce6de;display:grid;place-items:center;position:relative;min-width:0}
+.strip .pass{background:#47837a}
+.strip .prime{background:var(--peach)}
+.strip .prime:after{content:"";width:6px;height:6px;background:var(--ink);border-radius:50%}
+.strip .marked{outline:2px solid #0a3034;outline-offset:1px}
+.ends{display:flex;justify-content:space-between;font:600 .74rem var(--mono);color:var(--muted);margin-top:.35rem}
+.key{gap:.45rem 1rem;font-size:.81rem}
+.key i{width:14px;height:11px;border-radius:2px;display:inline-block;background:#dce6de;margin-right:.35rem}
+.key i.pass{background:#47837a}
+.key i.prime{background:radial-gradient(circle,var(--ink) 2px,var(--peach) 3px)}
+#hypotheses .small{font-size:.86rem;margin:.9rem 0 0}
+#board{background:var(--ink);color:var(--card)}
+#board .mark{color:#c2e5db}
+#board>p{color:#deece9}
+#board b{color:var(--lime)}
+#board .small{color:#c2e5db;font-size:.84rem;margin:.85rem 0}
+#checks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem}
+#checks button{font:650 1rem var(--mono);position:relative;background:#24494e;border-color:#527378;color:#cadddc;padding:.48rem .25rem;min-height:48px}
+#checks .pass{border-color:#a0cebd;background:#38675f;color:#f3fff3}
+#checks .pass span{border-bottom:2px solid var(--lime);padding-bottom:2px}
+#checks button:not(:disabled):hover{background:#ecf6e8;color:var(--ink)}
+#checks button[data-chosen=true]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+#checks button[data-chosen=true] span{border-bottom-color:var(--ink)}
+#checks:focus-visible{outline-offset:6px}
+#board .actions{margin-top:1rem}
+#comparison{border-top:1px solid #497076;padding-top:1rem;margin-top:1.15rem}
+#status{color:var(--ice);font:650 .82rem var(--mono);text-transform:uppercase;letter-spacing:.04em}
+#verdict{font:400 1.56rem/1.2 Georgia,serif;letter-spacing:-.025em;margin:.32rem 0 .52rem}
+#comparison p{color:#e0eeea;font-size:.92rem;margin:.5rem 0}
+#comparison b{color:var(--lime)}
+#comparison[data-decided=false] #status{color:var(--peach)}
+#comparison:focus-visible{outline-offset:5px}
+#restart{background:transparent;color:white;border-color:#82a39f}
+#restart:hover{color:var(--ink);background:white}
+details{margin:1rem 0 0}
+#clues{max-width:760px;margin-bottom:1rem}
+#clues .strip{grid-template-columns:repeat(48,1fr);gap:clamp(1px,.22vw,3px)}
+#clues .ends{font-size:.74rem}
+#clues .strip span{height:13px}
+#clues b{font-size:.9rem}
+summary{font-weight:650;cursor:pointer;padding:.55rem 0}
+details p{color:var(--muted);font-size:.94rem;max-width:90ch}
+#rates{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;max-width:810px;margin:1rem 0}
+.rate{background:#e5eee7;padding:.7rem;border-radius:9px;color:var(--ink);font:600 .85rem var(--mono)}
+.rate span{display:block;color:var(--green);margin-top:.4rem;font-size:1rem}
+#history{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:1rem}
+#history p{font-size:.95rem;color:var(--muted)}
+#counts{display:grid;grid-template-columns:repeat(6,1fr);gap:.58rem;max-width:780px;margin:1.15rem 0}
+#counts .rate{padding:.72rem}
+#counts .rate.observed{box-shadow:0 0 0 2px var(--green) inset}
+#counts .bar{display:block;height:8px;background:#b8d1ca;border-radius:4px;margin:.68rem 0}
+#counts .bar i{display:block;background:var(--green);border-radius:4px;height:100%}
+#counts strong{font-size:.91rem}
+#rates .fav{box-shadow:0 0 0 2px var(--green) inset}
+@media(max-width:900px){
+ body{max-width:650px}
+ .experiment{grid-template-columns:1fr}
+ .controls{margin:1rem 0}
+ .key{gap:.35rem .9rem}
+}
+@media(max-width:600px){
+ body{width:94%}
+ header{gap:5px;padding:13px 0}
+ small,.mark{font-size:.69rem}
+ #lead{font-size:1rem}
+ #cases{gap:.55rem}
+ section{padding:15px}
+ section p{font-size:.93rem}
+ .record{padding:.75rem}
+ .record .numbers{font-size:clamp(.65rem,3.3vw,.8rem)}
+ .record .name{font-size:.91rem}
+ .record p{font-size:.82rem}
+ .actions{gap:.45rem}
+ .controls .actions{width:100%}
+ .controls button{font-size:.87rem;flex:1;padding:.5rem .3rem}
+ #checks{gap:.38rem}
+ #checks button{font-size:.94rem}
+ .key{font-size:.75rem}
+ #rates,#counts{grid-template-columns:repeat(3,1fr)}
+ #model,#restart{font-size:.88rem;padding:.6rem}
+}
+@media(max-width:355px){
+ section{padding:12px}
+ .record{padding:.57rem}
+ .strip{gap:2px}
+ .key{gap:.4rem .67rem}
+ #board .actions{gap:.4rem}
+ #board .actions button{font-size:.83rem;padding:.52rem}
+}
+#joint{margin:1.3rem 0 .6rem;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+#joint .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.65rem;max-width:880px}
+#joint .grid>div{background:var(--soft);border-radius:10px;padding:.85rem}
+#joint .grid b{color:var(--green)}
+#joint .profile{display:grid;grid-template-columns:1fr 54px 54px;align-items:center;text-align:center;padding:6px 0;font:600 .85rem var(--mono);border-bottom:1px solid var(--line)}
+#joint .profile span:first-child{text-align:left}
+#joint .out{opacity:.4;text-decoration:line-through}
+#joint .actions{margin:1rem 0 .4rem}
+#joint .actions button:disabled{background:var(--soft)}
+#jointNote{min-height:3em}
+@media(max-width:730px){#joint .grid{grid-template-columns:1fr}#joint .profile{font-size:.78rem;grid-template-columns:1fr 45px 45px}}
+</style>
+</head>
+<body>
+<header>
+ <b><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><path d="M5 21L14 5L23 21H5Z" fill="none" stroke="#006754" stroke-width="2"/><g fill="#006754"><circle cx="5" cy="21" r="4"/><circle cx="23" cy="21" r="4"/></g><circle cx="14" cy="5" r="4" fill="#d1f585" stroke="#006754" stroke-width="1.5"/></svg>The PolyLabs Experiments</b>
+ <small>Prime pairs · 242</small>
+</header>
+<main>
+<h1>One question, two explanations</h1>
+<p id="lead">A hidden record contains two primes 42 apart. You can check one place in the gap. Which question would tell the two explanations apart?</p>
+<div class="controls">
+ <div class="actions" role="group" aria-label="Which possibilities may we consider?">
+  <button id="point" aria-pressed="true">Two known pairs</button>
+  <button id="blind" aria-pressed="false">Any matching pair</button>
+ </div>
+ <span id="badge" role="status">1 check available</span>
+</div>
+<div class="experiment">
+ <section id="hypotheses" aria-labelledby="what">
+  <div class="mark">01 · Your evidence</div>
+  <h2 id="what"></h2>
+  <p id="instruction"></p>
+  <div id="cases"></div>
+  <div class="key">
+   <span><i></i>Ruled out</span>
+   <span><i class="pass"></i>Passed small divisors</span>
+   <span id="pointKey"><i class="prime"></i>Known prime</span>
+  </div>
+  <p class="small" id="explain"></p>
+ </section>
+ <section id="board" aria-labelledby="which">
+  <div class="mark">02 · Your observation</div>
+  <h2 id="which">Where would you look?</h2>
+  <p>Choose one offset from the first prime to ask whether the number there is prime. <b>Underlined</b> positions passed the small divisors.</p>
+  <div id="checks" role="group" aria-label="One exact prime check"></div>
+  <div class="actions">
+   <button id="model">Use the researcher’s pick</button>
+   <button id="restart">New round</button>
+  </div>
+  <div id="comparison" role="status" tabindex="-1">
+   <div id="status"></div>
+   <h3 id="verdict"></h3>
+   <p id="reason"></p>
+   <p id="contrast"></p>
+  </div>
+ </section>
+</div>
+<section id="history" hidden aria-labelledby="recordTitle">
+ <div class="mark">03 · Compare your choice</div>
+ <h2 id="recordTitle">What if we knew the group?</h2>
+ <p>In one range, nine prime pairs with this gap shared the 48 clues. Two were consecutive. Of the other seven, how many would each choice expose? These are counts from the archive. None were used to make the researcher’s wider estimate.</p>
+ <div id="counts"></div>
+ <p id="comparisonCounts"></p>
+</section>
+<details id="scores">
+ <summary>How does the researcher choose?</summary>
+ <p>With two known pairs, the researcher can use their exact candidate profiles. With a wider set of possibilities, it gets only the shared small-divisor clues. Here are its scores at the six places left open by those clues. The outline shows its pick for the wider question.</p>
+ <div id="rates"></div>
+ <p>Each percentage estimates how often that place contains a prime <strong>if there is at least one inside</strong>, given the clues. These model estimates need not add to 100%. Several places can have primes together. A score alone cannot establish the answer.</p>
+</details>
+<details>
+ <summary>Where do all 48 readings agree?</summary>
+ <p>Compare every even offset on both sides of the first prime, leaving out zero. Green positions pass every divisibility check through 31. The first 24 places lie to the left, the other 24 to the right. The second prime sits at +42.</p>
+ <div id="clues"></div>
+</details>
+<details>
+ <summary>What is hidden in this demonstration?</summary>
+ <p>Each round draws one of the two real records at random to supply a reply. In “Two known pairs”, those are the only choices. In “Any matching pair”, reason as though the record could be any pair with these clues. The same check can leave more possibilities open under that assumption.</p>
+ <p>The question selector never sees the identity of the hidden row. It chooses among positions that passed the divisor screen. You can also try a position already ruled out. Your check returns one bit, prime or composite. Switching modes reinterprets the same reply. A new round draws a fresh record and restores the check.</p>
+ <p>In Study 241, both pairs gave matching answers to 48 preliminary tests, one at each even offset from −48 to +48 except zero. The strips show the 20 locations strictly between the endpoints. Each starting prime is odd, so the odd offsets can’t contain another prime.</p>
+</details>
+<section id="joint" aria-labelledby="jointTitle">
+ <div class="mark">Separate experiment · A limit of one check</div>
+ <h2 id="jointTitle">What if only the relationship changes?</h2>
+ <p>Here are four more real pairs, all 42 apart, with the same 48 clues. Each explanation picks either row in its box with equal probability. A tick means prime. Every other interior place is composite in all four rows.</p>
+ <div class="grid" id="jointGrid"></div>
+ <div class="actions">
+  <button id="joint12">Check +12</button><button id="joint38">Check +38</button><button id="jointReset">Draw again</button>
+ </div>
+ <p role="status" id="jointNote"></p>
+ <details><summary>How can two checks succeed when each alone tells us nothing?</summary>
+  <p>At either place, both explanations predict a prime half the time. After one check, each still has one possible row. A second check reveals whether the two answers agree. The first box always agrees, the second always differs. This takes two lookups on the same hidden record.</p>
+ </details>
+</section>
+</main>
+<footer><span>PolyLabs Research · 30 December 2026</span><span>Offline experiment</span></footer>
+<script>
+const data={"centres":[349518276529,349095574249],"mask":159755906891880,"offsets":[2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40],"possible":[4,10,22,24,30,34],"interiors":[[],[4,10,30]],"scores":[0.0,0.30799977816110385,0.0,0.0,0.2723700144923925,0.0,0.0,0.0,0.0,0.0,0.28842142885415256,0.2954339729381059,0.0,0.0,0.2866550247400454,0.0,0.3020547371541028,0.0,0.0,0.0],"blind":4,"members":9,"counts":[3,3,0,0,5,2],"point":4,"choices":{"point":{"forecasts":[1.0,1.0,0.0,0.0,1.0,0.0],"values":[0.9586968961277018,0.9586968961277018,0.4998871727447183,0.4998871727447183,0.9586968961277018,0.4998871727447183],"chosen":4,"replies":[0,1],"active":3,"label_if_no":0,"label_if_yes":1},"known":{"forecasts":[0.42857142857142855,0.42857142857142855,0.0,0.0,0.7142857142857143,0.2857142857142857],"values":[0.7156564016472544,0.7156564016472544,0.4998871727447183,0.4998871727447183,0.8768886035108945,0.6248474177220615],"chosen":30,"replies":[0,1],"active":5,"label_if_no":0,"label_if_yes":1},"shuffled":{"forecasts":[0.3333333333333333,0.3333333333333333,0.0,0.0,0.5555555555555556,0.2222222222222222],"values":[0.6543205636841349,0.6543205636841349,0.4998871727447183,0.4998871727447183,0.7949545758333533,0.5881606224659057],"chosen":30,"replies":[0,1],"active":5,"label_if_no":0,"label_if_yes":1},"blind":{"forecasts":[0.30799977816110385,0.2723700144923925,0.28842142885415256,0.2954339729381059,0.2866550247400454,0.3020547371541028],"values":[0.6384749931460403,0.6168536257361004,0.6264850680407421,0.630750841208122,0.6254159161718494,0.6348082453046975],"chosen":4,"replies":[0,1],"active":3,"label_if_no":0,"label_if_yes":1}},"joint":{"centres":[179827871681,179860304081,179126731241,179534298401],"interiors":[[],[12,38],[12],[38]]}};
+const $=id=>document.getElementById(id);
+const number=n=>n.toLocaleString('en-GB');
+const list=values=>new Intl.ListFormat('en-GB',{type:'conjunction'}).format(values.map(n=>'+'+n));
+const available=offset=>data.possible.includes(offset);
+const answer=(k,o)=>data.interiors[k].includes(o);
+const split=o=>answer(0,o)!==answer(1,o);
+const distinguishing=data.offsets.filter(split);
+let mode='point',hidden,reading;
+function newRound(){
+ hidden=Math.random()<.5?0:1;
+ reading=null;
+ render();
+}
+function descriptions(){
+ const point=mode==='point';
+ $('point').setAttribute('aria-pressed',String(point));
+ $('blind').setAttribute('aria-pressed',String(!point));
+ $('what').textContent=point?'Which record is hidden?':'Is there another prime inside?';
+ $('instruction').textContent=point?'These two records agree on all 48 small-divisor clues. You know their exact profiles, but only one supplied the hidden record.':'Use only the 48 shared clues. Allow any matching profile, including ones you haven’t seen. Both explanations below give the same preliminary clues.';
+ $('pointKey').hidden=!point;
+ $('explain').textContent=point?'The strips show the even positions inside each gap. Orange cells with dots mark actual primes. Green positions also passed the divisibility screen, but these records show they are composite.':'A green position escaped division by every prime through 31. It could still be composite. One prime anywhere inside would be enough to overturn the first explanation.';
+ $('cases').replaceChildren();
+ for(const k of [0,1]){
+  const box=document.createElement('div');
+  box.className='record';
+  const active=!!reading&&(point?split(reading.offset):reading.hit);
+  const keep=active&&(point?answer(k,reading.offset)===reading.hit:k===1);
+  const tag=active?(keep?'Fits reply':'Ruled out'):'';
+  box.dataset.state=active?(keep?'keep':'out'):'';
+  const title=point?'Pair '+(k?'B':'A'):(k?'At least one inside':'No prime inside');
+  const first=data.centres[k];
+  const notes=point?(k?'Primes at '+list(data.interiors[k])+'.':'No primes between these endpoints.'):
+   (k?'One or more green positions could be prime.':'Every green position would be composite.');
+  box.innerHTML='<div class="row"><span class="name"><span class="letter">'+(k?'B':'A')+'</span>'+title+'</span><span class="tag">'+tag+'</span></div>'+
+   (point?'<div class="numbers">'+number(first)+' → '+number(first+42)+'</div>':'')+
+   '<div class="strip"></div><div class="ends"><span>+2</span><span>+40</span></div><p>'+notes+'</p>';
+  const strip=box.querySelector('.strip');
+  strip.setAttribute('aria-hidden','true');
+  for(const o of data.offsets){
+   const tile=document.createElement('span');
+   const prime=point && answer(k,o);
+   tile.className=(prime?'prime':available(o)?'pass':'')+(reading&&reading.offset===o?' marked':'');
+   tile.title='+'+o+' · '+(prime?'Prime':available(o)?(point?'Passed, composite':'Passed'):'Ruled out');
+   strip.append(tile);
+  }
+  $('cases').append(box);
+ }
+}
+function spend(o,source){
+ if(reading)return;
+ reading={offset:o,hit:answer(hidden,o),source};
+ render();
+ $('comparison').focus({preventScroll:true});
+ if($('comparison').getBoundingClientRect().bottom>window.innerHeight)
+    $('comparison').scrollIntoView({block:'end'});
+}
+function display(){
+ const point=mode==='point';
+ $('badge').textContent=reading?'0 checks left':'1 check available';
+ $('badge').dataset.empty=String(!!reading);
+ $('model').hidden=!!reading;
+ for(const b of $('checks').children){
+  b.disabled=!!reading;
+  b.dataset.chosen=String(!!reading&&reading.offset===Number(b.value));
+ }
+ if(!reading){
+  $('comparison').dataset.decided='';
+  $('status').textContent='Before the check';
+  $('verdict').textContent=point?'Imagine each possible reply.':'What would prove a prime is inside?';
+  $('reason').textContent=point?'Look for a place where the two records give different answers.':'A prime settles this question immediately. A composite leaves the other possible locations open.';
+  $('contrast').textContent='';
+  return;
+ }
+ const {offset:o,hit,source}=reading;
+ const resolved=point?split(o):hit;
+ $('comparison').dataset.decided=String(resolved);
+ const choice=source==='you'?'Your pick':'Researcher’s pick · '+(source==='point'?'two pairs':'wider set');
+ $('status').textContent=choice+' · +'+o+' · '+(hit?'Prime':'Composite');
+ if(point){
+  $('verdict').textContent=resolved?'Identified pair '+(answer(0,o)===hit?'A':'B')+'.':'Both pairs still fit.';
+  $('reason').textContent=resolved?'Only one profile predicts this reply. The two records disagree at '+list(distinguishing)+'. Checking any one of those places works.':
+    (available(o)?'Both profiles have a composite number here, even though it passed the small divisors.':'The small-divisor clue already ruled out a prime here.')+' Try a new round at '+list(distinguishing).replace(/ and /,' or ')+'.';
+  $('contrast').textContent=hit?'Even with a wider set of possibilities, this prime would rule out an empty gap.':resolved?'With more possible profiles, a composite here could still leave primes elsewhere.':'This answer gives no reason to rule out either pair.';
+ }else{
+  const left=data.possible.filter(t=>t!==o);
+  $('verdict').textContent=hit?'There is a prime inside.':'Both explanations still fit.';
+  $('reason').textContent=hit?'The number at +'+o+' is prime. That rules out consecutive endpoints, without identifying a unique pair.':
+   (available(o)?'You eliminated one possible location. ':'This position had already failed a divisibility test. ')+'The clues still allow a prime at '+list(left).replace(/ and /,' or ')+'. They also allow an empty gap.';
+  $('contrast').textContent=!hit&&split(o)?'For just the two known pairs this same answer would identify pair A. Switch modes to compare.':'A single negative reply cannot establish that every other position is composite.';
+  if(hit)$('contrast').textContent='You can rule out an empty gap without checking every green position.';
+ }
+}
+function contrastHistory(){
+ $('history').hidden=!(reading && data.counts && data.choices?.known);
+ if($('history').hidden)return;
+ const known=data.choices.known.chosen;
+ const n=o=>data.counts[data.possible.indexOf(o)]||0;
+ const trial=reading.offset;
+ $('counts').replaceChildren();
+ for(const o of data.possible){
+  const item=document.createElement('div');
+  item.className='rate'+(o===trial?' observed':'');
+  item.innerHTML='+'+o+'<div class="bar"><i style="width:'+n(o)*100/7+'%"></i></div><strong>'+n(o)+' of 7</strong>';
+  $('counts').append(item);
+ }
+ $('comparisonCounts').textContent='Your round checked +'+trial+', which catches '+n(trial)+' of the seven. With only the shared clues the researcher picked +'+data.blind+'. Given the frequencies for these seven records, it chose +'+known+' and would catch '+n(known)+' of the seven. No one position catches all of them.';
+}
+function render(){descriptions();display();contrastHistory();}
+for(const o of data.offsets){
+ const b=document.createElement('button');
+ b.value=String(o);
+ b.innerHTML='<span>+'+o+'</span>';
+ b.className=available(o)?'pass':'';
+ b.setAttribute('aria-label','Check +'+o+', '+(available(o)?'passed the small divisors':'already ruled out'));
+ b.onclick=()=>spend(o,'you');
+ $('checks').append(b);
+}
+for(const [k,p] of data.centres.entries()){
+ const row=document.createElement('div');
+ row.innerHTML='<b>Pair '+(k?'B':'A')+' · '+number(p)+'</b><div class="strip"></div><div class="ends"><span>−48</span><span>−2 &nbsp; +2</span><span>+48</span></div>';
+ const strip=row.querySelector('.strip'),survivors=[];
+ for(let t=-48;t<=48;t+=2){
+  if(!t)continue;
+  const pass=[2,3,5,7,11,13,17,19,23,29,31].every(q=>(p+t)%q!==0);
+  const mark=document.createElement('span');
+  if(pass){mark.className='pass';survivors.push(t)}
+  mark.title=(t>0?'+':'')+t+' · '+(pass?'Passed':'Ruled out');
+  strip.append(mark);
+ }
+ strip.setAttribute('role','img');
+ strip.setAttribute('aria-label','Passed at '+survivors.join(', '));
+ $('clues').append(row);
+}
+for(const o of data.possible){
+ const x=data.scores[data.offsets.indexOf(o)];
+ const row=document.createElement('div');
+ row.className='rate'+(o===data.blind?' fav':'');
+ row.innerHTML='+'+o+'<span>'+(100*x).toFixed(1)+'%</span>';
+ $('rates').append(row);
+}
+for(const id of ['point','blind'])$(id).onclick=()=>{mode=id;render()};
+$('model').onclick=()=>spend(data[mode],mode);
+$('restart').onclick=()=>{newRound();$('which').setAttribute('tabindex','-1');$('which').focus({preventScroll:true});$('board').scrollIntoView({block:'start'})};
+let jointIndex,jointSeen;
+function drawJoint(){
+ jointIndex=Math.floor(4*Math.random());
+ jointSeen=[];
+ drawRows();
+}
+function drawRows(){
+ const {centres,interiors}=data.joint;
+ const val=(i,j)=>interiors[i].includes(j);
+ const kept=i=>jointSeen.every(j=>val(i,j)===val(jointIndex,j));
+ $('jointGrid').innerHTML=[0,2].map(k=>'<div><b>'+(k?'Two different replies':'Two matching replies')+'</b><div class="profile"><span>First prime</span><span>+12</span><span>+38</span></div>'+[k,k+1].map(i=>'<div class="profile '+(kept(i)?'':'out')+'"><span>'+number(centres[i])+'</span>'+[12,38].map(j=>'<span aria-label="'+(val(i,j)?'prime':'composite')+'">'+(val(i,j)?'✓':'–')+'</span>').join('')+'</div>').join('')+'</div>').join('');
+ for(const j of [12,38]){
+  const el=$('joint'+j);
+  el.disabled=jointSeen.includes(j);
+  el.textContent=el.disabled?'+'+j+' · '+(val(jointIndex,j)?'Prime':'Composite'):'Check +'+j;
+ }
+ $('jointNote').textContent=jointSeen.length===0?'Which position would you choose first?':jointSeen.length===1?'One row survives in each box. The odds are still 50–50. Try the other position to spend a second check.':(jointIndex<2?'The replies match. Only the first explanation fits.':'The replies differ. Only the second explanation fits.');
+}
+for(const j of [12,38])$('joint'+j).onclick=()=>{if(!jointSeen.includes(j))jointSeen.push(j);drawRows()};
+$('jointReset').onclick=drawJoint;
+drawJoint();
+newRound();
+</script>
+</body>
+</html>

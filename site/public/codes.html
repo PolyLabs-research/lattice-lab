@@ -82,7 +82,7 @@
 </header>
 <main id="main" class="wrap gutter">
   <header class="prose">
-    <div class="eyebrow">Next direction · one registered test so far</div>
+    <div class="eyebrow">Quantum error correction · Theory and simulations</div>
     <h1>Quantum codes</h1>
     <p class="lede">Every linear result on this site is about one object: polynomials in x and y over
       GF(2), on a torus. A pair of them is a bivariate bicycle code, the family of IBM's
@@ -92,6 +92,12 @@
       their distances, which decide whether a code is any use, and reproduced all 12 of those
       too.</p>
   </header>
+
+  <section class="prose" id="efficiency" aria-labelledby="cost-title">
+    <h2 id="cost-title">How much does protecting one qubit cost?</h2>
+    <p>At 0.5% circuit noise over 12 cycles, the gross code used 24 physical qubits per logical qubit. The size-eight toric code used 128. Their estimated failure rates per cycle per logical qubit were close, 0.00144 and 0.00145 respectively. Decoding one trial on the test machine took about 1.7 seconds for the gross code and 0.00007 seconds for the toric code.</p>
+    <p>Of 28 predictions, 21 held and seven failed. The comparison depends on the noise model, the decoder and the machine. See the <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/qec-efficiency">measurements and limits</a>. A separate <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/examples/surface-two-block">surface study</a> leaves the exact distance of its 336-qubit example open.</p>
+  </section>
 
   <section class="prose" aria-labelledby="ring-title">
     <h2 id="ring-title">One object, two uses</h2>
