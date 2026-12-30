@@ -1,7 +1,9 @@
 # Formal proofs
 
-**Status: built and checked in Lean 4 with mathlib v4.35.0.** `proofs/` holds the proof side of
-the pipeline. It covers:
+**Lean 4 checked these proofs with mathlib v4.35.0.**
+[Follow an example and check the library](../proofs/).
+
+The library covers the following results.
 
 - the algebraic identities behind the atlas's mechanisms;
 - the eigenvalue lemmas that turn those identities into statements about eigenvalues;

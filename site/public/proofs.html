@@ -90,6 +90,10 @@
       alone, and none uses <code>sorry</code>. Seven of its files were written by AI agents, and
       are in the library as they wrote them, because Lean accepted them: three verbatim, and four
       with only their namespaces renamed.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#golden-proofs">Lean proofs about prime patterns</a>
+    </div>
   </header>
 
   <section class="figure" aria-labelledby="lib-title">
@@ -159,6 +163,13 @@
       proof faces more: its file is rebuilt against a fresh copy of the real library, the target
       statement is checked again from a pinned copy, and every library file must match a SHA-256
       manifest. <a href="model">The model</a> describes the rest.</p>
+  </section>
+  <section class="prose" id="golden-proofs" aria-labelledby="other-lean">
+    <div class="eyebrow">Golden Spectrum · Lean 4.35.0</div>
+    <h2 id="other-lean">How much of a prime pattern can we prove?</h2>
+    <p>Begin with 59 and 1,061. Multiply the latest number by 18 and subtract the previous number. A <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/EARLY-PROOFS.md">Lean proof about two families</a> shows where every term of this sequence appears as a divisor in another.</p>
+    <p>Or try to <a href="emergent-mathematics#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
+    <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
 </main>
 <footer class="site-foot gutter">

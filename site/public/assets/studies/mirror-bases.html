@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror bases</title>
+<style>
+*{box-sizing:border-box}
+html{
+  color-scheme:light;
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --accent:#257de0; --accent-text:#1b64be; --wash:rgba(37,125,224,.10); --mark:rgba(37,125,224,.20); --err:#c0302f;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+    --accent:#338ced; --accent-text:#84b9f3; --wash:rgba(51,140,237,.14); --mark:rgba(51,140,237,.30); --err:#eb6263;
+  }
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+  --accent:#338ced; --accent-text:#84b9f3; --wash:rgba(51,140,237,.14); --mark:rgba(51,140,237,.30); --err:#eb6263;
+}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+h1{font-size:38px;line-height:1.12;margin:0 0 8px;font-weight:650}
+h2{font-size:21px;margin:0 0 6px;font-weight:620}
+h3{font-size:16px;margin:16px 0 4px;font-weight:620}
+p{margin:6px 0 10px}
+.lede{color:var(--ink2);font-size:18px;max-width:680px}
+.card{background:var(--surface);border-radius:14px;box-shadow:0 0 0 1px var(--border);padding:22px;margin:18px 0}
+.muted{color:var(--ink2)} .small{font-size:14px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+a{color:var(--accent-text)}
+button.theme{background:var(--surface);color:var(--ink);border:0;box-shadow:0 0 0 1px var(--border);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:760px){.two{grid-template-columns:1fr} h1{font-size:32px} .card{padding:18px 16px}}
+label{font-size:13px;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
+input[type=text]{font:inherit;font-size:17px;padding:8px 10px;border-radius:8px;border:0;box-shadow:0 0 0 1px var(--border);background:var(--page);color:var(--ink);width:220px;max-width:100%}
+input[type=text].short{width:96px}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chip{font:inherit;font-size:14px;border:0;border-radius:999px;padding:4px 11px;background:var(--page);color:var(--ink);box-shadow:0 0 0 1px var(--border);cursor:pointer}
+.chip:hover{background:var(--wash)} .chip.on{box-shadow:0 0 0 2px var(--accent)} .chip:focus-visible,button.theme:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pal{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;font-size:40px;font-weight:600;line-height:1.35;padding:14px 8px;border-radius:10px;background:var(--page);box-shadow:0 0 0 1px var(--border);margin:12px 0 6px;min-height:82px}
+.pal.mid{font-size:26px} .pal.small{font-size:17px}
+.pal span{padding:0 2px;border-radius:6px}
+.pal .u{box-shadow:inset 0 0 0 2px var(--accent);padding:0 7px;margin:0 3px}
+.pal .pt{color:var(--ink2)}
+.pal .hl{background:var(--mark)}
+.pal.wide .dg{box-shadow:inset 0 -2px 0 var(--axis);margin:0 3px;border-radius:0}
+.pal.wide .u{box-shadow:inset 0 0 0 2px var(--accent);border-radius:6px}
+.cap{display:flex;justify-content:center;gap:10px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
+.cap i{display:inline-block;width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--accent);vertical-align:-2px;margin-right:5px}
+table.data{border-collapse:collapse;width:100%;font-size:14.5px}
+table.data th,table.data td{padding:6px 6px;text-align:right;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums;vertical-align:top}
+table.data th{color:var(--ink2);font-weight:560}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data.text td,table.data.text th{text-align:left}
+table.data tr.total td{font-weight:650;border-bottom:0}
+table.data td.mono{font-size:15px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+.rep{text-decoration:overline}
+.count{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 18px;font-size:15px}
+.count div{display:flex;gap:10px;padding:3px 0;border-bottom:1px solid var(--grid)}
+.count .n{min-width:2.2em;text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+.count .round .d{font-weight:680} .count .t{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--ink2);margin-left:auto}
+table.carry{border-collapse:collapse;font-size:16px;margin:8px 0}
+table.carry td{text-align:center;min-width:1.5em;padding:4px 3px;border-bottom:1px solid var(--grid);font-variant-numeric:tabular-nums}
+table.carry td.lab{text-align:left;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;color:var(--ink2);white-space:nowrap;padding-right:14px}
+table.carry td.pt{min-width:.7em;color:var(--ink2)}
+table.carry td.hl{background:var(--mark)}
+table.carry td.z{color:var(--axis)}
+table.carry tr.total td{font-weight:680;border-bottom:0} table.carry tr.total td.lab{color:var(--ink)}
+.err{color:var(--err)}
+.verdict{white-space:nowrap;font-weight:620}
+.fact{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:14px 0}
+footer{color:var(--ink2);font-size:14px;margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Mirror bases</h1>
+    <p class="lede">In base 2.618 the number 100 is written 20020.2002. It reads the same in both directions from its units digit, and so does every other whole number. One base just below each whole number from 3 upward does this. Here is why, and what follows from it.</p>
+  </div>
+  <button class="theme" id="themeBtn" type="button">Dark</button>
+</header>
+
+<section class="card" aria-labelledby="h-try">
+  <h2 id="h-try">Write a whole number in a mirror base</h2>
+  <p class="small muted">A mirror base is a number x that equals a whole number minus its own reciprocal: x = m − 1/x.</p>
+  <div class="row" id="baseChips" role="group" aria-label="Base"></div>
+  <div class="row" style="align-items:end">
+    <label>Whole number<input type="text" id="num" value="100" inputmode="numeric" spellcheck="false" autocomplete="off" aria-describedby="palStatus"></label>
+    <label>Or another base: m =<input type="text" class="short" id="mIn" inputmode="numeric" placeholder="3 to 1000" spellcheck="false" autocomplete="off"></label>
+  </div>
+  <div class="row" id="numChips"></div>
+  <div class="pal mono" id="pal" aria-live="polite"></div>
+  <div class="cap"><span><i></i>units digit</span><span>Tap or point at a digit to see its partner on the other side.</span></div>
+  <p id="palStatus" aria-live="polite"></p>
+  <h3>Where the value comes from</h3>
+  <p class="small muted" id="pairNote"></p>
+  <div class="scroll"><table class="data" id="pairs"></table></div>
+</section>
+
+<section class="card" aria-labelledby="h-why">
+  <h2 id="h-why">Why every whole number is a palindrome</h2>
+  <p>The base solves x + 1/x = m. Swap x and 1/x and that equation is unchanged, so any sum built from powers of x stays true when you swap them. Swapping turns each place x<sup>k</sup> into x<sup>−k</sup>, which puts the same digits in reverse order around the units digit. So every number whose digits stop has a <b>twin</b> that is spelled backwards.</p>
+  <div class="scroll"><table class="data text" id="twins"></table></div>
+  <p>A whole number has no x in it, so the swap leaves it alone. It is its own twin, and its digits must read the same both ways. It also works in reverse: every legal palindrome is a whole number.</p>
+  <p class="small muted" id="legalNote"></p>
+  <div class="fact"><b>Only these bases can do it.</b> In any base above 1.618, the first whole number that isn't a single digit starts 10.… For a palindrome it must be exactly 10.1, which says x + 1/x is a whole number. (Bases up to 1.618 fail for a similar reason.) Among the 11,044 fully tidy bases the survey found, exactly the 8 mirror bases pass.</div>
+</section>
+
+<section class="card" aria-labelledby="h-count">
+  <h2 id="h-count">Counting, and the round numbers</h2>
+  <p id="roundNote"></p>
+  <div class="count mono" id="count"></div>
+</section>
+
+<section class="card" aria-labelledby="h-carry">
+  <h2 id="h-carry">Carries go both ways</h2>
+  <p id="carryRules"></p>
+  <div class="row" style="align-items:end">
+    <label>First number<input type="text" class="short" id="addA" value="5" inputmode="numeric" spellcheck="false" autocomplete="off"></label>
+    <label>Second number<input type="text" class="short" id="addB" value="6" inputmode="numeric" spellcheck="false" autocomplete="off"></label>
+  </div>
+  <div class="scroll"><table class="carry mono" id="adder" aria-live="polite"></table></div>
+  <p class="small muted" id="adderNote"></p>
+</section>
+
+<section class="card" aria-labelledby="h-pascal">
+  <h2 id="h-pascal">Powers of m are Pascal's triangle</h2>
+  <p id="pascalNote"></p>
+  <div class="scroll"><table class="data text" id="pascal"></table></div>
+</section>
+
+<section class="card" aria-labelledby="h-frac">
+  <h2 id="h-frac">Numbers that never stop</h2>
+  <p>A number built from whole numbers and x stops exactly when it and its twin are both positive. Every number that stops is built that way, and a fraction such as 1/2 is not, so <b>no fraction ever stops</b>. Every fraction repeats in the end, and none repeats from the first digit after the point.</p>
+  <div class="scroll"><table class="data text" id="fracs"></table></div>
+  <p id="fracNote"></p>
+</section>
+
+<section class="card" aria-labelledby="h-div">
+  <h2 id="h-div">What the digits show about dividing</h2>
+  <p>Base π cannot see divisibility at all. A mirror base can, because each whole number is secretly written in whole-number pair values.</p>
+  <p id="divLive" aria-live="polite"></p>
+  <h3>Primes</h3>
+  <p>In base 9.899 every one of the 74,251 primes from 5 to 940,897 ends in an odd digit. Beyond odd and even, the units digit says nothing about primes:</p>
+  <div class="two"><div><h3>Base 9.899</h3><table class="data" id="primes"></table></div><div><h3>Base 2.618</h3><table class="data" id="primes2"></table></div></div>
+  <p class="small muted">Share of numbers ending in each units digit. "Others" are whole numbers with no factor 2 or 3, over the same range. Base 2.618 was tested on the 139,281 primes from 5 to 1,860,497.</p>
+  <p><a href="primes-in-base-2618.html">Primes in base 2.618</a> has the pictures: the palindrome tree, the part after the point, and three hidden tests for 2, 3 and 5.</p>
+</section>
+
+<section class="card" aria-labelledby="h-pred">
+  <h2 id="h-pred">What I predicted, and what happened</h2>
+  <p class="small muted">Written down and fingerprinted before the checks ran. Everything is exact whole-number arithmetic.</p>
+  <div class="scroll"><table class="data text" id="pred"></table></div>
+  <p class="small"><b>Found after looking, then tested on fresh cases:</b> the run-in before 1/q starts repeating is exactly as long as the number of digits q has before the point. It held in all 792 cases I had already seen, then in 1,200 fresh ones (q from 101 to 250, eight bases). For other fractions p/q the run-in was never longer (8,336 cases).</p>
+</section>
+
+<section class="card" aria-labelledby="h-how">
+  <h2 id="h-how">How this page computes, and what is already known</h2>
+  <p>Every number here is kept as a pair of whole numbers, a and b, standing for a + b·x. Comparing two such numbers needs only whole-number arithmetic, so nothing is rounded and "the digits stop" means the leftover is exactly zero.</p>
+  <p class="small muted">The ingredients are standard: Parry (1960) for which digit strings are legal, Schmidt (1980) for fractions repeating, <a href="https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/finite-betaexpansions/E300693B74A59CA5E92E1A1A5F87A667">Frougny and Solomyak (1992)</a> for sums of stopping numbers. For the golden base, <a href="https://arxiv.org/abs/2509.16150">Shallit and Vukusic (2025)</a> prove that a number written on even places only is whole exactly when its places are symmetric, which is the base 2.618 palindrome rule for digits 0 and 1. I did not find the general palindrome statement, the two-way carry rules or the run-in rule written down. That is not the same as new: these bases are well studied.</p>
+</section>
+
+<footer><p><b>See also:</b> <a href="calculator-2618.html">the base 2.618 calculator</a> (any whole number with its mirror factors), <a href="primes-in-base-2618.html">primes in base 2.618</a>, <a href="order-in-bases.html">which bases make order</a>, <a href="base-pi.html">base π</a> and <a href="primes-in-base-pi.html">primes plotted in base π</a>. Everything runs in your browser; nothing is sent anywhere.</p></footer>
+</main>
+
+<script>
+"use strict";
+// ENGINE START ---------------------------------------------------------------
+// Exact arithmetic for a mirror base x = m - 1/x. A number is a pair of whole numbers [a, b] meaning (a + b x) / q.
+// Nothing is rounded: a + b x > 0 is decided by comparing squares of whole numbers (BigInt).
+function makeMirror(m) {
+  const M = BigInt(m), D = M * M - 4n;
+  const pos = [[1n, 0n], [0n, 1n]], neg = [[1n, 0n], [M, -1n]];
+  function pw(k) { const L = k >= 0 ? pos : neg; k = Math.abs(k); while (L.length <= k) { const a = L[L.length - 1], b = L[L.length - 2]; L.push([M * a[0] - b[0], M * a[1] - b[1]]); } return L[k]; }
+  function sign(a, b) {
+    const u = 2n * a + b * M, v = b;                       // a + b x = (u + v sqrt(D)) / 2
+    if (u >= 0n && v >= 0n) return u > 0n || v > 0n ? 1 : 0;
+    if (u <= 0n && v <= 0n) return -1;
+    const big = u * u > v * v * D;                         // never equal: D is not a square
+    return u > 0n ? (big ? 1 : -1) : (big ? -1 : 1);
+  }
+  function take(x, p, q) {                                 // largest digit d with x - d q p >= 0, and what is left
+    let lo = 0n, hi = M - 1n;
+    while (lo < hi) { const mid = (lo + hi + 1n) >> 1n; if (sign(x[0] - mid * q * p[0], x[1] - mid * q * p[1]) >= 0) lo = mid; else hi = mid - 1n; }
+    return [Number(lo), [x[0] - lo * q * p[0], x[1] - lo * q * p[1]]];
+  }
+  // Greedy digits of (a + b x)/q >= 0: I before the point (high to low), F after; kind "stops", "repeats" (from F[start]) or "runs on".
+  function expand(a, b, q, places) {
+    a = BigInt(a); b = BigInt(b || 0); q = BigInt(q || 1); if (places === undefined) places = 4000;
+    let x = [a, b], k = 0;
+    while (sign(x[0] - q * pw(k + 1)[0], x[1] - q * pw(k + 1)[1]) >= 0) k++;
+    const I = [], F = [], seen = new Map();
+    for (let i = k; i >= 0; i--) { const t = take(x, pw(i), q); I.push(t[0]); x = t[1]; }
+    for (let j = 0; ; j++) {
+      if (x[0] === 0n && x[1] === 0n) return { I, F, kind: "stops" };
+      const key = x[0] + "," + x[1];
+      if (seen.has(key)) return { I, F, kind: "repeats", start: seen.get(key) };
+      seen.set(key, j);
+      if (j >= places) return { I, F, kind: "runs on" };
+      x = [-x[1], x[0] + M * x[1]];                        // times x
+      const t = take(x, [1n, 0n], q); F.push(t[0]); x = t[1];
+    }
+  }
+  function T(k) { let a = 2n, b = M; for (let i = 0; i < k; i++) [a, b] = [b, M * b - a]; return a; }   // pair value x^k + x^-k
+  const twin = (a, b) => [BigInt(a) + BigInt(b) * M, -BigInt(b)];                                        // swap x for 1/x
+  function order(q) { q = BigInt(q); let a = 0n, b = 1n % q, k = 1; while (!(a === 1n % q && b === 0n)) { [a, b] = [((-b) % q + q) % q, (a + M * b) % q]; k++; } return k; }
+  const x = (m + Math.sqrt(m * m - 4)) / 2;
+  return { m, x, pw, sign, expand, T, twin, order, approx: (a, b) => Number(a) + Number(b) * x };
+}
+// Carries. dig: Map place -> digit (any whole numbers >= 0). nextCarry finds the highest place where a rule applies:
+//   rule "a": m in one place = 1 in each neighbouring place;
+//   rule "b": a block (m-1)(m-2)...(m-2)(m-1) = 1 just above it and 1 just below it.
+function nextCarry(dig, m) {
+  const places = [...dig.keys()].filter(p => dig.get(p)).sort((a, b) => b - a);
+  for (const p of places) {
+    const d = dig.get(p) || 0;
+    if (d >= m) return { rule: "a", hi: p, lo: p };
+    if (d === m - 1) { let q = p - 1; while ((dig.get(q) || 0) === m - 2) q--; if ((dig.get(q) || 0) === m - 1) return { rule: "b", hi: p, lo: q }; }
+  }
+  return null;
+}
+function applyCarry(dig, m, c) {
+  if (c.rule === "a") dig.set(c.hi, dig.get(c.hi) - m); else for (let r = c.lo; r <= c.hi; r++) dig.set(r, 0);
+  dig.set(c.hi + 1, (dig.get(c.hi + 1) || 0) + 1); dig.set(c.lo - 1, (dig.get(c.lo - 1) || 0) + 1);
+}
+const toMap = r => { const d = new Map(); r.I.forEach((v, i) => d.set(r.I.length - 1 - i, v)); r.F.forEach((v, j) => d.set(-(j + 1), v)); return d; };
+// ENGINE END -----------------------------------------------------------------
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const fmt = v => v.toLocaleString("en-US");
+const g = d => (d < 10 ? String(d) : "[" + d + "]");
+const MAIN = [3, 4, 5, 6, 7, 8, 9, 10];
+let B = makeMirror(3), N = 100n;
+const name = () => B.x.toFixed(B.m < 100 ? 3 : 4);
+
+function parseWhole(src, cap) {
+  const s = src.replace(/[\s,_]/g, ""); let m, v;
+  if ((m = /^(\d{1,4})\^(\d{1,3})$/.exec(s))) v = BigInt(m[1]) ** BigInt(Math.min(+m[2], 400));
+  else if (/^\d{1,70}$/.test(s)) v = BigInt(s);
+  else throw new Error("Type a whole number, such as 100 or 10^12.");
+  if (v >= 10n ** BigInt(cap || 60)) throw new Error("Please keep it below 10^" + (cap || 60) + ".");
+  return v;
+}
+// digits as text, with an overline on a repeating block
+function inline(r, maxBlock) {
+  const f = document.createDocumentFragment(); f.append(r.I.map(g).join(""));
+  if (!r.F.length) return f;
+  f.append(".");
+  if (r.kind === "repeats") {
+    f.append(r.F.slice(0, r.start).map(g).join("")); const blk = r.F.slice(r.start), cut = maxBlock && blk.length > maxBlock;
+    f.append(el("span", "rep", (cut ? blk.slice(0, maxBlock) : blk).map(g).join("") + (cut ? "…" : "")));
+  } else f.append(r.F.map(g).join("") + (r.kind === "runs on" ? "…" : ""));
+  return f;
+}
+function table(id, head, rows) {
+  const t = $(id); t.textContent = "";
+  if (head) { const h = t.insertRow(); for (const x of head) h.append(el("th", "", x)); }
+  for (const r of rows) { const tr = t.insertRow(); if (r.cls) tr.className = r.cls; for (const x of r.cells || r) { const td = tr.insertCell(); if (x && x.mono) { td.className = "mono"; td.append(x.node); } else if (x instanceof Node) td.append(x); else td.textContent = x; } }
+}
+const mono = node => ({ mono: true, node: typeof node === "string" ? document.createTextNode(node) : node });
+
+// ---- the number explorer ----
+function renderTry() {
+  const out = $("pal"), st = $("palStatus"); let n;
+  try { n = parseWhole($("num").value); } catch (e) { out.textContent = "—"; st.textContent = e.message; st.className = "err"; $("pairs").textContent = ""; $("pairNote").textContent = ""; return false; }
+  N = n; st.className = "";
+  const r = B.expand(n), len = r.I.length + r.F.length, K = r.I.length - 1;
+  out.textContent = ""; out.className = "pal mono" + (B.m > 10 ? " wide" : "") + (len > 60 ? " small" : len > 20 ? " mid" : "");
+  r.I.forEach((d, i) => { const p = K - i, s = el("span", "dg" + (p === 0 ? " u" : ""), String(d)); s.dataset.k = p; out.append(s); });
+  if (r.F.length) { out.append(el("span", "pt", ".")); r.F.forEach((d, j) => { const s = el("span", "dg", String(d)); s.dataset.k = j + 1; out.append(s); }); }
+  out.setAttribute("aria-label", fmt(n) + " in base " + name() + " is " + r.I.map(g).join(" ") + (r.F.length ? " point " + r.F.map(g).join(" ") : ""));
+  let c = 0; for (let v = n; v > 0n; v /= BigInt(B.m)) c++;
+  st.textContent = n < BigInt(B.m) ? "A single digit: every whole number below " + B.m + " is written as itself."
+    : r.I.length + " digits before the point and " + r.F.length + " after: always one fewer. Base " + B.m + " would need " + c + (c === 1 ? " digit" : " digits") + "; this needs " + len + ".";
+  // pair values
+  const rows = [], nz = []; for (let k = K; k >= 1; k--) if (r.I[K - k]) nz.push(k);
+  const shown = nz.length > 9 ? nz.slice(0, 7) : nz, rest = nz.slice(shown.length); let total = 0n;
+  for (const k of shown) { const d = BigInt(r.I[K - k]), t = B.T(k); total += d * t; rows.push([k + (k === 1 ? " place" : " places") + " left and " + k + " right", String(d), fmt(t), fmt(d * t)]); }
+  if (rest.length) { let s = 0n; for (const k of rest) s += BigInt(r.I[K - k]) * B.T(k); total += s; rows.push(["…and " + rest.length + " more pairs", "", "", fmt(s)]); }
+  const d0 = BigInt(r.I[K]); total += d0; rows.push(["Units", String(d0), "1", fmt(d0)]);
+  rows.push({ cls: "total", cells: ["Total", "", "", fmt(total) + (total === n ? "" : " ≠ " + fmt(n))] });
+  table("pairs", ["Places", "Digit", "The pair is worth", "Adds"], rows);
+  const T = []; for (let k = 1; k <= 6; k++) T.push(fmt(B.T(k)));
+  $("pairNote").textContent = "A digit k places left of the units and its partner k places right are together worth a whole number. In base " + name() + " the pairs are worth " + T.join(", ") + " … Each is " + B.m + " times the one before, minus the one before that" + (B.m === 3 ? ". These are every other Lucas number." : ".");
+  return true;
+}
+$("pal").addEventListener("pointerover", e => { const k = e.target.dataset && e.target.dataset.k; for (const s of $("pal").children) s.classList.toggle("hl", k !== undefined && s.dataset.k === k); });
+$("pal").addEventListener("pointerleave", () => { for (const s of $("pal").children) s.classList.remove("hl"); });
+
+// ---- twins ----
+function renderTwins() {
+  const M = BigInt(B.m), rows = [];
+  for (const [a, b, label] of [[0n, 1n, "x"], [2n, 1n, "x + 2"], [1n, 2n, "2x + 1"], [M + 2n, 0n, String(B.m + 2)], [-1n, 1n, "x − 1"]]) {
+    const r = B.expand(a, b, 1n, 60), tw = B.twin(a, b), pos = B.sign(tw[0], tw[1]) > 0;
+    const dec = v => v.toFixed(3).replace("-", "−");
+    rows.push([b === 0n ? label : label + " = " + dec(B.approx(a, b)), mono(inline(r)), b === 0n ? "itself" : pos ? dec(B.approx(tw[0], tw[1])) : dec(B.approx(tw[0], tw[1])) + ", negative", pos ? mono(inline(B.expand(tw[0], tw[1]))) : "none, so the number never stops"]);
+  }
+  table("twins", ["Number", "Written", "Its twin (x swapped for 1/x)", "Twin written"], rows);
+  const t = B.m - 1, u = B.m - 2, s = [[t, t], [t, u, t], [t, u, u, t]].map(a => a.map(g).join("")).join(", ");
+  $("legalNote").textContent = "One known fact is used: a number has only one legal spelling that stops, and reversing a legal spelling gives a legal spelling. In base " + name() + " a spelling is legal when it never contains " + s + " and so on (a " + g(t) + ", any number of " + g(u) + "s, then another " + g(t) + ").";
+}
+
+// ---- counting ----
+function renderCount() {
+  const box = $("count"); box.textContent = ""; const round = new Map(); for (let k = 1; k <= 8; k++) round.set(B.T(k).toString(), k);
+  const top = Math.max(35, B.m + 14);
+  for (let n = 0; n <= top; n++) { const r = B.expand(BigInt(n)), isR = round.has(String(n)), row = el("div", isR ? "round" : ""); row.append(el("span", "n", n)); const d = el("span", "d"); d.append(inline(r)); row.append(d); if (isR) row.append(el("span", "t", "round")); box.append(row); }
+  const list = []; for (let k = 1; k <= 5; k++) list.push(fmt(B.T(k)) + " = 1" + "0".repeat(k) + "." + "0".repeat(k - 1) + "1");
+  $("roundNote").textContent = "The pair values are also the round numbers: " + list.join(", ") + " … Each is the first whole number that needs one more digit before the point, so exactly " + fmt(B.T(3)) + " whole numbers (0 to " + fmt(B.T(3) - 1n) + ") fit in three digits before the point.";
+}
+
+// ---- adding with carries ----
+function renderAdder() {
+  const t = $("adder"), note = $("adderNote"); t.textContent = ""; note.className = "small muted"; let a, b;
+  try { a = parseWhole($("addA").value, 15); b = parseWhole($("addB").value, 15); } catch (e) { note.textContent = e.message; note.className = "small err"; return; }
+  const m = B.m, da = toMap(B.expand(a)), db = toMap(B.expand(b)), d = new Map(da);
+  for (const [p, v] of db) d.set(p, (d.get(p) || 0) + v);
+  const rows = [{ lab: fmt(a), dig: da }, { lab: "+ " + fmt(b), dig: db }, { lab: "Add each column", dig: new Map(d), hl: new Set() }];
+  let c, steps = 0; const CAP = 24;
+  while ((c = nextCarry(d, m))) {
+    const hl = new Set([c.hi + 1, c.lo - 1]); for (let p = c.lo; p <= c.hi; p++) hl.add(p);
+    const lab = c.rule === "a" ? g(m) + " in a place: 1 to each side" : "Block " + Array.from({ length: c.hi - c.lo + 1 }, (_, i) => g(d.get(c.hi - i))).join("") + ": 1 above, 1 below";
+    applyCarry(d, m, c); steps++; if (steps <= CAP) rows.push({ lab, dig: new Map(d), hl });
+  }
+  const want = toMap(B.expand(a + b)); let ok = true; for (const k of new Set([...d.keys(), ...want.keys()])) if ((d.get(k) || 0) !== (want.get(k) || 0)) ok = false;
+  if (steps > CAP) rows.push({ lab: "…" + (steps - CAP) + " more carries", dig: null });
+  rows.push({ lab: "= " + fmt(a + b), dig: d, total: true });
+  let hi = 0, lo = 0; for (const r of rows) if (r.dig) for (const [p, v] of r.dig) if (v) { hi = Math.max(hi, p); lo = Math.min(lo, p); }
+  for (const r of rows) {
+    const tr = t.insertRow(); if (r.total) tr.className = "total"; tr.append(el("td", "lab", r.lab));
+    for (let p = hi; p >= lo; p--) { if (p === -1) tr.append(el("td", "pt", r.dig ? "." : "")); const v = r.dig ? r.dig.get(p) || 0 : ""; tr.append(el("td", (r.hl && r.hl.has(p) ? "hl " : "") + (v === 0 ? "z" : ""), r.dig ? String(v) : "")); }
+  }
+  note.textContent = (steps === 0 ? "No carries were needed: adding column by column already gave a legal spelling." : steps + (steps === 1 ? " carry" : " carries") + ". Each one lowers the digit total, so the carrying always ends.") + (ok ? "" : " (Check failed: please report this.)");
+}
+function renderCarryRules() {
+  const m = B.m, t = g(m - 1), u = g(m - 2);
+  $("carryRules").textContent = "In base ten, ten in a column becomes a 1 in the column to the left. Here " + B.m + " in a column becomes a 1 in the column on each side, because " + B.m + " = 10.1. A second rule clears the strings that aren't allowed: " + t + t + " becomes 100.1 (a 1 just above the block and a 1 just below it), " + t + u + t + " becomes 1000.1, and so on. Both rules are symmetric, which is why a palindrome plus a palindrome stays a palindrome.";
+}
+
+// ---- powers of m ----
+function renderPascal() {
+  const M = BigInt(B.m), rows = []; let fits = 0;
+  for (let k = 1; k <= 6; k++) { let big = 1; for (let j = 0, cb = 1; j <= k; j++) { big = Math.max(big, cb); cb = cb * (k - j) / (j + 1); } if (big < B.m) fits = k; rows.push([B.m + sup(k) + " = " + fmt(M ** BigInt(k)), mono(inline(B.expand(M ** BigInt(k)))), big < B.m ? "row " + k + " of the triangle" : "after carries"]); }
+  table("pascal", ["Power", "Written in base " + name(), ""], rows);
+  $("pascalNote").textContent = "Because " + B.m + " = x + 1/x, its powers spread out like the rows of Pascal's triangle: 1 1, then 1 2 1, then 1 3 3 1, landing on every other place. In this base that works cleanly up to " + B.m + sup(fits) + "; after that an entry reaches " + B.m + " and carries.";
+}
+const sup = n => String(n).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]).join("");
+
+// ---- fractions ----
+function renderFracs() {
+  const rows = []; let allRule = true;
+  for (let q = 2; q <= 12; q++) { const r = B.expand(1n, 0n, BigInt(q), 20000), per = r.F.length - r.start, dq = B.expand(BigInt(q)).I.length; if (r.start !== dq) allRule = false;
+    rows.push(["1/" + q, mono(inline(r, 40)), String(r.start), fmt(per)]); }
+  table("fracs", ["", "Written in base " + name(), "Run-in, digits", "Repeating block, digits"], rows);
+  $("fracNote").textContent = "The run-in before 1/q starts repeating is as long as the number of digits q has before the point" + (allRule ? " (true for every row above)" : "") + ". The length of the repeating block is the first power of x that leaves remainder 1 on dividing by q, the same rule that gives 1/7 six repeating digits in base ten." + (B.m === 3 ? " In base 2.618, for q above 2, that is half the Pisano period of q (the length of the Fibonacci numbers' cycle of remainders)." : "");
+}
+
+// ---- divisibility ----
+function renderDiv() {
+  const r = B.expand(N), K = r.I.length - 1, d0 = r.I[K], m = B.m, M = BigInt(m); let t = "";
+  if (m % 2 === 0) t += "In base " + name() + " every pair value is even, so a whole number is odd exactly when its units digit is odd. " + fmt(N) + " ends in " + d0 + ": " + (d0 % 2 ? "odd" : "even") + ". ";
+  else t += "In base " + name() + " the pair values are a mix of odd and even, so the units digit does not show odd or even: " + m + " (odd) is written 10.1 and " + (m + 1) + " (even) is written 11.1. ";
+  const terms = []; let R = 0; for (let k = 0; k <= K; k += 2) { const d = r.I[K - k]; if (!d && k) continue; const w = k === 0 ? 1 : k % 4 === 2 ? -2 : 2; R += w * d; terms.push((k === 0 ? "" : w < 0 ? " − 2×" : " + 2×") + d); }
+  const rem = ((R % m) + m) % m;
+  t += "The remainder on dividing by " + m + " comes from every second digit: units, minus twice the digit two places up, plus twice the digit four places up, and so on. For " + fmt(N) + ": " + (terms.length > 8 ? terms.slice(0, 8).join("") + " …" : terms.join("")) + " = " + R + ", which leaves " + rem + ". Check: " + fmt(N) + " = " + m + " × " + fmt(N / M) + " + " + (N % M) + ".";
+  $("divLive").textContent = t;
+}
+
+// ---- static tables ----
+table("primes", ["Units digit", "1", "3", "5", "7", "9"], [["Primes", "20.5%", "20.3%", "20.6%", "20.3%", "18.3%"], ["Others", "20.4%", "20.4%", "20.4%", "20.4%", "18.4%"]]);
+table("primes2", ["Units digit", "0", "1", "2"], [["Primes", "44.7%", "27.6%", "27.7%"], ["Others", "44.7%", "27.6%", "27.6%"]]);
+const V = ok => el("span", "verdict", ok ? "✓ Held" : "✗ Failed");
+table("pred", ["Prediction", "What happened", ""], [
+  ["Reversing the digits of a stopping number gives its twin", "26,240 numbers a + b·x in eight bases; 15,618 stop; no exceptions", V(1)],
+  ["A number stops exactly when it and its twin are both positive", "No exceptions in the same 26,240", V(1)],
+  ["Whole numbers are exactly the palindromes", "Every legal palindrome listed in order gives 0, 1, 2, 3 … with none missing (up to 12,098 by brute force; to 200,000 in all eight bases)", V(1)],
+  ["Pair values are whole, and are the round numbers 10…0.0…01", "No exceptions", V(1)],
+  ["Two carry rules, both symmetric, always finish the job", "4,400 sums and products, 146,818 carries, all correct", V(1)],
+  ["Powers of m are rows of Pascal's triangle; 100,000 in base 9.899 is 105102.01501", "All 27 rows that fit, and the hand-worked case", V(1)],
+  ["Odd and even show in the units digit when m is even, and not when m is odd", "No exceptions below 100,000", V(1)],
+  ["No fraction stops or repeats from the first digit; all repeat in the end", "8,808 fractions; longest repeating block 150 digits", V(1)],
+  ["Only these bases; and it carries on above 10", "8 of the survey's 11,044; m = 11 to 120: 223,905 numbers, all palindromes", V(1)],
+  ["Whole numbers use each digit as often as a typical number, within half a percentage point", "Missed: gaps of 0.60 points in base 2.618 and 0.82 in base 9.899, for whole numbers near 10⁴⁰. The cause is the first digit, which is never 0 and which a palindrome shows twice. With 400-digit numbers the gaps fall to 0.07 and 0.31", V(0)],
+  ["Beyond odd and even, the units digit says nothing about primes", "Chance of a mismatch this big: 55% in base 9.899, 98% in base 2.618", V(1)],
+  ["The repeating block of 1/q is as long as the first power of x leaving remainder 1", "792 of 792 cases", V(1)],
+  ["A mirror base needs about twice the digits of base m (2.28 times for 2.618)", "2.27 and 1.99 measured against 2.28 and 2.01 predicted", V(1)],
+]);
+
+// ---- controls ----
+for (const m of MAIN) { const b = el("button", "chip mono", makeMirror(m).x.toFixed(3)); b.type = "button"; b.dataset.m = m; b.title = "x = " + m + " − 1/x"; b.onclick = () => { $("mIn").value = ""; setBase(m); }; $("baseChips").append(b); }
+for (const s of ["7", "100", "2026", "1,000,000", "10^12", "123456789", "10^30"]) { const b = el("button", "chip mono", s); b.type = "button"; b.onclick = () => { $("num").value = s; renderTry() && renderDiv(); }; $("numChips").append(b); }
+function setBase(m) {
+  B = makeMirror(m); for (const c of $("baseChips").children) c.classList.toggle("on", +c.dataset.m === m);
+  renderTry(); renderTwins(); renderCount(); renderCarryRules(); renderAdder(); renderPascal(); renderFracs(); renderDiv();
+}
+$("num").addEventListener("input", () => { renderTry() && renderDiv(); });
+$("mIn").addEventListener("input", () => { const v = $("mIn").value.trim(); if (/^\d{1,4}$/.test(v) && +v >= 3 && +v <= 1000) setBase(+v); });
+$("addA").addEventListener("input", renderAdder); $("addB").addEventListener("input", renderAdder);
+(function theme() { const b = $("themeBtn"), root = document.documentElement, dark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches, label = () => (b.textContent = dark() ? "Light" : "Dark"); b.onclick = () => { root.dataset.theme = dark() ? "light" : "dark"; label(); }; matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label); label(); })();
+setBase(3);
+</script>
+</body>
+</html>

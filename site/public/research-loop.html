@@ -322,9 +322,18 @@
           <tr id="result-27"><td><a href="https://github.com/PolyLabs-research/research-loop/blob/main/examples/ring-machines/README.md">Ring machines</a></td><td>Does the same method work on eleven small machines?</td><td><span class="badge gold">five of six held</span> All 66 predictions that could be checked at new sizes were right. One further prediction could not be verified in time. The nearest measured size would have given five correct answers. The method reached fewer targets than predicted within the time allowed.</td></tr>
           <tr id="result-28"><td><a href="#lab-go">Adaptive testing</a></td><td>Can the loop choose where to measure next?</td><td><span class="badge ok">five checks passed</span> 125 correct settlements against 93 for the fixed plan. For all 48 questions with local features such as a narrow peak or a jump, the loop concluded that none of its laws fit.</td></tr>
           <tr id="result-29"><td><a href="https://github.com/PolyLabs-research/research-loop/blob/main/examples/settling-times-go/README.md">Settling times</a></td><td>Can it estimate settling times at fifteen grid sizes from 8 to 512?</td><td><span class="badge gold">two of four held</span> The largest errors were 6.0% for the triangle rule and 7.2% for the square rule. The triangle received a logarithmic fit despite the prediction that no law would fit. The square’s 5.1% band was too narrow.</td></tr>
+          <tr id="result-30"><td><a href="#no-law">When no formula fits</a></td><td>Did the curve stay within the promised 10%?</td><td><span class="badge gold">302 of 308</span> Six misses among the questions where the loop made this claim.</td></tr>
+          <tr id="result-31"><td><a href="https://github.com/PolyLabs-research/research-loop/blob/main/docs/findings.md">Fresh measurements</a></td><td>Were at most 3% of the findings wrong somewhere?</td><td><span class="badge bad">failed</span> 18 of 272 findings, or 6.6%.</td></tr>
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section class="prose" id="no-law" aria-labelledby="estimate-title">
+    <h2 id="estimate-title">What can we say when no formula fits?</h2>
+    <p>On 400 simulated questions, the loop said it knew the answer to within 10% on 308. That claim held at every setting it covered on 302. In one of the six misses a narrow feature fell between two measurements. The estimate there was off by a factor of 1.84.</p>
+    <p>A <a href="https://github.com/PolyLabs-research/research-loop/blob/main/docs/lines-results.md">comparison using the same run budget</a> found no clear advantage over well-chosen fixed plans. This experiment measured how closely the loop traced a curve. The <a href="#lab-go">earlier benchmark</a> counted the questions it could settle.</p>
+    <p>Could fresh measurements catch the errors? In a <a href="https://github.com/PolyLabs-research/research-loop/blob/main/docs/findings.md">separate test</a>, 18 of 272 findings were wrong somewhere. That is 6.6%, above the predicted ceiling of 3%.</p>
   </section>
 
   <section class="prose" aria-labelledby="rl-next-title">

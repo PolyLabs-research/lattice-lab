@@ -150,6 +150,17 @@ reads the values and labels from the table. Check the captions and the scale in
 the torus, still moving on the Klein bottle and stationary on the flat sheet.
 At generation 400 it should also return on the Klein bottle.
 
+## Prime gaps, sequences and non-integer bases
+
+The 13 pages in `public/assets/studies/` run in the browser without a server-side calculation. They are byte-for-byte copies of the following releases.
+
+- [Base 2.618 v1.0.0](https://github.com/PolyLabs-research/base-2618/tree/v1.0.0) supplies the six HTML files from the repository root. Keep their names together so their relative links work.
+- [Golden Spectrum v0.27.0](https://github.com/tripptytrip/golden-spectrum/tree/v0.27.0) supplies the decoder, repair and geometry pages from GS14, GS15 and GS17. Each `prime-gaps/prime-*/viewer/standalone.html` uses the study folder name here, for example `prime-selection.html`.
+
+The links appear on [Digit maps](src/digit-maps.html), [Emergent Mathematics](src/emergent-mathematics.html) and [Golden Spectrum](src/golden-spectrum.html). Run `sha256sum -c study-pages.sha256` inside `site/` to compare the hosted copies with those releases. When updating a study, verify it in the original repository and record the new tag and checksum here.
+
+Run `node check_study_pages.cjs http://127.0.0.1:8000` with Playwright and Chromium installed and the preview running. It follows the links into each study and exercises a control at 390 and 1,240 pixels. Pass the live origin to run the same checks after deployment.
+
 ## The nightly review
 
 Every night at about 2:40 UK time a scheduled Claude Code session checks the site against each

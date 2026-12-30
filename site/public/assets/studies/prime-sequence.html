@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What is the first check worth? · The PolyLabs Experiments</title>
+<style>
+:root{
+ --ink:#10363b;--paper:#f7f7ef;--card:#fffefa;--green:#006754;--lime:#d1f585;
+ --line:#bdcec7;--soft:#e6efe8;--muted:#415f63;--peach:#ffb287;--ice:#96dbfa;
+ --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;width:min(1110px,93%);font:16px/1.45 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main{margin-bottom:1.4rem}
+header,footer,.row,.actions,.pair-h,.price,.markline{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,footer,.row,.pair-h,.markline{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid var(--line);font-size:1.14rem;letter-spacing:-.035em}
+header b{display:flex;align-items:center;gap:.5rem}
+footer{color:var(--muted);padding:1.2rem 0 1.8rem;font-size:.86rem;border-top:1px solid var(--line)}
+.mark,small{font:650 .77rem/1.34 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.mark{color:var(--green)}
+h1,h2,h3{font:400 clamp(1.55rem,3vw,2.15rem)/1.13 Georgia,serif;margin:.32em 0;letter-spacing:-.037em;text-wrap:balance}
+h1{font-size:clamp(2.25rem,5.4vw,4.3rem);margin:.39em 0 .12em}
+h3{font-size:1.48rem}
+p{margin:.48em 0 .9em;max-width:82ch}
+#lead{font-size:1.11rem;color:var(--muted);max-width:81ch}
+button{font:650 .94rem/1.25 system-ui,sans-serif;min-height:44px;cursor:pointer;padding:.6rem .82rem;border:1px solid #8da7a3;background:var(--card);color:var(--ink);border-radius:9px}
+button:disabled{cursor:default}
+button:not(:disabled):hover,button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+:focus-visible{outline:3px solid #df6b25;outline-offset:3px}
+#prices{margin:1.28rem 0 1rem}
+.price strong{font-size:.95rem}
+#restart{display:flex;align-items:center;gap:.43rem}
+#restart svg{flex:none}
+.shell{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+section{min-width:0;padding:clamp(18px,2.3vw,29px)}
+section p{font-size:.96rem}
+#records>p{color:var(--muted)}
+#records .box{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin:.8rem 0}
+.box.active{background:#f1f8e7;border-color:var(--green)!important}
+.pair-h strong{font-size:1.04rem;display:flex;align-items:center;gap:.55rem}
+.pair-h em{font:700 .8rem var(--mono);font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;background:var(--ink);border-radius:50%;color:#fff}
+.prob{font:650 1.05rem var(--mono);color:var(--green)}
+.bar{height:7px;background:var(--soft);margin:.76rem 0 .67rem;border-radius:5px;overflow:hidden}
+.bar i{display:block;width:50%;height:100%;background:var(--green);transition:width .22s ease-out}
+.profile{display:grid;grid-template-columns:1fr 14% 14% 16%;align-items:center;gap:4px;text-align:center;padding:.36rem 0;border-top:1px solid #dbe5df;font:600 .9rem var(--mono);min-height:32px}
+.profile span:first-child{text-align:left}
+.profile span:last-child{text-align:right}
+.profile.labels{font-size:.78rem;color:var(--muted);border:0}
+.profile .symbol{font-weight:bold;font-size:1.07rem;line-height:1}
+.profile .symbol.yes{color:var(--green)}
+.profile.off{color:#6d7a79}
+.profile.off span:first-child{text-decoration:line-through}
+.profile.reveal{background:var(--lime);border-radius:4px;outline:3px solid var(--lime)}
+#records .key{font-size:.84rem;margin-bottom:.2rem}
+#play{background:var(--ink);color:var(--card)}
+#play .mark{color:#c3e6dc}
+#play .markline{gap:.4rem}
+#spent{font:600 .86rem var(--mono);background:#30555a;color:white;border-radius:6px;padding:.35rem .52rem}
+#play p{color:#dcecea;font-size:.94rem}
+#play button:focus-visible{outline-color:var(--peach)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.68rem}
+.tools button{background:#264d52;color:#fff;border-color:#88ada7;text-align:left;padding:.8rem .9rem}
+.tools button:not(:disabled):hover{background:#3c6b67}
+.tools button[data-used=true]{background:#e4f2d0;color:var(--ink);border-color:#e4f2d0}
+.tools button strong,.tools button span{display:block}
+.tools button span{font:600 .76rem var(--mono);margin-top:.36rem;color:#c7e3de}
+.tools button[data-used=true] span{color:var(--green)}
+#tools #gauge{margin-top:.68rem;width:100%}
+#tools #gauge span{color:var(--peach)}
+#tools #gauge[data-used=true]{background:#ffe0bd;border-color:#ffe0bd}
+#tools #gauge[data-used=true] span{color:#713811}
+#play #trail{font:600 .82rem/1.4 var(--mono);color:var(--ice);margin-top:1rem}
+#play #message{min-height:2.85em}
+#answers{border-top:1px solid #486d71;padding-top:.68rem}
+#answers h3{margin-bottom:.55em}
+#answers button{color:var(--ink);background:var(--lime);border-color:var(--lime)}
+#answers button:not(:disabled):hover{background:white;border-color:white}
+#receipt{border-top:1px solid #66888b;padding-top:.6rem}
+#receipt h3{margin-bottom:.3rem}
+#receipt span{color:var(--lime);font:650 1.14rem var(--mono)}
+#receipt p{margin:.4rem 0 .8rem}
+#receipt button{color:#fff;border-color:#c3e6dc;background:transparent}
+#receipt button:hover{background:white;color:var(--ink)}
+#guide{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:1.05rem;padding:0 clamp(18px,2.3vw,29px)}
+summary{font-weight:650;padding:.75rem 0;cursor:pointer}
+#guide summary{padding:1.07rem 0}
+#guide >p{font-size:.95rem;color:var(--muted)}
+#guide strong{color:var(--green)}
+details{margin:.78rem 0 0}
+details p{color:var(--muted);font-size:.95rem}
+#scoreboard,.breakdown{max-width:750px;display:grid;gap:.45rem}
+.score,.breakrow{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:.38rem;padding:.55rem .82rem;background:#f1f5f0;border-radius:7px;font-size:.95rem}
+.score span:not(:first-child){text-align:right}
+.score.top{background:var(--lime)}
+.score.head,.breakrow.head{font-size:.82rem;font-weight:650;color:var(--muted);background:transparent;padding-top:.08rem;padding-bottom:.08rem}
+#recommend{margin-bottom:1.13rem}
+.breakrow{grid-template-columns:.7fr 1.6fr 1.6fr;overflow-wrap:anywhere}
+.breakrow.priceOn{background:#d7eae4;outline:1px solid #65988d}
+#comparison{margin-bottom:1.2rem}
+@media(max-width:895px){
+ body{max-width:630px}
+ .shell{grid-template-columns:1fr}
+}
+@media(max-width:580px){
+ body{width:94%}
+ header{gap:5px;padding:13px 0}
+ small,.mark{font-size:.69rem}
+ #lead{font-size:1rem}
+ section{padding:15px}
+ section p{font-size:.92rem}
+ #records .box{padding:.72rem}
+ #prices,.price{gap:.45rem}
+ .price{flex:1}
+ .price strong{width:100%}
+ .price button{flex:1;padding:.44rem}
+ #restart{align-self:flex-end;font-size:.82rem;padding:.48rem}
+ .tools button{font-size:.88rem;padding:.72rem}
+ .tools button span{font-size:.7rem}
+ .profile{font-size:.8rem}
+ .profile.labels{font-size:.73rem}
+ .score,.breakrow{padding:.48rem .52rem;font-size:.85rem}
+ .score.head,.breakrow.head{font-size:.75rem}
+ #guide{padding:0 .97rem}
+}
+@media(max-width:380px){
+ #prices{display:block}
+ .price button{padding:.3rem}
+ #restart{margin-top:.45rem;width:100%;justify-content:center}
+ section{padding:12px}
+ #records .box{padding:.55rem}
+ .profile{font-size:.72rem;gap:2px}
+ .tools button{font-size:.83rem;padding:.67rem .42rem}
+ #answers button{font-size:.82rem;padding:.45rem .28rem}
+ #play .markline{gap:.2rem}
+ #spent{font-size:.77rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.exercises{display:flex;gap:.3rem;background:#e3ebe3;width:fit-content;border-radius:12px;padding:4px;margin-top:1.1rem}
+.exercises button{background:transparent;border-color:transparent;letter-spacing:-.015em}
+.exercises button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+#routeTools{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}
+.routing .profile{grid-template-columns:minmax(0,1fr) 11% 11% 11% 15%}
+#routeReport{margin-top:1.05rem;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+#routeReport p{max-width:88ch}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.paths article{border:1px solid var(--line);padding:1rem;border-radius:12px}
+.paths strong{display:block;font:650 .94rem/1.4 var(--mono)}
+.paths article.live{background:#eff9da;border-color:var(--green)}
+.paths article span{display:block;font:650 .8rem/1.4 var(--mono);color:var(--green)}
+.paths p{margin:.3rem 0 0}
+#routeReport .key{color:var(--muted);margin-bottom:0}
+@media(max-width:580px){
+ .paths{grid-template-columns:1fr}
+ .exercises{display:grid;width:100%;grid-template-columns:1fr 1fr}
+ .exercises button{font-size:.86rem;padding:.35rem .15rem}
+ #routeTools{gap:.4rem}
+ #routeTools button{padding:.65rem .38rem;font-size:.82rem}
+ .routing .profile{font-size:.78rem;gap:2px}
+}
+@media(max-width:380px){
+ .routing .profile{font-size:.68rem}
+ .routing .profile.labels{font-size:.64rem}
+ #routeTools button{font-size:.77rem}
+}
+</style>
+</head>
+<body>
+<header>
+ <b><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><path d="M5 21L14 5L23 21H5Z" fill="none" stroke="#006754" stroke-width="2"/><g fill="#006754"><circle cx="5" cy="21" r="4"/><circle cx="23" cy="21" r="4"/></g><circle cx="14" cy="5" r="4" fill="#d1f585" stroke="#006754" stroke-width="1.5"/></svg>The PolyLabs Experiments</b>
+ <small>Prime pairs · 243</small>
+</header>
+<main>
+<div class="exercises" role="group" aria-label="Choose a challenge. Switching starts a new round.">
+ <button id="exercise1" aria-pressed="true">The 80% gauge</button>
+ <button id="exercise2" aria-pressed="false">Which check next?</button>
+</div>
+<h1>What is the first check worth?</h1>
+<p id="lead">Two primes are 42 apart. Look 12 and 38 steps beyond the first prime. Do these numbers match (both prime or both composite) or differ? You win one point for a correct answer and pay for every check.</p>
+<div id="prices" class="row">
+ <div class="price" role="group" aria-label="Cost per check. Changing the price starts a new round.">
+  <strong>Price per check</strong>
+  <button data-rate="0" aria-pressed="true">0.08</button>
+  <button data-rate="1" aria-pressed="false">0.24</button>
+  <button data-rate="2" aria-pressed="false">0.32</button>
+ </div>
+ <strong id="routePrice" hidden>Price per check · 0.08</strong>
+ <button id="restart"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path d="M3 6A8 8 0 1 1 2 12M3 2V7H8" stroke="currentColor" fill="none" stroke-width="2"/></svg>New round</button>
+</div>
+<div class="shell">
+ <section id="records" aria-labelledby="rtitle">
+  <div class="mark">01 · Four archive records</div>
+  <h2 id="rtitle">Which row is hidden?</h2>
+  <p>Each row starts equally likely. A tick means prime, a dash means composite. The bars show the chance of each explanation given your checks.</p>
+  <div id="rows"></div>
+  <p class="key" id="note">The four pairs are real. The gauge is simulated. Changing the price starts a new round.</p>
+ </section>
+ <section id="play" aria-labelledby="ptitle">
+  <div class="markline"><div class="mark">02 · Your decision</div><span id="spent"></span></div>
+  <h2 id="ptitle">Spend or answer?</h2>
+  <p id="instruction">Each archive check gives an exact reply. The simulated gauge predicts whether the replies match. It is right 80% of the time.</p>
+  <div id="tools" class="tools">
+   <div class="two">
+    <button id="check12" data-action="0"><strong>Check +12</strong><span>Archive</span></button>
+    <button id="check38" data-action="1"><strong>Check +38</strong><span>Archive</span></button>
+   </div>
+   <button id="gauge" data-action="2"><strong>Ask the gauge</strong><span>Simulated · 80% reliable</span></button>
+  </div>
+  <div id="routeTools" class="tools" hidden>
+   <button id="route6" data-action="0"><strong>Check +6</strong><span>Archive</span></button>
+   <button id="route12" data-action="1"><strong>Check +12</strong><span>Archive</span></button>
+   <button id="route20" data-action="2"><strong>Check +20</strong><span>Archive</span></button>
+  </div>
+  <div aria-live="polite" aria-atomic="true">
+   <div id="trail"></div>
+   <p id="message"></p>
+  </div>
+  <div id="answers">
+   <h3>Stop and answer</h3>
+   <div class="two"><button id="match">A · They match</button><button id="differ">B · They differ</button></div>
+  </div>
+  <div id="receipt" hidden role="status" tabindex="-1">
+   <div class="row"><h3 id="verdict"></h3><span id="score"></span></div>
+   <p id="reveal"></p><button id="again">Play again</button>
+  </div>
+ </section>
+</div>
+<section id="routeReport" hidden aria-labelledby="routeTitle">
+ <div class="mark">03 · What the researcher learned</div>
+ <h2 id="routeTitle">Start with +20. Let the reply choose the second check.</h2>
+ <p>Either result at +20 leaves one row in each group. Look at the other two columns in those remaining rows. Which column still varies? The highlighted path shows what the researcher would do on your row.</p>
+ <div class="paths">
+  <article id="compositePath">
+   <strong>+20 composite → check +12</strong>
+   <p>Both rows have a composite at +6. At +12, a composite means group A and a prime means group B.</p>
+   <span hidden>Your row</span>
+  </article>
+  <article id="primePath">
+   <strong>+20 prime → check +6</strong>
+   <p>Both rows have a composite at +12. At +6, a composite means group B and a prime means group A.</p>
+   <span hidden>Your row</span>
+  </article>
+ </div>
+ <p><b>The meaning of a prime flips.</b> The group labels were assigned for this challenge. A prime on the second check points to B on the first path and A on the second.</p>
+ <div class="breakdown" id="routeStats">
+  <div class="breakrow head"><span>Checks</span><span>Plan</span><span>Expected score</span></div>
+  <div class="breakrow"><span>1</span><span>Best single check</span><span>0.75 − 0.08 = 0.67</span></div>
+  <div class="breakrow"><span>2</span><span>Any fixed pair shown</span><span>0.75 − 0.16 = 0.59</span></div>
+  <div class="breakrow priceOn"><span>2</span><span>Choose after +20</span><span>1.00 − 0.16 = 0.84</span></div>
+ </div>
+ <p>Any two of the three displayed columns chosen in advance leave two rows from opposite groups with identical replies. You can get two rows right for sure and must guess between the other two. That caps accuracy at 75%. Choosing the second check after the first reply resolves all four.</p>
+ <p class="key">Across 239 four-row tasks of this kind on fresh records, the trained researcher reached the best expected score on 238. A planner that checked two steps ahead reached it on all 239. Those counts describe assigned tasks on real prime data.</p>
+</section>
+<details id="guide">
+ <summary>What should I do next? Compare expected scores</summary>
+ <h2 id="evalTitle">The value of each choice</h2>
+ <p id="interpret"></p>
+ <div id="scoreboard"></div>
+ <p id="recommend"></p>
+</details>
+<details id="study">
+ <summary>Compare the trained researcher with the best first move</summary>
+ <p>These are opening decisions for this four-record example. The researcher’s choices come from the saved experiment. The best moves come from checking every possible sequence of replies.</p>
+ <div class="breakdown" id="comparison"></div>
+ <p>Paying for both exact checks yields certainty. Asking only the gauge gives 80% accuracy. Answering without any evidence gives a 50% chance. The three expected scores are 1 − 2 × price, 0.80 − price and 0.50.</p>
+</details>
+<details id="explainGauge">
+ <summary>Why does the first archive check leave the odds unchanged?</summary>
+ <p>Looking at the +12 column, each explanation contains one prime and one composite. The same holds for +38. After the first archive check alone, one row remains possible in each box. On its own the answer does not favour either box. It makes the other archive check decisive.</p>
+ <p>With these prices, buying the pair is best at 0.08. The gauge alone wins at 0.24, and a guess wins at 0.32. A check can supply useful knowledge yet cost more than that knowledge is worth.</p>
+ <p>The gauge makes a fresh simulated prediction each round. Its mistakes are independent of the row once the explanation is fixed. Each check can be bought only once and every check refers to the same hidden row.</p>
+</details>
+</main>
+<footer><span>PolyLabs Research · 30 December 2026</span><span>Offline experiment</span></footer>
+<script>
+'use strict';
+const data={"picks":["+12 or +38","Gauge","Answer now"]};
+const prices=[.08,.24,.32];
+const exercises=[
+ {
+  centres:[179827871681,179860304081,179126731241,179534298401],
+  replies:[[0,0],[1,1],[1,0],[0,1]],offsets:['+12','+38'],
+  labels:['They match','They differ'],names:['Check +12','Check +38','Ask gauge']
+ },
+ {
+  // probe.json routing, ordered by assigned class A (0), B (1).
+  centres:[159195420401,159925750001,159142927961,159708979601],
+  replies:[[0,0,0],[1,0,1],[0,1,0],[0,0,1]],offsets:['+6','+12','+20'],
+  labels:['Group A','Group B'],names:['Check +6','Check +12','Check +20']
+ }
+];
+let routing=false,centres,replies,offsets,names,labels,worlds;
+const $=key=>document.getElementById(key);
+const archive=bit=>bit?'prime':'composite';
+const rounded=n=>Math.abs(n)<1e-8?'0.00':n.toFixed(2).replace('-','−');
+const percent=x=>Math.round(x*100)+'%';
+const idOf=i=>Number(i>=2);
+const shown=action=>!routing&&action===2?labels[gaugeLabel]:archive(replies[hiddenIndex][action]);
+const defaultCopy={title:document.querySelector('h1').textContent,lead:$('lead').textContent,instruction:$('instruction').textContent};
+function chooseExercise(isRoute){
+ routing=isRoute;
+ ({centres,replies,offsets,names,labels}=exercises[Number(routing)]);
+ for(const key of ['tools','study','explainGauge'])$(key).hidden=routing;
+ for(const key of ['routePrice','routeTools'])$(key).hidden=!routing;
+ document.querySelector('.price').hidden=routing;
+ document.querySelector('main').classList.toggle('routing',routing);
+ document.querySelector('h1').textContent=routing?'Which check comes next?':defaultCopy.title;
+ $('lead').textContent=routing?'One row is hidden. Find its group using as few checks as you can. You earn one point for the right group and pay 0.08 for each check. The primes are real. We assigned the groups for this challenge.':defaultCopy.lead;
+ $('instruction').textContent=routing?'Each check tells you whether the number that many steps after the first prime is itself prime. You can choose again after every reply.':defaultCopy.instruction;
+ $('match').textContent=routing?'Group A':'A · They match';
+ $('differ').textContent=routing?'Group B':'B · They differ';
+ $('exercise1').setAttribute('aria-pressed',String(!routing));
+ $('exercise2').setAttribute('aria-pressed',String(routing));
+ $('guide').open=false;
+ worlds=routing?replies.map((r,i)=>({i,w:1,r})):centres.flatMap((_,i)=>[0,1].map(g=>({i,g,w:idOf(i)===g?4:1,r:[...replies[i],g]})));
+ draw(0);
+}
+const sum=xs=>xs.reduce((total,s)=>total+s.w,0);
+const mass=(xs,k)=>xs.reduce((total,s)=>total+(s.i===k?s.w:0),0);
+const posterior=xs=>centres.map((_,k)=>mass(xs,k)/sum(xs));
+let hiddenIndex,gaugeLabel,taken,rate,finished;
+function branch(xs,action,reply){return xs.filter(s=>s.r[action]===reply)}
+// Include sunk expense so all values are expected scores for the whole round.
+function options(xs,actions,price){
+ const prob=posterior(xs);
+ const spent=(3-actions.length)*price;
+ const stop=Math.max(prob[0]+prob[1],prob[2]+prob[3])-spent;
+ const rows=[{choice:-1,now:stop,later:stop}];
+ for(const action of actions){
+  let now=0,later=0;
+  const next=actions.filter(t=>t!==action);
+  for(const bit of [0,1]){
+   const b=branch(xs,action,bit);
+   if(!b.length)continue;
+   const r=options(b,next,price),p=sum(b)/sum(xs);
+   now+=p*r[0].later;
+   later+=p*Math.max(...r.map(q=>q.later));
+  }
+  rows.push({choice:action,now,later});
+ }
+ return rows;
+}
+function visible(){
+ const w=worlds.filter(x=>taken.every(k=>x.r[k]===(!routing&&k===2?gaugeLabel:replies[hiddenIndex][k])));
+ return {w,prob:posterior(w),left:[0,1,2].filter(k=>!taken.includes(k))};
+}
+function draw(k){
+ rate=k;
+ hiddenIndex=Math.floor(4*Math.random());
+ gaugeLabel=routing?null:idOf(hiddenIndex)^(Math.random()<.8?0:1);
+ taken=[];
+ finished=false;
+ render();
+}
+function card(which,prob){
+ const pct=percent(prob[which*2]+prob[which*2+1]);
+ const name=labels[which];
+ const records=[2*which,2*which+1].map(i=>{
+  const cells=replies[i].map(t=>'<span class="symbol '+(t?'yes':'')+'" aria-label="'+archive(t)+'">'+(t?'✓':'–')+'</span>').join('');
+  return '<div class="profile'+(prob[i]===0?' off':'')+(finished&&hiddenIndex===i?' reveal':'')+'"><span>'+centres[i].toLocaleString('en-GB')+'</span>'+cells+'<span>'+percent(prob[i])+'</span></div>';
+ }).join('');
+ return '<div class="box'+(pct==='100%'?' active':'')+'"><div class="pair-h"><strong><em>'+(which?'B':'A')+'</em>'+name+'</strong><span class="prob" id="prob'+which+'">'+pct+'</span></div><div class="bar"><i style="width:'+pct+'"></i></div><div class="profile labels"><span>First prime</span>' + offsets.map(k=>'<span>'+k+'</span>').join('') + '<span>Share</span></div>'+records+'</div>';
+}
+function recommend(rows,prob){
+ const best=Math.max(...rows.map(x=>x.later));
+ const top=rows.filter(x=>Math.abs(x.later-best)<1e-8);
+ const p=prob[0]+prob[1];
+ const stop=p>.5?'A':p<.5?'B':'either';
+ const next=top[0].choice===-1?'Answer '+stop:top.map(x=>names[x.choice]).join(' or ');
+ $('recommend').replaceChildren();
+ const winner=document.createElement('strong');
+ winner.textContent=next+'. ';
+ $('recommend').append(winner,'Best expected score '+rounded(best)+' for the whole round. ');
+ const cells=(a,b,c)=>'<span>'+a+'</span><span>'+b+'</span><span>'+c+'</span>';
+ const panel=document.createElement('div');
+ panel.className='score head';
+ panel.innerHTML=cells('Choice','Answer directly after','Allow later checks');
+ $('scoreboard').replaceChildren(panel);
+ for(const r of rows){
+  const row=document.createElement('div');
+  row.className='score'+(top.includes(r)?' top':'');
+  row.dataset.action=r.choice;
+  row.innerHTML=cells(r.choice===-1?'Answer now':names[r.choice],rounded(r.now),rounded(r.later));
+  $('scoreboard').append(row);
+ }
+ if(routing){
+  const message=taken.length===0?'The only check that leaves your chance of guessing unchanged lets you choose the right follow-up.':
+   top[0].choice===-1?'All remaining rows are in the same group.':
+   top[0].now===top[0].later?'This check separates the remaining groups.':
+   'You may still need another check after this one.';
+  $('recommend').append(message);
+  return;
+ }
+ if(taken.length===0){
+  const why=[
+   'The 80% gauge looks best if you will answer after just one check. Starting with either archive check lets you use its partner next and reach certainty.',
+   'At this price the extra accuracy from buying both archive checks cannot pay for the second one. Use the gauge and answer.',
+   'The gauge still improves accuracy. Its price exceeds the gain, so a guess earns more on average.'
+  ];
+  $('recommend').append(why[rate]);
+ }else if(top[0].choice===-1){
+  $('recommend').append('No further reading is worth its price given the evidence so far.');
+ }else if(taken.length===1&&taken[0]===2){
+  $('recommend').append('Buying both exact checks is still worth the price. The first alone leaves the odds unchanged.');
+ }else if(top[0].choice<2){
+  $('recommend').append('Buying the remaining archive check will now settle the answer.');
+ }else{
+  $('recommend').append('The gauge provides enough information to justify its price.');
+ }
+}
+function render(){
+ const {w,prob,left}=visible();
+ const price=prices[rate],spent=price*taken.length;
+ const a=prob[0]+prob[1];
+ $('rows').innerHTML=card(0,prob)+card(1,prob);
+ $('note').textContent=finished?'The highlighted row was hidden. The bars show your evidence just before the decision.':routing?'All four pairs are 42 apart. Three other archive checks (+8, +26 and +30) are composite in every row and omitted here. Row shares are rounded.':'The four pairs are real. The gauge is simulated. Changing the price starts a new round.';
+ for(const b of document.querySelectorAll('[data-rate]'))b.setAttribute('aria-pressed',String(+b.dataset.rate===rate));
+ for(const [k,r] of [...document.querySelectorAll('#comparison .breakrow:not(.head)')].entries())r.classList.toggle('priceOn',rate===k);
+ $('spent').textContent=rounded(spent)+' spent';
+ $('routeReport').hidden=!routing||!finished;
+ const selectedTools=routing?'routeTools':'tools';
+ for(const b of $(selectedTools).querySelectorAll('button')){
+  const k=+b.dataset.action,used=taken.includes(k);
+  b.disabled=used||finished;
+  b.dataset.used=used;
+  b.children[0].textContent=names[k];
+  b.children[1].textContent=used?shown(k):routing?'Archive':k===2?'Simulated · 80% reliable':'Exact archive reply';
+ }
+ $('answers').hidden=finished;
+ $('receipt').hidden=!finished;
+ $('trail').textContent=taken.length?'Your checks · '+taken.map(k=>offsets[k]||'Gauge').join(' → '):'No checks bought';
+ $('message').textContent=a===0||a===1?'The archive replies settle the question.':a===.5?(routing?'Both groups remain equally likely.':'Both explanations remain equally likely.'):(a>.5?'A leads':'B leads')+' with a probability of '+percent(Math.max(a,1-a))+'.';
+ $('guide').querySelector('summary').textContent=finished?'Review expected scores before your answer':'What should I do next? Compare expected scores';
+ $('evalTitle').textContent=finished?'Just before you answered':'The value of each choice';
+ $('interpret').textContent='Both columns include all prices paid. The first gives the expected score if you take that action and choose the more likely answer straight away. The second allows the best further checks. Green marks the best plan.';
+ recommend(options(w,left,price),prob);
+}
+function spend(k){
+ if(finished||taken.includes(k))return;
+ taken.push(k);
+ render();
+ if(!visible().left.length)$('match').focus({preventScroll:true});
+}
+function finish(guess){
+ if(finished)return;
+ const hit=guess===idOf(hiddenIndex);
+ const score=Number(hit)-taken.length*prices[rate];
+ finished=true;
+ $('verdict').textContent=hit?'Correct':'Incorrect';
+ $('score').textContent='Score '+rounded(score);
+ if(routing){
+  const branch=replies[hiddenIndex][2];
+  const active=branch?'primePath':'compositePath';
+  for(const path of ['primePath','compositePath']){
+   $(path).classList.toggle('live',path===active);
+   $(path).querySelector('span').hidden=path!==active;
+  }
+  const via=branch?0:1;
+  $('reveal').textContent=centres[hiddenIndex].toLocaleString('en-GB')+' belongs to '+labels[idOf(hiddenIndex)]+'. The researcher checked +20 ('+shown(2)+'), then '+offsets[via]+' ('+shown(via)+'). See both paths below.';
+ }else{
+ const answer=labels[idOf(hiddenIndex)].toLowerCase();
+ const gaugeNote=taken.includes(2)?(gaugeLabel===idOf(hiddenIndex)?' The gauge was right.':' The gauge was wrong.'):'';
+ $('reveal').textContent='The first prime was '+centres[hiddenIndex].toLocaleString('en-GB')+'. At +12 we find a '+archive(replies[hiddenIndex][0])+' number and at +38 a '+archive(replies[hiddenIndex][1])+' number, so '+answer+'.'+gaugeNote;
+ }
+ render();
+ $('receipt').focus({preventScroll:true});
+}
+for(const b of document.querySelectorAll('[data-rate]'))b.onclick=()=>draw(+b.dataset.rate);
+for(const b of document.querySelectorAll('.tools button'))b.onclick=()=>spend(+b.dataset.action);
+$('match').onclick=()=>finish(0);
+$('differ').onclick=()=>finish(1);
+$('restart').onclick=()=>draw(rate);
+$('again').onclick=()=>{draw(rate);$('ptitle').setAttribute('tabindex','-1');$('ptitle').focus({preventScroll:true})};
+const heading=document.createElement('div');
+heading.className='breakrow head';heading.innerHTML='<span>Price</span><span>Best opening</span><span>Researcher</span>';
+$('comparison').append(heading);
+for(const [k,price] of prices.entries()){
+ const row=document.createElement('div');row.className='breakrow';
+ for(const v of [rounded(price),['+12 or +38','Gauge','Answer now'][k],data.picks[k]]){
+  const item=document.createElement('span');item.textContent=v;row.append(item);
+ }
+ $('comparison').append(row);
+}
+$('exercise1').onclick=()=>{if(routing)chooseExercise(false)};
+$('exercise2').onclick=()=>{if(!routing)chooseExercise(true)};
+chooseExercise(false);
+</script>
+</body>
+</html>

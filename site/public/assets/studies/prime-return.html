@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Can a prime gap point one way? · The PolyLabs Experiments</title>
+<style>
+:root {
+ --ink:#10363b; --green:#006754; --lime:#d1f585; --ice:#d8eeea; --peach:#ffbf8f;
+ --paper:#f7f7ef; --white:#fffefa; --muted:#425f63; --rule:#becfc8; --mono:ui-monospace,monospace;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {width:min(1140px,92%); margin:auto; background:var(--paper); color:var(--ink); font:16px/1.45 system-ui,sans-serif; font-variant-numeric:tabular-nums}
+header,footer,.line,.toolbar,.tabs,.controls {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:10px}
+header {padding:17px 0; border-bottom:1px solid var(--rule); font-size:1.15rem; letter-spacing:-.035em}
+small,.tag,.label {font:650 .74rem/1.4 var(--mono); letter-spacing:.055em; text-transform:uppercase}
+.tag {color:var(--green)}
+h1,h2,h3 {font:400 clamp(1.72rem,3vw,2.28rem)/1.12 Georgia,serif; letter-spacing:-.04em; margin:0; text-wrap:balance}
+h1 {font-size:clamp(2.38rem,5.64vw,4.25rem); margin:.37em 0 .16em}
+h2 {margin:.23em 0 .28em}
+h3 {font-size:1.48rem; margin:.2em 0}
+p {margin:.48rem 0 1rem; max-width:79ch}
+.intro {color:var(--muted); font-size:1.13rem; max-width:88ch}
+button,select {font:650 .94rem/1.25 system-ui,sans-serif; min-height:44px; max-width:100%; border-radius:9px; color:var(--ink); background:var(--white); border:1px solid #8da7a3; padding:.6rem .78rem; cursor:pointer}
+button:hover:enabled,.tabs button[aria-pressed=true],button.primary {background:var(--green); color:white; border-color:var(--green)}
+button.primary:hover:enabled {background:var(--ink); border-color:var(--ink)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid #e27733; outline-offset:3px}
+.toolbar {margin:1.15rem 0 1rem; justify-content:start; gap:16px}
+.tabs {gap:6px}
+.tabs button {min-width:48px}
+.toolbar label,.toolbar b {font-size:.93rem; font-weight:650}
+#reset {margin-left:auto}
+.panel {display:grid; grid-template-columns:50% 50%; background:var(--white); border:1px solid var(--rule); border-radius:18px; overflow:hidden}
+.panel>section {min-width:0; padding:clamp(19px,2.1vw,28px); display:flex; flex-direction:column}
+.panel p {font-size:.96rem; line-height:1.45; margin:0 0 12px}
+.left {background:var(--ink); color:var(--white)}
+.left .tag,.left p {color:var(--ice)}
+.left .label,.left b {color:var(--lime)}
+.slider {border-top:1px solid #457077; margin-top:auto; padding:14px 0 0}
+.slider label {font-size:.92rem; font-weight:630}
+.slider output {font:650 1.1rem var(--mono); color:var(--lime)}
+.range {display:grid; grid-template-columns:1.2rem 1fr 1.2rem; gap:4px; align-items:center; color:var(--ice); font:500 .86rem var(--mono)}
+input[type=range] {width:100%; margin:0; cursor:pointer; height:34px; accent-color:var(--lime)}
+.strip {padding:16px 13px; border-radius:12px; background:#1b484e; margin:8px 0 17px}
+#basis {text-align:center; font:650 1.03rem/1.5 var(--mono); color:var(--lime); padding-bottom:16px}
+.ends {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:center; font:600 .78rem/1.4 var(--mono); color:var(--ice)}
+.ends div:first-child {text-align:left}
+.ends div:last-child {text-align:right}
+.ends div:nth-child(2) {color:var(--lime)}
+.ends strong {display:block; font:500 1.45rem var(--mono); margin:.17rem 0; color:inherit}
+#ticks {position:relative; height:28px; margin:2px 12px 0}
+#ticks::before {content:""; background:#789b9f; height:2px; width:100%; top:50%; position:absolute}
+#ticks i {position:absolute; top:calc(50% + 1px); background:#789b9f; width:1px; height:8px; transform:translate(-50%,-50%)}
+#ticks i.prime {border-radius:50%; width:8px; height:8px; background:var(--white)}
+#ticks i.end {height:17px; width:2px; background:var(--ice)}
+#ticks i.end.prime {width:11px; height:11px}
+#ticks i.middle {width:15px; height:15px; background:var(--lime); border-radius:50%; z-index:1}
+#ticks i.banned {background:var(--peach); width:12px; height:12px; transform:translate(-50%,-50%) rotate(45deg)}
+.arrows {display:flex; margin:0 12px; color:var(--ice); justify-content:space-evenly; gap:10px; font:600 .88rem/1.6 var(--mono)}
+.arrows span {width:50%; display:flex; align-items:center; gap:5px}
+.arrows span::before,.arrows span::after {content:""; flex:1; border-top:1px solid #88b6b5}
+#example {min-height:3.2rem; font-size:.91rem; margin:0}
+#beforeGuess {margin:auto 0; padding:18px 0 26px}
+.options {display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.options button {display:block; text-align:left; padding:11px; background:#eff5ef}
+.options button:hover:enabled {color:var(--green); border-color:var(--green); box-shadow:inset 0 0 0 1px}
+.options strong {display:block; font-size:1rem}
+.options span {display:block; font:550 1.2rem/1.5 var(--mono); margin-bottom:9px}
+#prompt {padding-bottom:6px}
+#beforeGuess details {margin-top:18px}
+#outcome {background:#e6efe7; padding:9px 12px; border-radius:9px; margin:3px 0 12px; font-size:.94rem}
+#outcome[data-correct=no] {background:#ffecdb}
+#answer {display:flex; flex-direction:column; flex:1}
+.side {display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.side section {padding:12px; border:1px solid var(--rule); border-radius:10px; background:var(--white)}
+.side section[data-status=blocked] {background:#ffecdb; border-color:#d9a077}
+.side section[data-status=seen] {background:#edf4e6; border-color:#b7cdb0}
+.side h3 {font:650 .78rem var(--mono); text-transform:uppercase; letter-spacing:.04em}
+.side strong {display:block; font-size:1.04rem; margin:6px 0 4px}
+.side code {font:600 .92rem/1.4 var(--mono)}
+.side p {font-size:.85rem; margin:.4rem 0 0}
+#answer>p {font-size:.88rem; margin:12px 0}
+.controls {margin-top:auto; gap:6px; justify-content:start}
+.controls button {padding:.62rem .73rem}
+#again {margin-left:auto}
+.note {margin:1rem 0; padding:12px 17px; background:#e6efe7; border-radius:11px; font-size:.92rem}
+.note p {max-width:none; margin:0}
+#survey {margin:1rem 0; padding:18px 22px; background:var(--white); border:1px solid var(--rule); border-radius:14px}
+#survey p {font-size:.93rem; margin:7px 0}
+#survey .line {margin-bottom:5px}
+#survey select {font-size:.9rem; margin-left:4px}
+#survey label {font-size:.9rem}
+#surveyHead,.bar {display:grid; grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr); align-items:center; gap:12px}
+#surveyHead {text-align:center; font:650 .85rem/1.5 var(--mono); color:var(--muted); padding:10px 0 5px}
+#bars {display:grid; gap:2px}
+.bar {min-height:39px; background:transparent; border:1px solid transparent; width:100%; padding:0; font:600 .84rem/1.2 var(--mono)}
+.bar span {display:flex; align-items:center; gap:7px}
+.bar span:first-child {justify-content:end}
+.bar b {padding:6px; border-radius:6px; background:#edf4e9}
+.bar i {display:inline-block; background:var(--green); height:12px; border-radius:3px; width:calc((100% - 4.5ch) * var(--v))}
+.bar .off {color:#9c421e}
+.bar .off i {background:#b84d20; width:3px}
+.bar:hover:enabled,.bar[aria-pressed=true] {background:#e6f1ec; color:var(--ink); border-color:#a1b9af}
+.bar[aria-pressed=true] b {background:var(--ink); color:white}
+details {border-top:1px solid var(--rule)}
+summary {padding:14px 0; cursor:pointer; font-weight:650}
+details p {font-size:.94rem; max-width:82ch}
+footer {border-top:1px solid var(--rule); padding:1.35rem 0 1.8rem; color:var(--muted); font-size:.87rem}
+.sr {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; white-space:nowrap}
+@media(max-width:1030px) {
+ .panel>section {padding:18px}
+ .slider {padding-top:10px}
+ .controls button {font-size:.86rem; padding:.56rem .5rem}
+}
+@media(max-width:915px) {
+ body {max-width:610px}
+ .panel {grid-template-columns:1fr}
+ .toolbar {gap:8px}
+ .left #example {min-height:0}
+ .panel p {margin-bottom:10px}
+ #beforeGuess {padding:0 0 5px}
+}
+@media(max-width:540px) {
+ body {width:94%}
+ header,footer {gap:6px}
+ .intro {font-size:1rem}
+ .toolbar {margin:.85rem 0; display:grid; grid-template-columns:1fr auto}
+ .toolbar b {grid-column:1/-1; font-size:.85rem}
+ .tabs {gap:4px}
+ .tabs button {min-width:0; flex:1}
+ button {font-size:.88rem; padding:.55rem .45rem}
+ .panel>section {padding:15px}
+ .panel p {font-size:.9rem; margin-bottom:9px}
+ .tag,.label {font-size:.68rem}
+ .strip {padding:14px 10px}
+ .ends strong {font-size:1.17rem}
+ #basis {font-size:.89rem}
+ #ticks i.prime {width:5px; height:5px}
+ #ticks i.end.prime,#ticks i.banned {width:8px; height:8px}
+ #ticks i.middle {width:11px; height:11px}
+ .options {gap:5px}
+ .options button {padding:9px}
+ .options strong {font-size:.86rem}
+ .options span {font-size:1rem; margin-bottom:6px}
+ .note,#survey {padding:12px}
+ .side {gap:7px}
+ .side section {padding:9px}
+ .side strong {font-size:.94rem}
+ .side code {font-size:.79rem}
+ .side p {font-size:.81rem}
+ .controls {display:grid; grid-template-columns:1fr 1fr}
+ #again {grid-column:1/-1; margin:0}
+ #surveyHead,.bar {grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:6px}
+ #surveyHead,.bar {font-size:.8rem}
+ #surveyHead {padding:9px 0 5px}
+ .bar {min-height:44px}
+ .bar span {gap:4px}
+}
+
+#study240{margin:1.8rem auto;padding:clamp(14px,2.4vw,28px);border:1px solid var(--rule);background:var(--white);border-radius:18px}
+#study240 label {display:flex;flex-direction:column;gap:4px;font:600 .83rem system-ui,sans-serif;max-width:100%;min-width:0}
+#study240 .topline{display:flex;flex-wrap:wrap;justify-content:start;gap:12px;padding:6px 0}
+#study240 .sub{color:var(--muted);font-size:.92rem;line-height:1.5}
+#expRead{background:var(--ink);padding:14px 17px;color:white;border-radius:9px;margin:14px 0 8px}
+#expRead strong{color:var(--lime)}
+#expRead p{margin:.3rem 0}
+.trace240{display:grid;grid-template-columns:4rem 1fr 5.5rem 5.5rem;align-items:center;border-radius:0;gap:.55rem;text-align:right;width:100%;border:0;border-top:1px solid var(--rule);padding:7px 2px;font:600 .95rem/1.3 var(--mono)}
+.trace240>span:first-child{text-align:center}
+.trace240[aria-pressed=true]{background:#edf4e6;color:var(--ink)}
+button.trace240:hover:enabled{background:#d3eee6;color:var(--ink)}
+.trace240 .track{position:relative;height:28px;background:linear-gradient(90deg,transparent calc(50% - .5px),#85a4a1 calc(50% - .5px),#85a4a1 calc(50% + .5px),transparent calc(50% + .5px))}
+.trace240 i{position:absolute;display:block;top:8px;height:12px;background:var(--green);border-radius:2px}
+.trace240 em{position:absolute;display:block;top:3px;width:4px;height:22px;background:#db7227;transform:translate(-2px);outline:1px solid white}
+.trace240.head{font:600 .8rem/1.2 system-ui,sans-serif;margin-top:14px}
+.trace240.head span:nth-child(2){text-align:center;color:var(--muted)}
+#study240 .key{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#study240 .key b{font:600 14px system-ui,sans-serif;display:flex;align-items:center;gap:6px}
+.key b::before{content:"";display:inline-block;width:22px;height:10px;background:var(--green)}
+.key b:first-child::before{width:4px;height:17px;background:#db7227}
+@media(max-width:610px){#study240 .trace240{grid-template-columns:2.2rem 1fr 3.6rem 3.6rem;padding:7px 0;gap:4px;font-size:.81rem}
+#study240 .head{font-size:.7rem}#study240 .topline{gap:7px}#study240 select{font-size:.83rem;padding:.42rem;min-width:0}}
+
+</style>
+</head>
+<body>
+<header><b>The PolyLabs Experiments</b><small>Prime neighbours · 240</small></header>
+<main>
+<h1>Can a prime gap point one way?</h1>
+<p class="intro">Take a prime <i>p</i> that leaves a remainder of 1 when divided by <i>q</i>. A gap is the distance to the nearest prime on either side. Can the same distance be possible on one side and impossible on the other?</p>
+<div class="toolbar">
+<b id="divisor">Choose the divisor <i>q</i></b>
+<div class="tabs" role="group" aria-labelledby="divisor">
+<button aria-pressed="true">7</button><button aria-pressed="false">11</button><button aria-pressed="false">13</button><button aria-pressed="false">17</button><button aria-pressed="false">19</button>
+</div>
+<button id="reset">Reset</button>
+</div>
+<div class="panel">
+<section class="left" aria-labelledby="starting">
+<div class="tag">01 · Compare directions</div>
+<h2 id="starting">Start at a prime.</h2>
+<p id="setup"></p>
+<div class="slider">
+<div class="line"><label for="gap">Choose an even gap <i>g</i></label><output id="amount" for="gap"></output></div>
+<div class="range"><span>2</span><input id="gap" type="range" min="2" max="30" step="2" value="8"><span>30</span></div>
+</div>
+<div class="strip">
+<div id="basis"></div>
+<div class="ends">
+<div>p − g<strong id="minus"></strong></div>
+<div>p<strong id="centre"></strong></div>
+<div>p + g<strong id="plus"></strong></div>
+</div>
+<div id="ticks" aria-hidden="true"></div>
+<div class="arrows" aria-hidden="true"><span id="back"></span><span id="ahead"></span></div>
+</div>
+<p id="example"></p>
+</section>
+<section id="work" aria-labelledby="question">
+<div id="stage" class="tag">02 · Make a prediction</div>
+<h2 id="question" tabindex="-1">Which side is ruled out?</h2>
+<div id="beforeGuess">
+<p id="prompt"></p>
+<div class="options" role="group" aria-label="Predict the forbidden direction">
+<button data-way="before"><span>p − g</span><strong>Before</strong></button>
+<button data-way="after"><span>p + g</span><strong>After</strong></button>
+<button data-way="neither"><span>p ± g</span><strong>Neither</strong></button>
+</div>
+<details id="hint"><summary>Give me a hint</summary><p>Replace <i>p</i> with its remainder, 1. Now subtract or add the gap. Does either answer divide evenly by <i>q</i>?</p></details>
+</div>
+<div id="answer" hidden>
+<div id="outcome"></div>
+<div class="side">
+<section id="before"><h3>Before</h3><code></code><strong></strong><p></p></section>
+<section id="after"><h3>After</h3><code></code><strong></strong><p></p></section>
+</div>
+<p id="meaning"></p>
+<div class="controls">
+<button id="low"></button><button id="high"></button>
+<button class="primary" id="again">Predict again</button>
+</div>
+</div>
+</section>
+</div>
+<div class="note"><p id="lesson"></p></div>
+<section id="survey" hidden>
+<div class="line"><div><div class="tag">03 · Check the data</div><h2>What actually occurs?</h2></div>
+<label>Count up to <select id="limit"><option value="1000">1,000</option><option value="10000">10,000</option><option value="100000" selected>100,000</option></select></label></div>
+<p id="scope"></p>
+<p>Choose a row to try its gap above. An orange × means divisibility rules it out. A 0 means the gap passes this test but has no example in the selected range.</p>
+<div id="surveyHead"><span>← Before</span><span>Gap</span><span>After →</span></div>
+<div id="bars" role="group" aria-label="Gap counts by direction"></div>
+<p id="tail"></p>
+</section>
+<details id="rule" hidden><summary>How do I spot every gap this test rules out?</summary><p>A prime with remainder 1 has the form <i>kq</i> + 1. To reach a multiple of <i>q</i> by moving left, take one step and then any number of full turns of <i>q</i> steps. Moving right takes <i>q</i> − 1 steps to reach the first multiple. So the forbidden gaps leave remainder 1 before the prime and remainder <i>q</i> − 1 after it. Only even gaps can separate odd primes.</p></details>
+<details><summary>Why must the left endpoint be larger than the divisor?</summary><p>A multiple of <i>q</i> larger than <i>q</i> is composite. The number <i>q</i> itself is prime. For example, with a divisor of 11 and a central prime of 23, subtracting 12 gives 11. Divisibility alone cannot reject that endpoint. The intervening prime 19 still prevents a gap of 12.</p></details>
+<details><summary>How does this relate to the ring census?</summary><p>A gap can offer a clue about a prime’s remainder because the neighbouring number has to be prime too. That can make gaps informative when ring membership also depends on the remainder. This exercise isolates one arithmetic rule. It does not assign primes to rings or forecast where the next prime will occur.</p></details>
+<details><summary>How are the counts calculated?</summary><p>This page marks composite numbers with a sieve, then checks consecutive primes in order. It keeps central primes that leave remainder 1 on division by the chosen divisor, with all 30 positions on each side inside the search range and above the divisor. This gives every gap the same set of central primes. The two directions are counted separately. A central prime can appear in both columns. The number line shows one example from this set, while each card can give its own witness.</p></details>
+
+<section id="study240" aria-labelledby="evidenceTitle">
+<div class="tag">Ring census · Prediction and measurement</div>
+<h2 id="evidenceTitle">Does the clue survive a change of direction?</h2>
+<p>The original study groups primes by the size of a circular rule that describes their answers to 1,536 sequence tests. We call that size a ring. Here we start with primes that pass the preliminary checks for a particular ring.</p>
+<p>Compare the ring rate for a gap <b>before</b> a prime with the rate for the same gap <b>after</b> it. We first subtract the expected rate for each prime’s remainder modulo 360. A positive difference favours “before”. All values below are in percentage points.</p>
+<div class="topline">
+<label>Ring<select id="expRing"><option value="5">5 positions</option><option value="3">3 positions</option></select></label>
+<label>Prime ranges<select id="expTest"><option value="initial">First four</option><option value="confirmation">Four more</option></select></label>
+<label>Which prediction?<select id="expRule"><option value="forecast">Simple arithmetic</option><option value="endpoints">Endpoints only</option><option value="consecutive">Empty interior</option><option value="composition">Measured remainder mix</option></select></label>
+</div>
+<p class="sub" id="expCaption"></p>
+<div class="key"><b>Predicted</b><b>Measured</b></div>
+<div class="trace240 head"><span>Gap</span><span>−2 · 0 · +2</span><span>Predicted</span><span>Measured</span></div>
+<div id="expPlot" aria-label="Choose a gap for more detail"></div>
+<div id="expRead" aria-live="polite"></div>
+<p class="sub">Only distances with observations in both directions are plotted. A missing direction has no rate to compare. The same prime can count on both sides. The two sets of ranges are disjoint. The original census totals were already known.</p>
+</section>
+<script>
+(()=>{
+ const records={"initial":{"3":{"6":{"incoming":241364,"outgoing":274408,"in_hits":140838,"out_hits":136298,"left":-0.002222646845288856,"right":0.007328947332322509,"observed":-0.009551594177611365,"forecast":-0.011173615662358808,"composition":-0.010975680729144231,"se":0.0012022060700806472,"endpoints":-0.0116567793307267,"consecutive":-0.011193669730949374},"12":{"incoming":395984,"outgoing":422926,"in_hits":211645,"out_hits":227381,"left":-4.143575540504639e-05,"right":0.0005305478398738352,"observed":-0.0005719835952788816,"forecast":0.000995392445205484,"composition":0.0009872652160882605,"se":0.0009131533486971083,"endpoints":0.0009745804734899025,"consecutive":0.0007497281738118009},"18":{"incoming":317792,"outgoing":339924,"in_hits":170316,"out_hits":183372,"left":-0.00202803151864509,"right":-0.0012779525878246377,"observed":-0.0007500789308204523,"forecast":0.00028395508443735914,"composition":-0.0004357096041598584,"se":0.0010255668098614224,"endpoints":0.0002919900307702568,"consecutive":-0.0002307917163008712},"24":{"incoming":116513,"outgoing":134482,"in_hits":56656,"out_hits":78760,"left":-0.0027571341333595466,"right":-0.0006589303922702005,"observed":-0.002098203741089346,"forecast":0.000594974546475349,"composition":-0.0012286496753888324,"se":0.0017373884957073227,"endpoints":0.00026110071664460846,"consecutive":-0.0011224594848920166},"30":{"incoming":199285,"outgoing":199812,"in_hits":106658,"out_hits":107157,"left":-0.0031256781077149557,"right":-0.0020464043515399143,"observed":-0.0010792737561750414,"forecast":3.615457664523088e-05,"composition":-0.0005063412038637215,"se":0.0013384987714259121,"endpoints":4.927336755056232e-05,"consecutive":-0.0008250711246202429}},"5":{"2":{"incoming":494904,"outgoing":494061,"in_hits":244226,"out_hits":273609,"left":-0.003088112617582306,"right":-0.0018372903112669303,"observed":-0.0012508223063153758,"forecast":0.0,"composition":-6.248978410535537e-05,"se":0.0008667935808271453,"endpoints":-0.00011235021117401902,"consecutive":-0.00011235021117401902},"8":{"incoming":434861,"outgoing":379932,"in_hits":219943,"out_hits":209956,"left":0.009617528684812231,"right":-0.003443883171417924,"observed":0.013061411856230155,"forecast":0.014335283998359533,"composition":0.015624433403273122,"se":0.000952141944822667,"endpoints":0.014490453268299442,"consecutive":0.015751996845183705},"10":{"incoming":433785,"outgoing":434792,"in_hits":240347,"out_hits":215232,"left":-0.0012128905916693885,"right":-0.0010766159932200487,"observed":-0.0001362745984493398,"forecast":-0.005029724029056177,"composition":-0.002360550482974463,"se":0.0009236053418531996,"endpoints":-0.004979841711190052,"consecutive":-0.002368860335767628},"12":{"incoming":760558,"outgoing":715023,"in_hits":401515,"out_hits":374550,"left":0.0017445995989636804,"right":-4.1986410849993445e-05,"observed":0.001786586009813674,"forecast":0.0014536169603117047,"composition":0.0027122654665656452,"se":0.0006749282099122701,"endpoints":0.0014105798640695615,"consecutive":0.0026584832223335935},"18":{"incoming":603721,"outgoing":581499,"in_hits":318463,"out_hits":304459,"left":-0.0005940849294571201,"right":-0.00245492751479327,"observed":0.00186084258533615,"forecast":0.0005780225477570217,"composition":0.0010782380812669702,"se":0.0007606033909126513,"endpoints":0.0005766203022143407,"consecutive":0.0010346144869020839},"20":{"incoming":245718,"outgoing":245634,"in_hits":121112,"out_hits":139599,"left":-0.003327234016149645,"right":0.012554038867596408,"observed":-0.015881272883746054,"forecast":-0.012801547786734304,"composition":-0.01405054148334001,"se":0.0012208317486391374,"endpoints":-0.012685881244491382,"consecutive":-0.014237505206468902},"22":{"incoming":322836,"outgoing":279424,"in_hits":183699,"out_hits":137714,"left":0.01244098272561987,"right":-0.002940579387766021,"observed":0.01538156211338589,"forecast":0.013297155010369462,"composition":0.013654984497069296,"se":0.001107548634902402,"endpoints":0.013189074159836597,"consecutive":0.013862500421278567},"28":{"incoming":253646,"outgoing":247416,"in_hits":140804,"out_hits":122204,"left":-0.0006309866502059664,"right":-0.0020062731289334874,"observed":0.001375286478727521,"forecast":-0.0006093101571634847,"composition":0.000513795437081125,"se":0.0012174760166321719,"endpoints":-0.0005989352105863463,"consecutive":0.000416828741201095},"30":{"incoming":359806,"outgoing":359179,"in_hits":188213,"out_hits":187517,"left":-0.0026944566277493677,"right":-0.005105873329703015,"observed":0.0024114167019536475,"forecast":0.00011431002500131337,"composition":0.0009749129153138311,"se":0.0009937975630977432,"endpoints":0.00012226333807739426,"consecutive":0.0008697856801607113}}},"confirmation":{"3":{"6":{"incoming":239905,"outgoing":272151,"in_hits":140031,"out_hits":135241,"left":-0.0020184986724624187,"right":0.007875792439597849,"observed":-0.009894291112060267,"forecast":-0.011173615662358808,"composition":-0.011004627038067377,"se":0.0012074679335717653,"endpoints":-0.0116567793307267,"consecutive":-0.011193669730949374},"12":{"incoming":392538,"outgoing":419078,"in_hits":209572,"out_hits":225049,"left":-0.00013592297499673734,"right":-0.0007065665003962958,"observed":0.0005706435253995585,"forecast":0.000995392445205484,"composition":0.0008271184505146483,"se":0.0009161508740643865,"endpoints":0.0009745804734899025,"consecutive":0.0007497281738118009},"18":{"incoming":316293,"outgoing":338494,"in_hits":169614,"out_hits":182002,"left":-0.0019037047789970491,"right":-0.002356657233825748,"observed":0.00045295245482869896,"forecast":0.00028395508443735914,"composition":-0.00031789070942493604,"se":0.0010298842681955383,"endpoints":0.0002919900307702568,"consecutive":-0.0002307917163008712},"24":{"incoming":115800,"outgoing":134498,"in_hits":56590,"out_hits":78446,"left":-0.00014100028145704697,"right":-0.0023125850377290085,"observed":0.0021715847562719616,"forecast":0.000594974546475349,"composition":-0.0012952267429682813,"se":0.001738344296063645,"endpoints":0.00026110071664460846,"consecutive":-0.0011224594848920166},"30":{"incoming":198885,"outgoing":198697,"in_hits":106766,"out_hits":106711,"left":-0.002989400603991927,"right":-0.0003740984652838568,"observed":-0.00261530213870807,"forecast":3.615457664523088e-05,"composition":-0.0011169227682835416,"se":0.0013405473840139113,"endpoints":4.927336755056232e-05,"consecutive":-0.0008250711246202429}},"5":{"2":{"incoming":490483,"outgoing":489308,"in_hits":241903,"out_hits":270493,"left":-0.002874014010753187,"right":-0.003158331430799657,"observed":0.00028431742004647034,"forecast":0.0,"composition":-0.00023898817606902566,"se":0.0008719314007571876,"endpoints":-0.00011235021117401902,"consecutive":-0.00011235021117401902},"8":{"incoming":431195,"outgoing":377411,"in_hits":218007,"out_hits":207818,"left":0.009516492801419337,"right":-0.004515482604084083,"observed":0.01403197540550342,"forecast":0.014335283998359533,"composition":0.01562052833966829,"se":0.0009576501587518888,"endpoints":0.014490453268299442,"consecutive":0.015751996845183705},"10":{"incoming":431563,"outgoing":430895,"in_hits":238953,"out_hits":213562,"left":-0.0020506633576992278,"right":-0.0004083272634045038,"observed":-0.0016423360942947238,"forecast":-0.005029724029056177,"composition":-0.0024772302771646766,"se":0.0009273301466297357,"endpoints":-0.004979841711190052,"consecutive":-0.002368860335767628},"12":{"incoming":754714,"outgoing":708812,"in_hits":398082,"out_hits":370313,"left":0.0014537866752833868,"right":-0.0015741721954871976,"observed":0.0030279588707705844,"forecast":0.0014536169603117047,"composition":0.0027367387524951806,"se":0.0006784154374648448,"endpoints":0.0014105798640695615,"consecutive":0.0026584832223335935},"18":{"incoming":599411,"outgoing":577621,"in_hits":315439,"out_hits":302286,"left":-0.0014613169157787586,"right":-0.0027533479193661507,"observed":0.001292031003587392,"forecast":0.0005780225477570217,"composition":0.0010838645036480112,"se":0.0007635050000966624,"endpoints":0.0005766203022143407,"consecutive":0.0010346144869020839},"20":{"incoming":244554,"outgoing":244411,"in_hits":120418,"out_hits":139106,"left":-0.003279485673800092,"right":0.013048025716259497,"observed":-0.016327511390059588,"forecast":-0.012801547786734304,"composition":-0.013952035253077042,"se":0.0012275681872473906,"endpoints":-0.012685881244491382,"consecutive":-0.014237505206468902},"22":{"incoming":321030,"outgoing":276719,"in_hits":182439,"out_hits":136487,"left":0.012247319629377803,"right":-0.003257445435439208,"observed":0.015504765064817011,"forecast":0.013297155010369462,"composition":0.014050589222580095,"se":0.0011119410537839371,"endpoints":0.013189074159836597,"consecutive":0.013862500421278567},"28":{"incoming":252968,"outgoing":247003,"in_hits":140391,"out_hits":121850,"left":-0.0014538940884440818,"right":-0.0030883927422810783,"observed":0.0016344986538369966,"forecast":-0.0006093101571634847,"composition":0.00045381998966608297,"se":0.0012182204228473415,"endpoints":-0.0005989352105863463,"consecutive":0.000416828741201095},"30":{"incoming":358138,"outgoing":358501,"in_hits":187143,"out_hits":187097,"left":-0.00366736213299695,"right":-0.004441815937930887,"observed":0.0007744538049339368,"forecast":0.00011431002500131337,"composition":0.0007704347958958644,"se":0.000995819184818383,"endpoints":0.00012226333807739426,"consecutive":0.0008697856801607113}}}};
+ const el=id=>document.getElementById(id);
+ let active=8;
+ const fmt=x=>(x*100).toLocaleString('en-GB',{minimumFractionDigits:3,maximumFractionDigits:3,signDisplay:'exceptZero'});
+ const ruleText={forecast:'The original estimate uses the arithmetic exclusions for eight small primes and the effects learned in the first billion.',endpoints:'This model weights the early records by the chance that both end positions survive small divisors.',consecutive:'This revision also estimates how likely it is that no other prime sits between the two. It was developed after seeing the first four ranges.',composition:'This estimate uses how often the different remainders actually occur in the new ranges, without knowing the ring answers.'};
+ function update(){
+  const ring=el('expRing').value,group=el('expTest').value,rule=el('expRule').value;
+  const vals=records[group][ring],plot=el('expPlot');
+  el('expCaption').textContent=ruleText[rule]+' Each range covers a billion integers. They end at '+(group==='initial'?'125, 375, 625 and 875':'200, 400, 600 and 800')+' billion.';
+  plot.replaceChildren();
+  const pos=x=>Math.max(0,Math.min(100,50+x*2500));
+  if(!vals[active])active=ring==='3'?6:8;
+  const select=gap=>{
+   active=Number(gap);
+   for(const b of plot.children)b.setAttribute('aria-pressed',String(Number(b.value)===active));
+   const v=vals[active];
+   const before=v.in_hits/v.incoming,after=v.out_hits/v.outgoing,raw=before-after;
+   const detail=raw*v.observed<0?' The adjustment reverses the sign.':'';
+   el('expRead').innerHTML='<strong>Gap '+active+' · Ring '+ring+'</strong>'+
+   '<p>Before the prime, '+(100*before).toFixed(2)+'% of '+v.incoming.toLocaleString('en-GB')+' candidates belong to this ring. After the prime, '+(100*after).toFixed(2)+'% of '+v.outgoing.toLocaleString('en-GB')+' do.</p>'+
+   '<p>The raw difference is <strong id="raw240">'+fmt(raw)+'</strong> points. The mix of remainders alone predicts '+fmt(raw-v.observed)+' points.</p>'+
+   '<p>That leaves <strong id="adjusted240">'+fmt(v.observed)+'</strong> points.'+detail+' The selected forecast missed by '+(Math.abs(v.observed-v[rule])*100).toFixed(3)+' points.</p>';
+  };
+  for(const [gap,v] of Object.entries(vals)){
+   const row=document.createElement('button');row.className='trace240';row.value=gap;
+   const obs=pos(v.observed),mark=pos(v[rule]);
+   row.innerHTML='<span>'+gap+'</span><span class="track" aria-hidden="true"><i style="left:'+Math.min(obs,50)+'%;width:'+Math.abs(obs-50)+'%"></i><em style="left:'+mark+'%"></em></span><span>'+fmt(v[rule])+'</span><span>'+fmt(v.observed)+'</span>';
+   row.setAttribute('aria-label','Gap '+gap+', predicted '+fmt(v[rule])+', measured '+fmt(v.observed)+' percentage points');
+   row.onclick=()=>select(gap);plot.append(row);
+  }
+  select(active);
+ }
+ for(const id of ['expRing','expRule','expTest'])el(id).onchange=update;
+ update();
+})();
+</script>
+
+</main>
+<footer><b>PolyLabs Research · 30 December 2026</b><span>Offline · Prime counts and ring forecasts</span></footer>
+<noscript>This exercise uses JavaScript to count prime gaps locally.</noscript>
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const format=n=>n.toLocaleString('en-GB');
+const qs=Array.from(document.querySelectorAll('.tabs button'));
+const choices=Array.from(document.querySelectorAll('.options button'));
+const primes=[], flags=new Uint8Array(100001);
+flags.fill(1,2);
+for(let n=2;n<flags.length;n++){
+ if(!flags[n])continue;
+ primes.push(n);
+ for(let k=n*n;k<flags.length;k+=n) flags[k]=0;
+}
+function census(q,limit){
+ const before=Array.from({length:16},()=>[]), after=Array.from({length:16},()=>[]);
+ const centres=[];
+ for(let i=1;i<primes.length-1;i++){
+   const p=primes[i];
+   if(p>limit-30)break;
+   if(p<=q+30||p%q!==1)continue;
+   centres.push(p);
+   const a=p-primes[i-1],b=primes[i+1]-p;
+   if(a<=30)before[a/2].push(p);
+   if(b<=30)after[b/2].push(p);
+ }
+ return {centres,before,after};
+}
+function remainder(q,g,direction){
+ return ((1+direction*g)%q+q)%q;
+}
+function excluded(q,g){
+ return remainder(q,g,-1)===0?'before':remainder(q,g,1)===0?'after':'neither';
+}
+const labels={before:'Before',after:'After',neither:'Neither'};
+let q=7, g=8, limit=100000, open=false, guess=null, data=census(q,limit);
+const rows=Array.from({length:15},(_,i)=>{
+ const gap=(i+1)*2;
+ const b=document.createElement('button');
+ b.className='bar';
+ b.innerHTML='<span></span><b>'+gap+'</b><span></span>';
+ b.onclick=()=>{
+   setGap(gap);
+   $('gap').focus({preventScroll:true});
+   document.querySelector('.panel').scrollIntoView({block:'start'});
+ };
+ $('bars').append(b);
+ return b;
+});
+function histogram(){
+ const peak=Math.max(...data.before.map(x=>x.length),...data.after.map(x=>x.length));
+ const totals=[0,0];
+ for(let i=0;i<rows.length;i++){
+   const gap=2*(i+1), blocked=excluded(q,gap);
+   const row=rows[i], parts=['Gap '+gap];
+   row.setAttribute('aria-pressed',gap===g);
+   for(const [j,key] of ['before','after'].entries()){
+     const bar=row.querySelectorAll('span')[j];
+     const count=data[key][i+1].length;
+     totals[j]+=count;
+     const off=blocked===key;
+     bar.className=off?'off':'';
+     const mark=off?'×':format(count);
+     bar.innerHTML=j===0?mark+'<i></i>':'<i></i>'+mark;
+     bar.style.setProperty('--v',count/peak);
+     parts.push(labels[key]+' '+(off?'ruled out':mark));
+   }
+   row.setAttribute('aria-label',parts.join('. '));
+ }
+ const n=data.centres.length;
+ $('scope').textContent='We found '+format(n)+' central primes from '+(q+31)+' to '+format(limit-30)+' that leave remainder 1 when divided by '+q+'. Each bar counts consecutive prime pairs.';
+ $('tail').textContent='Gaps larger than 30 account for '+format(n-totals[0])+' of the distances before a prime and '+format(n-totals[1])+' of those after it.';
+}
+function numberLine(p){
+ $('basis').textContent=format(p)+' = '+q+' × '+format((p-1)/q)+' + 1';
+ $('minus').textContent=format(p-g);
+ $('centre').textContent=format(p);
+ $('plus').textContent=format(p+g);
+ $('back').textContent='← '+g;
+ $('ahead').textContent=g+' →';
+ $('ticks').replaceChildren();
+ for(let i=-g;i<=g;i++){
+   const tick=document.createElement('i');
+   tick.style.left=(100*(i+g)/(2*g))+'%';
+   tick.className=i===0?'middle':Math.abs(i)===g?'end':'';
+   if(open&&i!==0){
+     if(flags[p+i]) tick.classList.add('prime');
+     if(Math.abs(i)===g&&(p+i)%q===0)tick.classList.add('banned');
+   }
+   $('ticks').append(tick);
+ }
+ const a=data.before[g/2].includes(p),b=data.after[g/2].includes(p);
+ const example= a&&b?'Both distances are actual gaps here.':a?'The previous prime is '+format(p-g)+'.':b?'The next prime is '+format(p+g)+'.':'Neither endpoint is an immediate prime neighbour here.';
+ $('example').textContent=open? example+' White dots mark other primes. A diamond marks any multiple of '+q+' at an endpoint.':'The centre is prime. Does either endpoint have to be a multiple of '+q+' for every such centre?';
+}
+function fill(key,direction,p){
+ const el=$(key), r=remainder(q,g,direction), values=data[key][g/2];
+ const v=values[0], x=p+direction*g, sign=direction<0?'−':'+';
+ const s= r===0?'blocked':values.length?'seen':'unseen';
+ el.dataset.status=s;
+ el.querySelector('code').textContent='1 '+sign+' '+g+' ≡ '+r;
+ el.querySelector('strong').textContent=s==='blocked'?'Ruled out':s==='seen'?format(values.length)+' observed':'Passes · 0 seen';
+ el.querySelector('p').textContent=s==='blocked'?format(x)+' = '+q+' × '+format(x/q)+'. Every such endpoint exceeds '+q+' and is composite.':s==='seen'?'Consecutive primes '+(direction<0?format(v-g)+' → '+format(v):format(v)+' → '+format(v+g))+'.':'No example up to the current cutoff. Try a larger range.';
+}
+function render(){
+ qs.forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===q));
+ $('gap').value=g;
+ $('amount').textContent='g = '+g;
+ $('setup').textContent='Keep primes one above a multiple of '+q+'. We leave room on both sides so the endpoints are larger than '+q+'.';
+ $('stage').textContent=open?'02 · Read the remainders':'02 · Make a prediction';
+ $('question').textContent=open?'What happens modulo '+q+'?':'Which side is ruled out?';
+ $('beforeGuess').hidden=open;
+ $('answer').hidden=$('survey').hidden=$('rule').hidden=!open;
+ const p=data.before[g/2][0]??data.after[g/2][0]??data.centres[0];
+ numberLine(p);
+ if(!open){
+   $('prompt').textContent='Using only divisibility by '+q+', which side can never have a gap of '+g+' next to one of these primes?';
+   $('lesson').textContent='Try a prediction. You can then change the divisor or gap and inspect the actual prime pairs in both directions.';
+   $('announce').textContent=$('prompt').textContent;
+   return;
+ }
+ const blocked=excluded(q,g);
+ const reason=blocked==='before'?'Subtracting '+g+' always lands on a multiple of '+q+'.':blocked==='after'?'Adding '+g+' always lands on a multiple of '+q+'.':'Neither endpoint has to be a multiple of '+q+'.';
+ const verdict=guess===null?'':guess===blocked?'Correct. ':'You chose “'+labels[guess]+'”. ';
+ $('outcome').dataset.correct=guess===null?'none':guess===blocked?'yes':'no';
+ $('outcome').textContent=verdict+reason;
+ fill('before',-1,p);
+ fill('after',1,p);
+ $('meaning').textContent='The symbol ≡ compares remainders after division by '+q+'. A zero rules out a neighbour. A nonzero remainder leaves the question open until we check the primes.';
+ $('low').textContent='Try gap '+(q-1);
+ $('high').textContent='Try gap '+(q+1);
+ $('lesson').textContent='The direction flips around '+q+'. A gap of '+(q+1)+' is impossible before the prime. A gap of '+(q-1)+' is impossible after it. Try the two gaps to see why.';
+ histogram();
+ $('announce').textContent=$('outcome').textContent+' Before, '+$('before').querySelector('strong').textContent+'. After, '+$('after').querySelector('strong').textContent+'.';
+}
+function setGap(x){
+ g=x;
+ guess=null;
+ render();
+}
+qs.forEach(b=>b.onclick=()=>{
+ q=Number(b.textContent);
+ data=census(q,limit);
+ setGap(g);
+});
+$('limit').onchange=()=>{
+ limit=Number($('limit').value);
+ data=census(q,limit);
+ render();
+};
+$('gap').oninput=e=>setGap(Number(e.target.value));
+choices.forEach(b=>b.onclick=()=>{
+ guess=b.dataset.way;
+ open=true;
+ render();
+ $('question').focus({preventScroll:true});
+ if(innerWidth<=915)$('work').scrollIntoView({block:'start'});
+});
+$('low').onclick=()=>setGap(q-1);
+$('high').onclick=()=>setGap(q+1);
+function restart(reset){
+ if(reset){
+   q=7;g=8;limit=100000;
+   $('limit').value='100000';
+   data=census(q,limit);
+ }
+ open=false;
+ guess=null;
+ document.querySelectorAll('details').forEach(el=>el.open=false);
+ render();
+ $('gap').focus({preventScroll:true});
+ document.querySelector('.toolbar').scrollIntoView({block:'start'});
+}
+$('again').onclick=()=>restart(false);
+$('reset').onclick=()=>restart(true);
+render();
+</script>
+</body>
+</html>

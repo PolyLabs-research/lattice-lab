@@ -22,6 +22,7 @@ agent, given a problem card, proves a law or finds and proves a mechanism, with 
 judge of the proof. Its latest results explain why every nonzero eigenvalue of rule 4850 at
 m = 37 is a ninth power, with a proof that three independent checkers found stands with repairs,
 and classify the hexagon family it belongs to, confirmed by a registered test.
+[Follow a proof from four neighbours to sixteen and check the Lean library](proofs/).
 
 The ring all of this lives in is also the ring of bivariate bicycle quantum codes
 ([docs/next-direction.md](docs/next-direction.md)), and that is where the work is now: exact
