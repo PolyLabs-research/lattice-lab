@@ -1,9 +1,20 @@
 # lattice-lab
 
-A law-discovery loop over two existing projects. It asks "how does quantity y depend on setting
-x" for a cellular-automaton rule, and answers with a named law, its constants with error bars,
-and a verdict from experiments the fit never saw. Each prediction is recorded before the run
-that tests it, in an append-only, hash-chained ledger.
+**How can 64 live cells turn into four in a single step?**
+
+Start with one live cell in the middle of a 19 × 19 grid with wrapping edges. At each step,
+count the live neighbours above, below, left and right of every cell. A cell lights up if
+that count is odd. Update all the cells together.
+
+![The four-neighbour rule produces 16 live cells at step six, 64 in a diamond at step seven and only the four outer tips at step eight.](docs/parity.svg)
+
+At step seven, most of the neighbours' contributions cancel in pairs. Only four cells have
+an odd count. The next question is how long it takes a pattern to repeat. You can
+[follow one of our period proofs in Lean](proofs/#follow-one-proof).
+
+The lab looks for laws in cellular automata. It fits each candidate, estimates the
+uncertainty in its constants and tests its predictions on experiments the fit never saw.
+An append-only, hash-chained ledger records every prediction before the run that tests it.
 
 - [LatticeLife](https://github.com/PolyLabs-research/gameoflife_advanced) runs the experiments
   and says what their numbers mean, including when a number is only a bound.
