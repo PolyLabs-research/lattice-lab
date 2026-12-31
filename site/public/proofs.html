@@ -92,6 +92,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-overlap">Shared square positions</a>
       <a href="#prime-periods">Shortest formula periods</a>
       <a href="#prime-quasi">Repeating formulas for prime sums</a>
       <a href="#prime-returns">Lean proof of the pair switch</a>
@@ -175,6 +176,30 @@
     <p>Or try to <a href="emergent-mathematics#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-overlap">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-overlap">How much square geometry survives?</h2>
+    <p>At <a href="prime-geometry#square-core">113 twos</a>, no position follows the
+      same square rule across all candidates. Lean proves the
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/lean/SquareCore.lean">exact shared intervals</a> and how far they
+      overlap. Allow the square count to start somewhere else, and each candidate
+      still has a <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/lean/SquareOffsets.lean">guaranteed run of consecutive squares</a>.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/CORE.md">written note</a> explains how to recover the cost lists
+      used in Lean from any leading partition.</p>
+    <p>At 26, the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/lean/Overlap.lean">changing candidate meets every rival</a>.
+      Lean checks <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/lean/OverlapBounds.lean">two reduced tables</a> bounding its
+      chances at 26 and those of the corresponding candidate at 27.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/overlap_checks.py">Python verifies the tables</a> against the recurrence.</p>
+    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/lean/TwoPositions.lean">two-position criterion and comparison lemmas</a>
+      and the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/lean/Exposure.lean">final period implication</a> support a
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/RANGE.md">written proof for sufficiently large rows</a>.
+      Its estimates await independent review. The
+      <a href="prime-geometry#overlap">full conjecture</a> remains open.</p>
+    <p>Extract the <a href="assets/prime-geometry/prime-geometry-range.zip" download>complete ZIP</a>.
+      In <code>lean</code>, run <code>lake build</code>, then
+      <code>lake env leanchecker --fresh OverlapBounds</code> and
+      <code>lake env leanchecker --fresh TwoPositions</code>.</p>
+  </section>
   <section class="prose" aria-labelledby="prime-periods">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-periods">How can we rule out a shorter repeat?</h2>
@@ -191,7 +216,7 @@
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/periods-2026-12-31/lean/PeriodCheck.lean#L24">quartic formula and its 36 divisors</a>.</p>
     <p>The general results for <a href="https://github.com/PolyLabs-research/prime-geometry/blob/periods-2026-12-31/PERIODS.md">triangular budgets</a>
       and <a href="https://github.com/PolyLabs-research/prime-geometry/blob/periods-2026-12-31/LOSSES.md">one extra two</a>
-      use written arguments and exact calculations. The <a href="prime-geometry#periods">105-budget survey</a>
+      use written arguments and exact calculations. The <a href="prime-geometry#periods">190-budget survey</a>
       uses Python. <a href="prime-geometry#checks">Download the sources</a> and run <code>lake build</code>
       in <code>lean</code>, then <code>lake env leanchecker --fresh PeriodCheck</code>
       and <code>lake env leanchecker --fresh Visibility</code>.</p>

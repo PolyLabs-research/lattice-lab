@@ -254,9 +254,17 @@ reconstructs both candidate periods at all 141 widths in the six-twos chart.
 The [shortest periods release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/periods-2026-12-31)
 supplies `periods.svg`, `losses.svg`, `losses.csv` and `prime-geometry-periods.zip`.
 The build reads the exact period strings directly from the CSV. The browser check compares
-all 105 selections against that file. In the extracted ZIP run `python3 loss_checks.py` and
+the first 105 selections against that file. In the extracted ZIP run `python3 loss_checks.py` and
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
+
+The [overlap release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/range-2026-12-31)
+adds `band.svg`, `core.svg`, `overlap.svg`, `range.svg`, `losses-extension.csv`,
+`losses-range.csv` and `prime-geometry-range.zip`. The site builder merges the three tables into
+`survey-190.csv`. The browser test checks both exact periods and overlap at all 190 budgets.
+Extract the ZIP and run `python3 range_checks.py --jobs 4` and `python3 overlap_checks.py`.
+In `lean/` run `lake build`, `lake env leanchecker --fresh OverlapBounds` and
+`lake env leanchecker --fresh TwoPositions`.
 
 The [repeating formulas release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/quasi-2026-12-31)
 supplies `quasi.svg` and `prime-geometry-quasi.zip`. Verify the checksum, extract the archive

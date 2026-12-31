@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="518" viewBox="0 0 1000 518" role="img" aria-labelledby="title desc">
+  <title id="title">One match or two?</title>
+  <desc id="desc">At budget 107 take width 199 modulo 19. Candidate X can omit its only match at 180. Candidate Y matches both 199 and 180, four positions apart. At least one survives every omission of neighbours.</desc>
+  <rect width="1000" height="518" rx="18" fill="#0c171e" />
+  <text x="36" y="54" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#f2f7f8" text-anchor="start" font-weight="700">One match can be skipped. Two can force a cost.</text>
+  <text x="36" y="93" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">107 twos  ·  14 distinct part sizes  ·  Width congruent to 199 modulo 19</text>
+  <line x1="36" y1="119" x2="962" y2="119" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="158" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="700">First seven offsets</text>
+  <text x="948" y="158" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="end" font-weight="700">19-part of divisor</text>
+  <text x="38" y="225" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#64d7ef" text-anchor="start" font-weight="700">X</text>
+  <rect x="84" y="191" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="123" y="225" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">198</text>
+  <rect x="173" y="191" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="212" y="225" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">195</text>
+  <rect x="262" y="191" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="301" y="225" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">192</text>
+  <rect x="351" y="191" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="390" y="225" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">187</text>
+  <rect x="440" y="191" width="78" height="52" rx="7" fill="#64d7ef" stroke="#64d7ef" />
+  <text x="479" y="225" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#0c171e" text-anchor="middle" font-weight="700">180</text>
+  <rect x="529" y="191" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="568" y="225" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">171</text>
+  <rect x="618" y="191" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="657" y="225" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">160</text>
+  <text x="735" y="223" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#adc2cd" text-anchor="middle" font-weight="400">…</text>
+  <text x="893" y="228" font-family="DejaVu Sans Mono, monospace" font-size="36" fill="#64d7ef" text-anchor="middle" font-weight="700">1</text>
+  <text x="38" y="321" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#ffd074" text-anchor="start" font-weight="700">Y</text>
+  <rect x="84" y="287" width="78" height="52" rx="7" fill="#ffd074" stroke="#ffd074" />
+  <text x="123" y="321" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#0c171e" text-anchor="middle" font-weight="700">199</text>
+  <rect x="173" y="287" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="212" y="321" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">198</text>
+  <rect x="262" y="287" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="301" y="321" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">192</text>
+  <rect x="351" y="287" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="390" y="321" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">187</text>
+  <rect x="440" y="287" width="78" height="52" rx="7" fill="#ffd074" stroke="#ffd074" />
+  <text x="479" y="321" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#0c171e" text-anchor="middle" font-weight="700">180</text>
+  <rect x="529" y="287" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="568" y="321" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">171</text>
+  <rect x="618" y="287" width="78" height="52" rx="7" fill="#192b35" stroke="#314651" />
+  <text x="657" y="321" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">160</text>
+  <text x="735" y="319" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#adc2cd" text-anchor="middle" font-weight="400">…</text>
+  <text x="893" y="324" font-family="DejaVu Sans Mono, monospace" font-size="36" fill="#ffd074" text-anchor="middle" font-weight="700">19</text>
+  <line x1="36" y1="369" x2="962" y2="369" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="411" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Omit the first offset or two neighbours. Highlighted offsets match the width.</text>
+  <text x="36" y="450" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">X can omit 180. Y must keep 199 or 180, so every product carries a factor of 19.</text>
+  <text x="36" y="485" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">This is one local comparison. The other primes still contribute to the winner.</text>
+</svg>

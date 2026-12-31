@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "3b2dcb352bb986239c826ea0552b358464a7a1f5",
+      "commit": "707d17d1fcf6a4441e6cf1a9ab88f06267364565",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 31 December 2026. The two diagrams, survey and complete ZIP match periods-2026-12-31. Lean verifies least periods at six and ten twos, the ten-twos threshold and the comparison test. The two infinite families use written arguments and the survey verifies budgets through 105. Earlier releases remain available."
+      "note": "Reviewed on 31 December 2026. The four new diagrams, survey through 190 and ZIP match range-2026-12-31. Lean verifies the overlap criterion, comparison results and reduced bounds. The asymptotic argument awaits independent review and the two-position conjecture remains open."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",
