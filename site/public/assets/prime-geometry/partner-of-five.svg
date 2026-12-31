@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="436" viewBox="0 0 1000 436" role="img" aria-labelledby="title desc">
+  <title id="title">Five primes, two return times</title>
+  <desc id="desc">The same five primes sum to 161. Pair 5 with 3 and the alternating ring returns after two turns. Pair 5 with 7 and it takes six.</desc>
+  <rect width="1000" height="436" rx="18" fill="#0c171e" />
+  <text x="500" y="56" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#f2f7f8" text-anchor="middle" font-weight="700">5 + 11 + 31 + 41 + 73 = 161</text>
+  <text x="500" y="96" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#adc2cd" text-anchor="middle" font-weight="400">Choose the partner of 5. Keep every starting prime in place.</text>
+  <line x1="500" y1="126" x2="500" y2="359" stroke="#314651" stroke-width="1.5" />
+  <circle cx="139" cy="244" r="82" fill="none" stroke="#314651" stroke-width="4" />
+  <circle cx="139.0" cy="162.0" r="22" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <circle cx="139.0" cy="162.0" r="29" fill="none" stroke="#64d7ef" stroke-width="2" />
+  <text x="139.0" y="170.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="210.01408311032395" cy="203.0" r="22" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="210.01408311032395" y="211.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="210.01408311032398" cy="285.0" r="22" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="210.01408311032398" y="293.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="139.0" cy="326.0" r="22" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="139.0" y="334.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="67.98591688967605" cy="285.00000000000006" r="22" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="67.98591688967605" y="293.00000000000006" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="67.98591688967603" cy="203.0" r="22" fill="#0c171e" stroke="#adc2cd" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="67.98591688967603" y="211.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <text x="267" y="188" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#64d7ef" text-anchor="start" font-weight="700">Pair (3, 5)</text>
+  <text x="267" y="227" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">5 is the upper choice</text>
+  <text x="267" y="278" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#f2f7f8" text-anchor="start" font-weight="700">2 turns</text>
+  <text x="267" y="312" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">to return</text>
+  <circle cx="639" cy="244" r="82" fill="none" stroke="#314651" stroke-width="4" />
+  <circle cx="639.0" cy="162.0" r="22" fill="#0c171e" stroke="#ffd074" stroke-width="2" />
+  <circle cx="639.0" cy="162.0" r="29" fill="none" stroke="#ffd074" stroke-width="2" />
+  <text x="639.0" y="170.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="710.014083110324" cy="203.0" r="22" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="710.014083110324" y="211.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="710.014083110324" cy="285.0" r="22" fill="#ffd074" stroke="#ffd074" stroke-width="2" />
+  <text x="710.014083110324" y="293.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="639.0" cy="326.0" r="22" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="639.0" y="334.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="567.985916889676" cy="285.00000000000006" r="22" fill="#ffd074" stroke="#ffd074" stroke-width="2" />
+  <text x="567.985916889676" y="293.00000000000006" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="567.985916889676" cy="203.0" r="22" fill="#0c171e" stroke="#adc2cd" stroke-width="2" stroke-dasharray="6 4" />
+  <text x="567.985916889676" y="211.0" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <text x="767" y="188" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#ffd074" text-anchor="start" font-weight="700">Pair (5, 7)</text>
+  <text x="767" y="227" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">5 is the lower choice</text>
+  <text x="767" y="278" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#f2f7f8" text-anchor="start" font-weight="700">6 turns</text>
+  <text x="767" y="312" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">to return</text>
+  <line x1="32" y1="371" x2="968" y2="371" stroke="#314651" stroke-width="1.5" />
+  <text x="500" y="411" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">Rotate one place clockwise per turn. The dashed place holds a spare two when filled.</text>
+</svg>

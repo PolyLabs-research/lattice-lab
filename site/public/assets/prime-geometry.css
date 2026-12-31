@@ -1,0 +1,36 @@
+/* The two rings share a clock. Keep both visible together on a phone. */
+.pg-source { width:100%; height:auto; display:block; border-radius:8px; }
+.pg-compare p, .pg-plates + .note { margin:0; }
+#partner-demo:not([hidden]) { display:grid; gap:18px; }
+.pg-controls { border-block:1px solid var(--line); padding-block:12px; }
+.pg-controls button:disabled { opacity:.55; cursor:default; }
+#pg-step { margin-inline-start:auto; }
+.pg-rings { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.pg-ring { text-align:center; min-width:0; --mark:var(--cell); }
+.pg-ring + .pg-ring { --mark:var(--gold); border-left:1px solid var(--line); }
+.pg-ring h3 { font:600 var(--step-1) var(--text); color:var(--mark); margin:0; }
+.pg-ring svg { display:block; width:100%; max-width:282px; margin:2px auto; }
+.pg-ring svg text { font:500 16px var(--mono); fill:var(--ink); }
+.pg-ring .pg-position { fill:var(--paper); stroke:var(--muted); stroke-width:1.6; }
+.pg-ring .pg-high { fill:var(--mark); stroke:var(--mark); }
+.pg-ring .pg-high + text { fill:var(--paper); font-weight:600; }
+.pg-ring .pg-return { font:600 28px var(--text); fill:var(--mark); }
+.pg-ring .pg-label { font:13px var(--text); fill:var(--muted); }
+.pg-sum { font:500 clamp(.83rem,1.33vw,1.04rem)/1.7 var(--mono); padding-inline:5px; }
+.pg-sum span { white-space:nowrap; }
+#pg-observation { color:var(--ink); padding:12px 16px; background:var(--paper); border-radius:8px; }
+@media (max-width:600px) {
+  .pg-compare { padding:14px; }
+  .pg-ring h3 { font-size:1rem; }
+  .pg-ring svg text { font-size:21px; }
+  .pg-ring .pg-label { font-size:17px; }
+  .pg-ring .pg-return { font-size:30px; }
+  .pg-controls { gap:6px; }
+  .pg-controls button { padding:9px 8px; }
+  #pg-step { font-size:.74rem; letter-spacing:0; }
+  .pg-sum { font-size:.78rem; }
+}
+@media (max-width:420px) {
+  #pg-step { width:100%; text-align:center; }
+  .pg-controls { justify-content:center; }
+}
