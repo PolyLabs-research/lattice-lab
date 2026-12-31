@@ -239,11 +239,17 @@ its `lean/` directory. With a local preview running, Playwright and Chromium ins
 Pass the live origin as the first argument to check the deployed page.
 
 The same check compares both thirteen-pair walks at 1,301 with the original exchange
-rule. The complete ZIP and the spacing, partition, multiset and visit-ring figures
+rule. The earlier ZIP and the spacing, partition, multiset and visit-ring figures
 come from [Cycle periods](https://github.com/PolyLabs-research/prime-geometry/releases/tag/cycle-periods-2026-12-31).
 The website ZIP matches the release asset byte for byte. Extract it and run
 `python3 elimination_checks.py` for the general period checks. The folder
 `lean/` includes the proofs and a guide to their scope.
+
+The current [growth release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/growth-2026-12-31)
+supplies `growth.svg` and `prime-geometry-growth.zip`. Compare the ZIP with the release
+checksum. Extract it and run `python3 growth_checks.py`, then `lake build` and
+`lake env leanchecker --fresh GrowthCheck` inside `lean/`. The browser test independently
+reconstructs both candidate periods at all 141 widths in the six-twos chart.
 
 ```bash
 uv run --no-sync python site/build_data.py     # after new records, pilots or proofs

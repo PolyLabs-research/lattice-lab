@@ -353,3 +353,86 @@
   display(slider.valueAsNumber);
   demo.hidden = false;
 })();
+
+// Exact periods of the two possible winners from ten pairs onwards.
+// See GROWTH.md and SixMaximum.lean in the growth release.
+(() => {
+  const get = id => document.getElementById(id);
+  const range = get('pg-width'), plot = get('pg-plot');
+  if (!range || !plot) return;
+  const format = n => n.toLocaleString('en-GB');
+  function gcd(a, b) {
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+  function periods(n) {
+    const align = gcd(n - 5, 4), stride = gcd(n, 72);
+    const raw = n * (n - 1) * (n - 9) + 72;
+    const cubic = raw / (align * stride);
+    const quadratic = ((n + 1) ** 2 - 8) / (gcd(n - 3, 4) * gcd(n, 7));
+    return {n, raw, align, stride, cubic, quadratic, longest: Math.max(cubic, quadratic)};
+  }
+  const points = Array.from({length: 141}, (_, i) => periods(10 + i));
+  const buttons = get('pg-growth').querySelectorAll('[data-width]');
+  function draw() {
+    const w = Math.max(plot.clientWidth, 245), h = w < 460 ? 229 : 287;
+    const left = 43, right = w - 17;
+    const x = n => left + (n - 10) * (right - left) / 140;
+    const y = v => h - 30 - (Math.log10(v) - 1) * (h - 45) / 5.3;
+    plot.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    plot.replaceChildren();
+    function mark(tag, attrs, text) {
+      const node = document.createElementNS(plot.namespaceURI, tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (text) node.textContent = text;
+      plot.append(node);
+      return node;
+    }
+    for (const [i, name] of ['10','100','1k','10k','100k','1m'].entries()) {
+      const level = y(10 ** (i + 1));
+      mark('line', {x1:left, x2:right, y1:level, y2:level, stroke:'var(--line)'});
+      mark('text', {x:left-7, y:level+4, 'text-anchor':'end'}, name);
+    }
+    for (const n of (w < 460 ? [10, 45, 80, 115, 150] : [10, 30, 50, 70, 90, 110, 130, 150])) {
+      mark('text', {x:x(n), y:h-8, 'text-anchor':'middle'}, String(n));
+    }
+    for (const p of points) {
+      if (p.cubic > p.quadratic) {
+        mark('circle', {cx:x(p.n), cy:y(p.longest), r:w < 460 ? 2 : 2.8, fill:'var(--cell)'});
+      } else {
+        mark('path', {d:'M' + x(p.n) + ' ' + y(p.longest) + 'm0 -5l5 5-5 5-5 -5Z', fill:'var(--gold)'});
+      }
+    }
+    const rule = mark('line', {y1:7, y2:h-30, stroke:'var(--muted)', 'stroke-dasharray':'3 3'});
+    const ring = mark('circle', {r:7, fill:'none', stroke:'var(--ink)', 'stroke-width':1.6});
+    function show() {
+      const p = points[Number(range.value) - 10];
+      for (const key of ['cubic', 'quadratic', 'longest']) get('pg-' + key).textContent = format(p[key]);
+      get('pg-winner').textContent = p.cubic > p.quadratic ? '3 + 2 + 1' : '5 + 1';
+      get('pg-at').textContent = 'At ' + p.n + ' pairs';
+      get('pg-why').textContent = 'For 3 + 2 + 1, alignment divides ' + format(p.raw) +
+        ' by ' + p.align + '. Counting whole turns divides the result by ' + p.stride + '.';
+      for (const btn of buttons) btn.setAttribute('aria-pressed', btn.dataset.width === range.value);
+      rule.setAttribute('x1', x(p.n));
+      rule.setAttribute('x2', x(p.n));
+      ring.setAttribute('cx', x(p.n));
+      ring.setAttribute('cy', y(p.longest));
+      range.setAttribute('aria-valuetext', p.n + ' pairs');
+    }
+    range.oninput = show;
+    plot.onclick = event => {
+      const px = event.clientX - plot.getBoundingClientRect().left;
+      range.value = Math.round(10 + 140 * (px - left) / (right - left));
+      show();
+    };
+    show();
+  }
+  for (const btn of buttons) btn.addEventListener('click', () => {
+    range.value = btn.dataset.width;
+    range.dispatchEvent(new Event('input'));
+  });
+  get('pg-explore').hidden = false;
+  draw();
+  get('pg-still').hidden = true;
+  new ResizeObserver(draw).observe(plot.parentElement);
+})();

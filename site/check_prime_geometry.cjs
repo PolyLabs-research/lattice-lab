@@ -1,4 +1,4 @@
-// Check the cycles from SHORT-RETURNS.md and ELIMINATION.md in the browser.
+// Check the cycles from SHORT-RETURNS.md, ELIMINATION.md and GROWTH.md in the browser.
 'use strict';
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
@@ -70,6 +70,61 @@ async function checkSpacing(page) {
   }
 }
 
+// Rebuild the two families from their column heights. Find the first aligned
+// periods by stepping through multiples, independently of the closed forms.
+function familyPeriod(n, columns) {
+  let width = n;
+  const layers = columns.map((height, i) => {
+    width -= 2 * height - 1;
+    return {width, marks: height - (columns[i + 1] || 0)};
+  });
+  let visits = 1, peaks = 0;
+  for (const {width, marks} of layers.reverse()) {
+    let joint = visits;
+    while (marks && joint % width) joint += visits;
+    peaks = (joint / visits) * peaks + joint * marks / width;
+    visits = joint + 2 * peaks;
+  }
+  let aligned = visits;
+  while (aligned % n) aligned += visits;
+  return aligned / n;
+}
+
+async function checkGrowth(page) {
+  const slider = page.locator('#pg-width');
+  assert.deepEqual(await slider.evaluate(s => [s.min, s.max, s.value]), ['10', '150', '73']);
+  const plot = page.locator('svg#pg-plot');
+  await plot.scrollIntoViewIfNeeded();
+  assert.ok(await plot.isVisible());
+  assert.ok(await plot.evaluate(svg => svg.getBBox().width > 0 && svg.getBBox().height > 0));
+  const states = await slider.evaluate(s => {
+    const read = () => ['pg-cubic', 'pg-quadratic', 'pg-longest', 'pg-winner']
+      .map(id => document.getElementById(id).textContent.trim());
+    const initial = read();
+    const values = Array.from({length: 141}, (_, i) => {
+      s.value = i + 10;
+      s.dispatchEvent(new Event('input'));
+      return read();
+    });
+    return {initial, values};
+  });
+  assert.deepEqual(states.initial, states.values[73 - 10]);
+  for (const [i, shown] of states.values.entries()) {
+    const n = i + 10;
+    const cubic = familyPeriod(n, [3, 2, 1]);
+    const quadratic = familyPeriod(n, [2, 1, 1, 1, 1]);
+    const expected = [cubic, quadratic, Math.max(cubic, quadratic)].map(x => x.toLocaleString('en-GB'));
+    expected.push(cubic > quadratic ? '3 + 2 + 1' : '5 + 1');
+    assert.deepEqual(shown, expected, n + ' pairs');
+  }
+  for (const n of [72, 73, 144]) {
+    await page.click('#pg-growth [data-width="' + n + '"]');
+    assert.equal(await slider.inputValue(), String(n));
+    assert.equal(await page.textContent('#pg-longest'), states.values[n - 10][2]);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+}
+
 async function main() {
   const browser = await chromium.launch();
   try {
@@ -78,6 +133,7 @@ async function main() {
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await page.goto(origin + '/prime-geometry');
+      await checkGrowth(page);
       await checkSpacing(page);
       await check(page, 0);
       for (let i = 1; i <= 6; ++i) {
@@ -95,7 +151,7 @@ async function main() {
       assert.ok((await page.textContent('#sum')).endsWith('= 161'));
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 141 widths at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

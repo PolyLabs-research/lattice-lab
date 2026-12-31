@@ -264,7 +264,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "The geometry of prime sums and their return times",
-        "Two sums of 1,301 return in 94 and 47 turns. Compare the walks, see why spacing halves the wait and check the proofs in Lean.",
+        "See why one more pair takes the longest wait from 5,321 turns to 84,114. Explore the chart and check the counting and growth proofs in Lean.",
         "geometry-atlas",
     ),
     "geometric-computation": (

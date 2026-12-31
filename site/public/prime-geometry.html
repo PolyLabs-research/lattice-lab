@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The geometry of prime sums and their return times · PolyLabs Research</title>
-<meta name="description" content="Two sums of 1,301 return in 94 and 47 turns. Compare the walks, see why spacing halves the wait and check the proofs in Lean.">
+<meta name="description" content="See why one more pair takes the longest wait from 5,321 turns to 84,114. Explore the chart and check the counting and growth proofs in Lean.">
 <link rel="canonical" href="https://polylabs-research.net/prime-geometry">
 <meta property="og:url" content="https://polylabs-research.net/prime-geometry">
 <meta property="og:site_name" content="PolyLabs Research">
 <meta property="og:title" content="The geometry of prime sums and their return times">
-<meta property="og:description" content="Two sums of 1,301 return in 94 and 47 turns. Compare the walks, see why spacing halves the wait and check the proofs in Lean.">
+<meta property="og:description" content="See why one more pair takes the longest wait from 5,321 turns to 84,114. Explore the chart and check the counting and growth proofs in Lean.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,8 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
-<link rel="stylesheet" href="assets/prime-geometry.css?v=ca54e87dd87b">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "The geometry of prime sums and their return times", "description": "Two sums of 1,301 return in 94 and 47 turns. Compare the walks, see why spacing halves the wait and check the proofs in Lean.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
+<link rel="stylesheet" href="assets/prime-geometry.css?v=0fe763b9a470">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "The geometry of prime sums and their return times", "description": "See why one more pair takes the longest wait from 5,321 turns to 84,114. Explore the chart and check the counting and growth proofs in Lean.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -79,10 +79,13 @@
   <header class="prose">
     <div class="eyebrow">Geometry atlas × Primes · Updated <time datetime="2026-12-31">31 December 2026</time></div>
     <h1>When does a sum of primes come back?</h1>
-    <p class="lede">Write 1,301 as a sum of thirteen primes. Trade <strong>19 + 29</strong> for
-      <strong>17 + 31</strong>. The total stays put. Why do the starting choices now come back
-      in <strong>47 turns</strong> instead of <strong>94</strong>?</p>
+    <p class="lede">Trade a prime for a smaller prime and a two. Spend that two to raise another prime.
+      The sum stays fixed. How many turns until every choice returns to its starting place?
+      With six twos, adding a single pair can take the longest wait from
+      <strong>5,321 turns</strong> to <strong>84,114</strong>.</p>
     <div class="quick-links">
+      <a href="#growth">Explore the jump</a>
+      <a href="#billion">A billion turns</a>
       <a href="#spacing">Try both starts</a>
       <a href="#period-rule">Predict the return</a>
       <a href="#checks">Proofs and code</a>
@@ -93,11 +96,104 @@
     </div>
   </header>
 
+  <section class="figure pg-compare" id="pg-growth" aria-labelledby="growth">
+    <div class="figure-head">
+      <h2 id="growth">How much longer can one more pair make us wait?</h2>
+      <span class="eyebrow">Longest first return · Six twos</span>
+    </div>
+    <p>Each pair contains two primes that differ by two. Choose one from each pair. A high choice
+      costs a two. Each turn visits all pairs in order. A high choice drops and frees a two.
+      A low choice rises if a two is available.
+      Of all the starts we can afford, which takes longest to come back?</p>
+    <p>At 72 pairs the longest wait is <strong>5,321 turns</strong>. Add one pair and it jumps to
+      <strong>84,114</strong>. Two ways of grouping six twos compete for the longest wait.</p>
+    <a id="pg-still" href="assets/prime-geometry/growth.svg">
+      <img class="pg-source" src="assets/prime-geometry/growth.svg" width="1000" height="640"
+        alt="The 5 + 1 group wins at 10, 12, 16, 18, 24, 36 and 72 pairs. The 3 + 2 + 1 group wins at every other width from ten onwards.">
+    </a>
+    <div id="pg-explore" hidden>
+      <div class="pg-growth-grid">
+        <div class="pg-graph">
+          <div class="eyebrow">Turns · Each step up multiplies by ten</div>
+          <svg id="pg-plot" role="img" aria-label="Longest first return from 10 to 150 pairs. Gold diamonds mark the seven wins for 5 + 1. Blue dots mark wins for 3 + 2 + 1."></svg>
+        </div>
+        <div class="pg-stats" aria-live="polite" aria-atomic="true">
+          <div>
+            <div class="eyebrow" id="pg-at">At 73 pairs</div>
+            <div class="pg-max"><strong id="pg-longest"></strong> turns</div>
+            <span id="pg-winner"></span> wins
+          </div>
+          <div class="pg-key"><span>● &nbsp;3 + 2 + 1</span><strong id="pg-cubic"></strong></div>
+          <div class="pg-key"><span>◆ &nbsp;5 + 1</span><strong id="pg-quadratic"></strong></div>
+          <p class="note" id="pg-why"></p>
+        </div>
+      </div>
+      <div class="pg-controls row">
+        <label for="pg-width" id="pg-width-label">Number of pairs</label>
+        <input type="range" id="pg-width" min="10" max="150" value="73">
+        <div class="seg" aria-label="Compare three widths" role="group">
+          <button type="button" data-width="72">72</button>
+          <button type="button" data-width="73">73</button>
+          <button type="button" data-width="144">144</button>
+        </div>
+      </div>
+    </div>
+    <p class="note">Each point is the maximum over all legal starts. Compare 72 and 144 pairs.
+      The same large divisor shortens both cubic waits, but by 144 the cubic still wins.
+      <a href="assets/prime-geometry/growth.svg">Open the labelled chart</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="growth-law">
+    <h2 id="growth-law">Why six is the first cubic budget</h2>
+    <p>When a low choice is blocked, we can group the six twos using the
+      <a href="#period-rule">deletion rule</a> below.
+      Count how many pairs disappear on each pass. Draw that many squares in a column,
+      then read the row lengths. These lengths form a partition of six.</p>
+    <p>Each <strong>distinct row length</strong> contributes one power of the number of pairs.
+      The rows 5 + 1 give two powers. The rows 3 + 2 + 1 give three. They use the smallest
+      possible budget for three different lengths.</p>
+    <div class="pg-steps" aria-label="Growth with the number of pairs n">
+      <div>1–2 twos<strong>n</strong>Linear</div>
+      <div>3–5 twos<strong>n²</strong>Quadratic</div>
+      <div>6–9 twos<strong>n³</strong>Cubic</div>
+      <div>10–14 twos<strong>n⁴</strong>Quartic</div>
+    </div>
+    <p>For any fixed budget, find the longest sum 1 + 2 + 3 + … that fits.
+      The number of terms gives the exponent. As the number of pairs grows, the maximum
+      stays between two positive multiples of that power.</p>
+    <h3>Why does the graph jump?</h3>
+    <p>We check for a return only at the end of a turn. If the number of pairs and the
+      length of the visit cycle share a divisor, we skip places in that cycle.
+      For 3 + 2 + 1, this step divides the wait by 72 at 72 pairs and by just one at 73.
+      A second divisor comes from lining up the shorter walks. Together they give nine
+      possible divisors in a pattern that repeats every 72 pairs.</p>
+    <p>The group 5 + 1 wins only at <strong>10, 12, 16, 18, 24, 36 and 72 pairs</strong>
+      among widths of ten or more. From 73 onwards, 3 + 2 + 1 always wins.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/GROWTH.md">See the formulas and proof</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/Growth.lean#L160">Growth theorem in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/SixMaximum.lean#L125">Why 72 is the last exception</a>
+    </div>
+    <h3 id="billion">Can we prove a billion turns is the longest wait?</h3>
+    <p>At 100 pairs and 18 twos, there are 385 partitions to compare. For each one, a single
+      choice of spacing gives a period divisible by every other period in that group.
+      So we can find the maximum by checking just 385 candidates.</p>
+    <p>Only 7 + 5 + 3 + 2 + 1 wins. Lean proves that
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/Billion.lean#L36-L60">exactly four cycles attain the maximum of
+      <strong>1,190,030,047 turns</strong></a>. Together they contain 4,760,120,188 starts.
+      A separate <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/long_return.cpp">simulation</a> followed
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/BillionWord.lean#L21">one of those starts</a> through every turn.</p>
+    <p class="note">The results concern a fixed order of disjoint pairs. They make no prediction
+      about how often twin primes occur. <a href="#checks">Download the proofs and checks</a>.</p>
+  </section>
+
   <section class="figure pg-compare" aria-labelledby="spacing">
     <div class="figure-head">
       <h2 id="spacing">Which sum is back at turn 47?</h2>
       <span class="eyebrow">13 pairs · 6 twos</span>
     </div>
+    <p>Even with the same thirteen pairs, spacing matters. Swap 19 + 29 for 17 + 31.
+      Both sums still give 1,301. One now returns in half the time.</p>
     <p class="formula">11 + <strong>19 + 29</strong> + 41 + 61 + 73 + 101 + 107 + 139 + 151 + 179 + 193 + 197 = 1,301</p>
     <p>Each prime belongs to a pair two apart. Visit the pairs from left to right once per turn.
       A higher prime comes down and releases a 2. A lower prime goes up only if a 2 is free.
@@ -157,41 +253,35 @@
       places, and thirteen shares no divisor above one with either length.
       So the first returns also take <strong>94 and 47 full turns</strong>.</p>
     <div class="quick-links">
-      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/ELIMINATION.md">Work through the calculation</a>
-      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/Halving.lean">Both returns in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/ELIMINATION.md">Work through the calculation</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/Halving.lean">Both returns in Lean</a>
     </div>
     <h3>What about every other start?</h3>
     <p>Repeat the deletion on successively shorter words. The numbers of pairs removed give
       the columns of a partition. The extra marks tell us how soon each layer repeats.
       If every visit succeeds for two turns, each choice flips twice and the wait is exactly two turns.</p>
     <p>For disjoint pairs and a fixed visit order, the
-      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/STREAMS.md">reconstruction proof</a>
-      gives every cycle length and how often it occurs. With twelve pairs and six twos,
-      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/SixExample.lean">Lean verifies all 94 cycles</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/STREAMS.md">reconstruction proof</a>
+      gives every cycle length and how often it occurs.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/Spectrum.lean#L227">Lean proves the general counting theorem</a>
+      for every positive number of pairs and every budget. With twelve pairs and six twos,
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/SixExample.lean">Lean verifies all 94 cycles</a>
       on 2,510 starts. The shortest takes three turns and the longest takes 161.</p>
     <details class="numbers">
       <summary>Three more patterns in pictures</summary>
-      <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/THREE-TWOS.md">Why can an eighth pair cut the wait from 38 turns to 13?</a>
+      <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/THREE-TWOS.md">Why can an eighth pair cut the wait from 38 turns to 13?</a>
         At turn boundaries the walk now visits just one quarter of the ring.</p>
       <a href="assets/prime-geometry/visit-rings.svg"><img class="pg-source" src="assets/prime-geometry/visit-rings.svg"
         loading="lazy" width="1000" height="566" alt="Jumps of seven reach every place on a ring of 38. Jumps of eight reach 13 places on a ring of 52."></a>
-      <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/PARTITIONS.md">What stays the same?</a>
+      <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/PARTITIONS.md">What stays the same?</a>
         Two runs of two can become a triple and a single while the partition stays 3 + 3 + 1.</p>
       <a href="assets/prime-geometry/partition.svg"><img class="pg-source" src="assets/prime-geometry/partition.svg"
         loading="lazy" width="1000" height="422" alt="Two words eight visits apart have the same partition of seven."></a>
-      <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/MULTISETS.md">Can marks share a place?</a>
+      <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/MULTISETS.md">Can marks share a place?</a>
         With twelve pairs and six twos, three marks on five places explain 609 starts with a 29-turn return.</p>
       <a href="assets/prime-geometry/multiset.svg"><img class="pg-source" src="assets/prime-geometry/multiset.svg"
         loading="lazy" width="1000" height="464" alt="Five successive positions of three marks give a circuit of 87 visits."></a>
     </details>
-    <h3>A billion turns</h3>
-    <p>At 100 pairs and 18 twos, the rule predicts four cycles sharing the longest wait,
-      <strong>1,190,030,047 turns</strong>. A separate
-      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/long_return.cpp">C++ simulation</a>
-      checked one starting word at every turn through that first return. The multiplicity
-      and maximum come from the written proof.</p>
-    <p class="note">This is a result about paired choices. It makes no prediction about how often
-      twin primes occur. <a href="#checks">Download the proofs and checks</a>.</p>
   </section>
 
   <section class="figure pg-compare" aria-labelledby="partner">
@@ -407,8 +497,7 @@
       also has a rule. If 2(<i>n</i> + 1)/<i>b</i> is a whole number, a cycle of
       exactly that length exists if and only if <i>b</i> is even.</p>
     <p>Lean checks the ring updates, the transfer between turns, the arithmetic
-      and individual examples. The full cycle counts and the boundary argument
-      still rely on <a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/SHORT-RETURNS.md">written proofs</a>.</p>
+      and individual examples. The shortcut for early returns and the boundary case have <a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/SHORT-RETURNS.md">written proofs</a>.</p>
   </section>
 
   <section class="prose" aria-labelledby="proof">
@@ -529,18 +618,23 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-cycle-periods.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, nine diagrams, Python calculator, Lean files and independent C++ simulation.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/cycle-periods-2026-12-31">GitHub release and checksum</a>.</p>
+    <p><a href="assets/prime-geometry/prime-geometry-growth.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, ten diagrams, Python calculators, Lean proofs and independent C++ simulation.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/growth-2026-12-31">GitHub release and checksum</a>.</p>
     <p>Extract the archive and run <code>python3 elimination_checks.py</code> in the extracted folder.
       The predicted cycle counts matched direct simulation across 4,980,717 starts on 171 grids,
       covering every positive budget through 18 pairs. The individual prediction was checked
       at every start through 15 pairs and once per visit cycle for 16 to 18 pairs.</p>
+    <p>Run <code>python3 growth.py 73 6 --witness</code> to find a starting choice that takes
+      84,114 turns. Run <code>python3 growth_checks.py</code> to compare the maximum with direct
+      simulation on 245,759 starts through 14 pairs and test the six-twos formulas through 1,000 pairs.</p>
     <p>With Lean installed via Elan, open the <code>lean</code> folder and run <code>lake build</code>.
-      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/README.md">Lean guide</a>
-      distinguishes the verified examples and local deletion rules from the general
-      reconstruction and counting arguments, which are written proofs.</p>
+      Then run <code>lake env leanchecker --fresh GrowthCheck</code> to replay the counting,
+      growth and maximum proofs in a fresh environment. The
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/README.md">proof guide</a> explains each step.
+      The Python and browser calculations are tested separately.</p>
     <h3>Earlier checks</h3>
+    <p><a href="assets/prime-geometry/prime-geometry-cycle-periods.zip" download>Download the earlier cycle periods package (ZIP)</a>.</p>
     <p><a href="assets/prime-geometry/check.py" download>Download the Python check</a> and run
       <code>python3 check.py</code> with Python 3.10 or later. It uses only the standard library.
       It lists the five-pair cycles, compares direct exchanges with the path count for all
@@ -553,7 +647,7 @@
       It also checks 275 constructed switches for odd sizes from 3 through 45.</p>
     <p><a href="https://github.com/PolyLabs-research/prime-geometry">Open the research repository</a>
       for all the notes, the figure scripts and the Lean source.</p>
-    <p>These are finite checks of the arguments above. This PolyLabs Research note
+    <p>This PolyLabs Research note
       has not undergone peer review. The Atlas links point to the records
       used for the comparison.</p>
   </section>
@@ -575,6 +669,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=c513d23d2adf"></script>
-<script src="assets/js/prime-geometry.js?v=ca54e87dd87b"></script>
+<script src="assets/js/prime-geometry.js?v=0fe763b9a470"></script>
 </body>
 </html>

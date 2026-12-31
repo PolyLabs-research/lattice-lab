@@ -59,3 +59,30 @@
   #pg-time-label { margin:4px 0 0; width:100%; text-align:center; }
   #pg-race .pg-controls { justify-content:center; }
 }
+
+/* The growth graph keeps the same log scale as the selected width changes. */
+#pg-growth { scroll-margin-top:4rem; }
+#pg-explore:not([hidden]) { display:grid; gap:16px; }
+.pg-growth-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(255px,30%); gap:22px; }
+.pg-graph .eyebrow { letter-spacing:.04em; }
+#pg-plot { display:block; width:100%; height:auto; cursor:crosshair; font:12px var(--mono); fill:var(--muted); }
+.pg-stats { display:grid; align-content:center; gap:14px; background:var(--paper); border-radius:8px; padding:18px; }
+.pg-max { margin-block:4px; }
+#pg-longest { font:600 var(--step-2) var(--mono); }
+.pg-key { display:flex; justify-content:space-between; gap:8px; font:500 .91rem var(--mono); color:var(--cell); }
+.pg-key + .pg-key { color:var(--gold); }
+#pg-width { flex:1 1 120px; }
+#pg-width-label { font:500 .9rem var(--mono); }
+#pg-growth .pg-controls { gap:16px; }
+.pg-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border-radius:8px; overflow:hidden; }
+.pg-steps div { padding:15px 4px; background:var(--panel); text-align:center; font: .84rem var(--mono); }
+.pg-steps strong { display:block; color:var(--cell); font:500 2rem var(--serif); margin-block:6px; }
+@media (max-width:760px) {
+  .pg-growth-grid { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .pg-stats { grid-template-columns:1fr 1fr; gap:9px; padding:14px; }
+  .pg-stats > :first-child, #pg-why { grid-column:1 / -1; }
+  .pg-key { display:grid; gap:3px; }
+  #pg-width { order:3; flex-basis:100%; }
+  #pg-growth .pg-controls { justify-content:space-between; gap:9px; }
+  .pg-steps { grid-template-columns:1fr 1fr; }
+}
