@@ -91,6 +91,18 @@
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-growth">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-growth">How long can the longest return take?</h2>
+    <p>Give a walk six twos. The <a href="prime-geometry.html#growth">longest first return</a>
+      grows cubically with the number of pairs. At ten twos the exponent rises to four.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/Growth.lean#L160">Lean proves the growth law</a>
+      for every fixed budget and the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/SixMaximum.lean#L125">last change of winner</a> at six twos.</p>
+    <p>At 100 pairs and 18 twos, <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/Billion.lean#L36-L60">four cycles reach the maximum</a>
+      of 1,190,030,047 turns. <a href="prime-geometry.html#checks">Download the full project</a>,
+      run <code>lake build</code> in its <code>lean</code> directory, then replay the proofs with
+      <code>lake env leanchecker --fresh GrowthCheck</code>.</p>
+  </section>
   <section class="prose" aria-labelledby="prime-spacing">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-spacing">How long until every prime comes back?</h2>
@@ -101,8 +113,9 @@
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/SixExample.lean">all 94 cycles</a>.
       Together they cover each legal starting word once.
       The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/Elimination.lean">local deletion steps</a>
-      also have Lean proofs. A <a href="prime-geometry.html#period-rule">written proof</a>
-      gives the full count for arbitrary numbers of disjoint pairs and twos.</p>
+      also have Lean proofs. The
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/Spectrum.lean#L227">general counting theorem in Lean</a>
+      counts each cycle exactly once for any positive number of disjoint pairs and any budget.</p>
     <p><a href="prime-geometry.html#checks">Download the code and replay the checks</a>.</p>
   </section>
   <section class="prose" aria-labelledby="prime-returns">
@@ -117,6 +130,6 @@
       changes the first return from 2 to one more than the number of pairs.
       The same file verifies the five summands in both examples.</p>
     <p><a href="prime-geometry.html#lean">Download and replay the proof</a> or
-      <a href="prime-geometry.html#short">see which wider counts still use written proofs</a>.</p>
+      <a href="prime-geometry.html#short">see the written argument for the early-return shortcut</a>.</p>
   </section>
 </main>
