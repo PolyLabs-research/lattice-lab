@@ -123,12 +123,18 @@
 
   <section id="latest" class="aside-split" aria-labelledby="latest-title">
     <div>
-      <div class="eyebrow">As of 30 December 2026</div>
+      <div class="eyebrow">As of 31 December 2026</div>
       <h2 id="latest-title">Latest findings</h2>
       <p>See what stood up to testing, where our predictions failed and how to repeat each check.</p>
       <a href="research">Browse all research</a>
     </div>
     <ol class="ledger" id="findings">
+      <li><span class="when">31 Dec</span><div class="what">
+        <p><a href="prime-geometry">Can the same five primes have two return times?</a>
+          Keep the sum at 161. Pair 5 with 3 and the starting primes return in two turns.
+          Pair 5 with 7 and they take six.</p>
+        <div class="receipt"><span class="badge ok">proved in Lean</span><a href="prime-geometry#partner">Try both rings</a><a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/lean/Switch.lean#L233-L259">Read the theorem</a></div>
+      </div></li>
       <li><span class="when">30 Dec</span><div class="what">
         <p><a href="golden-spectrum#prime-gaps">Which prime gap hides another prime?</a>
           Two records give the same 48 clues. Choose where to look next and find out when a first answer helps you choose a second question.</p>
@@ -169,12 +175,6 @@
           Three pairs drew almost equal counts of exclusive prime divisors. Cubing the label
           changed the ratio to nearly 27 to one in a count through one billion.</p>
         <div class="receipt"><span class="badge gold">working proof</span><a href="golden-families#density">Compare the counts</a><a href="https://github.com/PolyLabs-research/lattice-lab/blob/main/site/golden-spectrum/FAMILIES.md">Research note</a></div>
-      </div></li>
-      <li><span class="when">20 Dec</span><div class="what">
-        <p><a href="golden-spectrum">Can we hear primes in a golden rotation?</a>
-          A detector found all 24 expected waves through norm 100. At 521, two nearby waves
-          looked like one until its phase turned almost halfway round.</p>
-        <div class="receipt"><span class="badge gold">computed series</span><a href="golden-spectrum#beats">Explore the beat at 521</a><a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/site/golden-spectrum">Python checks</a></div>
       </div></li>
     </ol>
     <button id="more-results" type="button" aria-expanded="false" aria-controls="findings" hidden>Show all findings</button>

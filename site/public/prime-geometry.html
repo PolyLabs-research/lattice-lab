@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The geometry of prime sums and the two-turn rule · PolyLabs Research</title>
-<meta name="description" content="Trade 11 and a 2 for 13. Which sums come back after two turns? Explore the cube, read the proof and check the counts with Geometry atlas and Primes.">
+<title>The geometry of prime sums and their return times · PolyLabs Research</title>
+<meta name="description" content="Keep five primes adding to 161. Changing the partner of 5 changes the first return from two turns to six. Try both rings and check the proof in Lean.">
 <link rel="canonical" href="https://polylabs-research.net/prime-geometry">
 <meta property="og:url" content="https://polylabs-research.net/prime-geometry">
 <meta property="og:site_name" content="PolyLabs Research">
-<meta property="og:title" content="The geometry of prime sums and the two-turn rule">
-<meta property="og:description" content="Trade 11 and a 2 for 13. Which sums come back after two turns? Explore the cube, read the proof and check the counts with Geometry atlas and Primes.">
+<meta property="og:title" content="The geometry of prime sums and their return times">
+<meta property="og:description" content="Keep five primes adding to 161. Changing the partner of 5 changes the first return from two turns to six. Try both rings and check the proof in Lean.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,7 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "The geometry of prime sums and the two-turn rule", "description": "Trade 11 and a 2 for 13. Which sums come back after two turns? Explore the cube, read the proof and check the counts with Geometry atlas and Primes.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
+<link rel="stylesheet" href="assets/prime-geometry.css?v=b8ead4458333">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "The geometry of prime sums and their return times", "description": "Keep five primes adding to 161. Changing the partner of 5 changes the first return from two turns to six. Try both rings and check the proof in Lean.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -76,21 +77,110 @@
 </header>
 <main id="main" class="wrap gutter">
   <header class="prose">
-    <div class="eyebrow">Geometry atlas × Primes · Research note · <time datetime="2026-12-16">16 December 2026</time></div>
+    <div class="eyebrow">Geometry atlas × Primes · Updated <time datetime="2026-12-31">31 December 2026</time></div>
     <h1>When does a sum of primes come back?</h1>
-    <p class="lede">Write 161 as 11 + 17 + 29 + 41 + 59 + 2 + 2. Trade 11 and a 2 for 13.
-      Trade 17 and the other 2 for 19. The sum still comes to 161, but there is no 2 left to turn 29 into 31.
-      That missed exchange changes which paths can close.</p>
-    <p>The <a href="primes">Primes</a> team studied these exchanges.
-      The <a href="geometry-atlas">Geometry atlas</a> gives us a way to draw them.
-      A turn visits each pair once, in order.
-      Each choice of primes marks a corner of a cube. With five pairs and two spare twos,
-      none of the 16 possible starts comes back after two turns. Give the sum one more two
-      and exactly two of the 26 starts come back.</p>
-    <div class="row"><a href="#walk">Try the walk</a> · <a href="#proof">Read the proof</a> ·
-      <a href="#atlas-link">Compare the two rules</a> · <a href="#chains">Follow a chain</a> ·
-      <a href="#checks">Check the counts</a></div>
+    <p class="lede">Keep all five primes in <strong>5 + 11 + 31 + 41 + 73 = 161</strong>.
+      Change just one rule. If 5 can trade down to 3, the same primes come back in
+      <strong>two turns</strong>. If it can trade up to 7 instead, they take <strong>six</strong>.</p>
+    <div class="quick-links">
+      <a href="#partner">Try both rules</a>
+      <a href="#lean">Check the Lean proof</a>
+      <a href="#walk">The original walk</a>
+      <a href="#short">Short returns</a>
+      <a href="#chains">Overlapping pairs</a>
+    </div>
   </header>
+
+  <section class="figure pg-compare" aria-labelledby="partner">
+    <div class="figure-head">
+      <h2 id="partner">Who is paired with 5?</h2>
+      <span class="eyebrow">Same starting primes · Same visit order</span>
+    </div>
+    <p>In each turn, visit the pair containing 5 first, then (11, 13), (29, 31), (41, 43) and (71, 73).
+      A higher prime comes down and releases a 2. A lower prime goes up only if a 2 is free.
+      The total stays at 161. Watch for the first time every starting prime is back.</p>
+    <a id="partner-still" href="assets/prime-geometry/partner-of-five.svg">
+      <img class="pg-source" src="assets/prime-geometry/partner-of-five.svg" width="1000" height="436"
+        alt="The (3, 5) ring alternates perfectly. The (5, 7) ring has one gap of three zeros and needs six turns to return.">
+    </a>
+    <div id="partner-demo" hidden>
+      <div class="pg-controls row">
+        <button type="button" id="pg-prev">Back</button>
+        <button type="button" class="primary" id="pg-next">Next turn</button>
+        <button type="button" id="pg-reset">Restart</button>
+        <span id="pg-step" class="eyebrow"></span>
+      </div>
+      <div class="pg-rings">
+        <div class="pg-ring">
+          <h3>Pair (3, 5)</h3>
+          <svg viewBox="0 0 252 268" aria-hidden="true"></svg>
+          <p class="pg-sum"></p>
+        </div>
+        <div class="pg-ring">
+          <h3>Pair (5, 7)</h3>
+          <svg viewBox="0 0 252 268" aria-hidden="true"></svg>
+          <p class="pg-sum"></p>
+        </div>
+      </div>
+      <p id="pg-observation" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <p class="note">Read clockwise from the top. A filled place marks the higher prime.
+      The dashed place holds a spare 2 when filled. Each turn rotates the pattern one place clockwise.
+      <a href="assets/prime-geometry/partner-of-five.svg">Open the labelled rings</a></p>
+  </section>
+
+  <section class="prose" aria-labelledby="switch">
+    <h2 id="switch">One missing mark changes the period</h2>
+    <p>In (3, 5), the starting 5 is high. In (5, 7), it is low. Write 1 for high and
+      0 for low. Add one more 0 for the empty place where a spare two can go.
+      The first ring reads <code>101010</code>. The second reads <code>001010</code>.</p>
+    <p>The first pattern repeats after two steps. In the second, three empty places
+      sit together across the join. That gap occurs only once, so it has to travel
+      all the way round before the pattern repeats.</p>
+    <p>Why does the pattern rotate? The filled places are separated. A high prime
+      always has an empty place behind it. A low prime can go up exactly when
+      the place behind it holds a two. As each pair takes its turn, the spare place
+      passes the previous choice along.</p>
+    <p><strong>The general rule.</strong> Start with an odd number <i>n</i> of disjoint
+      pairs, at least three, alternating high and low from a high first choice.
+      Start with no spare twos. Wherever 5 is the high member of (3, 5), keep 5 and
+      switch to (5, 7), provided no other pair uses 7. The first return changes
+      from <strong>2 to <i>n</i> + 1 turns</strong>.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/SHORT-RETURNS.md#same-primes-different-return-time">Read the argument</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="lean">
+    <div class="eyebrow">Lean 4.35.0 · Standard library</div>
+    <h2 id="lean">Check the switch in Lean</h2>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/lean/Switch.lean#L233-L259"><code>switch_any_upper</code></a>
+      proves the first return for every eligible position in the binary model.
+      <code>same_sum_161</code> checks that both examples select exactly the same five
+      primes, add to 161 and first return in two and six turns respectively.</p>
+    <p>The proof needs only the paired choices and their common gap of two.
+      Its interpretation with primes depends on the required disjoint pairs existing.
+      It makes no prediction about how often twin primes occur.</p>
+    <p><a href="assets/prime-geometry/prime-geometry-short-returns.zip" download>Download the proofs, figures and checks (ZIP)</a>.
+      Extract the archive, open the <code>lean</code> folder and run <code>lake build</code>
+      with Lean installed through Elan. The package pins the Lean version.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/tree/short-returns-2026-12-31/lean">Browse the four Lean files</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/short-returns-2026-12-31">GitHub release and checksum</a>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="original">
+    <div class="eyebrow">The original experiment · <time datetime="2026-12-16">16 December 2026</time></div>
+    <h2 id="original">Another way to make 161</h2>
+    <p>The first <a href="primes#primes-geometry">Primes</a> and
+      <a href="geometry-atlas#ga-primes">Geometry atlas</a> experiment used
+      <strong>different pairs</strong>. Write 161 as 11 + 17 + 29 + 41 + 59 + 2 + 2.
+      Trade 11 and a 2 for 13, then 17 and the other 2 for 19.
+      Now there is no 2 left to turn 29 into 31.</p>
+    <p>For these pairs none of the 16 starts at 161 comes back in two turns.
+      Add a third two to make 163 and two of the 26 starts return.</p>
+    <div class="quick-links"><a href="#cycles">See all 16 starts</a><a href="#proof">The two-turn rule</a>
+      <a href="#atlas-link">Compare the two rules</a><a href="#checks">Reproduce the results</a></div>
+  </section>
 
   <section class="figure" aria-labelledby="walk">
     <div class="figure-head">
@@ -173,6 +263,48 @@
     </div>
     <p class="note">Each visit undoes itself if repeated immediately. A turn is therefore reversible,
       so every start lies on a cycle. A cycle of length two contains two returning starts.</p>
+  </section>
+
+  <section class="figure" aria-labelledby="cycles">
+    <div class="figure-head">
+      <h2 id="cycles">Where do the 16 starts at 161 go?</h2>
+      <span class="eyebrow">Original pairs · Two spare twos</span>
+    </div>
+    <p>Start with 31 as the only high choice. Follow the first row from <code>00100</code>
+      to <code>10010</code>, then <code>01001</code> and back again. The other thirteen starts
+      form a six-cycle and a seven-cycle.</p>
+    <a href="assets/prime-geometry/three-cycles.svg" class="pg-plates">
+      <img class="pg-source" src="assets/prime-geometry/three-cycles.svg" width="1000" height="600" loading="lazy"
+        alt="All 16 starting choices, grouped by their first return. Opposite marks on six places take three turns. Separated marks take six. Adjacent marks on seven places take seven.">
+    </a>
+    <p class="note">The two six-place rings advance one place per turn. The seven-place ring has
+      room for two hidden twos and advances two places. <a href="assets/prime-geometry/three-cycles.svg">Enlarge the diagram</a>
+      or <a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/lean/Examples.lean#L245-L264">check the three cycles in Lean</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="short">
+    <h2 id="short">Which returns can happen early?</h2>
+    <p>With two twos available when all choices are low, the two kinds of ring
+      account for every starting word. For any <i>n</i> ≥ 2 pairs, halve <i>n</i>,
+      round down and add one to get the number of cycles.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/SHORT-RETURNS.md#two-spare-twos-give-a-complete-answer">See the period table and proof</a>.</p>
+    <p>For other budgets, let <i>b</i> be the number of twos available when all choices
+      are low. When <i>n</i> ≥ 2<i>b</i>, at most one period is possible in fewer
+      than 2(<i>n</i> + 1)/<i>b</i> turns. Here is how to test it.</p>
+    <ol>
+      <li>Divide <i>n</i> by <i>b</i>, round down and add one. Call this candidate period <i>k</i>.</li>
+      <li>Calculate <i>d</i> = <i>kb</i> − <i>n</i>. If <i>d</i> divides <i>b</i>, there are
+        exactly <i>d</i> cycles of length <i>k</i>. Otherwise no cycle returns that early.</li>
+    </ol>
+    <p>Try seven pairs with three twos. The candidate is three turns, but 2 does
+      not divide 3. The first return actually takes eight turns. With eight pairs
+      and three twos the candidate stays at three, and this time one cycle makes it.</p>
+    <p>For the same range of <i>n</i> and <i>b</i>, the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/SHORT-RETURNS.md#what-happens-exactly-at-the-boundary">boundary case</a>
+      also has a rule. If 2(<i>n</i> + 1)/<i>b</i> is a whole number, a cycle of
+      exactly that length exists if and only if <i>b</i> is even.</p>
+    <p>Lean checks the ring updates, the transfer between turns, the arithmetic
+      and individual examples. The full cycle counts and the boundary argument
+      still rely on <a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/SHORT-RETURNS.md">written proofs</a>.</p>
   </section>
 
   <section class="prose" aria-labelledby="proof">
@@ -298,6 +430,13 @@
       It lists the five-pair cycles, compares direct exchanges with the path count for all
       77 choices of 2 ≤ <i>n</i> ≤ 12 and 1 ≤ <i>b</i> ≤ <i>n</i>, then checks the two-piece criterion
       for chain lengths 1 through 64. It also checks the three-piece counterexample.</p>
+    <p>For the new results, save <a href="assets/prime-geometry/short_returns.py" download>short_returns.py</a>
+      alongside <code>check.py</code>. Run <code>python3 short_returns.py</code>.
+      It checks every legal start for 1 through 16 pairs across all positive budgets
+      up to the number of pairs. That covers 1,114,095 starts in 136 grids.
+      It also checks 275 constructed switches for odd sizes from 3 through 45.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry">Open the research repository</a>
+      for both notes, the figure scripts and the Lean source.</p>
     <p>These are finite checks of the arguments above. This PolyLabs Research note
       has not undergone peer review. The Atlas links point to the records
       used for the comparison.</p>
@@ -320,6 +459,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=c513d23d2adf"></script>
-<script src="assets/js/prime-geometry.js?v=c20c964b4e7a"></script>
+<script src="assets/js/prime-geometry.js?v=b8ead4458333"></script>
 </body>
 </html>

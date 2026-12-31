@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-labelledby="title desc">
+  <title id="title">The 16 starts at 161</title>
+  <desc id="desc">Three clockwise rings show the visible five choices and the hidden supply. The 16 distinct starts fall into three cycles of lengths 3, 6 and 7.</desc>
+  <rect width="1000" height="600" rx="18" fill="#0c171e" />
+  <text x="32" y="50" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#f2f7f8" text-anchor="start" font-weight="700">The 16 starts at 161</text>
+  <text x="968" y="48" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">Read clockwise from the top. Dashed places hold spare twos.</text>
+  <line x1="30" y1="75" x2="970" y2="75" stroke="#314651" stroke-width="1.5" />
+  <circle cx="100" cy="160" r="52" fill="none" stroke="#314651" stroke-width="3" />
+  <circle cx="100.0" cy="108.0" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="100.0" y="114.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="145.0333209967908" cy="134.0" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="145.0333209967908" y="140.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="145.03332099679082" cy="186.0" r="16" fill="#0c171e" stroke="#64d7ef" stroke-width="2" />
+  <circle cx="145.03332099679082" cy="186.0" r="12" fill="#64d7ef" />
+  <text x="145.03332099679082" y="192.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="100.0" cy="212.0" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="100.0" y="218.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="54.96667900320921" cy="186.00000000000003" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="54.96667900320921" y="192.00000000000003" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="54.966679003209194" cy="134.0" r="16" fill="#0c171e" stroke="#64d7ef" stroke-width="2" stroke-dasharray="5 3" />
+  <circle cx="54.966679003209194" cy="134.0" r="12" fill="#64d7ef" />
+  <text x="54.966679003209194" y="140.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <text x="202" y="124" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#64d7ef" text-anchor="start" font-weight="700">Opposite</text>
+  <text x="362" y="124" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Rotate one place clockwise per turn</text>
+  <text x="966" y="124" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#64d7ef" text-anchor="end" font-weight="700">3 turns</text>
+  <text x="244" y="171" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">00100</text>
+  <line x1="288" y1="162" x2="309" y2="162" stroke="#64d7ef" stroke-width="2" />
+  <path d="M303 157l6 5-6 5" stroke="#64d7ef" stroke-width="2" fill="none" />
+  <text x="356" y="171" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">10010</text>
+  <line x1="400" y1="162" x2="421" y2="162" stroke="#64d7ef" stroke-width="2" />
+  <path d="M415 157l6 5-6 5" stroke="#64d7ef" stroke-width="2" fill="none" />
+  <text x="468" y="171" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">01001</text>
+  <path d="M468 183 v6 q0 10 -10 10 H254 q-10 0 -10 -10 v-6 m-5 6 l5 -6 5 6" stroke="#64d7ef" stroke-width="2" fill="none" stroke-linejoin="round" />
+  <line x1="30" y1="245" x2="970" y2="245" stroke="#314651" stroke-width="1.5" />
+  <circle cx="100" cy="330" r="52" fill="none" stroke="#314651" stroke-width="3" />
+  <circle cx="100.0" cy="278.0" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="100.0" y="284.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="145.0333209967908" cy="304.0" r="16" fill="#0c171e" stroke="#ffd074" stroke-width="2" />
+  <circle cx="145.0333209967908" cy="304.0" r="12" fill="#ffd074" />
+  <text x="145.0333209967908" y="310.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="145.03332099679082" cy="356.0" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="145.03332099679082" y="362.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="100.0" cy="382.0" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="100.0" y="388.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="54.96667900320921" cy="356.0" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="54.96667900320921" y="362.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="54.966679003209194" cy="304.0" r="16" fill="#0c171e" stroke="#ffd074" stroke-width="2" stroke-dasharray="5 3" />
+  <circle cx="54.966679003209194" cy="304.0" r="12" fill="#ffd074" />
+  <text x="54.966679003209194" y="310.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <text x="202" y="294" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#ffd074" text-anchor="start" font-weight="700">Separated</text>
+  <text x="362" y="294" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Rotate one place clockwise per turn</text>
+  <text x="966" y="294" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#ffd074" text-anchor="end" font-weight="700">6 turns</text>
+  <text x="244" y="341" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">01000</text>
+  <line x1="288" y1="332" x2="309" y2="332" stroke="#ffd074" stroke-width="2" />
+  <path d="M303 327l6 5-6 5" stroke="#ffd074" stroke-width="2" fill="none" />
+  <text x="356" y="341" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">10100</text>
+  <line x1="400" y1="332" x2="421" y2="332" stroke="#ffd074" stroke-width="2" />
+  <path d="M415 327l6 5-6 5" stroke="#ffd074" stroke-width="2" fill="none" />
+  <text x="468" y="341" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">01010</text>
+  <line x1="512" y1="332" x2="533" y2="332" stroke="#ffd074" stroke-width="2" />
+  <path d="M527 327l6 5-6 5" stroke="#ffd074" stroke-width="2" fill="none" />
+  <text x="580" y="341" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">00101</text>
+  <line x1="624" y1="332" x2="645" y2="332" stroke="#ffd074" stroke-width="2" />
+  <path d="M639 327l6 5-6 5" stroke="#ffd074" stroke-width="2" fill="none" />
+  <text x="692" y="341" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">00010</text>
+  <line x1="736" y1="332" x2="757" y2="332" stroke="#ffd074" stroke-width="2" />
+  <path d="M751 327l6 5-6 5" stroke="#ffd074" stroke-width="2" fill="none" />
+  <text x="804" y="341" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">10001</text>
+  <path d="M804 353 v6 q0 10 -10 10 H254 q-10 0 -10 -10 v-6 m-5 6 l5 -6 5 6" stroke="#ffd074" stroke-width="2" fill="none" stroke-linejoin="round" />
+  <line x1="30" y1="415" x2="970" y2="415" stroke="#314651" stroke-width="1.5" />
+  <circle cx="100" cy="500" r="52" fill="none" stroke="#314651" stroke-width="3" />
+  <circle cx="100.0" cy="448.0" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="100.0" y="454.0" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="140.65523708833754" cy="467.5785303033459" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="140.65523708833754" y="473.5785303033459" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="150.69625143345482" cy="511.57108856572836" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="150.69625143345482" y="517.5710885657284" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="122.56195443411303" cy="546.8503811309258" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="122.56195443411303" y="552.8503811309258" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="77.43804556588698" cy="546.8503811309258" r="16" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="77.43804556588698" y="552.8503811309258" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="49.303748566545174" cy="511.57108856572836" r="16" fill="#0c171e" stroke="#ff9878" stroke-width="2" stroke-dasharray="5 3" />
+  <circle cx="49.303748566545174" cy="511.57108856572836" r="12" fill="#ff9878" />
+  <text x="49.303748566545174" y="517.5710885657284" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="59.34476291166244" cy="467.5785303033459" r="16" fill="#0c171e" stroke="#ff9878" stroke-width="2" stroke-dasharray="5 3" />
+  <circle cx="59.34476291166244" cy="467.5785303033459" r="12" fill="#ff9878" />
+  <text x="59.34476291166244" y="473.5785303033459" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <text x="202" y="464" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#ff9878" text-anchor="start" font-weight="700">Adjacent</text>
+  <text x="362" y="464" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Rotate two places clockwise per turn</text>
+  <text x="966" y="464" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#ff9878" text-anchor="end" font-weight="700">7 turns</text>
+  <text x="244" y="511" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">00000</text>
+  <line x1="288" y1="502" x2="309" y2="502" stroke="#ff9878" stroke-width="2" />
+  <path d="M303 497l6 5-6 5" stroke="#ff9878" stroke-width="2" fill="none" />
+  <text x="356" y="511" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">11000</text>
+  <line x1="400" y1="502" x2="421" y2="502" stroke="#ff9878" stroke-width="2" />
+  <path d="M415 497l6 5-6 5" stroke="#ff9878" stroke-width="2" fill="none" />
+  <text x="468" y="511" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">00110</text>
+  <line x1="512" y1="502" x2="533" y2="502" stroke="#ff9878" stroke-width="2" />
+  <path d="M527 497l6 5-6 5" stroke="#ff9878" stroke-width="2" fill="none" />
+  <text x="580" y="511" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">00001</text>
+  <line x1="624" y1="502" x2="645" y2="502" stroke="#ff9878" stroke-width="2" />
+  <path d="M639 497l6 5-6 5" stroke="#ff9878" stroke-width="2" fill="none" />
+  <text x="692" y="511" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">10000</text>
+  <line x1="736" y1="502" x2="757" y2="502" stroke="#ff9878" stroke-width="2" />
+  <path d="M751 497l6 5-6 5" stroke="#ff9878" stroke-width="2" fill="none" />
+  <text x="804" y="511" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">01100</text>
+  <line x1="848" y1="502" x2="869" y2="502" stroke="#ff9878" stroke-width="2" />
+  <path d="M863 497l6 5-6 5" stroke="#ff9878" stroke-width="2" fill="none" />
+  <text x="916" y="511" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="middle" font-weight="400">00011</text>
+  <path d="M916 523 v6 q0 10 -10 10 H254 q-10 0 -10 -10 v-6 m-5 6 l5 -6 5 6" stroke="#ff9878" stroke-width="2" fill="none" stroke-linejoin="round" />
+</svg>

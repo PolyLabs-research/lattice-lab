@@ -104,6 +104,18 @@
       ],
       "note": "Added on the owner's request of 14 December 2026; brought up to date on the owner's requests of 15 December 2026. The three explorers in public/assets/geometry-atlas/ are copies of docs/symmetry/galois-twins.html, slowest-drawing.html and shoji-modules.html at this commit; when those change, copy them again."
     },
+    "prime-geometry": {
+      "repo": "PolyLabs-research/prime-geometry",
+      "public": true,
+      "commit": "919d459af54a6b2e8f19c7f28d093a4551d5ebd7",
+      "pages": [
+        "prime-geometry",
+        "geometry-atlas",
+        "primes",
+        "proofs"
+      ],
+      "note": "Reviewed on 31 December 2026. Diagrams, verifier and proof download match the public short-returns-2026-12-31 release. The general partner switch is in Lean. Some broader counts use written proofs."
+    },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",
       "public": true,

@@ -10,6 +10,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-returns">Lean proof of the pair switch</a>
       <a href="#golden-proofs">Lean proofs about prime patterns</a>
     </div>
   </header>
@@ -88,5 +89,19 @@
     <p>Begin with 59 and 1,061. Multiply the latest number by 18 and subtract the previous number. A <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/EARLY-PROOFS.md">Lean proof about two families</a> shows where every term of this sequence appears as a divisor in another.</p>
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
+  </section>
+  <section class="prose" aria-labelledby="prime-returns">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-returns">What changes when 5 has a different partner?</h2>
+    <p>Keep 5 + 11 + 31 + 41 + 73 = 161. Let 5 trade with 3 or with 7.
+      <a href="prime-geometry.html#partner">Follow both rings</a> and watch the
+      first return change from two to six turns.</p>
+    <p>For alternating starts beginning high with an odd number of disjoint pairs (at least three) and no free twos,
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/short-returns-2026-12-31/lean/Switch.lean#L233-L259">the Lean theorem</a>
+      proves that switching any high choice to a low one and reducing the budget by one
+      changes the first return from 2 to one more than the number of pairs.
+      The same file verifies the five summands in both examples.</p>
+    <p><a href="prime-geometry.html#lean">Download and replay the proof</a> or
+      <a href="prime-geometry.html#short">see which wider counts still use written proofs</a>.</p>
   </section>
 </main>

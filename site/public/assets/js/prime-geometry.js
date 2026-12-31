@@ -195,3 +195,95 @@
   highlight(vertices[0]);
   get("boundary").style.removeProperty("display");
 })();
+
+// SHORT-RETURNS.md, "Same primes, different return time". Run both trades
+// directly, independently of the ring explanation and the original walk.
+(() => {
+  const demo = document.getElementById("partner-demo");
+  if (!demo) return;
+  const get = id => document.getElementById("pg-" + id);
+  const initial = [5, 11, 31, 41, 73];
+  const panels = [...demo.querySelectorAll(".pg-ring")];
+  const records = [3, 5].map(first => {
+    const lower = [first, 11, 29, 41, 71];
+    const terms = initial.slice();
+    let free = 0;
+    const states = [];
+    for (let t = 0; t <= 6; ++t) {
+      states.push({ terms: terms.slice(), free, back: terms.every((p, i) => p === initial[i]) });
+      for (let i = 0; i < terms.length; ++i) {
+        if (terms[i] > lower[i]) {
+          terms[i] -= 2;
+          ++free;
+        } else if (free) {
+          terms[i] += 2;
+          --free;
+        }
+      }
+    }
+    return { lower, states, period: states.findIndex((state, t) => t && state.back) };
+  });
+
+  function draw(panel, record, t) {
+    const { lower, states, period } = record;
+    const { terms, free } = states[t];
+    const svg = panel.querySelector("svg");
+    svg.replaceChildren();
+    function shape(tag, attributes, content) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [name, value] of Object.entries(attributes)) el.setAttribute(name, value);
+      if (content !== undefined) el.textContent = content;
+      svg.append(el);
+    }
+    function label(x, y, value, style) {
+      shape("text", { x, y, "text-anchor":"middle", class:style }, value);
+    }
+    shape("circle", { cx:126, cy:134, r:95, fill:"none", stroke:"var(--line)", "stroke-width":3 });
+    for (let i = 0; i < 6; ++i) {
+      const x = 126 + 95 * Math.sin(i * Math.PI / 3);
+      const y = 134 - 95 * Math.cos(i * Math.PI / 3);
+      const high = i < 5 ? terms[i] !== lower[i] : free === 1;
+      if (!i) shape("circle", { cx:x, cy:y, r:28, fill:"none", stroke:"var(--mark)", "stroke-width":2 });
+      shape("circle", { cx:x, cy:y, r:22, class:"pg-position" + (high ? " pg-high" : ""),
+        "stroke-dasharray": i === 5 ? "5 3" : "none" });
+      label(x, y + 6, i === 5 ? (free ? "+2" : "–") : terms[i], "pg-num");
+    }
+    label(126, 123, "First return", "pg-label");
+    label(126, 154, period + " turns", "pg-return");
+    const sum = panel.querySelector(".pg-sum");
+    sum.replaceChildren();
+    const values = terms.concat(Array(free).fill(2));
+    values.forEach((p, i) => {
+      const part = document.createElement("span");
+      part.textContent = (i ? "+ " : "") + p;
+      sum.append(part, " ");
+    });
+    sum.append("= " + values.reduce((a, b) => a + b));
+  }
+
+  const messages = [
+    "Start with the same five primes and no spare two. On the left, 5 can release a two. On the right, the first trade is blocked.",
+    "On the left, 5 has become 3. On the right, 5 stayed put. Each ring now holds a spare two.",
+    "The first ring is back at the start. On the second, the top prime is now 7.",
+    "Both totals still equal 161. Neither list of primes matches the start.",
+    "The first ring has returned twice. The second still has two turns to go.",
+    "Look at the second ring. One more turn puts both high choices back in their starting places.",
+    "Both lists are back at the start. The first has returned three times and the second just once."
+  ];
+  let t = 0;
+  function show(step) {
+    t = step;
+    panels.forEach((panel, i) => draw(panel, records[i], t));
+    get("step").textContent = "Turn " + t + " of 6";
+    get("observation").textContent = messages[t];
+    get("prev").disabled = !t;
+    get("reset").disabled = !t;
+    get("next").disabled = t === 6;
+  }
+  get("prev").addEventListener("click", () => show(Math.max(0, t - 1)));
+  get("next").addEventListener("click", () => show(Math.min(6, t + 1)));
+  get("reset").addEventListener("click", () => show(0));
+  show(0);
+  document.getElementById("partner-still").hidden = true;
+  demo.hidden = false;
+})();

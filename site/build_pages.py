@@ -263,8 +263,8 @@ PAGES = {
         "geometry-atlas",
     ),
     "prime-geometry": (
-        "The geometry of prime sums and the two-turn rule",
-        "Trade 11 and a 2 for 13. Which sums come back after two turns? Explore the cube, read the proof and check the counts with Geometry atlas and Primes.",
+        "The geometry of prime sums and their return times",
+        "Keep five primes adding to 161. Changing the partner of 5 changes the first return from two turns to six. Try both rings and check the proof in Lean.",
         "geometry-atlas",
     ),
     "geometric-computation": (

@@ -229,8 +229,14 @@ for readers of v0.2.0. The old section links forward to the new page.
 For the joint Geometry atlas and Primes note, run
 `python3 site/public/assets/prime-geometry/check.py`. The standalone check reproduces the
 five-pair table and compares the counting rules with direct enumeration. The browser figure
-uses the same five pairs in `public/assets/js/prime-geometry.js`. The note links to the Atlas
-records at the revision used in the comparison.
+in `public/assets/js/prime-geometry.js` keeps the original walk separate from the pair-switch
+example. Run `python3 site/public/assets/prime-geometry/short_returns.py` for the latter.
+The two ring diagrams and the ZIP come from the
+[Prime Geometry release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/short-returns-2026-12-31).
+Compare the ZIP with the published SHA256SUMS, extract it and run `lake build` inside
+its `lean/` directory. With a local preview running, Playwright and Chromium installed,
+`node site/check_prime_geometry.cjs` checks both rings against the sequences in the note.
+Pass the live origin as the first argument to check the deployed page.
 
 ```bash
 uv run --no-sync python site/build_data.py     # after new records, pilots or proofs
