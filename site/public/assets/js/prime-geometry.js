@@ -436,3 +436,52 @@
   get('pg-still').hidden = true;
   new ResizeObserver(draw).observe(plot.parentElement);
 })();
+
+// Seven twos. Compare the two cubics at three different widths.
+// The slider spans one complete period of the winning formulas.
+(() => {
+  const get = id => document.getElementById(id);
+  const range = get('pg-seven-n');
+  if (!range) return;
+  const rows = get('pg-seven').querySelectorAll('.pg-seven-row');
+  const buttons = get('pg-seven').querySelectorAll('[data-seven]');
+  const format = n => n.toLocaleString('en-GB');
+  function gcd(a, b) {
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+  function winner(n) {
+    const a = gcd(n * gcd(n, 10), 2*n + 80);
+    const b = gcd(n + 1, 4) * gcd(n, 110);
+    const raw = a < b ? n**3 - 9*n**2 + 2*n + 80 : n**3 - 14*n**2 + 31*n + 110;
+    const divisor = Math.min(a, b);
+    return {n, name: a < b ? '4 + 2 + 1' : '3 + 2 + 1 + 1', first: a < b, divisor, turns: raw / divisor};
+  }
+  function render() {
+    const n = Number(range.value);
+    const results = [n, n+1100, n+2200].map(winner);
+    get('pg-seven-label').textContent = format(n);
+    range.setAttribute('aria-valuetext', format(n) + ' pairs');
+    for (const btn of buttons) btn.setAttribute('aria-pressed', btn.dataset.seven === range.value);
+    rows.forEach((row, i) => {
+      const w = results[i];
+      row.classList.toggle('pg-seven-b', !w.first);
+      row.querySelector('.pg-seven-width').textContent = format(w.n);
+      row.querySelector('.pg-seven-name').textContent = w.name;
+      row.querySelector('.pg-seven-divisor').textContent = format(w.divisor);
+      row.querySelector('.pg-seven-turns').textContent = format(w.turns);
+    });
+    const [a, b] = results;
+    const change = a.divisor === b.divisor
+      ? 'The divisor stays at ' + a.divisor + ' for all three. Try 44 pairs to see it change.'
+      : 'The divisor changes from ' + a.divisor + ' to ' + b.divisor + ' and back to ' + a.divisor + '.';
+    get('pg-seven-caption').textContent = a.name + ' wins all three times. ' + change;
+  }
+  for (const btn of buttons) btn.addEventListener('click', () => {
+    range.value = btn.dataset.seven;
+    render();
+  });
+  range.addEventListener('input', render);
+  render();
+  get('pg-seven-demo').hidden = false;
+})();

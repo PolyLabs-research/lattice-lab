@@ -245,11 +245,16 @@ The website ZIP matches the release asset byte for byte. Extract it and run
 `python3 elimination_checks.py` for the general period checks. The folder
 `lean/` includes the proofs and a guide to their scope.
 
-The current [growth release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/growth-2026-12-31)
+The [growth release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/growth-2026-12-31)
 supplies `growth.svg` and `prime-geometry-growth.zip`. Compare the ZIP with the release
 checksum. Extract it and run `python3 growth_checks.py`, then `lake build` and
 `lake env leanchecker --fresh GrowthCheck` inside `lean/`. The browser test independently
 reconstructs both candidate periods at all 141 widths in the six-twos chart.
+
+The [repeating formulas release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/quasi-2026-12-31)
+supplies `quasi.svg` and the current `prime-geometry-quasi.zip`. Verify the checksum, extract the archive
+and run `python3 quasi_checks.py`. In `lean/` run `lake build` and `lake env leanchecker --fresh QuasiCheck`.
+The browser test checks all 2,200 slider positions against the independent visit recurrence.
 
 ```bash
 uv run --no-sync python site/build_data.py     # after new records, pilots or proofs

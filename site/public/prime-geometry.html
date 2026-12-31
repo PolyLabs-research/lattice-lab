@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The geometry of prime sums and their return times · PolyLabs Research</title>
-<meta name="description" content="See why one more pair takes the longest wait from 5,321 turns to 84,114. Explore the chart and check the counting and growth proofs in Lean.">
+<meta name="description" content="Compare the longest waits at 44 and 1,144 prime pairs. See why the winner repeats before its divisor, then replay the Lean proofs.">
 <link rel="canonical" href="https://polylabs-research.net/prime-geometry">
 <meta property="og:url" content="https://polylabs-research.net/prime-geometry">
 <meta property="og:site_name" content="PolyLabs Research">
 <meta property="og:title" content="The geometry of prime sums and their return times">
-<meta property="og:description" content="See why one more pair takes the longest wait from 5,321 turns to 84,114. Explore the chart and check the counting and growth proofs in Lean.">
+<meta property="og:description" content="Compare the longest waits at 44 and 1,144 prime pairs. See why the winner repeats before its divisor, then replay the Lean proofs.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,8 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
-<link rel="stylesheet" href="assets/prime-geometry.css?v=0fe763b9a470">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "The geometry of prime sums and their return times", "description": "See why one more pair takes the longest wait from 5,321 turns to 84,114. Explore the chart and check the counting and growth proofs in Lean.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
+<link rel="stylesheet" href="assets/prime-geometry.css?v=c7361c2e119c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "The geometry of prime sums and their return times", "description": "Compare the longest waits at 44 and 1,144 prime pairs. See why the winner repeats before its divisor, then replay the Lean proofs.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -81,10 +81,12 @@
     <h1>When does a sum of primes come back?</h1>
     <p class="lede">Trade a prime for a smaller prime and a two. Spend that two to raise another prime.
       The sum stays fixed. How many turns until every choice returns to its starting place?
-      With six twos, adding a single pair can take the longest wait from
-      <strong>5,321 turns</strong> to <strong>84,114</strong>.</p>
+      With seven twos, the same partition can win at 44 and 1,144 pairs
+      while the formula for the longest wait changes.</p>
     <div class="quick-links">
-      <a href="#growth">Explore the jump</a>
+      <a href="#seven">Compare three widths</a>
+      <a href="#quasi">Why formulas repeat</a>
+      <a href="#growth">The jump at 73</a>
       <a href="#billion">A billion turns</a>
       <a href="#spacing">Try both starts</a>
       <a href="#period-rule">Predict the return</a>
@@ -95,6 +97,105 @@
       <a href="#chains">Overlapping pairs</a>
     </div>
   </header>
+
+  <section class="figure pg-compare" id="pg-seven" aria-labelledby="seven">
+    <div class="figure-head">
+      <h2 id="seven">What repeats when we add 1,100 pairs?</h2>
+      <span class="eyebrow">Longest first return · Seven twos</span>
+    </div>
+    <p>Choose one prime from each pair, with a gap of two between the primes.
+      A high choice costs a two. Each turn visits every pair in order.
+      A high choice drops and gives back a two. A low choice rises if a two is free.</p>
+    <p>Of all the starts we can afford, which takes longest to come back?
+      With seven twos and at least 21 pairs, two ways of grouping the twos compete.
+      Each group has a cubic formula. Divide its value by the divisor shown to get the wait in turns.</p>
+    <div id="pg-seven-demo" hidden>
+      <div class="pg-controls row">
+        <label for="pg-seven-n">Start at <strong id="pg-seven-label">44</strong> pairs</label>
+        <input type="range" min="21" max="2220" value="44" id="pg-seven-n" aria-label="Starting number of pairs">
+        <div class="seg" role="group" aria-label="Starting widths">
+          <button type="button" data-seven="44">44</button>
+          <button type="button" data-seven="110">110</button>
+          <button type="button" data-seven="35">35</button>
+        </div>
+      </div>
+      <div class="pg-seven-lines">
+        <div class="pg-seven-row">
+          <div><span>Pairs at the start</span><strong class="pg-seven-width"></strong></div>
+          <div><span>Winning partition</span><strong class="pg-seven-name"></strong></div>
+          <div><span>Divisor</span><strong class="pg-seven-divisor"></strong></div>
+          <div><span>Longest wait in turns</span><strong class="pg-seven-turns"></strong></div>
+        </div>
+        <div class="pg-seven-row">
+          <div><span>Add 1,100 pairs</span><strong class="pg-seven-width"></strong></div>
+          <div><span>Winning partition</span><strong class="pg-seven-name"></strong></div>
+          <div><span>Divisor</span><strong class="pg-seven-divisor"></strong></div>
+          <div><span>Longest wait in turns</span><strong class="pg-seven-turns"></strong></div>
+        </div>
+        <div class="pg-seven-row">
+          <div><span>Add 2,200 pairs</span><strong class="pg-seven-width"></strong></div>
+          <div><span>Winning partition</span><strong class="pg-seven-name"></strong></div>
+          <div><span>Divisor</span><strong class="pg-seven-divisor"></strong></div>
+          <div><span>Longest wait in turns</span><strong class="pg-seven-turns"></strong></div>
+        </div>
+      </div>
+      <p id="pg-seven-caption" role="status" aria-atomic="true"></p>
+    </div>
+    <p class="note">Read the two rows below from left to right. The colours and shapes match
+      at every position. Look at the numbers in the middle.
+      <a href="assets/prime-geometry/quasi.svg">Open the full-size diagram</a> or
+      <a href="#seven-rule">see how the calculation works</a>.</p>
+    <a href="assets/prime-geometry/quasi.svg">
+      <img class="pg-source" src="assets/prime-geometry/quasi.svg" width="1000" height="608"
+        alt="Two rows show the same winners 1,100 pairs apart. In the centre, 8 changes to 16. The first group wins 1,158 times and the second 1,042 times in 2,200 widths.">
+    </a>
+  </section>
+
+  <section class="prose" aria-labelledby="seven-rule">
+    <h2 id="seven-rule">The winner repeats before its divisor</h2>
+    <p>The <a href="#period-rule">deletion rule</a> sorts starting choices into groups called
+      partitions. With seven twos there are fifteen possible partitions. Only two have three
+      different part sizes, so only these two grow cubically.</p>
+    <p>At 20 pairs, 5 + 1 + 1 still beats them both. From <strong>21 pairs onwards</strong>,
+      the smaller of the two cubic divisors always selects the winner. It takes 1,100 pairs
+      for the winning partition to repeat and 2,200 for both the partition and the divisor.
+      Lean verifies that neither pattern admits a shorter repeat.</p>
+    <details class="numbers">
+      <summary>Calculate the wait for <i>n</i> pairs</summary>
+      <p>For 4 + 2 + 1, divide <i>n</i>³ − 9<i>n</i>² + 2<i>n</i> + 80 by
+        gcd(<i>n</i> × gcd(<i>n</i>, 10), 2<i>n</i> + 80).</p>
+      <p>For 3 + 2 + 1 + 1, divide <i>n</i>³ − 14<i>n</i>² + 31<i>n</i> + 110 by
+        gcd(<i>n</i> + 1, 4) × gcd(<i>n</i>, 110).</p>
+      <p>The greatest common divisor, or gcd, is the largest whole number dividing both inputs.
+        At 44 pairs the two waits are 8,491 and 2,707 turns. The longer one wins.</p>
+    </details>
+    <h3 id="quasi">Does the pattern always settle down?</h3>
+    <p><strong>Yes, for every fixed budget.</strong> Once there are enough pairs, a repeating
+      sequence tells us which polynomial gives the longest wait. Even ties between partitions
+      settle into a repeating pattern. Mathematicians call the resulting function an
+      <em>eventual quasi-polynomial</em>.</p>
+    <p>With seven twos we need 14 formulas. Moving ahead 2,200 pairs brings back
+      the same formula. Put the new number of pairs into it and the wait can be much longer.</p>
+    <p>Why does this work? Each partition gives a polynomial divided by a repeating integer.
+      Compare the polynomials at widths with the same remainder. Two different polynomials
+      can cross only finitely many times, so eventually their order is fixed.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/quasi-2026-12-31/QUASI.md">Read the illustrated argument</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/quasi-2026-12-31/lean/Quasi.lean#L71">General theorem in Lean</a>
+      <a href="proofs#prime-quasi">Check the shortest periods</a>
+      <a href="#checks">Download and replay</a>
+    </div>
+    <details class="numbers">
+      <summary>How long is the repeat at other budgets?</summary>
+      <p>The six-twos formula repeats every 72 widths. Separate calculations give 360,360
+        widths at eight twos, 720 at ten and 25,200 at fifteen. A larger budget can
+        produce a shorter repeat.</p>
+      <p>At triangular budgets, 1 + 2 + … + <i>k</i>, the largest divisor for the eventual
+        winner is <i>k</i> × (2<i>k</i> − 2)!. For ten twos the largest divisor is 2,880.
+        The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/quasi-2026-12-31/QUASI.md#computing-a-useful-period">written derivation</a> and
+        <a href="https://github.com/PolyLabs-research/prime-geometry/blob/quasi-2026-12-31/quasi_checks.py">Python checks</a> cover these additional results.</p>
+    </details>
+  </section>
 
   <section class="figure pg-compare" id="pg-growth" aria-labelledby="growth">
     <div class="figure-head">
@@ -618,10 +719,13 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-growth.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, ten diagrams, Python calculators, Lean proofs and independent C++ simulation.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/growth-2026-12-31">GitHub release and checksum</a>.</p>
-    <p>Extract the archive and run <code>python3 elimination_checks.py</code> in the extracted folder.
+    <p><a href="assets/prime-geometry/prime-geometry-quasi.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, eleven diagrams, Python calculators, Lean proofs and independent C++ simulation.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/quasi-2026-12-31">GitHub release and checksum</a>.</p>
+    <p>Extract the ZIP. Run <code>python3 quasi.py 7 --width 44</code> and repeat with 1,144
+      by changing the last argument to <code>1144</code>. Run <code>python3 quasi_checks.py</code>
+      to check the recurrence on 683 partitions and compare all 2,200 widths with the full partition search.</p>
+    <p>Run <code>python3 elimination_checks.py</code> in the extracted folder.
       The predicted cycle counts matched direct simulation across 4,980,717 starts on 171 grids,
       covering every positive budget through 18 pairs. The individual prediction was checked
       at every start through 15 pairs and once per visit cycle for 16 to 18 pairs.</p>
@@ -630,10 +734,12 @@
       simulation on 245,759 starts through 14 pairs and test the six-twos formulas through 1,000 pairs.</p>
     <p>With Lean installed via Elan, open the <code>lean</code> folder and run <code>lake build</code>.
       Then run <code>lake env leanchecker --fresh GrowthCheck</code> to replay the counting,
-      growth and maximum proofs in a fresh environment. The
-      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/growth-2026-12-31/lean/README.md">proof guide</a> explains each step.
+      growth and maximum proofs. Run <code>lake env leanchecker --fresh QuasiCheck</code>
+      for the general repetition theorem and the exact seven-twos proofs.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/quasi-2026-12-31/lean/README.md">proof guide</a> explains each step.
       The Python and browser calculations are tested separately.</p>
     <h3>Earlier checks</h3>
+    <p><a href="assets/prime-geometry/prime-geometry-growth.zip" download>Download the growth package (ZIP)</a>.</p>
     <p><a href="assets/prime-geometry/prime-geometry-cycle-periods.zip" download>Download the earlier cycle periods package (ZIP)</a>.</p>
     <p><a href="assets/prime-geometry/check.py" download>Download the Python check</a> and run
       <code>python3 check.py</code> with Python 3.10 or later. It uses only the standard library.
@@ -669,6 +775,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=c513d23d2adf"></script>
-<script src="assets/js/prime-geometry.js?v=0fe763b9a470"></script>
+<script src="assets/js/prime-geometry.js?v=c7361c2e119c"></script>
 </body>
 </html>
