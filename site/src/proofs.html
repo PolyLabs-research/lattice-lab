@@ -11,6 +11,7 @@
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
       <a href="#prime-returns">Lean proof of the pair switch</a>
+      <a href="#prime-spacing">Cycle lengths for prime sums</a>
       <a href="#golden-proofs">Lean proofs about prime patterns</a>
     </div>
   </header>
@@ -89,6 +90,20 @@
     <p>Begin with 59 and 1,061. Multiply the latest number by 18 and subtract the previous number. A <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/EARLY-PROOFS.md">Lean proof about two families</a> shows where every term of this sequence appears as a divisor in another.</p>
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
+  </section>
+  <section class="prose" aria-labelledby="prime-spacing">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-spacing">How long until every prime comes back?</h2>
+    <p>For <a href="prime-geometry.html#spacing">two sums of 1,301</a>,
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/Halving.lean">Lean verifies the summands</a>
+      and proves the first returns take 94 and 47 turns.</p>
+    <p>With twelve pairs and six twos, Lean checks
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/SixExample.lean">all 94 cycles</a>.
+      Together they cover each legal starting word once.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/Elimination.lean">local deletion steps</a>
+      also have Lean proofs. A <a href="prime-geometry.html#period-rule">written proof</a>
+      gives the full count for arbitrary numbers of disjoint pairs and twos.</p>
+    <p><a href="prime-geometry.html#checks">Download the code and replay the checks</a>.</p>
   </section>
   <section class="prose" aria-labelledby="prime-returns">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>

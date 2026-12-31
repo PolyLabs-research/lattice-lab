@@ -2,24 +2,128 @@
   <header class="prose">
     <div class="eyebrow">Geometry atlas × Primes · Updated <time datetime="2026-12-31">31 December 2026</time></div>
     <h1>When does a sum of primes come back?</h1>
-    <p class="lede">Keep all five primes in <strong>5 + 11 + 31 + 41 + 73 = 161</strong>.
-      Change just one rule. If 5 can trade down to 3, the same primes come back in
-      <strong>two turns</strong>. If it can trade up to 7 instead, they take <strong>six</strong>.</p>
+    <p class="lede">Write 1,301 as a sum of thirteen primes. Trade <strong>19 + 29</strong> for
+      <strong>17 + 31</strong>. The total stays put. Why do the starting choices now come back
+      in <strong>47 turns</strong> instead of <strong>94</strong>?</p>
     <div class="quick-links">
-      <a href="#partner">Try both rules</a>
-      <a href="#lean">Check the Lean proof</a>
+      <a href="#spacing">Try both starts</a>
+      <a href="#period-rule">Predict the return</a>
+      <a href="#checks">Proofs and code</a>
+      <a href="#partner">Two rings at 161</a>
       <a href="#walk">The original walk</a>
       <a href="#short">Short returns</a>
       <a href="#chains">Overlapping pairs</a>
     </div>
   </header>
 
+  <section class="figure pg-compare" aria-labelledby="spacing">
+    <div class="figure-head">
+      <h2 id="spacing">Which sum is back at turn 47?</h2>
+      <span class="eyebrow">13 pairs · 6 twos</span>
+    </div>
+    <p class="formula">11 + <strong>19 + 29</strong> + 41 + 61 + 73 + 101 + 107 + 139 + 151 + 179 + 193 + 197 = 1,301</p>
+    <p>Each prime belongs to a pair two apart. Visit the pairs from left to right once per turn.
+      A higher prime comes down and releases a 2. A lower prime goes up only if a 2 is free.
+      We return when <strong>every prime</strong> is back where it started.</p>
+    <div id="pg-race" hidden>
+      <div class="pg-controls row">
+        <button type="button" data-turn="0">Start</button>
+        <button type="button" data-turn="47">Turn 47</button>
+        <button type="button" data-turn="94">Turn 94</button>
+        <label for="pg-time" class="eyebrow" id="pg-time-label">Turn 47 of 94</label>
+        <input type="range" id="pg-time" min="0" max="94" value="47" aria-label="Compare the two sums at a turn">
+      </div>
+      <div class="pg-lines">
+        <div class="pg-path">
+          <h3>Start with 19 + 29</h3>
+          <div class="pg-primes" aria-hidden="true"></div>
+          <p class="pg-total"></p>
+        </div>
+        <div class="pg-path">
+          <h3>Start with 17 + 31</h3>
+          <div class="pg-primes" aria-hidden="true"></div>
+          <p class="pg-total"></p>
+        </div>
+      </div>
+      <p id="pg-compare-result" role="status" aria-atomic="true"></p>
+      <p class="note">Each square represents a pair. A filled square shows its higher prime.
+        Move the slider to check any turn. The sums include all free twos.</p>
+    </div>
+    <details class="numbers">
+      <summary>Which thirteen pairs are we visiting?</summary>
+      <p>(11, 13), (17, 19), (29, 31), (41, 43), (59, 61), (71, 73), (101, 103),
+        (107, 109), (137, 139), (149, 151), (179, 181), (191, 193), (197, 199).</p>
+      <p>The lower primes add to 1,289. Six twos make up the difference to 1,301.
+        Both starts use all six, which means the first attempt to raise 11 is blocked.</p>
+    </details>
+  </section>
+
+  <section class="prose" aria-labelledby="period-rule">
+    <h2 id="period-rule">Why the wait halves</h2>
+    <p>Write 1 for a high choice and 0 for a low one. The pair <code>10</code> releases a two and
+      immediately spends it. It becomes <code>01</code>, leaving the supply unchanged for the
+      next visit. That gives us a way to reduce a long walk to a shorter one.</p>
+    <p>At the blocked start, append a zero and remove all adjacent <code>10</code> pairs in
+      one pass. Both starts reduce to <code>001010</code>. To put the four deleted pairs back,
+      we need one after position 3 and another after position 5. Without them, each of those
+      positions would have been part of a <code>10</code> and disappeared.</p>
+    <p>That leaves <strong>two extra pairs</strong>. Mark their gaps on a ring of six places.
+      In the first start the marks are at 1 and 5. In the second they are at 2 and 5,
+      exactly opposite. A half turn of the ring now restores the marks.</p>
+    <a href="assets/prime-geometry/spacing.svg">
+      <img class="pg-source" src="assets/prime-geometry/spacing.svg" width="1000" height="552" loading="lazy"
+        alt="Marks in gaps 1 and 5 repeat every six steps. Marks in gaps 2 and 5 repeat every three. The first returns take 94 and 47 turns.">
+    </a>
+    <p>The shorter walk repeats after seven visits. It lines up with the marks after
+      42 steps in the first case and 21 in the second. Restoring the deleted pairs
+      adds 52 visits or 26. That gives visit cycles of 94 and 47. A turn jumps thirteen
+      places, and thirteen shares no divisor above one with either length.
+      So the first returns also take <strong>94 and 47 full turns</strong>.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/ELIMINATION.md">Work through the calculation</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/Halving.lean">Both returns in Lean</a>
+    </div>
+    <h3>What about every other start?</h3>
+    <p>Repeat the deletion on successively shorter words. The numbers of pairs removed give
+      the columns of a partition. The extra marks tell us how soon each layer repeats.
+      If every visit succeeds for two turns, each choice flips twice and the wait is exactly two turns.</p>
+    <p>For disjoint pairs and a fixed visit order, the
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/STREAMS.md">reconstruction proof</a>
+      gives every cycle length and how often it occurs. With twelve pairs and six twos,
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/SixExample.lean">Lean verifies all 94 cycles</a>
+      on 2,510 starts. The shortest takes three turns and the longest takes 161.</p>
+    <details class="numbers">
+      <summary>Three more patterns in pictures</summary>
+      <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/THREE-TWOS.md">Why can an eighth pair cut the wait from 38 turns to 13?</a>
+        At turn boundaries the walk now visits just one quarter of the ring.</p>
+      <a href="assets/prime-geometry/visit-rings.svg"><img class="pg-source" src="assets/prime-geometry/visit-rings.svg"
+        loading="lazy" width="1000" height="566" alt="Jumps of seven reach every place on a ring of 38. Jumps of eight reach 13 places on a ring of 52."></a>
+      <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/PARTITIONS.md">What stays the same?</a>
+        Two runs of two can become a triple and a single while the partition stays 3 + 3 + 1.</p>
+      <a href="assets/prime-geometry/partition.svg"><img class="pg-source" src="assets/prime-geometry/partition.svg"
+        loading="lazy" width="1000" height="422" alt="Two words eight visits apart have the same partition of seven."></a>
+      <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/MULTISETS.md">Can marks share a place?</a>
+        With twelve pairs and six twos, three marks on five places explain 609 starts with a 29-turn return.</p>
+      <a href="assets/prime-geometry/multiset.svg"><img class="pg-source" src="assets/prime-geometry/multiset.svg"
+        loading="lazy" width="1000" height="464" alt="Five successive positions of three marks give a circuit of 87 visits."></a>
+    </details>
+    <h3>A billion turns</h3>
+    <p>At 100 pairs and 18 twos, the rule predicts four cycles sharing the longest wait,
+      <strong>1,190,030,047 turns</strong>. A separate
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/long_return.cpp">C++ simulation</a>
+      checked one starting word at every turn through that first return. The multiplicity
+      and maximum come from the written proof.</p>
+    <p class="note">This is a result about paired choices. It makes no prediction about how often
+      twin primes occur. <a href="#checks">Download the proofs and checks</a>.</p>
+  </section>
+
   <section class="figure pg-compare" aria-labelledby="partner">
     <div class="figure-head">
       <h2 id="partner">Who is paired with 5?</h2>
       <span class="eyebrow">Same starting primes · Same visit order</span>
     </div>
-    <p>In each turn, visit the pair containing 5 first, then (11, 13), (29, 31), (41, 43) and (71, 73).
+    <p>Keep all five primes in <strong>5 + 11 + 31 + 41 + 73 = 161</strong>. Change only the partner of 5.
+      In each turn, visit the pair containing 5 first, then (11, 13), (29, 31), (41, 43) and (71, 73).
       A higher prime comes down and releases a 2. A lower prime goes up only if a 2 is free.
       The total stays at 161. Watch for the first time every starting prime is back.</p>
     <a id="partner-still" href="assets/prime-geometry/partner-of-five.svg">
@@ -82,7 +186,7 @@
     <p>The proof needs only the paired choices and their common gap of two.
       Its interpretation with primes depends on the required disjoint pairs existing.
       It makes no prediction about how often twin primes occur.</p>
-    <p><a href="assets/prime-geometry/prime-geometry-short-returns.zip" download>Download the proofs, figures and checks (ZIP)</a>.
+    <p><a href="assets/prime-geometry/prime-geometry-short-returns.zip" download>Download the earlier pair-switch package (ZIP)</a>.
       Extract the archive, open the <code>lean</code> folder and run <code>lake build</code>
       with Lean installed through Elan. The package pins the Lean version.</p>
     <div class="quick-links">
@@ -347,19 +451,31 @@
   </section>
 
   <section class="prose" aria-labelledby="checks">
-    <h2 id="checks">Check the counts</h2>
+    <h2 id="checks">Reproduce the results</h2>
+    <p><a href="assets/prime-geometry/prime-geometry-cycle-periods.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, nine diagrams, Python calculator, Lean files and independent C++ simulation.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/cycle-periods-2026-12-31">GitHub release and checksum</a>.</p>
+    <p>Extract the archive and run <code>python3 elimination_checks.py</code> in the extracted folder.
+      The predicted cycle counts matched direct simulation across 4,980,717 starts on 171 grids,
+      covering every positive budget through 18 pairs. The individual prediction was checked
+      at every start through 15 pairs and once per visit cycle for 16 to 18 pairs.</p>
+    <p>With Lean installed via Elan, open the <code>lean</code> folder and run <code>lake build</code>.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/cycle-periods-2026-12-31/lean/README.md">Lean guide</a>
+      distinguishes the verified examples and local deletion rules from the general
+      reconstruction and counting arguments, which are written proofs.</p>
+    <h3>Earlier checks</h3>
     <p><a href="assets/prime-geometry/check.py" download>Download the Python check</a> and run
       <code>python3 check.py</code> with Python 3.10 or later. It uses only the standard library.
       It lists the five-pair cycles, compares direct exchanges with the path count for all
       77 choices of 2 ≤ <i>n</i> ≤ 12 and 1 ≤ <i>b</i> ≤ <i>n</i>, then checks the two-piece criterion
       for chain lengths 1 through 64. It also checks the three-piece counterexample.</p>
-    <p>For the new results, save <a href="assets/prime-geometry/short_returns.py" download>short_returns.py</a>
+    <p>For the short-return tests, save <a href="assets/prime-geometry/short_returns.py" download>short_returns.py</a>
       alongside <code>check.py</code>. Run <code>python3 short_returns.py</code>.
       It checks every legal start for 1 through 16 pairs across all positive budgets
       up to the number of pairs. That covers 1,114,095 starts in 136 grids.
       It also checks 275 constructed switches for odd sizes from 3 through 45.</p>
     <p><a href="https://github.com/PolyLabs-research/prime-geometry">Open the research repository</a>
-      for both notes, the figure scripts and the Lean source.</p>
+      for all the notes, the figure scripts and the Lean source.</p>
     <p>These are finite checks of the arguments above. This PolyLabs Research note
       has not undergone peer review. The Atlas links point to the records
       used for the comparison.</p>

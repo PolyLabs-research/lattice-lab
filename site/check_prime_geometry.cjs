@@ -1,4 +1,4 @@
-// Check the written cycles in SHORT-RETURNS.md against the live pair controls.
+// Check the cycles from SHORT-RETURNS.md and ELIMINATION.md in the browser.
 'use strict';
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
@@ -31,6 +31,45 @@ async function check(page, turn) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
 }
 
+// Compute each turn as exchanges of actual prime values. Check all 95 slider
+// positions, the first match for each start and the jump buttons.
+async function checkSpacing(page) {
+  const lower = [11, 17, 29, 41, 59, 71, 101, 107, 137, 149, 179, 191, 197];
+  const starts = [[2, 5, 6, 9, 10, 12], [3, 5, 6, 9, 10, 12]];
+  const shown = await page.evaluate(() => {
+    const slider = document.getElementById('pg-time');
+    return Array.from({length: 95}, (_, t) => {
+      slider.value = t;
+      slider.dispatchEvent(new Event('input'));
+      return [...document.querySelectorAll('.pg-path')].map(p => [
+        p.querySelector('.pg-primes').textContent, p.querySelector('.pg-total').textContent
+      ]);
+    });
+  });
+  for (const [i, high] of starts.entries()) {
+    const original = lower.map((v, j) => high.includes(j + 1) ? v + 2 : v);
+    const primes = original.slice();
+    const returns = [];
+    for (let t = 0; t <= 94; ++t) {
+      const bits = primes.map((v, j) => (v - lower[j]) / 2).join('');
+      const spare = (1301 - primes.reduce((a,b) => a + b)) / 2;
+      assert.deepEqual(shown[t][i], [bits, primes.concat(Array(spare).fill(2)).join(' + ') + ' = 1301']);
+      if (t && primes.every((v, j) => v === original[j])) returns.push(t);
+      for (const [j, v] of primes.entries()) {
+        if (v > lower[j]) primes[j] -= 2;
+        else if (primes.reduce((a, b) => a + b) < 1301) primes[j] += 2;
+      }
+    }
+    assert.deepEqual(returns, i === 0 ? [94] : [47, 94]);
+  }
+  for (const t of [0, 94, 47]) {
+    await page.click('#pg-race [data-turn="' + t + '"]');
+    assert.equal(await page.inputValue('#pg-time'), String(t));
+    assert.equal(await page.textContent('#pg-time-label'), 'Turn ' + t + ' of 94');
+    assert.match(await page.textContent('#pg-compare-result'), [ /^Turn 0\. Both sums/, /^Turn 47\. Only/, /^Turn 94\. Both are back/ ][t / 47]);
+  }
+}
+
 async function main() {
   const browser = await chromium.launch();
   try {
@@ -39,6 +78,7 @@ async function main() {
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await page.goto(origin + '/prime-geometry');
+      await checkSpacing(page);
       await check(page, 0);
       for (let i = 1; i <= 6; ++i) {
         await page.click('#pg-next');
@@ -55,7 +95,7 @@ async function main() {
       assert.ok((await page.textContent('#sum')).endsWith('= 161'));
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed both return paths and the original walk');
+      console.log(width, 'px passed 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="566" viewBox="0 0 1000 566" role="img" aria-labelledby="title desc">
+  <title id="title">Why adding a pair cuts the wait from 38 turns to 13</title>
+  <desc id="desc">Each dot is a word read with the next pair first. From 0100000 a turn advances seven places among 38 words, reaching all 38. From 01000000 a turn advances eight among 52, landing on every fourth word.</desc>
+  <rect width="1000" height="566" rx="18" fill="#0c171e" />
+  <text x="500" y="47" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#f2f7f8" text-anchor="middle" font-weight="700">When does the second pair stand alone again?</text>
+  <text x="500" y="83" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="middle" font-weight="400">Three twos at the all-low start. Each dot is one visit apart.</text>
+  <line x1="500" y1="115" x2="500" y2="490" stroke="#314651" stroke-width="1.5" />
+  <text x="250" y="137" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#64d7ef" text-anchor="middle" font-weight="700">7 pairs   ·   38 visits</text>
+  <circle cx="250" cy="313" r="140" fill="none" stroke="#314651" stroke-width="2" />
+  <circle cx="250.0" cy="173.0" r="6" fill="#64d7ef" />
+  <circle cx="273.043" cy="174.909" r="6" fill="#64d7ef" />
+  <circle cx="295.458" cy="180.586" r="6" fill="#64d7ef" />
+  <circle cx="316.633" cy="189.874" r="6" fill="#64d7ef" />
+  <circle cx="335.99" cy="202.52" r="6" fill="#64d7ef" />
+  <circle cx="353.001" cy="218.181" r="6" fill="#64d7ef" />
+  <circle cx="367.203" cy="236.427" r="6" fill="#64d7ef" />
+  <circle cx="378.208" cy="256.763" r="6" fill="#64d7ef" />
+  <circle cx="385.716" cy="278.632" r="6" fill="#64d7ef" />
+  <circle cx="389.522" cy="301.439" r="6" fill="#64d7ef" />
+  <circle cx="389.522" cy="324.561" r="6" fill="#64d7ef" />
+  <circle cx="385.716" cy="347.368" r="6" fill="#64d7ef" />
+  <circle cx="378.208" cy="369.237" r="6" fill="#64d7ef" />
+  <circle cx="367.203" cy="389.573" r="6" fill="#64d7ef" />
+  <circle cx="353.001" cy="407.819" r="6" fill="#64d7ef" />
+  <circle cx="335.99" cy="423.48" r="6" fill="#64d7ef" />
+  <circle cx="316.633" cy="436.126" r="6" fill="#64d7ef" />
+  <circle cx="295.458" cy="445.414" r="6" fill="#64d7ef" />
+  <circle cx="273.043" cy="451.091" r="6" fill="#64d7ef" />
+  <circle cx="250.0" cy="453.0" r="6" fill="#64d7ef" />
+  <circle cx="226.957" cy="451.091" r="6" fill="#64d7ef" />
+  <circle cx="204.542" cy="445.414" r="6" fill="#64d7ef" />
+  <circle cx="183.367" cy="436.126" r="6" fill="#64d7ef" />
+  <circle cx="164.01" cy="423.48" r="6" fill="#64d7ef" />
+  <circle cx="146.999" cy="407.819" r="6" fill="#64d7ef" />
+  <circle cx="132.797" cy="389.573" r="6" fill="#64d7ef" />
+  <circle cx="121.792" cy="369.237" r="6" fill="#64d7ef" />
+  <circle cx="114.284" cy="347.368" r="6" fill="#64d7ef" />
+  <circle cx="110.478" cy="324.561" r="6" fill="#64d7ef" />
+  <circle cx="110.478" cy="301.439" r="6" fill="#64d7ef" />
+  <circle cx="114.284" cy="278.632" r="6" fill="#64d7ef" />
+  <circle cx="121.792" cy="256.763" r="6" fill="#64d7ef" />
+  <circle cx="132.797" cy="236.427" r="6" fill="#64d7ef" />
+  <circle cx="146.999" cy="218.181" r="6" fill="#64d7ef" />
+  <circle cx="164.01" cy="202.52" r="6" fill="#64d7ef" />
+  <circle cx="183.367" cy="189.874" r="6" fill="#64d7ef" />
+  <circle cx="204.542" cy="180.586" r="6" fill="#64d7ef" />
+  <circle cx="226.957" cy="174.909" r="6" fill="#64d7ef" />
+  <circle cx="250" cy="173" r="11" fill="none" stroke="#f2f7f8" stroke-width="2" />
+  <path d="M260.263 155.334 A158 158 0 0 1 394.692 249.532" stroke="#64d7ef" stroke-width="2.8" fill="none" />
+  <polygon points="384.396,244.161 396.856,237.779 396.053,252.73" fill="#64d7ef" />
+  <text x="250" y="272" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Jump 7 places</text>
+  <text x="250" y="324" font-family="Arial, Helvetica, sans-serif" font-size="53" fill="#64d7ef" text-anchor="middle" font-weight="700">38</text>
+  <text x="250" y="360" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="400">turns to return</text>
+  <text x="250" y="498" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">One cycle of 38</text>
+  <text x="750" y="137" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#ffd074" text-anchor="middle" font-weight="700">8 pairs   ·   52 visits</text>
+  <circle cx="750" cy="313" r="140" fill="none" stroke="#314651" stroke-width="2" />
+  <circle cx="750.0" cy="173.0" r="6" fill="#ffd074" />
+  <circle cx="766.875" cy="174.021" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="783.504" cy="177.068" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="799.645" cy="182.098" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="815.061" cy="189.036" r="6" fill="#ffd074" />
+  <circle cx="829.529" cy="197.782" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="842.837" cy="208.208" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="854.792" cy="220.163" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="865.218" cy="233.471" r="6" fill="#ffd074" />
+  <circle cx="873.964" cy="247.939" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="880.902" cy="263.355" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="885.932" cy="279.496" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="888.979" cy="296.125" r="6" fill="#ffd074" />
+  <circle cx="890.0" cy="313.0" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="888.979" cy="329.875" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="885.932" cy="346.504" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="880.902" cy="362.645" r="6" fill="#ffd074" />
+  <circle cx="873.964" cy="378.061" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="865.218" cy="392.529" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="854.792" cy="405.837" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="842.837" cy="417.792" r="6" fill="#ffd074" />
+  <circle cx="829.529" cy="428.218" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="815.061" cy="436.964" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="799.645" cy="443.902" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="783.504" cy="448.932" r="6" fill="#ffd074" />
+  <circle cx="766.875" cy="451.979" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="750.0" cy="453.0" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="733.125" cy="451.979" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="716.496" cy="448.932" r="6" fill="#ffd074" />
+  <circle cx="700.355" cy="443.902" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="684.939" cy="436.964" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="670.471" cy="428.218" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="657.163" cy="417.792" r="6" fill="#ffd074" />
+  <circle cx="645.208" cy="405.837" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="634.782" cy="392.529" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="626.036" cy="378.061" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="619.098" cy="362.645" r="6" fill="#ffd074" />
+  <circle cx="614.068" cy="346.504" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="611.021" cy="329.875" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="610.0" cy="313.0" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="611.021" cy="296.125" r="6" fill="#ffd074" />
+  <circle cx="614.068" cy="279.496" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="619.098" cy="263.355" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="626.036" cy="247.939" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="634.782" cy="233.471" r="6" fill="#ffd074" />
+  <circle cx="645.208" cy="220.163" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="657.163" cy="208.208" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="670.471" cy="197.782" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="684.939" cy="189.036" r="6" fill="#ffd074" />
+  <circle cx="700.355" cy="182.098" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="716.496" cy="177.068" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="733.125" cy="174.021" r="4" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <circle cx="750" cy="173" r="11" fill="none" stroke="#f2f7f8" stroke-width="2" />
+  <path d="M760.263 155.334 A158 158 0 0 1 880.031 223.246" stroke="#ffd074" stroke-width="2.8" fill="none" />
+  <polygon points="868.903,219.925 879.928,211.295 881.974,226.128" fill="#ffd074" />
+  <text x="750" y="272" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Jump 8 places</text>
+  <text x="750" y="324" font-family="Arial, Helvetica, sans-serif" font-size="53" fill="#ffd074" text-anchor="middle" font-weight="700">13</text>
+  <text x="750" y="360" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="400">turns to return</text>
+  <text x="750" y="498" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">4 cycles of 13</text>
+  <circle cx="174" cy="538" r="6" fill="#64d7ef" />
+  <circle cx="193" cy="538" r="6" fill="#ffd074" />
+  <text x="212" y="544" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Reached at the end of a turn</text>
+  <circle cx="549" cy="538" r="5" fill="#0c171e" stroke="#adc2cd" stroke-width="1.5" />
+  <text x="567" y="544" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Reached only between turns</text>
+</svg>

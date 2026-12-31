@@ -33,7 +33,7 @@ site/
     primes.html, tiny-alphazero.html, reckoner.html, protocell.html, microwave-background.html,
     grid-paths.html, lhc.html, research-loop.html, organisation.html, corpus-lens.html
                                      one page per programme
-    prime-geometry.html              Geometry atlas and Primes, with a two-turn walk and proofs
+    prime-geometry.html              Geometry atlas and Primes, with interactive prime sums, cycle counts and proofs
     geometric-computation.html       interactive walks, memory and stopping on a cube
     golden-families.html            prime terms, exclusive divisors and proposed density law
     golden-spectrum.html            prime frequencies, interactive beats and Fibonacci examples
@@ -237,6 +237,13 @@ Compare the ZIP with the published SHA256SUMS, extract it and run `lake build` i
 its `lean/` directory. With a local preview running, Playwright and Chromium installed,
 `node site/check_prime_geometry.cjs` checks both rings against the sequences in the note.
 Pass the live origin as the first argument to check the deployed page.
+
+The same check compares both thirteen-pair walks at 1,301 with the original exchange
+rule. The complete ZIP and the spacing, partition, multiset and visit-ring figures
+come from [Cycle periods](https://github.com/PolyLabs-research/prime-geometry/releases/tag/cycle-periods-2026-12-31).
+The website ZIP matches the release asset byte for byte. Extract it and run
+`python3 elimination_checks.py` for the general period checks. The folder
+`lean/` includes the proofs and a guide to their scope.
 
 ```bash
 uv run --no-sync python site/build_data.py     # after new records, pilots or proofs
