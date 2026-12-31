@@ -1,4 +1,4 @@
-// Check the cycles from SHORT-RETURNS.md, ELIMINATION.md and GROWTH.md in the browser.
+// Check the cycles from SHORT-RETURNS.md, ELIMINATION.md, GROWTH.md and QUASI.md in the browser.
 'use strict';
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
@@ -70,24 +70,28 @@ async function checkSpacing(page) {
   }
 }
 
-// Rebuild the two families from their column heights. Find the first aligned
-// periods by stepping through multiples, independently of the closed forms.
+// Rebuild families from column heights, independently of the closed forms.
+// Each alignment divides the raw product by one common factor.
 function familyPeriod(n, columns) {
+  function gcd(a, b) {
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
   let width = n;
   const layers = columns.map((height, i) => {
     width -= 2 * height - 1;
     return {width, marks: height - (columns[i + 1] || 0)};
   });
-  let visits = 1, peaks = 0;
+  let visits = 1, peaks = 0, divisor = 1;
   for (const {width, marks} of layers.reverse()) {
-    let joint = visits;
-    while (marks && joint % width) joint += visits;
-    peaks = (joint / visits) * peaks + joint * marks / width;
-    visits = joint + 2 * peaks;
+    const factor = marks ? gcd(visits, width) : 1;
+    const copies = marks ? width / factor : 1;
+    divisor *= factor;
+    peaks = copies * peaks + (visits / factor) * marks;
+    visits = copies * visits + 2 * peaks;
   }
-  let aligned = visits;
-  while (aligned % n) aligned += visits;
-  return aligned / n;
+  const stride = gcd(visits, n);
+  return {turns: visits / stride, divisor: divisor * stride};
 }
 
 async function checkGrowth(page) {
@@ -111,8 +115,8 @@ async function checkGrowth(page) {
   assert.deepEqual(states.initial, states.values[73 - 10]);
   for (const [i, shown] of states.values.entries()) {
     const n = i + 10;
-    const cubic = familyPeriod(n, [3, 2, 1]);
-    const quadratic = familyPeriod(n, [2, 1, 1, 1, 1]);
+    const cubic = familyPeriod(n, [3, 2, 1]).turns;
+    const quadratic = familyPeriod(n, [2, 1, 1, 1, 1]).turns;
     const expected = [cubic, quadratic, Math.max(cubic, quadratic)].map(x => x.toLocaleString('en-GB'));
     expected.push(cubic > quadratic ? '3 + 2 + 1' : '5 + 1');
     assert.deepEqual(shown, expected, n + ' pairs');
@@ -125,6 +129,45 @@ async function checkGrowth(page) {
   }
 }
 
+function sevenRow(n) {
+  const a = familyPeriod(n, [3, 2, 1, 1]);
+  const b = familyPeriod(n, [4, 2, 1]);
+  assert.notEqual(a.turns, b.turns);
+  const winner = a.turns > b.turns ? a : b;
+  return [n.toLocaleString('en-GB'), winner === a ? '4 + 2 + 1' : '3 + 2 + 1 + 1',
+    winner.divisor.toLocaleString('en-GB'), winner.turns.toLocaleString('en-GB')];
+}
+
+// Keep all 2,200 input events in the page to avoid a round trip per width.
+function readSeven(scan) {
+  const input = document.getElementById('pg-seven-n');
+  const rows = () => [...document.querySelectorAll('#pg-seven .pg-seven-row')].map(row =>
+    ['width', 'name', 'divisor', 'turns'].map(key => row.querySelector('.pg-seven-' + key).textContent.trim()));
+  if (!scan) return rows();
+  return Array.from({length: 2200}, (_, i) => {
+    input.value = i + 21;
+    input.dispatchEvent(new Event('input'));
+    return rows();
+  });
+}
+
+async function checkSeven(page) {
+  const input = page.locator('#pg-seven-n');
+  assert.deepEqual(await input.evaluate(s => [s.min, s.max, s.value]), ['21', '2220', '44']);
+  const expected = n => [n, n + 1100, n + 2200].map(sevenRow);
+  assert.deepEqual(await page.evaluate(readSeven, false), expected(44));
+  const states = await page.evaluate(readSeven, true);
+  for (const [i, shown] of states.entries()) {
+    assert.deepEqual(shown, expected(i + 21), 'Seven twos starting at ' + (i + 21) + ' pairs');
+  }
+  for (const n of [2220, 110, 35, 44]) {
+    if (n !== 2220) await page.click('#pg-seven [data-seven="' + n + '"]');
+    assert.equal(await input.inputValue(), String(n));
+    assert.deepEqual(await page.evaluate(readSeven, false), expected(n));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+}
+
 async function main() {
   const browser = await chromium.launch();
   try {
@@ -133,6 +176,7 @@ async function main() {
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await page.goto(origin + '/prime-geometry');
+      await checkSeven(page);
       await checkGrowth(page);
       await checkSpacing(page);
       await check(page, 0);
@@ -151,7 +195,7 @@ async function main() {
       assert.ok((await page.textContent('#sum')).endsWith('= 161'));
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 141 widths at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

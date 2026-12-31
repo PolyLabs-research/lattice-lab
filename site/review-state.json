@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "975ef63808c1c8aa429276d9a97363cc82bf0100",
+      "commit": "14506e66f43c632d926266d6cab80c54bba1f6e4",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 31 December 2026. The growth chart and complete ZIP match growth-2026-12-31. Lean proves general counting, fixed-budget growth, the six-twos maximum and the four longest cycles at 100 pairs and 18 twos. Earlier releases remain available."
+      "note": "Reviewed on 31 December 2026. The seven-twos diagram and complete ZIP match quasi-2026-12-31. Lean proves eventual quasi-polynomiality, stable ties, the seven-twos maximum and both minimum repeat lengths. The additional bounds and larger examples use written calculations and Python. Earlier releases remain available."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

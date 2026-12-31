@@ -264,7 +264,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "The geometry of prime sums and their return times",
-        "See why one more pair takes the longest wait from 5,321 turns to 84,114. Explore the chart and check the counting and growth proofs in Lean.",
+        "Compare the longest waits at 44 and 1,144 prime pairs. See why the winner repeats before its divisor, then replay the Lean proofs.",
         "geometry-atlas",
     ),
     "geometric-computation": (
