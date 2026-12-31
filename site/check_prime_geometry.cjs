@@ -168,6 +168,38 @@ async function checkSeven(page) {
   }
 }
 
+async function checkSurvey(page) {
+  const data = require('node:fs').readFileSync(__dirname + '/public/assets/prime-geometry/losses.csv', 'utf8');
+  const rows = data.trim().split(/\r?\n/).slice(1).map(row => row.split(','));
+  const actual = await page.evaluate(() => {
+    const slider = document.querySelector('#pg-budget');
+    const text = id => document.querySelector('#pg-' + id).textContent.replaceAll(',', '');
+    return Array.from({length: 105}, (_, i) => {
+      slider.value = i+1;
+      slider.dispatchEvent(new Event('input'));
+      return [text('budget-label'), text('candidates'), text('joint'), text('winning'), text('outcome'),
+        document.querySelector('#pg-map [aria-pressed=true]').textContent, document.documentElement.scrollWidth <= innerWidth+1];
+    });
+  });
+  assert.equal(rows.length, 105);
+  rows.forEach(([n, count, joint, period, removed], i) => {
+    assert.equal(BigInt(period)*BigInt(removed), BigInt(joint));
+    assert.deepEqual(actual[i], [n, n + (n === '1' ? ' two' : ' twos') + ' · ' + count +
+      (count === '1' ? ' candidate' : ' candidates'), joint, period,
+      removed === '1' ? 'Full period' : 'Shorter by a factor of ' + removed, n, true]);
+  });
+  assert.equal(await page.locator('#pg-map [data-kind=short]').count(), 3);
+  if (await page.locator('#pg-map').isVisible()) {
+    await page.locator('#pg-map button').nth(25).click();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await page.inputValue('#pg-budget'), '27');
+  }
+  for (const n of [43, 11, 10, 26, 27, 9]) {
+    await page.click('[data-example="' + n + '"]');
+    assert.equal(await page.inputValue('#pg-budget'), String(n));
+  }
+}
+
 async function main() {
   const browser = await chromium.launch();
   try {
@@ -176,6 +208,7 @@ async function main() {
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await page.goto(origin + '/prime-geometry');
+      await checkSurvey(page);
       await checkSeven(page);
       await checkGrowth(page);
       await checkSpacing(page);
@@ -195,7 +228,7 @@ async function main() {
       assert.ok((await page.textContent('#sum')).endsWith('= 161'));
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 105 budgets, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

@@ -251,8 +251,15 @@ checksum. Extract it and run `python3 growth_checks.py`, then `lake build` and
 `lake env leanchecker --fresh GrowthCheck` inside `lean/`. The browser test independently
 reconstructs both candidate periods at all 141 widths in the six-twos chart.
 
+The [shortest periods release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/periods-2026-12-31)
+supplies `periods.svg`, `losses.svg`, `losses.csv` and `prime-geometry-periods.zip`.
+The build reads the exact period strings directly from the CSV. The browser check compares
+all 105 selections against that file. In the extracted ZIP run `python3 loss_checks.py` and
+`python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
+`lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
+
 The [repeating formulas release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/quasi-2026-12-31)
-supplies `quasi.svg` and the current `prime-geometry-quasi.zip`. Verify the checksum, extract the archive
+supplies `quasi.svg` and `prime-geometry-quasi.zip`. Verify the checksum, extract the archive
 and run `python3 quasi_checks.py`. In `lean/` run `lake build` and `lake env leanchecker --fresh QuasiCheck`.
 The browser test checks all 2,200 slider positions against the independent visit recurrence.
 

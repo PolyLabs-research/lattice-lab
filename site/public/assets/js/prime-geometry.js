@@ -485,3 +485,71 @@
   render();
   get('pg-seven-demo').hidden = false;
 })();
+
+// The release CSV supplies the exact integers as decimal strings at build time.
+(() => {
+  const survey = document.getElementById("pg-survey");
+  if (!survey) return;
+  const rows = JSON.parse(survey.dataset.periods);
+  const slider = document.getElementById("pg-budget");
+  const grid = document.getElementById("pg-map");
+  const examples = survey.querySelectorAll("[data-example]");
+  const fmt = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const special = {
+    7: "The partition repeats after 1,100 pairs. Its divisor needs the full 2,200.",
+    9: "Two candidates need an extra factor of seven. Both lose at every width where that factor matters.",
+    10: "Only 4 + 3 + 2 + 1 reaches degree four. Six differences of squares predict the repeat of 720 pairs.",
+    11: "Start with 4 + 3 + 2 + 1. Increase the four to five or add a second one. Each candidate can win where its divisor changes.",
+    26: "One candidate needs 243 instead of 81 to track powers of three. A rival always beats it where the extra factor matters.",
+    27: "As at 26, one candidate changes on the extra step from 81 to 243. The winner stays the same with the same divisor.",
+    43: "An extra factor of five changes one divisor from 25,000 to 125,000. The rival at 55,000 takes over.",
+    44: "A divisor of 75,000 becomes 375,000. A rival at 109,760 takes over, so the extra factor of five matters."
+  };
+  const buttons = rows.map(([count, , , factor], index) => {
+    const button = document.createElement("button");
+    const n = index + 1;
+    button.type = "button";
+    button.textContent = n;
+    const k = Math.floor((Math.sqrt(8*n+1)-1)/2);
+    button.style.setProperty("--place", 1+n-k*(k+1)/2);
+    const kind = factor !== "1" ? "short" : count === "1" ? "triangle" : count === "2" ? "extra" : "full";
+    button.dataset.kind = kind;
+    const description = {short:"shorter repeat", triangle:"triangular", extra:"one above triangular", full:"full period"};
+    button.setAttribute("aria-label", n + (n === 1 ? " two, " : " twos, ") + description[kind]);
+    button.addEventListener("click", () => show(n));
+    button.addEventListener("keydown", event => {
+      const step = {ArrowLeft:-1, ArrowUp:-1, ArrowRight:1, ArrowDown:1}[event.key];
+      if (!step) return;
+      event.preventDefault();
+      if (buttons[index+step]) {
+        show(n+step);
+        buttons[index+step].focus();
+      }
+    });
+    grid.append(button);
+    return button;
+  });
+  function show(n) {
+    const [count, joint, winning, factor] = rows[n-1];
+    slider.value = n;
+    const set = (id, v) => { document.getElementById("pg-" + id).textContent = v; };
+    set("budget-label", n);
+    set("candidates", n + (n === 1 ? " two" : " twos") + " · " + fmt(count) + (count === "1" ? " candidate" : " candidates"));
+    set("outcome", factor === "1" ? "Full period" : "Shorter by a factor of " + factor);
+    survey.classList.toggle("pg-short", factor !== "1");
+    set("joint", fmt(joint));
+    set("winning", fmt(winning));
+    set("reason", special[n] || (count === "1" ? "Triangular budget. Only one partition reaches the highest degree, so its divisor sets the repeat." :
+      count === "2" ? "One more than a triangular number. Both leading partitions can win where their divisors change." :
+      "Every prime power needed by the candidates together still matters to the winning formula at some width."));
+    buttons.forEach((button, i) => {
+      button.tabIndex = i === n-1 ? 0 : -1;
+      button.setAttribute("aria-pressed", String(i === n-1));
+    });
+    examples.forEach(button => button.setAttribute("aria-pressed", String(Number(button.dataset.example) === n)));
+  }
+  examples.forEach(button => button.addEventListener("click", () => show(Number(button.dataset.example))));
+  slider.addEventListener("input", () => show(Number(slider.value)));
+  show(Number(slider.value));
+  survey.hidden = false;
+})();

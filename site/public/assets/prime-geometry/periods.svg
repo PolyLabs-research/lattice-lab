@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" role="img" aria-labelledby="title desc">
+  <title id="title">Which formulas still matter at the finish?</title>
+  <desc id="desc">The shortest formula period is 360,360 at eight and nine twos. At nine, combining all ten cubic candidates overestimates the repeat by a factor of seven. At ten only one quartic remains and its period is 720.</desc>
+  <rect width="1000" height="674" rx="18" fill="#0c171e" />
+  <text x="38" y="54" font-family="Arial, Helvetica, sans-serif" font-size="33" fill="#f2f7f8" text-anchor="start" font-weight="700">How can a larger budget shorten the repeat?</text>
+  <text x="38" y="91" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">The last column counts how many more pairs bring back the same formula.</text>
+  <text x="44" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="700">Twos</text>
+  <text x="219" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="700">Candidates</text>
+  <text x="514" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="700">All formulas together</text>
+  <text x="936" y="142" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="700">Winning formula</text>
+  <line x1="42" y1="158" x2="955" y2="158" stroke="#314651" stroke-width="1.5" />
+  <text x="44" y="198" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">8</text>
+  <text x="219" y="198" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="end" font-weight="700">5</text>
+  <text x="514" y="198" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="end" font-weight="700">360,360</text>
+  <text x="936" y="198" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#64d7ef" text-anchor="end" font-weight="700">360,360</text>
+  <line x1="554" y1="189" x2="707" y2="189" stroke="#314651" stroke-width="1.5" />
+  <path d="M699 184l9 5-9 5" stroke="#adc2cd" fill="none" stroke-width="2" />
+  <text x="44" y="255" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">9</text>
+  <text x="219" y="255" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="end" font-weight="700">10</text>
+  <text x="514" y="255" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="end" font-weight="700">2,522,520</text>
+  <text x="936" y="255" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#ffd074" text-anchor="end" font-weight="700">360,360</text>
+  <line x1="554" y1="246" x2="707" y2="246" stroke="#314651" stroke-width="1.5" />
+  <rect x="594" y="227" width="75" height="36" rx="8" fill="#453514" />
+  <text x="631" y="253" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#ffd074" text-anchor="middle" font-weight="700">÷ 7</text>
+  <path d="M699 241l9 5-9 5" stroke="#adc2cd" fill="none" stroke-width="2" />
+  <text x="44" y="312" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">10</text>
+  <text x="219" y="312" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="end" font-weight="700">1</text>
+  <text x="514" y="312" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="end" font-weight="700">720</text>
+  <text x="936" y="312" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#64d7ef" text-anchor="end" font-weight="700">720</text>
+  <line x1="554" y1="303" x2="707" y2="303" stroke="#314651" stroke-width="1.5" />
+  <path d="M699 298l9 5-9 5" stroke="#adc2cd" fill="none" stroke-width="2" />
+  <text x="42" y="358" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#ffd074" text-anchor="start" font-weight="400">At nine, two candidates need an extra factor of seven only where they lose.</text>
+  <line x1="42" y1="392" x2="955" y2="392" stroke="#314651" stroke-width="1.5" />
+  <text x="42" y="435" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#f2f7f8" text-anchor="start" font-weight="700">Ten twos give a shortcut</text>
+  <text x="42" y="471" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">The only quartic partition is 4 + 3 + 2 + 1. Write the squares from 0² to 4².</text>
+  <rect x="43" y="502" width="64" height="60" rx="8" fill="#153641" stroke="#64d7ef" />
+  <text x="75" y="541" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#64d7ef" text-anchor="middle" font-weight="700">0</text>
+  <rect x="124" y="502" width="64" height="60" rx="8" fill="#153641" stroke="#64d7ef" />
+  <text x="156" y="541" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#64d7ef" text-anchor="middle" font-weight="700">1</text>
+  <rect x="205" y="502" width="64" height="60" rx="8" fill="#153641" stroke="#64d7ef" />
+  <text x="237" y="541" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#64d7ef" text-anchor="middle" font-weight="700">4</text>
+  <rect x="286" y="502" width="64" height="60" rx="8" fill="#153641" stroke="#64d7ef" />
+  <text x="318" y="541" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#64d7ef" text-anchor="middle" font-weight="700">9</text>
+  <rect x="367" y="502" width="64" height="60" rx="8" fill="#153641" stroke="#64d7ef" />
+  <text x="399" y="541" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#64d7ef" text-anchor="middle" font-weight="700">16</text>
+  <text x="42" y="605" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Take differences between squares</text>
+  <text x="42" y="632" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">that are at least two places apart.</text>
+  <line x1="464" y1="494" x2="464" y2="634" stroke="#314651" stroke-width="1.5" />
+  <text x="507" y="520" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Six differences</text>
+  <text x="507" y="558" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">4, 8, 9, 12, 15, 16</text>
+  <text x="507" y="613" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Least common multiple</text>
+  <text x="942" y="618" font-family="DejaVu Sans Mono, monospace" font-size="42" fill="#64d7ef" text-anchor="end" font-weight="700">720</text>
+</svg>
