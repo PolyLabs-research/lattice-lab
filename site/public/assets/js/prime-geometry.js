@@ -505,16 +505,21 @@
     43: "An extra factor of five changes one divisor from 25,000 to 125,000. The rival at 55,000 takes over.",
     44: "A divisor of 75,000 becomes 375,000. A rival at 109,760 takes over, so the extra factor of five matters."
   };
+  function staircase(n) {
+    const k = Math.floor((Math.sqrt(8*n+1)-1)/2);
+    const base = k*(k+1)/2, r = n-base;
+    return {k, base, r, shared: k-r};
+  }
   const buttons = rows.map(([count, , , factor], index) => {
     const button = document.createElement("button");
     const n = index + 1;
     button.type = "button";
     button.textContent = n;
-    const k = Math.floor((Math.sqrt(8*n+1)-1)/2);
-    button.style.setProperty("--place", 1+n-k*(k+1)/2);
-    const kind = factor !== "1" ? "short" : count === "1" ? "triangle" : count === "2" ? "extra" : "full";
+    const {r, shared} = staircase(n);
+    button.style.setProperty("--place", r+1);
+    const kind = factor !== "1" ? "short" : count === "1" ? "triangle" : shared === 2 ? "extra" : "full";
     button.dataset.kind = kind;
-    const description = {short:"shorter repeat", triangle:"triangular", extra:"one above triangular", full:"full period"};
+    const description = {short:"shorter repeat", triangle:"triangular", extra:"two shared positions", full:"full period"};
     button.setAttribute("aria-label", n + (n === 1 ? " two, " : " twos, ") + description[kind]);
     button.addEventListener("click", () => show(n));
     button.addEventListener("keydown", event => {
@@ -537,8 +542,22 @@
     set("candidates", n + (n === 1 ? " two" : " twos") + " · " + fmt(count) + (count === "1" ? " candidate" : " candidates"));
     set("outcome", factor === "1" ? "Full period" : "Shorter by a factor of " + factor);
     survey.classList.toggle("pg-short", factor !== "1");
-    set("joint", fmt(joint));
-    set("winning", fmt(winning));
+    // Avoid printing a long, identical number twice. Keep groups of three digits intact.
+    const sameLong = joint === winning && joint.length > 30;
+    document.getElementById("pg-combined").hidden = sameLong;
+    set("period-caption", sameLong ? "Both periods · " + winning.length + " digits" : "Winning formula");
+    function setPeriod(id, value) {
+      const parts = fmt(value).split(",");
+      const el = document.getElementById("pg-" + id);
+      el.replaceChildren(parts[0]);
+      for (const part of parts.slice(1)) el.append(",", document.createElement("wbr"), part);
+    }
+    setPeriod("joint", joint);
+    setPeriod("winning", winning);
+    const {k, base, r, shared} = staircase(n);
+    set("geometry", r === 0 ? "Staircase height " + k + ". One centre." :
+      "Height " + k + " · " + base + " + " + r + " = " + n + ". Neighbouring centres share " +
+      shared + (shared === 1 ? " position." : " positions."));
     set("reason", special[n] || (count === "1" ? "Triangular budget. Only one partition reaches the highest degree, so its divisor sets the repeat." :
       count === "2" ? "One more than a triangular number. Both leading partitions can win where their divisors change." :
       "Every prime power needed by the candidates together still matters to the winning formula at some width."));

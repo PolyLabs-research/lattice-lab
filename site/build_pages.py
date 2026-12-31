@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "The geometry of prime sums and their return times",
-        "Choose from 105 budgets of twos. See why the formula for the longest wait repeats after 360,360 pairs at nine twos and 720 at ten. Replay the Lean proofs.",
+        "Explore 190 prime-pair budgets. See why the winning formula repeats sooner at 9, 26 and 27 twos. Compare the square patterns and replay the Lean proofs.",
         "geometry-atlas",
     ),
     "geometric-computation": (
@@ -761,10 +761,17 @@ def build(page: str, html_links: bool = False) -> str:
         body = number_rows(body)
     if page == "prime-geometry":
         # Keep exact decimal strings even when a period exceeds 100 digits.
-        with (OUT / "assets/prime-geometry/losses.csv").open() as stream:
-            rows = list(csv.DictReader(stream))
-        if [int(r["budget"]) for r in rows] != list(range(1, 106)):
-            raise ValueError("Expected the 105 budgets in order")
+        geometry = OUT / "assets/prime-geometry"
+        rows = []
+        for filename in ("losses.csv", "losses-extension.csv", "losses-range.csv"):
+            with (geometry / filename).open(newline="") as stream:
+                rows.extend(csv.DictReader(stream))
+        if [int(r["budget"]) for r in rows] != list(range(1, 191)):
+            raise ValueError("Expected the 190 budgets in order")
+        with (geometry / "survey-190.csv").open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
         survey = [[r[k] for k in ("candidates", "joint", "period", "removed")] for r in rows]
         body = body.replace("SURVEY_ROWS", html.escape(json.dumps(survey, separators=(",", ":"))))
     if page == "research":
