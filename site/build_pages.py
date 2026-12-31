@@ -264,7 +264,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "The geometry of prime sums and their return times",
-        "Keep five primes adding to 161. Changing the partner of 5 changes the first return from two turns to six. Try both rings and check the proof in Lean.",
+        "Two sums of 1,301 return in 94 and 47 turns. Compare the walks, see why spacing halves the wait and check the proofs in Lean.",
         "geometry-atlas",
     ),
     "geometric-computation": (

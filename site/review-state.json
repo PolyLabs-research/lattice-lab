@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "919d459af54a6b2e8f19c7f28d093a4551d5ebd7",
+      "commit": "af93e6de70ede6c37c10a1b331a56ab3e64d67d9",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 31 December 2026. Diagrams, verifier and proof download match the public short-returns-2026-12-31 release. The general partner switch is in Lean. Some broader counts use written proofs."
+      "note": "Reviewed on 31 December 2026. The diagrams and complete package match cycle-periods-2026-12-31. Lean checks both returns at 1,301, the local deletion rules and the 94 cycles at twelve pairs. The general counting proof is written. The earlier partner-switch package remains available."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

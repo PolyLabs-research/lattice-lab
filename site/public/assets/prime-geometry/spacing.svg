@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="552" viewBox="0 0 1000 552" role="img" aria-labelledby="title desc">
+  <title id="title">Moving one high choice halves the first return</title>
+  <desc id="desc">Thirteen pairs, six twos. The same partition 2+2+1+1 gives two different periods. Extra marks in gaps 1 and 5 repeat every six places. Moving the first mark to gap 2 makes them opposite and halves 94 turns to 47.</desc>
+  <rect width="1000" height="552" rx="18" fill="#0c171e" />
+  <text x="500" y="46" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#f2f7f8" text-anchor="middle" font-weight="700">Move one high choice. Halve the wait.</text>
+  <text x="500" y="84" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="middle" font-weight="400">Thirteen pairs   ·   Six twos   ·   The same partition 2 + 2 + 1 + 1</text>
+  <line x1="500" y1="117" x2="500" y2="508" stroke="#314651" stroke-width="1.5" />
+  <text x="250" y="138" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">Pair 2 high</text>
+  <rect x="44.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="58" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="76.5" y="158" width="27" height="35" rx="5" fill="#64d7ef" stroke="#64d7ef" stroke-width="1.5" />
+  <text x="90" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="108.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="122" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="140.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="154" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="172.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="186" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="204.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="218" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="236.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="250" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="268.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="282" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="300.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="314" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="332.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="346" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="364.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="378" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="396.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="410" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="428.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="442" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="250" y="231" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Extra pairs in six gaps</text>
+  <circle cx="250" cy="340" r="75" fill="none" stroke="#314651" stroke-width="2" />
+  <circle cx="250.0" cy="265.0" r="15" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="250.0" y="271.0" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="314.9519052838329" cy="302.5" r="15" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="314.9519052838329" y="308.5" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="314.9519052838329" cy="377.5" r="15" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="314.9519052838329" y="383.5" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="250.0" cy="415.0" r="15" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="250.0" y="421.0" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="185.04809471616713" cy="377.50000000000006" r="15" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="185.04809471616713" y="383.50000000000006" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">5</text>
+  <circle cx="185.0480947161671" cy="302.5" r="15" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="185.0480947161671" y="308.5" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="700">6</text>
+  <text x="250" y="335" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#64d7ef" text-anchor="middle" font-weight="700">6</text>
+  <text x="250" y="357" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">steps</text>
+  <text x="250" y="469" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">Pattern repeats after 6 steps</text>
+  <text x="250" y="518" font-family="Arial, Helvetica, sans-serif" font-size="37" fill="#64d7ef" text-anchor="middle" font-weight="700">94 turns</text>
+  <text x="750" y="138" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">Pair 3 high</text>
+  <rect x="544.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="558" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="576.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="590" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="608.5" y="158" width="27" height="35" rx="5" fill="#ffd074" stroke="#ffd074" stroke-width="1.5" />
+  <text x="622" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="640.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="654" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="672.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="686" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="704.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="718" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="736.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="750" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="768.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="782" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="800.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="814" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="832.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="846" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="864.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="878" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="896.5" y="158" width="27" height="35" rx="5" fill="#314651" stroke="#314651" stroke-width="1.5" />
+  <text x="910" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="928.5" y="158" width="27" height="35" rx="5" fill="#0c171e" stroke="#314651" stroke-width="1.5" />
+  <text x="942" y="183" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="750" y="231" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Extra pairs in six gaps</text>
+  <circle cx="750" cy="340" r="75" fill="none" stroke="#314651" stroke-width="2" />
+  <circle cx="750.0" cy="265.0" r="15" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="750.0" y="271.0" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="814.951905283833" cy="302.5" r="15" fill="#ffd074" stroke="#ffd074" stroke-width="2" />
+  <text x="814.951905283833" y="308.5" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="814.951905283833" cy="377.5" r="15" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="814.951905283833" y="383.5" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="750.0" cy="415.0" r="15" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="750.0" y="421.0" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="685.0480947161672" cy="377.50000000000006" r="15" fill="#ffd074" stroke="#ffd074" stroke-width="2" />
+  <text x="685.0480947161672" y="383.50000000000006" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#0c171e" text-anchor="middle" font-weight="700">5</text>
+  <circle cx="685.048094716167" cy="302.5" r="15" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="685.048094716167" y="308.5" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="700">6</text>
+  <text x="750" y="335" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <text x="750" y="357" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">steps</text>
+  <text x="750" y="469" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">Pattern repeats after 3 steps</text>
+  <text x="750" y="518" font-family="Arial, Helvetica, sans-serif" font-size="37" fill="#ffd074" text-anchor="middle" font-weight="700">47 turns</text>
+</svg>

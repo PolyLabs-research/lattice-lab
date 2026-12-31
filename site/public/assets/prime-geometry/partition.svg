@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="422" viewBox="0 0 1000 422" role="img" aria-labelledby="title desc">
+  <title id="title">Two pairs become a triple and a single</title>
+  <desc id="desc">After eight visits, 0001101100000 becomes 0000011100100. Both have three free twos. Their pickup totals are 3, 5, 7, so columns of heights 3, 2, 2 give the partition 3 + 3 + 1.</desc>
+  <rect width="1000" height="422" rx="18" fill="#0c171e" />
+  <text x="500" y="46" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#f2f7f8" text-anchor="middle" font-weight="700">What stays the same when the runs change?</text>
+  <text x="500" y="82" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="middle" font-weight="400">Thirteen pairs with seven twos in the all-low sum</text>
+  <line x1="594" y1="110" x2="594" y2="385" stroke="#314651" stroke-width="1.5" />
+  <text x="307" y="144" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">Start   ·   Two pairs</text>
+  <rect x="43" y="163" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="61" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="84" y="163" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="102" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="125" y="163" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="143" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="166" y="163" width="36" height="45" rx="7" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="184" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="207" y="163" width="36" height="45" rx="7" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="225" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="248" y="163" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="266" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="289" y="163" width="36" height="45" rx="7" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="307" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="330" y="163" width="36" height="45" rx="7" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="348" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="371" y="163" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="389" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="412" y="163" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="430" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="453" y="163" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="471" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="494" y="163" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="512" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="535" y="163" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="553" y="194" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="307" y="266" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">Eight visits later   ·   A triple and a single</text>
+  <rect x="43" y="285" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="61" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="84" y="285" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="102" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="125" y="285" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="143" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="166" y="285" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="184" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="207" y="285" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="225" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="248" y="285" width="36" height="45" rx="7" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="266" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="289" y="285" width="36" height="45" rx="7" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="307" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="330" y="285" width="36" height="45" rx="7" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="348" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="371" y="285" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="389" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="412" y="285" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="430" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="453" y="285" width="36" height="45" rx="7" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="471" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <rect x="494" y="285" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="512" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="535" y="285" width="36" height="45" rx="7" fill="#0c171e" stroke="#314651" stroke-width="2" />
+  <text x="553" y="316" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="307" y="379" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">Four high choices and three free twos each time</text>
+  <text x="790" y="144" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">Shared partition</text>
+  <rect x="696" y="167" width="45" height="45" rx="6" fill="#ffd074" />
+  <rect x="696" y="218" width="45" height="45" rx="6" fill="#ffd074" />
+  <rect x="696" y="269" width="45" height="45" rx="6" fill="#ffd074" />
+  <rect x="747" y="167" width="45" height="45" rx="6" fill="#ffd074" />
+  <rect x="747" y="218" width="45" height="45" rx="6" fill="#ffd074" />
+  <rect x="798" y="167" width="45" height="45" rx="6" fill="#ffd074" />
+  <rect x="798" y="218" width="45" height="45" rx="6" fill="#ffd074" />
+  <text x="870" y="198" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <text x="870" y="249" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <text x="870" y="300" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffd074" text-anchor="middle" font-weight="700">1</text>
+  <text x="790" y="379" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#ffd074" text-anchor="middle" font-weight="700">3 + 3 + 1 = 7</text>
+</svg>

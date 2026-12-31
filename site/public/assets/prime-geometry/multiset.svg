@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="464" viewBox="0 0 1000 464" role="img" aria-labelledby="title desc">
+  <title id="title">How three marks return after 87 visits</title>
+  <desc id="desc">At twelve pairs and six twos, pairs 3, 5 and 10 give labels 0, 0 and 3. Subtract two at each stop. Two, one, two, zero and one marks wrap, giving successive waits of 19, 17, 19, 15 and 17 visits.</desc>
+  <rect width="1000" height="464" rx="18" fill="#0c171e" />
+  <text x="500" y="46" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#f2f7f8" text-anchor="middle" font-weight="700">Five stops on the way back to pairs 3, 5 and 10</text>
+  <text x="500" y="83" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="middle" font-weight="400">Move every mark back two places. Marks at 0 or 1 wrap around.</text>
+  <circle cx="116" cy="201" r="54" fill="none" stroke="#314651" stroke-width="2" />
+  <text x="116.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="116.0" cy="147.0" r="14" fill="#0c171e" stroke="#ffd074" stroke-width="1.75" />
+  <circle cx="110.0" cy="147.0" r="5" fill="#ffd074" />
+  <circle cx="122.0" cy="147.0" r="5" fill="#ffd074" />
+  <text x="193.036" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="167.357" cy="184.313" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="163.611" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="147.74" cy="244.687" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="68.389" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="84.26" cy="244.687" r="14" fill="#0c171e" stroke="#64d7ef" stroke-width="1.75" />
+  <circle cx="84.26" cy="244.687" r="6" fill="#64d7ef" />
+  <text x="38.964" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="64.643" cy="184.313" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <line x1="208" y1="194" x2="216" y2="201" stroke="#adc2cd" stroke-width="2" />
+  <line x1="208" y1="208" x2="216" y2="201" stroke="#adc2cd" stroke-width="2" />
+  <text x="116" y="317" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">0, 0, 3</text>
+  <text x="116" y="349" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="400">19 visits</text>
+  <circle cx="308" cy="201" r="54" fill="none" stroke="#314651" stroke-width="2" />
+  <text x="308.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="308.0" cy="147.0" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="385.036" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="359.357" cy="184.313" r="14" fill="#0c171e" stroke="#ffd074" stroke-width="1.75" />
+  <circle cx="359.357" cy="184.313" r="6" fill="#ffd074" />
+  <text x="355.611" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="339.74" cy="244.687" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="260.389" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="276.26" cy="244.687" r="14" fill="#0c171e" stroke="#64d7ef" stroke-width="1.75" />
+  <circle cx="270.26" cy="244.687" r="5" fill="#64d7ef" />
+  <circle cx="282.26" cy="244.687" r="5" fill="#64d7ef" />
+  <text x="230.964" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="256.643" cy="184.313" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <line x1="400" y1="194" x2="408" y2="201" stroke="#adc2cd" stroke-width="2" />
+  <line x1="400" y1="208" x2="408" y2="201" stroke="#adc2cd" stroke-width="2" />
+  <text x="308" y="317" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">1, 3, 3</text>
+  <text x="308" y="349" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="400">17 visits</text>
+  <circle cx="500" cy="201" r="54" fill="none" stroke="#314651" stroke-width="2" />
+  <text x="500.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="500.0" cy="147.0" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="577.036" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="551.357" cy="184.313" r="14" fill="#0c171e" stroke="#ffd074" stroke-width="1.75" />
+  <circle cx="545.357" cy="184.313" r="5" fill="#ffd074" />
+  <circle cx="557.357" cy="184.313" r="5" fill="#ffd074" />
+  <text x="547.611" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="531.74" cy="244.687" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="452.389" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="468.26" cy="244.687" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="422.964" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="448.643" cy="184.313" r="14" fill="#0c171e" stroke="#64d7ef" stroke-width="1.75" />
+  <circle cx="448.643" cy="184.313" r="6" fill="#64d7ef" />
+  <line x1="592" y1="194" x2="600" y2="201" stroke="#adc2cd" stroke-width="2" />
+  <line x1="592" y1="208" x2="600" y2="201" stroke="#adc2cd" stroke-width="2" />
+  <text x="500" y="317" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">1, 1, 4</text>
+  <text x="500" y="349" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="400">19 visits</text>
+  <circle cx="692" cy="201" r="54" fill="none" stroke="#314651" stroke-width="2" />
+  <text x="692.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="692.0" cy="147.0" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="769.036" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="743.357" cy="184.313" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="739.611" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="723.74" cy="244.687" r="14" fill="#0c171e" stroke="#64d7ef" stroke-width="1.75" />
+  <circle cx="723.74" cy="244.687" r="6" fill="#64d7ef" />
+  <text x="644.389" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="660.26" cy="244.687" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="614.964" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="640.643" cy="184.313" r="14" fill="#0c171e" stroke="#64d7ef" stroke-width="1.75" />
+  <circle cx="634.643" cy="184.313" r="5" fill="#64d7ef" />
+  <circle cx="646.643" cy="184.313" r="5" fill="#64d7ef" />
+  <line x1="784" y1="194" x2="792" y2="201" stroke="#adc2cd" stroke-width="2" />
+  <line x1="784" y1="208" x2="792" y2="201" stroke="#adc2cd" stroke-width="2" />
+  <text x="692" y="317" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">2, 4, 4</text>
+  <text x="692" y="349" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="400">15 visits</text>
+  <circle cx="884" cy="201" r="54" fill="none" stroke="#314651" stroke-width="2" />
+  <text x="884.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="middle" font-weight="700">0</text>
+  <circle cx="884.0" cy="147.0" r="14" fill="#0c171e" stroke="#ffd074" stroke-width="1.75" />
+  <circle cx="884.0" cy="147.0" r="6" fill="#ffd074" />
+  <text x="961.036" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">1</text>
+  <circle cx="935.357" cy="184.313" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="931.611" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="915.74" cy="244.687" r="14" fill="#0c171e" stroke="#64d7ef" stroke-width="1.75" />
+  <circle cx="909.74" cy="244.687" r="5" fill="#64d7ef" />
+  <circle cx="921.74" cy="244.687" r="5" fill="#64d7ef" />
+  <text x="836.389" y="272.53" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="852.26" cy="244.687" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="806.964" y="181.97" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="832.643" cy="184.313" r="14" fill="#0c171e" stroke="#314651" stroke-width="1.75" />
+  <text x="884" y="317" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">0, 2, 2</text>
+  <text x="884" y="349" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="400">17 visits</text>
+  <line x1="43" y1="372" x2="957" y2="372" stroke="#314651" stroke-width="1.5" />
+  <text x="500" y="404" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">Each step takes 15 visits plus two for every gold mark.</text>
+  <text x="500" y="440" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">One circuit takes 87 visits. At 12 visits per turn, 4 circuits take 29 turns.</text>
+</svg>

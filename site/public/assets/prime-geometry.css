@@ -34,3 +34,28 @@
   #pg-step { width:100%; text-align:center; }
   .pg-controls { justify-content:center; }
 }
+
+/* A common slider drives both sums of 1,301. */
+#pg-race:not([hidden]) { display:grid; gap:18px; }
+#pg-time-label { margin-inline-start:auto; letter-spacing:.04em; }
+#pg-race button[aria-pressed="true"] { background:var(--cell); color:var(--paper); border-color:var(--cell); }
+#pg-compare-result { background:var(--paper); padding:12px 16px; border-radius:8px; }
+.pg-lines { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+.pg-path { display:grid; align-content:start; gap:12px; min-width:0; --mark:var(--cell); }
+.pg-path + .pg-path { --mark:var(--gold); }
+.pg-path h3 { color:var(--mark); }
+.pg-primes { display:grid; grid-template-columns:repeat(13,minmax(0,1fr)); gap:4px; }
+.pg-primes span { display:grid; place-items:center; border:1px solid var(--line); color:var(--muted);
+  background:var(--paper); font:500 1rem var(--mono); border-radius:4px; padding-block:6px; }
+.pg-primes .high { color:var(--paper); background:var(--mark); border-color:var(--mark); }
+.pg-total { font:500 .9rem/1.65 var(--mono); }
+@media (max-width:800px) {
+  .pg-lines { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .pg-primes { gap:2px; }
+  .pg-path { gap:7px; }
+  .pg-total { font-size:.82rem; }
+}
+@media (max-width:500px) {
+  #pg-time-label { margin:4px 0 0; width:100%; text-align:center; }
+  #pg-race .pg-controls { justify-content:center; }
+}

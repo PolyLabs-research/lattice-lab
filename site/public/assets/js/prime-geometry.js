@@ -287,3 +287,69 @@
   document.getElementById("partner-still").hidden = true;
   demo.hidden = false;
 })();
+
+// Compare both arrangements of 1,301 with the same clock. Compute each
+// exchange directly so a shorter period is visible without assuming it.
+(() => {
+  const demo = document.getElementById("pg-race");
+  const slider = document.getElementById("pg-time");
+  const lower = [11, 17, 29, 41, 59, 71, 101, 107, 137, 149, 179, 191, 197];
+  const starts = ["0100110011010", "0010110011010"];
+  const panels = Array.from(demo.querySelectorAll(".pg-path"));
+
+  function walk(start) {
+    const bits = Array.from(start, Number);
+    const states = [];
+    let free = 0;
+    for (let t = 0; t <= Number(slider.max); ++t) {
+      const terms = bits.map((high, i) => lower[i] + 2 * high).concat(Array(free).fill(2));
+      states.push({
+        bits: bits.slice(),
+        home: bits.join("") === start,
+        sum: terms.join(" + ") + " = " + terms.reduce((a, b) => a + b)
+      });
+      for (let j = 0; j < bits.length; ++j) {
+        if (bits[j]) {
+          bits[j] = 0;
+          ++free;
+        } else if (free) {
+          bits[j] = 1;
+          --free;
+        }
+      }
+    }
+    return states;
+  }
+
+  const paths = starts.map(walk);
+  function display(t) {
+    slider.value = t;
+    document.getElementById("pg-time-label").textContent = "Turn " + t + " of " + slider.max;
+    for (const button of demo.querySelectorAll("[data-turn]")) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.turn) === t));
+    }
+    const status = [];
+    panels.forEach((panel, i) => {
+      const state = paths[i][t];
+      panel.querySelector(".pg-primes").replaceChildren(...state.bits.map(bit => {
+        const place = document.createElement("span");
+        place.textContent = bit;
+        if (bit) place.className = "high";
+        return place;
+      }));
+      panel.querySelector(".pg-total").textContent = state.sum;
+      if (state.home) status.push(i);
+    });
+    const message = !t ? "Both sums start with six high primes and no free twos."
+      : status.length === 2 ? "Both are back. The second walk has now returned twice."
+      : status.length ? "Only the sum starting with 17 + 31 is back. The other is halfway round."
+      : "Neither walk is at its starting choices.";
+    document.getElementById("pg-compare-result").textContent = "Turn " + t + ". " + message;
+  }
+  for (const button of demo.querySelectorAll("[data-turn]")) {
+    button.addEventListener("click", () => display(Number(button.dataset.turn)));
+  }
+  slider.addEventListener("input", () => display(slider.valueAsNumber));
+  display(slider.valueAsNumber);
+  demo.hidden = false;
+})();
