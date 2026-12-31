@@ -114,3 +114,45 @@
   .pg-seven-row { font-size:.82rem; gap:8px; padding:8px; }
   #pg-seven .pg-controls { justify-content:center; }
 }
+
+/* Each new triangular number begins a row. The slider also reaches every budget. */
+#pg-survey:not([hidden]) { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+#pg-survey .pg-controls { font:500 .93rem var(--mono); gap:16px; }
+#pg-budget { flex:1 1 160px; }
+.pg-survey-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:24px; }
+.pg-map-key { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px; font-size:.85rem; }
+.pg-map-key span::before { content:""; display:inline-block; width:.76em; height:.76em;
+  border-radius:2px; background:var(--muted); margin-right:.42em; }
+.pg-map-key span:nth-child(2)::before { background:var(--cell); }
+.pg-map-key span:nth-child(3)::before { background:var(--gold); }
+#pg-map { display:grid; grid-template-columns:repeat(14, minmax(0,1fr)); gap:5px; }
+#pg-map button { grid-column:var(--place); padding:0; height:30px; font-size:clamp(.69rem,1.15vw,.88rem); }
+#pg-map button[data-kind="triangle"] { background:var(--muted); color:var(--paper); }
+#pg-map button[data-kind="extra"] { background:var(--cell); color:var(--paper); }
+#pg-map button[data-kind="short"] { background:var(--gold); color:var(--paper); font-weight:700; }
+#pg-map button[aria-pressed="true"] { box-shadow:0 0 0 1px var(--panel), 0 0 0 3px var(--ink); }
+#pg-map button:hover { border-color:var(--ink); }
+.pg-survey-result { display:grid; align-content:center; gap:20px; padding:22px; border-radius:10px;
+  background:var(--paper); --result:var(--cell); }
+.pg-short .pg-survey-result { --result:var(--gold); }
+#pg-outcome { color:var(--result); font:500 var(--step-2)/1.15 var(--serif); }
+.pg-survey-result div span { color:var(--muted); font-size:.92rem; }
+.pg-survey-result div strong { font:500 1.07rem/1.42 var(--mono); display:block; overflow-wrap:anywhere; }
+#pg-winning { color:var(--result); }
+#pg-reason { border-top:1px solid var(--line); padding-top:14px; }
+@media (max-width:900px) {
+  .pg-survey-layout { grid-template-columns:minmax(0,1fr); gap:14px; }
+  .pg-survey-result { order:-1; padding:16px; gap:10px; }
+  #pg-budget { order:3; flex-basis:100%; }
+  #pg-survey .pg-controls { gap:9px; justify-content:space-between; }
+  #pg-survey .seg button { padding:7px 9px; }
+  #pg-map { grid-template-columns:repeat(15,minmax(0,1fr)); }
+  #pg-map button { grid-column:auto; font-size:.83rem; }
+}
+.pg-mini-map { display:none; }
+@media (max-width:660px) {
+  .pg-mini-map { display:block; }
+  .pg-map-wrap { display:none; }
+  .pg-survey-result div strong { font-size:.94rem; }
+  #pg-survey .pg-controls { justify-content:center; }
+}

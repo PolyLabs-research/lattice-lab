@@ -4,9 +4,11 @@
     <h1>When does a sum of primes come back?</h1>
     <p class="lede">Trade a prime for a smaller prime and a two. Spend that two to raise another prime.
       The sum stays fixed. How many turns until every choice returns to its starting place?
-      With seven twos, the same partition can win at 44 and 1,144 pairs
-      while the formula for the longest wait changes.</p>
+      At nine twos the rule for the longest wait repeats every 360,360 pairs.
+      At ten twos it takes just 720. Why the sudden drop?</p>
     <div class="quick-links">
+      <a href="#periods">Try 105 budgets</a>
+      <a href="#period-rule-budget">The square differences</a>
       <a href="#seven">Compare three widths</a>
       <a href="#quasi">Why formulas repeat</a>
       <a href="#growth">The jump at 73</a>
@@ -20,6 +22,85 @@
       <a href="#chains">Overlapping pairs</a>
     </div>
   </header>
+
+  <section class="figure pg-compare" id="pg-periods" aria-labelledby="periods">
+    <div class="figure-head">
+      <h2 id="periods">How soon does the winning formula repeat?</h2>
+      <span class="eyebrow">Prime pairs · 105 budgets</span>
+    </div>
+    <p>Choose one prime from each pair two apart. Each turn visits the pairs in order.
+      A high choice drops and releases a two. A low choice rises if a two is free.
+      The budget counts the spare twos when all choices are low.
+      <a href="#walk">Try a turn with five pairs</a>.</p>
+    <p>Which start takes longest to return? With enough pairs, a few groups of starts compete.
+      Each group uses a polynomial divided by a number that can change with the pair count.
+      How many pairs must we add for the same rule to apply again, wherever we start?</p>
+    <div id="pg-survey" hidden data-periods="SURVEY_ROWS">
+      <div class="pg-controls row">
+        <label for="pg-budget">Budget <strong id="pg-budget-label">9</strong></label>
+        <input id="pg-budget" type="range" min="1" max="105" value="9" aria-label="Budget in twos">
+        <div class="seg" role="group" aria-label="Budgets to compare">
+          <button type="button" data-example="9">9</button>
+          <button type="button" data-example="10">10</button>
+          <button type="button" data-example="11">11</button>
+          <button type="button" data-example="26">26</button>
+          <button type="button" data-example="27">27</button>
+          <button type="button" data-example="43">43</button>
+        </div>
+      </div>
+      <div class="pg-survey-layout">
+        <div class="pg-map-wrap">
+          <div class="pg-map-key"><span>Triangular</span><span>One extra two</span><span>Shorter repeat</span></div>
+          <div id="pg-map" role="group" aria-label="Select a budget. Use arrow keys to move by one."></div>
+        </div>
+        <div class="pg-survey-result" role="status" aria-atomic="true">
+          <div class="eyebrow" id="pg-candidates"></div>
+          <strong id="pg-outcome"></strong>
+          <div><span>All candidates together</span><strong id="pg-joint"></strong></div>
+          <div><span>Winning formula</span><strong id="pg-winning"></strong></div>
+          <p id="pg-reason"></p>
+        </div>
+      </div>
+      <a class="pg-mini-map" href="assets/prime-geometry/losses.svg"><img class="pg-source"
+        src="assets/prime-geometry/losses.svg" width="1000" height="797" alt="See the three reductions in the first 105 budgets on the full chart."></a>
+      <p class="note">Both periods count additional pairs. The same formula can give a different
+        number of turns when evaluated at the new width.</p>
+    </div>
+    <noscript><img class="pg-source" src="assets/prime-geometry/losses.svg" width="1000" height="797"
+      alt="The only reductions through 105 are at 9, 26 and 27 twos."></noscript>
+    <p>Only <strong>9, 26 and 27</strong> have shorter repeats among the first 105 budgets.
+      We have yet to settle whether the list ends there.
+      <a href="assets/prime-geometry/losses.svg">Open the annotated chart</a> or
+      <a href="assets/prime-geometry/losses.csv" download>download the data and checks (CSV)</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="period-rule-budget">
+    <h2 id="period-rule-budget">Where does the factor of seven go?</h2>
+    <p>At nine twos, ten partitions compete. Their rules take 2,522,520 pairs to repeat together.
+      Only two need the extra factor of seven. Both can win, but whenever the extra factor
+      changes their divisors, another partition beats them. The winner needs only 360,360 pairs.</p>
+    <p>At 43 twos just one candidate needs an extra factor of five. This time its divisor
+      jumps from 25,000 to 125,000 while the nearest rival stays at 55,000. The smaller divisor
+      wins at large widths, so the winner changes. We need the full period.</p>
+    <h3>Two rules that work beyond the chart</h3>
+    <p>At a triangular budget such as 10 = 1 + 2 + 3 + 4, only one partition reaches the highest
+      degree. Write the squares from 0² to 4². Take differences between entries at least two
+      places apart. Their least common multiple is the shortest repeat, <strong>720 pairs</strong>.</p>
+    <a href="assets/prime-geometry/periods.svg"><img class="pg-source" src="assets/prime-geometry/periods.svg"
+      loading="lazy" width="1000" height="674" alt="Eight and nine twos both give 360,360. At ten, differences 4, 8, 9, 12, 15 and 16 give a least common multiple of 720."></a>
+    <p>Give a triangular budget <strong>one extra two</strong>. At eleven, for example, we can
+      increase the largest part to get 5 + 3 + 2 + 1 or repeat the smallest to get 4 + 3 + 2 + 1 + 1.
+      Either can win where its divisor changes. Every budget in this family keeps the full period.</p>
+    <p>These two general rules use written proofs, with a finite calculation for the second.
+      Lean verifies the comparison test, the shortest repeats at six and ten twos, and
+      the last exception at 1,440 pairs for ten twos.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/periods-2026-12-31/PERIODS.md">The square differences</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/periods-2026-12-31/LOSSES.md">When a factor disappears</a>
+      <a href="proofs.html#prime-periods">Lean proofs</a>
+      <a href="#checks">Download and replay</a>
+    </div>
+  </section>
 
   <section class="figure pg-compare" id="pg-seven" aria-labelledby="seven">
     <div class="figure-head">
@@ -642,10 +723,14 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-quasi.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, eleven diagrams, Python calculators, Lean proofs and independent C++ simulation.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/quasi-2026-12-31">GitHub release and checksum</a>.</p>
-    <p>Extract the ZIP. Run <code>python3 quasi.py 7 --width 44</code> and repeat with 1,144
+    <p><a href="assets/prime-geometry/prime-geometry-periods.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, thirteen diagrams, survey, Python calculators, Lean proofs and independent C++ simulation.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/periods-2026-12-31">GitHub release and checksum</a>.</p>
+    <p>Extract the ZIP. Run <code>python3 periods.py 8 9 10 26 27</code> to predict five repeats.
+      Use <code>python3 loss_checks.py</code> to verify the survey, including 2,193 examples
+      that rule out shorter repeats. Run <code>python3 period_checks.py --full-nine</code>
+      to reconstruct all 2,522,520 entries at nine twos.</p>
+    <p>Run <code>python3 quasi.py 7 --width 44</code> and repeat with 1,144
       by changing the last argument to <code>1144</code>. Run <code>python3 quasi_checks.py</code>
       to check the recurrence on 683 partitions and compare all 2,200 widths with the full partition search.</p>
     <p>Run <code>python3 elimination_checks.py</code> in the extracted folder.
@@ -659,9 +744,12 @@
       Then run <code>lake env leanchecker --fresh GrowthCheck</code> to replay the counting,
       growth and maximum proofs. Run <code>lake env leanchecker --fresh QuasiCheck</code>
       for the general repetition theorem and the exact seven-twos proofs.
-      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/quasi-2026-12-31/lean/README.md">proof guide</a> explains each step.
+      Run <code>lake env leanchecker --fresh PeriodCheck</code> for six and ten twos
+      and <code>lake env leanchecker --fresh Visibility</code> for the comparison test.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/periods-2026-12-31/lean/README.md">proof guide</a> explains each step.
       The Python and browser calculations are tested separately.</p>
     <h3>Earlier checks</h3>
+    <p><a href="assets/prime-geometry/prime-geometry-quasi.zip" download>Download the repeating formulas package (ZIP)</a>.</p>
     <p><a href="assets/prime-geometry/prime-geometry-growth.zip" download>Download the growth package (ZIP)</a>.</p>
     <p><a href="assets/prime-geometry/prime-geometry-cycle-periods.zip" download>Download the earlier cycle periods package (ZIP)</a>.</p>
     <p><a href="assets/prime-geometry/check.py" download>Download the Python check</a> and run
