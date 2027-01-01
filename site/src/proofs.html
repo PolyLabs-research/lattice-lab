@@ -10,6 +10,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-paired">Why five readings suffice</a>
       <a href="#prime-double">Two raises and a repeat</a>
       <a href="#prime-mixed">One raise and one repeat</a>
       <a href="#prime-winners">Winning partitions</a>
@@ -99,6 +100,37 @@
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-paired">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-paired">How many positions identify a partition?</h2>
+    <p>At <a href="prime-geometry.html#paired">230 twos</a>, start with the staircase from 20 down to one.
+      Raise the four largest sizes and then the six largest by one. Add extra copies of six and four.
+      How many entries of the offset list identify that choice among all 24,842 leading partitions?</p>
+    <p>Five readings suffice. Counting from zero, positions 3, 4, 6, 15 and 19
+      give 429, 415, 384, 193 and 43. Every rival differs in at least one of them.
+      The <a href="assets/prime-geometry/paired.svg">five rivals in the diagram</a>
+      change disjoint sets of entries. Any choice of four positions misses at least one rival.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/lean/Paired.lean">Paired.lean</a> gives the five square rules.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/lean/PairedOffsets.lean">PairedOffsets.lean</a> shows how to choose
+      at most five positions for any proposed two raises and two repeats, including equal sizes.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/lean/PairedSharp.lean">PairedSharp.lean</a> proves five are necessary
+      when each pair has smaller size at least two and its sizes differ by at least two.</p>
+    <p>There is a separate divisibility question.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/lean/PairedExample.lean">PairedExample.lean</a> checks 330 splits at 252 twos.
+      At the chosen pair count, keeping divisors that avoid 5, then 7, then 19 leaves
+      30, then five, then one. That split raises five rows twice and repeats six and five.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/paired_checks.py">Python checks 2,186 strict wins</a> across six budgets.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/PAIRED.md">argument for sufficiently large heights</a> assumes all four
+      costs reach a fixed positive fraction of the height. Its estimates are outside Lean
+      and await independent review.</p>
+    <p>Extract the <a href="assets/prime-geometry/prime-geometry-paired.zip" download>research package</a>.
+      In <code>lean/</code> run <code>lake build</code>, then <code>lake env leanchecker --fresh Paired</code>.
+      Repeat the last command with <code>PairedOffsets</code>, <code>PairedSharp</code> and
+      <code>PairedExample</code> in place of <code>Paired</code>. At the project root run
+      <code>python3 paired_example.py</code> for the prime tests or
+      <code>python3 paired_checks.py --jobs 6</code> for the full replay.</p>
+  </section>
+
   <section class="prose" aria-labelledby="prime-double">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-double">Can two primes pick out one split in a hundred?</h2>
