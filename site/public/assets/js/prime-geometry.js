@@ -572,3 +572,38 @@
   show(Number(slider.value));
   survey.hidden = false;
 })();
+
+// The half-length check concerns the joint period, independently of who wins.
+(() => {
+  const area = document.getElementById("pg-half-data");
+  if (!area) return;
+  const rows = JSON.parse(area.dataset.half);
+  const buttons = area.querySelectorAll("[data-half-budget]");
+  const get = id => document.getElementById("pg-half-" + id);
+  const slider = get("budget");
+  const count = n => n.toLocaleString("en-GB");
+
+  function show() {
+    const n = Number(slider.value);
+    const [k, required, total, removed] = rows[n-1];
+    get("label").textContent = n;
+    get("run").textContent = required + " of " + (k+1) + " positions";
+    get("track").replaceChildren(...Array.from({length:k+1}, (_, i) => {
+      const cell = document.createElement("span");
+      if (i < required) cell.className = "pg-needed";
+      return cell;
+    }));
+    get("kept").textContent = count(total-removed) + " of " + count(total);
+    get("fill").style.width = (100*(total-removed)/total) + "%";
+    get("summary").textContent = (removed ? count(removed) + " set aside." : "All qualify.") +
+      " Combined period unchanged.";
+    buttons.forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.halfBudget) === n));
+  }
+  buttons.forEach(button => button.addEventListener("click", () => {
+    slider.value = button.dataset.halfBudget;
+    show();
+  }));
+  slider.addEventListener("input", show);
+  show();
+  area.hidden = false;
+})();

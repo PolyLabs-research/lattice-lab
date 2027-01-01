@@ -258,6 +258,14 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [half-length release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/half-2027-01-01)
+adds three diagrams, `half.csv`, `displaced.csv` and `prime-geometry-half.zip`.
+The new selector uses the 702 combined-period checks. The 190 winning periods
+remain separate. Replay the package with `python3 half_checks.py --full --jobs 4`,
+`python3 displaced_checks.py` and `python3 displaced_survey.py --jobs 4`.
+From `lean/` run `lake build`, `lake env leanchecker --fresh DisplacedExample`
+and `lake env leanchecker --fresh HalfLength`.
+
 The [overlap release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/range-2026-12-31)
 adds `band.svg`, `core.svg`, `overlap.svg`, `range.svg`, `losses-extension.csv`,
 `losses-range.csv` and `prime-geometry-range.zip`. The site builder merges the three tables into

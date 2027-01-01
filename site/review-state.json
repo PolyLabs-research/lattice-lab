@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "707d17d1fcf6a4441e6cf1a9ab88f06267364565",
+      "commit": "01871c6be753e731d24b502f41cb57aa603cfffb",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 31 December 2026. The four new diagrams, survey through 190 and ZIP match range-2026-12-31. Lean verifies the overlap criterion, comparison results and reduced bounds. The asymptotic argument awaits independent review and the two-position conjecture remains open."
+      "note": "Reviewed on 1 January 2027. Three diagrams, two tables and the ZIP match half-2027-01-01. The combined-period cutoff was checked through 702 and winning formulas through 190. Lean covers the shifted centres, a triple construction and examples at 19 and 64. The general arguments await independent review."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",
