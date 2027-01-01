@@ -7,6 +7,7 @@
       At nine twos the rule for the longest wait repeats every 360,360 pairs.
       At ten twos it takes just 720. Why the sudden drop?</p>
     <div class="quick-links">
+      <a href="#mixed">Try the split at 189</a>
       <a href="#winners">Who can win?</a>
       <a href="#cutoff">The first failure at 44,404</a>
       <a href="#types">Why four types suffice</a>
@@ -83,6 +84,68 @@
       <a href="assets/prime-geometry/survey-190.csv" download>Download all periods and checks (CSV)</a>.</p>
   </section>
 
+  <section class="figure pg-compare" id="pg-mixed" aria-labelledby="mixed">
+    <div class="figure-head">
+      <h2 id="mixed">Where should we split 18 extra twos?</h2>
+      <span class="eyebrow">189 twos · 17 splits</span>
+    </div>
+    <p>Start with the staircase 18 + 17 + … + 1. It costs 171 twos, leaving 18.
+      Spend nine to raise the largest nine sizes by one. Spend the other nine on a second copy of nine.
+      Could moving just one unit from one operation to the other change the longest wait?</p>
+    <p>Hold the pair count fixed. Each block below represents an offset.
+      A circle marks an offset that leaves the same remainder as the pair count on division by 11.
+      A diamond does the same for 23. We may skip two neighbours, so two separated
+      hits of the same kind force that factor to stay in the divisor.</p>
+    <div id="pg-split-demo" hidden>
+      <div class="pg-controls row">
+        <label for="pg-split">Raise <strong id="pg-raise">9</strong> · Repeat <strong id="pg-repeat">9</strong></label>
+        <input type="range" min="1" max="17" value="9" id="pg-split" aria-describedby="pg-split-guide">
+        <div class="seg" role="group" aria-label="Try a neighbouring split">
+          <button type="button" data-split="8">8 + 10</button>
+          <button type="button" data-split="9">9 + 9</button>
+          <button type="button" data-split="10">10 + 8</button>
+        </div>
+      </div>
+      <div class="pg-split-box">
+        <div id="pg-split-track" aria-hidden="true"></div>
+        <p class="note" id="pg-split-guide">Move the slider to shift the vertical line. This is where the square rule changes.</p>
+        <div class="pg-split-stats" role="status" aria-atomic="true">
+          <div><span>● Hits at 11</span><strong id="pg-hit-11"></strong></div>
+          <div><span>◆ Hits at 23</span><strong id="pg-hit-23"></strong></div>
+          <div><span>Divisor</span><strong id="pg-split-divisor"></strong></div>
+          <p id="pg-split-reason"></p>
+        </div>
+      </div>
+      <details>
+        <summary>See the pair count and the matching offsets</summary>
+        <p class="note">Pair count <code id="pg-split-width">149826367704096962041731198043184299807584366365337674</code></p>
+        <p id="pg-split-offsets"></p>
+      </details>
+    </div>
+    <p>At this pair count the equal split has the smallest divisor, <strong>92,160</strong>.
+      Its closest rival among the 17 splits has 12,165,120. We also checked every other
+      leading partition at this budget. The closest overall has <strong>577,024</strong>.</p>
+    <a href="assets/prime-geometry/mixed.svg"><img class="pg-source" src="assets/prime-geometry/mixed.svg"
+      width="1000" height="600" loading="lazy" alt="For 8 plus 10 the offset list hits twice at 23. For 10 plus 8 it hits twice at 11. At 9 plus 9 each prime hits just once."></a>
+    <p>Why do the matches come in pairs? In the top stretch we subtract squares from 359.
+      The square indices 2 and 9 add to 11, so their squares agree modulo 11.
+      In the lower stretch we subtract squares from 361. The indices 9 and 14 add to 23.
+      Moving the split can admit the second index in either pair.</p>
+    <p>One raise and one repeat can win even when there is a third stretch between them.
+      The written proof works for every sufficiently large staircase height when both costs
+      are at least a fixed positive fraction of that height. It gives no numerical starting
+      height and awaits independent review. Lean checks the square rules and all 17 splits
+      in this example.</p>
+    <p>At six more budgets, 209, 230, 252, 275, 299 and 324, each of the 123 positive splits
+      has a pair count where it beats every leading rival. Python checked 6,182,650 comparisons.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/mixed-2027-01-01/MIXED.md">Read the mixed case</a>
+      <a href="proofs.html#prime-mixed">What Lean checks</a>
+      <a href="assets/prime-geometry/mixed-widths.txt" download>123 winning widths</a>
+      <a href="assets/prime-geometry/prime-geometry-mixed.zip" download>Download the full study</a>
+    </div>
+  </section>
+
   <section class="prose" aria-labelledby="winners">
     <h2 id="winners">Does every candidate get a turn at the top?</h2>
     <p>Imagine we wanted to shorten the calculation by throwing away every candidate
@@ -114,7 +177,7 @@
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/ALL-WINNERS.md">How we checked all 190 budgets</a>
       <a href="assets/prime-geometry/winners-54.html">Explore 300 winners at 54 twos</a>
       <a href="proofs.html#prime-winners">Lean proofs and checks</a>
-      <a href="assets/prime-geometry/prime-geometry-centres.zip" download>Download the full study</a>
+      <a href="assets/prime-geometry/prime-geometry-centres.zip" download>Download the winner survey package</a>
     </div>
   </section>
 
@@ -249,8 +312,8 @@
     <p>Fix a limit on the number of repeats and use no raises. At every sufficiently
       large staircase height, every such candidate can beat all rivals, even at the
       last budget before the next staircase. The proof allows some extra costs too.
-      It gives no numerical starting height. The general case with large raises
-      and repeats together remains open.</p>
+      It gives no numerical starting height. The <a href="#mixed">mixed case</a> covers one large raise and one large repeat.
+      Several large raises and repeats together remain open.</p>
     <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/CENTRES.md">general argument</a> awaits independent review.
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/CentrePrice.lean">Lean checks the identities for these weights</a>.
       The choice of pair counts and the estimates in the argument are written proofs.</p>
@@ -995,10 +1058,13 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-centres.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, 26 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/centres-2027-01-01">GitHub release and checksum</a>.</p>
-    <p>Run <code>python3 winning_checks.py --example 26 19</code> in the extracted folder
+    <p><a href="assets/prime-geometry/prime-geometry-mixed.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 27 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/mixed-2027-01-01">GitHub release and checksum</a>.</p>
+    <p>Run <code>python3 mixed_checks.py --example</code> in the extracted folder for the equal split at 189.
+      Omit <code>--example</code> for the full replay. See the
+      <a href="proofs.html#prime-mixed">mixed-case proof guide</a> for Lean commands.</p>
+    <p>Run <code>python3 winning_checks.py --example 26 19</code>
       to find a sequence of winning widths for the gold partition.
       Run <code>python3 winning_checks.py --jobs 4</code> for all 190 budgets and
       <code>python3 centre_checks.py</code> for the group comparisons.
@@ -1026,7 +1092,7 @@
       for the general repetition theorem and the exact seven-twos proofs.
       Run <code>lake env leanchecker --fresh PeriodCheck</code> for six and ten twos
       and <code>lake env leanchecker --fresh Visibility</code> for the comparison test.
-      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/README.md">proof guide</a> explains each step.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/mixed-2027-01-01/lean/README.md">proof guide</a> explains each step.
       The Python and browser calculations are tested separately.</p>
     <p>See the <a href="proofs.html#prime-half">half-length proofs and replay commands</a>.
       For the shifted runs, use <code>python3 displaced_checks.py</code> and

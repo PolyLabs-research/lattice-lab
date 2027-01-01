@@ -92,6 +92,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-mixed">One raise and one repeat</a>
       <a href="#prime-winners">Winning partitions</a>
       <a href="#prime-cutoff">Where the cutoff fails</a>
       <a href="#prime-half">Half-length rule</a>
@@ -179,6 +180,33 @@
     <p>Or try to <a href="emergent-mathematics#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-mixed">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-mixed">Why can a split of nine and nine win?</h2>
+    <p>At <a href="prime-geometry#mixed">189 twos</a> the staircase from 18 down to one leaves 18 to spend.
+      Split that surplus between one raise and one repeat. At the pair count in the example,
+      a raise below nine puts a factor of 23 into the divisor. A raise above nine puts in a factor of 11.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/mixed-2027-01-01/lean/MixedExample.lean">MixedExample.lean</a>
+      checks both tests and the strict win among all 17 positive splits.
+      The equal split gives 92,160. The next smallest divisor among these splits is 12,165,120.</p>
+    <p>Could some other partition do better?
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/mixed-2027-01-01/mixed_checks.py">Python checks all 12,229 rivals</a>.
+      The closest comes from outside those 17 splits, with divisor 577,024.
+      At six more budgets from 209 to 324 twos, the checker certifies strict wins
+      for all 123 splits against every leading rival at the same budget.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/mixed-2027-01-01/lean/Mixed.lean">Mixed.lean</a>
+      proves the three square rules for the offsets and identifies the shared middle stretch.
+      Both outer centres occur together exactly when there is one raise and one repeat.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/mixed-2027-01-01/MIXED.md">proof for sufficiently large heights</a>
+      assumes each cost is at least a fixed positive fraction of the staircase height.
+      It uses further estimates outside Lean and awaits independent review.</p>
+    <p>Extract the <a href="assets/prime-geometry/prime-geometry-mixed.zip" download>complete project</a>.
+      In <code>lean/</code> run <code>lake build</code>, <code>lake env leanchecker --fresh Mixed</code>
+      and <code>lake env leanchecker --fresh MixedExample</code>. At the project root run
+      <code>python3 mixed_checks.py --example</code> for 189 twos or
+      <code>python3 mixed_checks.py</code> for the full set of checks.</p>
+  </section>
+
   <section class="prose" aria-labelledby="prime-winners">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-winners">Which partitions can give the longest wait?</h2>
