@@ -258,6 +258,15 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [two raises and one repeat release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/double-2027-01-01)
+supplies `double.svg`, `double-widths.txt` and `prime-geometry-double.zip`. Run
+`python3 double_checks.py --example` for the 100 splits at 252 twos and `python3 double_checks.py --jobs 4`
+for all 634 winning splits and 33,228,306 rival comparisons. Inside `lean/` run `lake build`,
+`lake env leanchecker --fresh DoubleRaise` and `lake env leanchecker --fresh DoubleExample`.
+These verify the four square centres and the comparison of 100 splits. The
+[large-height argument](https://github.com/PolyLabs-research/prime-geometry/blob/double-2027-01-01/DOUBLE.md)
+includes estimates outside Lean.
+
 The [one raise and one repeat release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/mixed-2027-01-01)
 supplies `mixed.svg`, `mixed-widths.txt` and `prime-geometry-mixed.zip`. Extract the ZIP and run
 `python3 mixed_checks.py --example` for the equal split at 189 twos. Run `python3 mixed_checks.py`
