@@ -355,18 +355,63 @@ async function checkDouble(page) {
   await summary.click();
 }
 
+async function checkPaired(page) {
+  const grid = page.locator('#pg-paired-grid');
+  const cells = grid.locator('button');
+  const left = () => page.textContent('#pg-paired-left');
+  const hint = () => page.textContent('#pg-paired-hint');
+  const selected = () => cells.evaluateAll(buttons => buttons.flatMap((b, i) =>
+    b.getAttribute('aria-pressed') === 'true' ? [i] : []));
+  const expect = async (positions, remaining) => {
+    assert.deepEqual(await selected(), positions);
+    assert.equal(await page.textContent('#pg-paired-count'), String(positions.length));
+    assert.equal(await left(), remaining);
+  };
+  // Independently enumerated with periods.contenders(230) and square_core.build.
+  const offsets = [438,437,434,429,415,406,384,371,356,339,320,299,276,251,224,193,160,123,84,43];
+  const matches = [3544,2438,1522,1014,989,694,1469,1595,1679,1721,1860,1818,1873,1886,1954,1982,2382,2588,3093,3544];
+  assert.deepEqual(await cells.locator('strong').allTextContents(), offsets.map(String));
+  await expect([3,4,6,15], '4');
+  assert.match(await hint(), /Row 5/);
+  await page.click('#pg-paired-clear');
+  await expect([], '24,841');
+  const actual = await cells.evaluateAll(buttons => buttons.map(b => {
+    b.click();
+    const n = document.getElementById('pg-paired-left').textContent;
+    b.click();
+    return Number(n.replaceAll(',', ''));
+  }));
+  assert.deepEqual(actual, matches);
+  await page.click('#pg-paired-four');
+  await cells.nth(16).click();
+  await expect([3,4,6,15,16], '4');
+  await page.keyboard.press('Space');
+  await expect([3,4,6,15], '4');
+  await page.keyboard.press('End');
+  assert.ok(await cells.nth(19).evaluate(b => document.activeElement === b));
+  await page.keyboard.press('Enter');
+  await expect([3,4,6,15,19], '0');
+  assert.match(await hint(), /minimum/);
+  await cells.nth(3).click();
+  assert.match(await hint(), /Row 1/);
+  await page.click('#pg-paired-five');
+  await expect([3,4,6,15,19], '0');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+  await page.click('#pg-paired-four');
+}
+
 async function checkRelease(page) {
-  for (const id of ['cutoff', 'types', 'winners', 'centres', 'mixed', 'double']) {
+  for (const id of ['cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double']) {
+  for (const name of ['cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  for (const name of ['prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
+  for (const name of ['prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
     const link = page.locator('a[href$="/prime-geometry/' + name + '"]').first();
     const response = await page.request.get(await link.evaluate(a => a.href));
     assert.equal(response.status(), 200);
@@ -409,6 +454,7 @@ async function main() {
       await page.goto(origin + '/prime-geometry');
       await checkSurvey(page);
       await checkHalf(page);
+      await checkPaired(page);
       await checkDouble(page);
       await checkMixed(page);
       await checkSeven(page);
@@ -431,7 +477,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 702 cutoffs, 190 periods and winner counts, 100 two-raise splits, 17 mixed splits, 300 winning partitions, seven diagrams, both release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, eight diagrams, three release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

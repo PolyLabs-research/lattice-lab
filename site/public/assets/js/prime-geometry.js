@@ -785,3 +785,104 @@
   filter(1);
   demo.hidden = false;
 })();
+
+// PAIRED.md. Each bit marks a position where a rival differs from the target.
+(() => {
+  const get = id => document.getElementById('pg-paired-' + id);
+  const demo = get('demo');
+  if (!demo) return;
+  const k = 20;
+  const positions = Array.from({length:k}, (_, i) => i);
+  // On top of k² − i² each active raise adds twice its cost minus one,
+  // and each repeat adds twice its size capped at the remaining height.
+  const raises = list => positions.map(i => list.reduce((sum, a) => sum + (i < a ? 2*a-1 : 0), 0));
+  const repeats = list => positions.map(i => list.reduce((sum, d) => sum + 2*Math.min(k-i, d), 0));
+  const upper = raises([4,6]), lower = repeats([6,4]);
+  const target = positions.map(i => upper[i] + lower[i]);
+  function difference(h, v) {
+    let mask = 0;
+    for (let i = 0; i < k; ++i) {
+      if (h[i] + v[i] !== target[i]) mask |= 1 << i;
+    }
+    return mask;
+  }
+
+  // Partition each possible cost total once. Combine complementary totals
+  // to include every leading partition, even those with extra raises or repeats.
+  const lists = [[[]]];
+  for (let total = 1; total <= k; ++total) {
+    const row = [];
+    for (let a = 1; a <= total; ++a) {
+      for (const rest of lists[total-a]) {
+        if (!rest.length || rest[0] <= a) row.push([a, ...rest]);
+      }
+    }
+    lists.push(row);
+  }
+  const rivals = [];
+  for (let total = 0; total <= k; ++total) {
+    const lows = lists[k-total].map(repeats);
+    for (const h of lists[total].map(raises)) {
+      for (const v of lows) rivals.push(difference(h,v));
+    }
+  }
+  const shown = [
+    [[1,3,6],[6,4]], [[5,5],[6,4]], [[4,7],[5,4]], [[4,6],[5,5]], [[4,6],[6,3,1]]
+  ].map(([h,v], j) => ({row:j+1, mask:difference(raises(h), repeats(v))}));
+
+  const grid = get('grid');
+  const buttons = positions.map(i => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const label = document.createElement('span');
+    label.textContent = i;
+    const value = document.createElement('strong');
+    value.textContent = k*k - i*i + target[i];
+    b.setAttribute('aria-label', 'Position ' + i + ', offset ' + value.textContent);
+    b.append(label, value);
+    b.addEventListener('click', () => select(selected ^ (1 << i)));
+    b.addEventListener('keydown', event => {
+      const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      const next = {ArrowLeft:i-1, ArrowRight:i+1, ArrowUp:i-columns, ArrowDown:i+columns,
+        Home:0, End:k-1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      if (buttons[next]) buttons[next].focus();
+    });
+    b.addEventListener('focus', () => buttons.forEach(btn => { btn.tabIndex = btn === b ? 0 : -1; }));
+    b.tabIndex = i === 0 ? 0 : -1;
+    grid.append(b);
+    return b;
+  });
+
+  let selected = 0;
+  function select(mask) {
+    selected = mask;
+    let count = 0;
+    buttons.forEach((b, i) => {
+      const read = Boolean(mask & (1 << i));
+      if (read) ++count;
+      b.setAttribute('aria-pressed', read);
+    });
+    // The target itself is always present.
+    const left = rivals.reduce((n, diff) => n + Number(!(diff & mask)), -1);
+    const rows = shown.filter(r => !(r.mask & mask)).map(r => r.row);
+    get('count').textContent = count;
+    get('left').textContent = left.toLocaleString('en-GB');
+    let hint;
+    if (!count) hint = 'All five rows in the diagram below still match. Choose any position to start.';
+    else if (!left) hint = count === 5 ? 'Only the target remains. Five is the minimum here.' :
+      'Only the target remains. Can you do it with five readings?';
+    else if (!rows.length) hint = 'You ruled out all five rows below. Other rivals still match.';
+    else if (rows.length === 1) hint = 'Row ' + rows[0] + ' in the diagram below still matches. Where does it change?';
+    else hint = 'Rows ' + rows.join(', ') + ' in the diagram below still match.';
+    get('hint').textContent = hint;
+    get('left').toggleAttribute('data-solved', left === 0);
+  }
+  const four = (1 << 3) | (1 << 4) | (1 << 6) | (1 << 15);
+  get('clear').addEventListener('click', () => select(0));
+  get('four').addEventListener('click', () => select(four));
+  get('five').addEventListener('click', () => select(four | (1 << 19)));
+  select(four);
+  demo.hidden = false;
+})();

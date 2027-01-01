@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "The geometry of prime sums and their return times",
-        "Which of 100 splits avoids both 5 and 7? Explore the two raises and one repeat at 252 twos, compare the longest waits and replay the Lean proofs.",
+        "Pick five readings to distinguish one partition among 24,842 at 230 twos. See why four cannot suffice here and replay the Lean proofs.",
         "geometry-atlas",
     ),
     "geometric-computation": (

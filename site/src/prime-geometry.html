@@ -7,6 +7,7 @@
       At nine twos the rule for the longest wait repeats every 360,360 pairs.
       At ten twos it takes just 720. Why the sudden drop?</p>
     <div class="quick-links">
+      <a href="#paired">Try five readings at 230</a>
       <a href="#double">Test 100 splits at 252</a>
       <a href="#mixed">Try the split at 189</a>
       <a href="#winners">Who can win?</a>
@@ -83,6 +84,69 @@
     </div>
     <p>Only <strong>9, 26 and 27</strong> have shorter repeats among the first 190 budgets.
       <a href="assets/prime-geometry/survey-190.csv" download>Download all periods and checks (CSV)</a>.</p>
+  </section>
+
+  <section class="figure pg-compare" id="pg-paired" aria-labelledby="paired">
+    <div class="figure-head">
+      <h2 id="paired">Can five readings rule out 24,841 rivals?</h2>
+      <span class="eyebrow">230 twos · Two raises and two repeats</span>
+    </div>
+    <p>Start with the staircase 20 + 19 + … + 1. It costs 210 twos.
+      Spend the last 20 by raising the four largest sizes by one, then the six largest by one.
+      Add an extra copy of six and an extra copy of four. How can we recognise this partition
+      among all the candidates for the longest wait?</p>
+    <p>Each candidate has a list of numbers called <strong>offsets</strong>. We subtract them
+      from the pair count to form the factors in the return formula. A reading compares
+      the number at one position in our list with the same position in a rival’s list.
+      Any difference rules that rival out.</p>
+    <div id="pg-paired-demo" hidden>
+      <div class="pg-controls row">
+        <button type="button" id="pg-paired-clear">Clear</button>
+        <button type="button" id="pg-paired-four">Try four</button>
+        <button type="button" id="pg-paired-five" class="primary">Read five</button>
+      </div>
+      <p class="note" id="pg-paired-guide">Select a position to read it or select it again to undo.
+        Each button shows the position above its offset. The final zero is the same for every candidate.</p>
+      <div role="group" id="pg-paired-grid" aria-label="Read offset positions" aria-describedby="pg-paired-guide"></div>
+      <div class="pg-paired-result" role="status" aria-atomic="true">
+        <div><strong id="pg-paired-count"></strong>Positions read</div>
+        <div><strong id="pg-paired-left"></strong>Rivals still matching</div>
+        <p id="pg-paired-hint"></p>
+      </div>
+    </div>
+    <p>Read positions <strong>3, 4, 6, 15 and 19</strong>. Their offsets are 429, 415, 384, 193 and 43.
+      Only the chosen partition has all five. Why can’t we do it with four?
+      Look at the five rivals below. Each one changes a separate group of positions.
+      Any four readings must miss at least one group.</p>
+    <a href="assets/prime-geometry/paired.svg"><img class="pg-source" src="assets/prime-geometry/paired.svg"
+      width="1000" height="564" loading="lazy" alt="Five rivals change positions 0 to 3, 4 to 5, 6 to 14, 15 alone and 17 to 19 respectively. Each gold reading catches one rival."></a>
+    <p><a href="proofs.html#prime-paired">Lean proves that five readings always suffice</a>
+      to identify any target with two raises and two repeats. The positions depend on the target.
+      Five are necessary when the smaller size in each pair is at least two and the sizes
+      within each pair differ by at least two. If the raises are equal, two readings coincide.</p>
+    <p>Can these partitions actually win? At six budgets from 209 to 324 twos, all
+      <strong>2,186 splits</strong> win at their own pair counts. Python checked 119,363,804
+      comparisons. A written argument extends this to sufficiently tall staircases when each
+      of the four costs is at least a fixed positive fraction of the height.
+      That argument gives no starting height and awaits independent review.</p>
+    <details class="numbers">
+      <summary>How many primes pick out a split?</summary>
+      <p>Instead of reading offsets, keep a split if its divisor avoids a chosen prime.
+        At 230 twos, each of the two raises and two repeats can cost five.
+        Picking out that split from all 285 needs at least five such tests. At one pair count, testing 7, 13, 17, 83 and 193
+        leaves 59, 23, 9, 2 and finally one.</p>
+      <p>At 252 twos, keep the raises at five and five, then repeat six and five.
+        Three tests suffice and two cannot do it. At the chosen pair count, Lean checks
+        that testing 5, 7 and 19 takes us from 330 splits to 30, then five, then one.
+        <a href="https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/paired_example.py">Python checks both minima</a>
+        over all pair counts.</p>
+    </details>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/PAIRED.md">Read the argument</a>
+      <a href="proofs.html#prime-paired">Replay the Lean proofs</a>
+      <a href="assets/prime-geometry/paired-widths.txt" download>2,186 winning widths</a>
+      <a href="assets/prime-geometry/prime-geometry-paired.zip" download>Download the full study</a>
+    </div>
   </section>
 
   <section class="figure pg-compare" id="pg-double" aria-labelledby="double">
@@ -393,7 +457,8 @@
       last budget before the next staircase. The proof allows some extra costs too.
       It gives no numerical starting height. The <a href="#mixed">mixed case</a> covers one large raise and one large repeat.
       The <a href="#double">two-raise result</a> allows a second large raise.
-      The general case with several large raises and several large repeats remains open.</p>
+      The <a href="#paired">five-reading result</a> covers two raises and two repeats.
+      The longest-wait question remains open for arbitrary numbers of both.</p>
     <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/CENTRES.md">general argument</a> awaits independent review.
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/CentrePrice.lean">Lean checks the identities for these weights</a>.
       The choice of pair counts and the estimates in the argument are written proofs.</p>
@@ -1138,10 +1203,14 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-double.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, 28 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/double-2027-01-01">GitHub release and checksum</a>.</p>
-    <p>Run <code>python3 double_checks.py --example</code> in the extracted folder to check the
+    <p><a href="assets/prime-geometry/prime-geometry-paired.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 29 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/paired-2027-01-01">GitHub release and checksum</a>.</p>
+    <p>In the extracted folder, run <code>python3 paired_figure.py</code> to check the five readings
+      at 230 twos and redraw the diagram. Run <code>python3 paired_example.py</code> for the prime tests
+      or <code>python3 paired_checks.py --jobs 6</code> for all 2,186 widths. The
+      <a href="proofs.html#prime-paired">five-reading proof guide</a> lists the Lean commands.</p>
+    <p>Run <code>python3 double_checks.py --example</code> to check the
       two prime tests at 252. Run <code>python3 double_checks.py --jobs 4</code> to check
       all 634 widths. The <a href="proofs.html#prime-double">two-raise proof guide</a>
       lists the Lean commands.</p>
@@ -1176,7 +1245,7 @@
       for the general repetition theorem and the exact seven-twos proofs.
       Run <code>lake env leanchecker --fresh PeriodCheck</code> for six and ten twos
       and <code>lake env leanchecker --fresh Visibility</code> for the comparison test.
-      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/double-2027-01-01/lean/README.md">proof guide</a> explains each step.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/lean/README.md">proof guide</a> explains each step.
       The Python and browser calculations are tested separately.</p>
     <p>See the <a href="proofs.html#prime-half">half-length proofs and replay commands</a>.
       For the shifted runs, use <code>python3 displaced_checks.py</code> and

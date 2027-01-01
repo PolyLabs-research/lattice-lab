@@ -1,0 +1,157 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="564" viewBox="0 0 1000 564" role="img" aria-labelledby="title desc">
+  <title id="title">Five readings identify two raises and two repeats</title>
+  <desc id="desc">At 230 twos compare raises 4 and 6 and repeats 6 and 4 to five rivals. They change disjoint groups of offsets. Reading positions 3, 4, 6, 15 and 19 rules them all out and also rules out every other leading rival.</desc>
+  <rect width="1000" height="564" rx="18" fill="#0c171e" />
+  <text x="36" y="51" font-family="Arial, Helvetica, sans-serif" font-size="33" fill="#f2f7f8" text-anchor="start" font-weight="700">Why four readings can never be enough here</text>
+  <text x="36" y="89" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Start with raises 4 and 6 and repeats 6 and 4. Each rival changes a different set of positions.</text>
+  <line x1="36" y1="116" x2="964" y2="116" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="153" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="start" font-weight="700">Rival raises</text>
+  <text x="172" y="153" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ff9878" text-anchor="start" font-weight="700">Repeats</text>
+  <text x="299" y="153" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f2f7f8" text-anchor="start" font-weight="700">Position in the list of offsets</text>
+  <text x="958" y="153" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">230 twos</text>
+  <text x="312.0" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="345.3" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <text x="378.6" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">2</text>
+  <text x="411.9" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <text x="445.2" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#ffd074" text-anchor="middle" font-weight="700">4</text>
+  <text x="478.5" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">5</text>
+  <text x="511.8" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#ffd074" text-anchor="middle" font-weight="700">6</text>
+  <text x="545.1" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">7</text>
+  <text x="578.4" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">8</text>
+  <text x="611.7" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">9</text>
+  <text x="645.0" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">10</text>
+  <text x="678.3" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">11</text>
+  <text x="711.6" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">12</text>
+  <text x="744.9" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">13</text>
+  <text x="778.2" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">14</text>
+  <text x="811.5" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#ffd074" text-anchor="middle" font-weight="700">15</text>
+  <text x="844.8" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">16</text>
+  <text x="878.1" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">17</text>
+  <text x="911.4" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">18</text>
+  <text x="944.7" y="189" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#ffd074" text-anchor="middle" font-weight="700">19</text>
+  <text x="36" y="230" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="400">1 3 6</text>
+  <text x="172" y="230" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="start" font-weight="400">6 4</text>
+  <rect x="298.0" y="209" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="331.3" y="209" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="364.6" y="209" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="397.9" y="209" width="28" height="28" rx="5" fill="#ffd074" />
+  <circle cx="411.9" cy="223" r="6" fill="#0c171e" />
+  <circle cx="445.2" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="478.5" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="511.8" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="545.1" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="578.4" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="611.7" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="645.0" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="678.3" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="711.6" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="744.9" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="778.2" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="811.5" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="844.8" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="878.1" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="911.4" cy="223" r="3.5" fill="#455d69" />
+  <circle cx="944.7" cy="223" r="3.5" fill="#455d69" />
+  <text x="36" y="274" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="400">5 5</text>
+  <text x="172" y="274" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="start" font-weight="400">6 4</text>
+  <circle cx="312.0" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="345.3" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="378.6" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="411.9" cy="267" r="3.5" fill="#455d69" />
+  <rect x="431.2" y="253" width="28" height="28" rx="5" fill="#ffd074" />
+  <circle cx="445.2" cy="267" r="6" fill="#0c171e" />
+  <rect x="464.5" y="253" width="28" height="28" rx="5" fill="#50879b" />
+  <circle cx="511.8" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="545.1" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="578.4" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="611.7" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="645.0" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="678.3" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="711.6" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="744.9" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="778.2" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="811.5" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="844.8" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="878.1" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="911.4" cy="267" r="3.5" fill="#455d69" />
+  <circle cx="944.7" cy="267" r="3.5" fill="#455d69" />
+  <text x="36" y="318" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="400">4 7</text>
+  <text x="172" y="318" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="start" font-weight="400">5 4</text>
+  <circle cx="312.0" cy="311" r="3.5" fill="#455d69" />
+  <circle cx="345.3" cy="311" r="3.5" fill="#455d69" />
+  <circle cx="378.6" cy="311" r="3.5" fill="#455d69" />
+  <circle cx="411.9" cy="311" r="3.5" fill="#455d69" />
+  <circle cx="445.2" cy="311" r="3.5" fill="#455d69" />
+  <circle cx="478.5" cy="311" r="3.5" fill="#455d69" />
+  <rect x="497.8" y="297" width="28" height="28" rx="5" fill="#ffd074" />
+  <circle cx="511.8" cy="311" r="6" fill="#0c171e" />
+  <rect x="531.1" y="297" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="564.4" y="297" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="597.7" y="297" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="631.0" y="297" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="664.3" y="297" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="697.6" y="297" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="730.9" y="297" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="764.2" y="297" width="28" height="28" rx="5" fill="#50879b" />
+  <circle cx="811.5" cy="311" r="3.5" fill="#455d69" />
+  <circle cx="844.8" cy="311" r="3.5" fill="#455d69" />
+  <circle cx="878.1" cy="311" r="3.5" fill="#455d69" />
+  <circle cx="911.4" cy="311" r="3.5" fill="#455d69" />
+  <circle cx="944.7" cy="311" r="3.5" fill="#455d69" />
+  <text x="36" y="362" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="400">4 6</text>
+  <text x="172" y="362" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="start" font-weight="400">5 5</text>
+  <circle cx="312.0" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="345.3" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="378.6" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="411.9" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="445.2" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="478.5" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="511.8" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="545.1" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="578.4" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="611.7" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="645.0" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="678.3" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="711.6" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="744.9" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="778.2" cy="355" r="3.5" fill="#455d69" />
+  <rect x="797.5" y="341" width="28" height="28" rx="5" fill="#ffd074" />
+  <circle cx="811.5" cy="355" r="6" fill="#0c171e" />
+  <circle cx="844.8" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="878.1" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="911.4" cy="355" r="3.5" fill="#455d69" />
+  <circle cx="944.7" cy="355" r="3.5" fill="#455d69" />
+  <text x="36" y="406" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="400">4 6</text>
+  <text x="172" y="406" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="start" font-weight="400">6 3 1</text>
+  <circle cx="312.0" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="345.3" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="378.6" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="411.9" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="445.2" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="478.5" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="511.8" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="545.1" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="578.4" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="611.7" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="645.0" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="678.3" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="711.6" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="744.9" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="778.2" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="811.5" cy="399" r="3.5" fill="#455d69" />
+  <circle cx="844.8" cy="399" r="3.5" fill="#455d69" />
+  <rect x="864.1" y="385" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="897.4" y="385" width="28" height="28" rx="5" fill="#50879b" />
+  <rect x="930.7" y="385" width="28" height="28" rx="5" fill="#ffd074" />
+  <circle cx="944.7" cy="399" r="6" fill="#0c171e" />
+  <line x1="36" y1="437" x2="964" y2="437" stroke="#314651" stroke-width="1.5" />
+  <circle cx="46" cy="469" r="4" fill="#668597" />
+  <text x="63" y="476" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Same offset</text>
+  <rect x="221" y="459" width="20" height="20" rx="4" fill="#50879b" />
+  <text x="251" y="476" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Changed offset</text>
+  <rect x="447" y="459" width="20" height="20" rx="4" fill="#ffd074" />
+  <circle cx="457" cy="469" r="4.5" fill="#0c171e" />
+  <text x="478" y="476" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffd074" text-anchor="start" font-weight="400">One reading that detects the change</text>
+  <text x="36" y="530" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f2f7f8" text-anchor="start" font-weight="700">Read positions 3, 4, 6, 15 and 19 to rule out all 24,841 rivals.</text>
+</svg>

@@ -258,6 +258,15 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [two raises and two repeats release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/paired-2027-01-01)
+supplies `paired.svg`, `paired-widths.txt` and `prime-geometry-paired.zip`.
+From the extracted folder run `python3 paired_figure.py` to check the five readings at 230,
+`python3 paired_example.py` for the prime tests and `python3 paired_checks.py --jobs 6` for the
+2,186 winning splits. In `lean/` run `lake build` and `lake env leanchecker --fresh Paired`,
+then repeat the check for PairedOffsets, PairedSharp and PairedExample separately.
+The [large-height argument](https://github.com/PolyLabs-research/prime-geometry/blob/paired-2027-01-01/PAIRED.md)
+contains further estimates outside Lean.
+
 The [two raises and one repeat release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/double-2027-01-01)
 supplies `double.svg`, `double-widths.txt` and `prime-geometry-double.zip`. Run
 `python3 double_checks.py --example` for the 100 splits at 252 twos and `python3 double_checks.py --jobs 4`

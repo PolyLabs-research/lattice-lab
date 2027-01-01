@@ -256,3 +256,28 @@
   .pg-double-readout div { font-size:.82rem; }
   .pg-double-split div { display:flex; flex-direction:column; justify-content:space-between; }
 }
+
+/* Position above offset. A filled gold key indicates a selected reading. */
+#pg-paired-demo:not([hidden]) { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+#pg-paired-grid { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:6px; }
+#pg-paired-grid button { display:grid; gap:2px; justify-items:center; border-radius:6px;
+  min-height:60px; padding:7px 0; color:var(--muted); font:400 .85rem/1.4 var(--mono); }
+#pg-paired-grid strong { font-size:1.08rem; color:var(--ink); }
+#pg-paired-grid button[aria-pressed="true"] { color:var(--paper); border-color:var(--gold);
+  background:var(--gold); }
+#pg-paired-grid button[aria-pressed="true"] strong { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+#pg-paired-grid button:focus-visible { z-index:1; outline-color:var(--cell); }
+.pg-paired-result { display:grid; grid-template-columns:auto auto 1fr; align-items:center;
+  gap:16px 32px; padding:16px 20px; border-radius:8px; background:var(--paper); }
+.pg-paired-result div { font-size:.9rem; color:var(--muted); }
+.pg-paired-result strong { display:block; font:500 var(--step-2)/1.25 var(--mono); color:var(--gold); }
+#pg-paired-left { color:var(--cell); }
+#pg-paired-left[data-solved] { color:var(--ok); }
+#pg-paired details p { margin-top:8px; }
+@media (max-width:720px) {
+  #pg-paired-grid { grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; }
+  .pg-paired-result { grid-template-columns:1fr 1.25fr; padding:13px; gap:12px; }
+  .pg-paired-result p { grid-column:1/-1; }
+  .pg-paired-result div { font-size:.84rem; }
+  #pg-paired .pg-controls { justify-content:center; }
+}

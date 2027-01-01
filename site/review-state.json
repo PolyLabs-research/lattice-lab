@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "be43ddd3a79d7825767998683fd7c60a149bf45b",
+      "commit": "969435611dae682f4e7586097a03124f32f576fc",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 1 January 2027. The diagram, 634 widths and ZIP match double-2027-01-01. Lean checks the four centres and the 100 splits at 252 twos. Python checks all leading rivals at six budgets and the single-prime limit. The asymptotic argument awaits independent review."
+      "note": "Reviewed on 1 January 2027. Diagram, 2,186 widths and ZIP match paired-2027-01-01. Lean verifies the five offset readings, the lower bound for separated pairs and the 330 splits at 252. Python verifies 119,363,804 comparisons. Large-height estimates await independent review."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",
