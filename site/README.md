@@ -258,6 +258,17 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [neighbouring intervals release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/neighbours-2027-01-01)
+supplies `interval-overlap.svg`, `interval-window.svg`, `neighbour-peak.svg`,
+`neighbour-signs.svg`, the three `neighbour-*.csv` tables and
+`prime-geometry-neighbours.zip`. Check the ZIP against the release checksum.
+Follow the [proof map](https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/analytic/README.md)
+to audit the 172 results in the analytic package. From the extracted project root,
+`python3 interval_overlap.py` checks the overlap formulas. The
+[scan instructions](https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/NEIGHBOURS.md#reproduce-the-scan)
+reproduce the separate check of 445,620 complete groups. The individual
+estimate remains open beyond the finite scan.
+
 The [first-pair release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/first-pair-2027-01-01)
 supplies the nine interval, staircase and reading diagrams, the first-pair and
 dyadic-blocks CSV files and the full study ZIP. See the [proof map](https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/README.md)

@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "Prime intervals, the Riemann hypothesis and the geometry of prime sums",
-        "Try two prime intervals at each square. Replay the Lean equivalence with the Riemann hypothesis, explore return times and find the minimum number of readings.",
+        "See where neighbouring prime intervals cancel. Explore two tests equivalent to the Riemann hypothesis, replay the Lean proofs and trace cycles in prime sums.",
         "geometry-atlas",
     ),
     "geometric-computation": (

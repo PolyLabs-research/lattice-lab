@@ -304,3 +304,20 @@
   #pg-first-height { margin-left:0; }
   #pg-first-demo .seg button { font-size:.78rem; }
 }
+
+/* The signed density changes at m = 602. */
+#pg-neighbour-demo:not([hidden]) { display:grid; gap:14px; min-width:0; }
+#pg-neighbour-demo input { flex:1 1 150px; }
+#pg-neighbour-label { display:inline-block; min-width:3ch; text-align:right; }
+.pg-nb-plot { padding:14px 10px 6px; border-radius:8px; background:var(--paper); }
+#pg-neighbour-bars { display:block; width:100%; height:clamp(136px,21vw,220px); stroke-width:3; }
+.pg-nb-zero { stroke:var(--line); stroke-width:1; }
+.pg-nb-split { stroke:var(--gold); stroke-width:1.5; stroke-dasharray:4 4; vector-effect:non-scaling-stroke; }
+.pg-nb-minus { stroke:var(--bad); }
+.pg-nb-plus { stroke:var(--cell); }
+.pg-nb-axis { display:flex; justify-content:space-between; color:var(--muted); font:500 .8rem/1.7 var(--mono); }
+.pg-nb-axis span:nth-child(2) { position:relative; right:2.63%; color:var(--gold); }
+@media (max-width:600px) {
+  #pg-neighbour-demo input { flex-basis:100%; }
+  #pg-neighbour-demo .seg button { font-size:.78rem; }
+}

@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="414" viewBox="0 0 1000 414" role="img" aria-labelledby="title desc">
+  <title id="title">Rows needed at m = 16,384</title>
+  <desc id="desc">The first comparison lies above row 53,687,091. The new sum uses only rows 16,385 through 1,789,569. Each lies in at least 20 original copies.</desc>
+  <rect width="1000" height="414" rx="18" fill="#0c171e" />
+  <text x="38" y="52" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#f2f7f8" text-anchor="start" font-weight="700">Where the remaining rows lie</text>
+  <text x="38" y="90" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">At m = 16,384, the square is 268,435,456. Remove copies 2 through 49.</text>
+  <text x="44" y="140" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="start" font-weight="700">Remaining rows</text>
+  <text x="776" y="140" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="middle" font-weight="700">First comparison</text>
+  <line x1="45" y1="170" x2="945" y2="170" stroke="#314651" stroke-width="19" />
+  <line x1="585.0" y1="170" x2="945.0" y2="170" stroke="#ffd074" stroke-width="19" />
+  <line x1="45.16479492248891" y1="170" x2="62.99999295920131" y2="170" stroke="#64d7ef" stroke-width="19" />
+  <text x="585.0" y="208" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">53,687,091</text>
+  <text x="945.0" y="208" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="end" font-weight="400">89,478,485</text>
+  <line x1="45.16479492248891" y1="185" x2="45" y2="259" stroke="#64d7ef" stroke-width="1.4" stroke-dasharray="5 5" />
+  <line x1="62.99999295920131" y1="185" x2="945" y2="259" stroke="#64d7ef" stroke-width="1.4" stroke-dasharray="5 5" />
+  <line x1="45" y1="282" x2="945" y2="282" stroke="#64d7ef" stroke-width="38" />
+  <text x="45" y="332" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="start" font-weight="400">16,385</text>
+  <text x="945" y="332" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="end" font-weight="400">1,789,569</text>
+  <text x="495" y="289" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#0c171e" text-anchor="middle" font-weight="700">Each row belongs to at least 20 original copies</text>
+  <text x="495" y="384" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="400">1,730,627 rows have nonzero weight. That is 0.645% of the full square height.</text>
+</svg>

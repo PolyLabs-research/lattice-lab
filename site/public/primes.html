@@ -122,6 +122,10 @@
   <section class="prose" aria-labelledby="primes-geometry">
     <div class="eyebrow">With Geometry atlas · Updated 1 January 2027</div>
     <h2 id="primes-geometry"><a href="prime-geometry">The geometry of prime sums</a></h2>
+    <p><a href="prime-geometry#neighbours">Do neighbours always cancel?</a>
+      At 16,384², the first two groups give about +45,857 and −43,434.
+      At 360² both are positive. <a href="proofs#prime-neighbours">See what Lean proves</a>
+      about cancellation within a group of prime intervals.</p>
     <p><a href="prime-geometry#first-pair">Can a single pair of prime intervals test RH?</a>
       Try the two weights at each square. <a href="proofs#prime-first">Lean verifies
       the equivalence with the Riemann hypothesis</a>. The uniform bound remains open.</p>
@@ -287,6 +291,8 @@
           <tr id="result-33"><td>Prime sums · 1 Jan</td><td><a href="prime-geometry#mixed">Can every split into one raise and one repeat win at six larger budgets?</a></td><td><span class="badge ok">123 splits checked</span> Each wins at infinitely many pair counts. The six budgets are 209, 230, 252, 275, 299 and 324 twos. Each split faced every leading partition at its budget.</td></tr>
           <tr id="result-34"><td>Prime sums · 1 Jan</td><td><a href="prime-geometry#double">Can every split into two raises and a repeat win at six budgets?</a></td><td><span class="badge ok">634 splits checked</span> Each beats all leading rivals at its own pair count. <a href="proofs#prime-double">Lean checks the family of 100 splits at 252 twos</a>.</td></tr>
           <tr id="result-35"><td>Prime sums · 1 Jan</td><td><a href="prime-geometry#paired">Can two raises and two repeats win together?</a></td><td><span class="badge ok">2,186 splits checked</span> Every split tested at the six row ends from height 19 through 24 wins at its own pair count. <a href="proofs#prime-paired">What Lean verifies</a>.</td></tr>
+          <tr id="result-36"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#neighbours">Do consecutive groups always have opposite signs?</a></td><td><span class="badge bad">counterexample</span> At 360² the first two groups give about +103 and +203. Across the scan, 167,231 adjacent pairs of complete groups had the same sign. <a href="assets/prime-geometry/neighbour-signs.svg">See the counts</a>.</td></tr>
+          <tr id="result-37"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#neighbours">Did every complete group stay within <i>m</i> log <i>m</i> in the scan?</a></td><td><span class="badge ok">445,620 groups checked</span> All passed through <i>m</i> = 65,536. The largest normalised reading occurred at <i>m</i> = 602. <a href="proofs#prime-neighbours">A uniform bound would imply RH</a> and remains open.</td></tr>
         </tbody>
       </table>
     </div>
