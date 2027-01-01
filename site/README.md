@@ -258,6 +258,15 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [first-pair release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/first-pair-2027-01-01)
+supplies the nine interval, staircase and reading diagrams, the first-pair and
+dyadic-blocks CSV files and the full study ZIP. See the [proof map](https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/README.md)
+for the 106-result audit and the [scan instructions](https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/FIRST-PAIR.md#reproduce-the-results)
+for the separate finite checks. The calculator displays the actual primes at
+square roots 2 through 100 with either left weight. Only double weight is
+used in the RH equivalence. The [reading profiles](https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/HEIGHTS.md) are checked
+in the separate Lean package under lean/.
+
 The [two raises and two repeats release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/paired-2027-01-01)
 supplies `paired.svg`, `paired-widths.txt` and `prime-geometry-paired.zip`.
 From the extracted folder run `python3 paired_figure.py` to check the five readings at 230,

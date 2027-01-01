@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="415" viewBox="0 0 1000 415" role="img" aria-labelledby="title desc">
+  <title id="title">Five disjoint intervals identify six repeats</title>
+  <desc id="desc">With a repeat total of 42 take any cap from each group. Caps 1 or 2, 3 or 4, 5 through 7, 8 alone and 9 alone give twelve optimal sets.</desc>
+  <rect width="1000" height="415" rx="18" fill="#0c171e" />
+  <text x="36" y="52" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#f2f7f8" text-anchor="start" font-weight="700">Five readings identify six repeats</text>
+  <text x="36" y="94" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">The repeat total is fixed at 42. Choose one cap in each coloured interval.</text>
+  <line x1="36" y1="121" x2="964" y2="121" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="179" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Repeats</text>
+  <text x="36" y="264" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Cap</text>
+  <line x1="207" y1="202" x2="207" y2="223" stroke="#314651" stroke-width="1.5" />
+  <line x1="286" y1="202" x2="286" y2="223" stroke="#314651" stroke-width="1.5" />
+  <circle cx="365" cy="184" r="9" fill="#f2f7f8" />
+  <line x1="365" y1="202" x2="365" y2="223" stroke="#314651" stroke-width="1.5" />
+  <circle cx="444" cy="184" r="9" fill="#f2f7f8" />
+  <line x1="444" y1="202" x2="444" y2="223" stroke="#314651" stroke-width="1.5" />
+  <line x1="523" y1="202" x2="523" y2="223" stroke="#314651" stroke-width="1.5" />
+  <line x1="602" y1="202" x2="602" y2="223" stroke="#314651" stroke-width="1.5" />
+  <line x1="681" y1="202" x2="681" y2="223" stroke="#314651" stroke-width="1.5" />
+  <circle cx="760" cy="184" r="9" fill="#f2f7f8" />
+  <circle cx="760" cy="160" r="9" fill="#f2f7f8" />
+  <line x1="760" y1="202" x2="760" y2="223" stroke="#314651" stroke-width="1.5" />
+  <circle cx="839" cy="184" r="9" fill="#f2f7f8" />
+  <line x1="839" y1="202" x2="839" y2="223" stroke="#314651" stroke-width="1.5" />
+  <circle cx="918" cy="184" r="9" fill="#f2f7f8" />
+  <line x1="918" y1="202" x2="918" y2="223" stroke="#314651" stroke-width="1.5" />
+  <rect x="172" y="228" width="149" height="57" rx="13" fill="#64d7ef" fill-opacity="0.15" stroke="#64d7ef" stroke-width="2" />
+  <text x="246.5" y="316" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">gap</text>
+  <rect x="330" y="228" width="149" height="57" rx="13" fill="#ffd074" fill-opacity="0.15" stroke="#ffd074" stroke-width="2" />
+  <text x="404.5" y="316" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="middle" font-weight="700">pair</text>
+  <rect x="488" y="228" width="228" height="57" rx="13" fill="#64d7ef" fill-opacity="0.15" stroke="#64d7ef" stroke-width="2" />
+  <text x="602.0" y="316" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">gap</text>
+  <rect x="725" y="228" width="70" height="57" rx="13" fill="#ff9878" fill-opacity="0.15" stroke="#ff9878" stroke-width="2" />
+  <text x="760.0" y="316" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ff9878" text-anchor="middle" font-weight="700">tie</text>
+  <rect x="804" y="228" width="70" height="57" rx="13" fill="#ffd074" fill-opacity="0.15" stroke="#ffd074" stroke-width="2" />
+  <text x="839.0" y="316" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="middle" font-weight="700">run</text>
+  <text x="207" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <text x="286" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">2</text>
+  <text x="365" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">3</text>
+  <text x="444" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">4</text>
+  <text x="523" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">5</text>
+  <text x="602" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">6</text>
+  <text x="681" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">7</text>
+  <text x="760" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">8</text>
+  <text x="839" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">9</text>
+  <text x="918" y="264" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#adc2cd" text-anchor="middle" font-weight="700">10</text>
+  <line x1="36" y1="342" x2="964" y2="342" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="385" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f2f7f8" text-anchor="start" font-weight="700">2 × 2 × 3 × 1 × 1 = 12 optimal choices</text>
+  <text x="964" y="384" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="end" font-weight="400">Read cap j at position k − j.</text>
+</svg>

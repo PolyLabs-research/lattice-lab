@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The geometry of prime sums and their return times · PolyLabs Research</title>
-<meta name="description" content="Pick five readings to distinguish one partition among 24,842 at 230 twos. See why four cannot suffice here and replay the Lean proofs.">
+<title>Prime intervals, the Riemann hypothesis and the geometry of prime sums · PolyLabs Research</title>
+<meta name="description" content="Try two prime intervals at each square. Replay the Lean equivalence with the Riemann hypothesis, explore return times and find the minimum number of readings.">
 <link rel="canonical" href="https://polylabs-research.net/prime-geometry">
 <meta property="og:url" content="https://polylabs-research.net/prime-geometry">
 <meta property="og:site_name" content="PolyLabs Research">
-<meta property="og:title" content="The geometry of prime sums and their return times">
-<meta property="og:description" content="Pick five readings to distinguish one partition among 24,842 at 230 twos. See why four cannot suffice here and replay the Lean proofs.">
+<meta property="og:title" content="Prime intervals, the Riemann hypothesis and the geometry of prime sums">
+<meta property="og:description" content="Try two prime intervals at each square. Replay the Lean equivalence with the Riemann hypothesis, explore return times and find the minimum number of readings.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,8 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
-<link rel="stylesheet" href="assets/prime-geometry.css?v=df11ffe79eeb">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "The geometry of prime sums and their return times", "description": "Pick five readings to distinguish one partition among 24,842 at 230 twos. See why four cannot suffice here and replay the Lean proofs.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
+<link rel="stylesheet" href="assets/prime-geometry.css?v=80aea6d48de8">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "Prime intervals, the Riemann hypothesis and the geometry of prime sums", "description": "Try two prime intervals at each square. Replay the Lean equivalence with the Riemann hypothesis, explore return times and find the minimum number of readings.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -78,12 +78,15 @@
 <main id="main" class="wrap gutter">
   <header class="prose">
     <div class="eyebrow">Geometry atlas × Primes · Updated <time datetime="2027-01-01">1 January 2027</time></div>
-    <h1>When does a sum of primes come back?</h1>
-    <p class="lede">Trade a prime for a smaller prime and a two. Spend that two to raise another prime.
-      The sum stays fixed. How many turns until every choice returns to its starting place?
-      At nine twos the rule for the longest wait repeats every 360,360 pairs.
-      At ten twos it takes just 720. Why the sudden drop?</p>
+    <h1>What can a staircase tell us about primes?</h1>
+    <p class="lede">We started by asking when a sum of primes would return to its starting point.
+      A staircase of square differences led to a second question. Can the primes in two
+      neighbouring intervals tell us how closely primes follow their predicted growth?</p>
     <div class="quick-links">
+      <a href="#first-pair">Try the two intervals</a>
+      <a href="#first-wave">Why double one weight?</a>
+      <a href="#staircase">The staircase and RH</a>
+      <a href="#readings">Seven readings or four?</a>
       <a href="#paired">Try five readings at 230</a>
       <a href="#double">Test 100 splits at 252</a>
       <a href="#mixed">Try the split at 189</a>
@@ -110,6 +113,114 @@
       <a href="#chains">Overlapping pairs</a>
     </div>
   </header>
+
+  <section class="figure pg-compare" id="pg-first" aria-labelledby="first-pair">
+    <div class="figure-head">
+      <h2 id="first-pair">Can two intervals test the Riemann hypothesis?</h2>
+      <span class="eyebrow">One pair at every square</span>
+    </div>
+    <p>Pick a square <i>N</i> = <i>m</i>². Find the primes between one fifth and one third of it.
+      Split them at one quarter. <strong>Add twice the natural log of each prime on the left
+      and subtract the log of each prime on the right.</strong> How far can the total wander from <i>N</i>/60?</p>
+    <div id="pg-first-demo" hidden>
+      <div class="pg-controls row">
+        <label for="pg-first-m">Square root <strong id="pg-first-label">12</strong></label>
+        <input id="pg-first-m" type="range" min="2" max="100" value="12">
+        <div class="seg" role="group" aria-label="Example square heights">
+          <button type="button" data-root="4">16</button>
+          <button type="button" data-root="12">144</button>
+          <button type="button" data-root="30">900</button>
+        </div>
+      </div>
+      <div class="row">
+        <div class="seg" role="group" aria-label="Weight on the left interval">
+          <button type="button" id="pg-equal" aria-pressed="false">Equal weights</button>
+          <button type="button" id="pg-twice" aria-pressed="true">Double left</button>
+        </div>
+        <strong id="pg-first-height"></strong>
+      </div>
+      <div class="pg-first-bands">
+        <div><strong id="pg-first-left"></strong><div id="pg-left-list"></div></div>
+        <div><strong id="pg-first-right"></strong><div id="pg-right-list"></div></div>
+      </div>
+      <div class="pg-first-totals" role="status" aria-atomic="true">
+        <div>Weighted total<strong id="pg-first-sum"></strong></div>
+        <div><span id="pg-first-base"></span><strong id="pg-first-main"></strong></div>
+        <div>Difference<strong id="pg-first-error"></strong></div>
+      </div>
+      <p class="note" id="pg-first-rule"></p>
+    </div>
+    <a id="pg-first-picture" href="assets/prime-geometry/first-intervals.svg"><img class="pg-source" width="1000" height="393"
+      src="assets/prime-geometry/first-intervals.svg" alt="At 144, count 29 and 31 twice. Subtract the logs of 37, 41, 43 and 47. The total falls 3.733 below 2.4."></a>
+    <p>Why divide by 60? The left interval is <i>N</i>/20 long and the right is <i>N</i>/12 long.
+      Twice the first length minus the second gives <i>N</i>/60. A prime at the dividing point belongs on the left.</p>
+    <p><span class="badge ok">Equivalence proved in Lean</span>
+      The Riemann hypothesis holds exactly when <strong>one constant</strong> bounds the absolute difference
+      by that constant times <i>m</i> (log <i>m</i>)² for <strong>every</strong> integer <i>m</i> from two onwards.
+      Proving that bound independently remains open.</p>
+    <p>We checked every <i>m</i> from 2 to 16,384. The largest absolute difference divided by
+      <i>m</i> (log <i>m</i>)² was about 0.244054 at <i>m</i> = 4. Try square 16 above.
+      The left interval is empty and only 5 lies on the right. A finite scan cannot settle the general bound.</p>
+    <div class="quick-links">
+      <a href="proofs#prime-first">Replay the Lean proofs</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/FIRST-PAIR.md">Follow the mathematics</a>
+      <a href="assets/prime-geometry/first-intervals.svg">Diagram at 144</a>
+      <a href="assets/prime-geometry/first-pair.csv" download>Checked maxima</a>
+      <a href="assets/prime-geometry/prime-geometry-first-pair.zip" download>Full study (ZIP)</a>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="first-wave">
+    <h2 id="first-wave">What can equal weights miss?</h2>
+    <p>Imagine a curve that climbs by roughly three per step. It always rises, and every
+      step is between two and four. Could the curve drift a long way from the line
+      while the two neighbouring intervals appear to agree?</p>
+    <p>Yes. We constructed an oscillating error whose two changes cancel exactly before rounding.
+      Even after rounding the endpoints the equal-weight comparison stays bounded at every height.
+      The curve still wanders beyond the square-root times log-squared scale.</p>
+    <a href="assets/prime-geometry/first-wave.svg"><img class="pg-source" width="1000" height="475" loading="lazy"
+      src="assets/prime-geometry/first-wave.svg" alt="Two endpoint vectors add to exactly two. Doubling the first leaves a gap of about 0.289 from three."></a>
+    <p>The arrows represent the two endpoints of the oscillation relative to its centre.
+      Doubling the first weight breaks the cancellation. The
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/FirstInverse.lean">general argument</a> recovers the full error by
+      shrinking the remaining uncertainty at every step. The example concerns possible curves.
+      It says nothing about the location of any zero of the zeta function.</p>
+    <p>For the actual primes, we proved cancellation when we add the comparison at <i>N</i>,
+      subtract it at half that height, add it at one third and keep alternating.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/FirstDilation.lean">The proof covers both weights</a>.
+      The open question is how to control the first comparison on its own.</p>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="staircase">
+    <div class="figure-head">
+      <h2 id="staircase">How did a question about return times lead here?</h2>
+      <span class="eyebrow">Square differences</span>
+    </div>
+    <p>The <a href="#period-rule-budget">formula for triangular budgets</a> led us to a staircase.
+      List the squares from 0² through <i>k</i>². Subtract pairs at least two places apart.
+      Take the least common multiple of all those differences and call it <i>R</i>.
+      Its natural logarithm follows the line 3<i>k</i>. How far can it stray?</p>
+    <a href="assets/prime-geometry/staircase-error.svg"><img class="pg-source" width="1000" height="562" loading="lazy"
+      src="assets/prime-geometry/staircase-error.svg" alt="The normalized error is 1.410 at height four and 0.840 at five."></a>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/STAIRCASE-RH.md">Lean verifies another equivalent condition for RH</a>.
+      The distance from the line must be less than √<i>k</i> (log <i>k</i>)² for every integer
+      <i>k</i> ≥ 5. Height four fails. Checking only the square heights 9, 16, 25 and so on also suffices.</p>
+    <details class="numbers">
+      <summary>From square heights to neighbouring intervals</summary>
+      <p>Four consecutive strips can all gain on the line. Grouping the rows by the integer
+        quotient of height and row number lets us <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/STRIP-PAIRS.md">cancel whole sets of rows</a>.
+        The gaps between adjacent bands leave pairs of neighbouring intervals.</p>
+      <a href="assets/prime-geometry/strip-pairs.svg"><img class="pg-source" width="1000" height="655" loading="lazy"
+        src="assets/prime-geometry/strip-pairs.svg" alt="At 144 three leading pairs compare neighbouring rows in the lower third."></a>
+      <p>At 16,384² we could <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/DYADIC-MOMENTS.md">reduce the signed sum from 4,096 pairs to 173</a>.
+        Replacing the staircase by sums of logs of primes changes the retained readings by at most
+        a constant times the square root of the height in total. Giving double weight to the
+        left interval leads to the separate <a href="#first-pair">single-pair criterion</a>.</p>
+      <a href="assets/prime-geometry/dyadic-blocks.svg"><img class="pg-source" width="1000" height="728" loading="lazy"
+        src="assets/prime-geometry/dyadic-blocks.svg" alt="At 16,384, the final retained block stops at pair 173. Both series peak in the block starting at pair two."></a>
+      <p><a href="assets/prime-geometry/dyadic-blocks.csv" download>Download the block maxima</a></p>
+    </details>
+  </section>
 
   <section class="figure pg-compare" id="pg-periods" aria-labelledby="periods">
     <div class="figure-head">
@@ -161,6 +272,46 @@
     </div>
     <p>Only <strong>9, 26 and 27</strong> have shorter repeats among the first 190 budgets.
       <a href="assets/prime-geometry/survey-190.csv" download>Download all periods and checks (CSV)</a>.</p>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="readings">
+    <div class="figure-head">
+      <h2 id="readings">Why do six moves need seven readings or just four?</h2>
+      <span class="eyebrow">324 twos · 94,235 candidates</span>
+    </div>
+    <p>Start with 24 + 23 + … + 1. Spend the remaining 24 twos on three raises and three repeats.
+      A raise of size four adds one to each of the four largest distinct sizes.
+      A repeat of size four adds another copy of four.</p>
+    <p>Which positions in the <a href="#paired">offset list</a> distinguish your choice from every rival?
+      Spend 2, 4 and 6 on the raises and the same on the repeats. You need <strong>seven readings</strong>.
+      Spend four on each of the six moves instead. Now <strong>four readings</strong> suffice and three cannot work.</p>
+    <a href="assets/prime-geometry/readings.svg"><img class="pg-source" src="assets/prime-geometry/readings.svg"
+      width="1000" height="622" loading="lazy" alt="With the same budget and three moves of each kind, the two cost lists of 2, 4, 6 take seven readings. Lists of 4, 4, 4 take four."></a>
+    <p>With <i>h</i> raises and <i>v</i> repeats, the sharp worst case is <strong>h + v + 1</strong>
+      if there is a repeat, and <strong>h</strong> otherwise. The gap between two targets with the
+      same totals can grow without limit.</p>
+    <h3>What if we make the staircase taller?</h3>
+    <p>Keep the costs fixed. With raises of 2, 8 and 8 and repeats of 2 and 3, four readings work
+      at heights 23 and 24. At 25 we need five, and five suffice forever.
+      <a href="proofs#prime-first">Lean proves that the minimum changes at most once</a>,
+      by a single reading, for every fixed choice of costs.</p>
+    <a href="assets/prime-geometry/reading-profile.svg"><img class="pg-source" src="assets/prime-geometry/reading-profile.svg"
+      width="1000" height="625" loading="lazy" alt="Four targets spend 23 extra twos. One minimum drops at height 24, two rise at heights 28 and 25 respectively, and one stays at four."></a>
+    <details class="numbers">
+      <summary>How can we choose the positions?</summary>
+      <p>When the repeat total is known, the sizes determine separate groups of positions.
+        Choose one from each. For repeats of 3, 4, 8, 8, 9 and 10, there are
+        <a href="assets/prime-geometry/repeat-windows.svg">twelve ways to choose the five readings</a>.
+        See <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/REPEAT-WINDOWS.md">why each group is necessary</a>.</p>
+      <p>When the total can vary, a <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/MINIMUM.md">shortest path calculation</a>
+        finds the positions. With 15 extra twos, <a href="assets/prime-geometry/reading-height.svg">one more row
+        saves a reading for one target and costs a reading for another</a>.</p>
+    </details>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/READINGS.md">Why seven or four?</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/HEIGHTS.md">Predict the height of a change</a>
+      <a href="proofs#prime-first">Replay the Lean proofs</a>
+    </div>
   </section>
 
   <section class="figure pg-compare" id="pg-paired" aria-labelledby="paired">
@@ -1280,9 +1431,12 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-paired.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, 29 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/paired-2027-01-01">GitHub release and checksum</a>.</p>
+    <p><a href="assets/prime-geometry/prime-geometry-first-pair.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 38 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/first-pair-2027-01-01">GitHub release and checksum</a>.</p>
+    <p>Use <a href="proofs#prime-first">the proof guide</a> to replay the interval, staircase
+      and reading theorems. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/FIRST-PAIR.md#reproduce-the-results">scan instructions</a>
+      reproduce the finite checks through 16,384.</p>
     <p>In the extracted folder, run <code>python3 paired_figure.py</code> to check the five readings
       at 230 twos and redraw the diagram. Run <code>python3 paired_example.py</code> for the prime tests
       or <code>python3 paired_checks.py --jobs 6</code> for all 2,186 widths. The
@@ -1367,6 +1521,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=c513d23d2adf"></script>
-<script src="assets/js/prime-geometry.js?v=df11ffe79eeb"></script>
+<script src="assets/js/prime-geometry.js?v=80aea6d48de8"></script>
 </body>
 </html>

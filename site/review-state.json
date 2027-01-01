@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "969435611dae682f4e7586097a03124f32f576fc",
+      "commit": "d4d30f33add96fe0d9cdf43a8ea9a5fba71fe224",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 1 January 2027. Diagram, 2,186 widths and ZIP match paired-2027-01-01. Lean verifies the five offset readings, the lower bound for separated pairs and the 330 splits at 252. Python verifies 119,363,804 comparisons. Large-height estimates await independent review."
+      "note": "Reviewed on 1 January 2027 against first-pair-2027-01-01. The two-interval RH equivalence, equal-weight obstruction and alternating cancellation are checked in Lean. The bound remains open. The interval scan covers m through 16,384. The minimum number of readings changes at most once for fixed costs."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

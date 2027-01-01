@@ -92,6 +92,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-first">A single pair of prime intervals</a>
       <a href="#prime-paired">Why five readings suffice</a>
       <a href="#prime-double">Two raises and a repeat</a>
       <a href="#prime-mixed">One raise and one repeat</a>
@@ -182,6 +183,48 @@
     <p>Or try to <a href="emergent-mathematics#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-first">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-first">One comparison at each square</h2>
+    <p>In the <a href="prime-geometry#first-pair">two-interval test</a>, add twice the log
+      of each prime between a fifth and a quarter of a square, then subtract each log
+      between a quarter and a third. <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/FirstIntervals.lean">FirstIntervals.lean</a>
+      proves the resulting error bound is equivalent to Mathlib’s Riemann hypothesis.
+      <strong>The bound itself is open.</strong></p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/FirstInverse.lean">FirstInverse.lean</a> recovers the error at all heights.
+      Each substitution shrinks a linear remainder by a factor of at most 59/60.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/FirstPair.lean">FirstPair.lean</a> connects the prime sums to the
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/StairCriterion.lean">staircase criterion</a>.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/FirstSeparation.lean">FirstSeparation.lean</a> gives the increasing curve
+      on which equal weights miss a growing oscillation. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/FirstDilation.lean">alternating bounds</a>
+      hold without assuming RH.</p>
+    <p>Download the <a href="assets/prime-geometry/prime-geometry-first-pair.zip" download>release ZIP</a>
+      and verify the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/first-pair-2027-01-01">checksum</a>.
+      On Linux with Elan and Python 3, from the extracted <code>prime-geometry</code> folder run</p>
+    <pre><code>cd analytic
+lake exe cache get
+lake build
+lake env lean Audit.lean
+./verify.sh</code></pre>
+    <p>Nanoda, con-ron and Lean accepted the export of 106 results. The axiom audit found only
+      <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/README.md">proof map</a> lists the conditional analytic implications
+      we use and the pinned dependencies. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/FIRST-PAIR.md#finite-checks">numerical scan</a>
+      is separate from the proofs.</p>
+    <h3>How many readings identify a partition?</h3>
+    <p>For the <a href="prime-geometry#readings">two partitions at 324 twos</a>,
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/lean/Readings.lean">Readings.lean</a>
+      proves the minima of seven and four and gives the sharp general bound.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/lean/ReadingMinimum.lean">ReadingMinimum.lean</a>
+      covers the tests for individual targets.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/lean/ReadingProfile.lean">ReadingProfile.lean</a>
+      proves that the minimum can change at most once as the staircase grows.</p>
+    <p>In <code>lean/</code> run <code>lake build</code>, then <code>lake env leanchecker --fresh Readings</code>.
+      Repeat the last command for <code>ReadingMinimum</code> and <code>ReadingProfile</code>.
+      From the project root, <code>python3 reading_checks.py --example</code> checks both targets at 324.
+      The Python search for minimal sets has separate finite checks.</p>
+  </section>
+
   <section class="prose" aria-labelledby="prime-paired">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-paired">How many positions identify a partition?</h2>

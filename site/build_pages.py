@@ -264,8 +264,8 @@ PAGES = {
         "geometry-atlas",
     ),
     "prime-geometry": (
-        "The geometry of prime sums and their return times",
-        "Pick five readings to distinguish one partition among 24,842 at 230 twos. See why four cannot suffice here and replay the Lean proofs.",
+        "Prime intervals, the Riemann hypothesis and the geometry of prime sums",
+        "Try two prime intervals at each square. Replay the Lean equivalence with the Riemann hypothesis, explore return times and find the minimum number of readings.",
         "geometry-atlas",
     ),
     "geometric-computation": (

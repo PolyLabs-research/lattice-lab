@@ -281,3 +281,26 @@
   .pg-paired-result div { font-size:.84rem; }
   #pg-paired .pg-controls { justify-content:center; }
 }
+
+/* The first pair and the change of weight. */
+#pg-first-demo:not([hidden]) { display:grid; gap:16px; }
+#pg-first-demo input { flex:1 1 150px; }
+#pg-first-label { display:inline-block; min-width:3ch; }
+#pg-first-height { margin-left:auto; font-family:var(--mono); }
+.pg-first-bands, .pg-first-totals { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.pg-first-bands > div, .pg-first-totals > div { background:var(--paper); border-radius:8px; padding:14px; }
+.pg-first-bands > div { border-top:3px solid var(--cell); font:500 .98rem/1.8 var(--mono); }
+.pg-first-bands > div:last-child { border-color:var(--bad); }
+.pg-first-bands strong { color:var(--cell); display:block; font-size:.92rem; margin-bottom:8px; }
+.pg-first-bands > div:last-child strong { color:var(--bad); }
+.pg-first-bands > div > div { white-space:pre-wrap; }
+.pg-first-totals { grid-template-columns:repeat(3,minmax(0,1fr)); color:var(--muted); font-size:.9rem; }
+.pg-first-totals strong { display:block; font:600 clamp(1rem,2vw,1.6rem)/1.6 var(--mono); color:var(--ink); }
+.pg-first-totals > div:last-child strong { color:var(--gold); }
+@media(max-width:620px) {
+  .pg-first-bands, .pg-first-totals { grid-template-columns:1fr; gap:8px; }
+  .pg-first-totals > div { display:flex; align-items:center; justify-content:space-between; padding:6px 12px; }
+  #pg-first-demo .pg-controls input { flex-basis:100%; }
+  #pg-first-height { margin-left:0; }
+  #pg-first-demo .seg button { font-size:.78rem; }
+}

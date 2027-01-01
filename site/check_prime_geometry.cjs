@@ -400,18 +400,60 @@ async function checkPaired(page) {
   await page.click('#pg-paired-four');
 }
 
+// Check each displayed prime by trial division, comparing the continuous
+// interval lengths with the integer memberships at both weights.
+async function checkFirstPair(page) {
+  await page.locator('#pg-first-demo').waitFor();
+  assert.equal(await page.textContent('#pg-first-error'), '−3.733');
+  await page.click('#pg-first [data-root="4"]');
+  assert.equal(await page.textContent('#pg-left-list'), 'No primes');
+  assert.equal(await page.textContent('#pg-right-list'), '5');
+  for (const weight of [1, 2]) {
+    await page.click(weight === 1 ? '#pg-equal' : '#pg-twice');
+    const cases = await page.evaluate(() => {
+      const byId = id => document.getElementById(id);
+      const slider = byId('pg-first-m');
+      return Array.from({length:99}, (_, i) => {
+        slider.value = i+2;
+        slider.dispatchEvent(new Event('input'));
+        return ['pg-left-list','pg-right-list','pg-first-sum','pg-first-main','pg-first-error']
+          .map(id => byId(id).textContent);
+      });
+    });
+    for (const [i, actual] of cases.entries()) {
+      const n = (i + 2) ** 2;
+      const left = [], right = [];
+      for (let p = 2; 3*p <= n; p++) {
+        if (5*p <= n) continue;
+        let divisor = 2;
+        while (divisor * divisor <= p && p % divisor !== 0) divisor++;
+        if (divisor * divisor > p) (4*p <= n ? left : right).push(p);
+      }
+      const logs = ps => ps.reduce((sum, p) => sum + Math.log(p), 0);
+      const sum = weight * logs(left) - logs(right);
+      const base = n * (weight/20 - 1/12);
+      assert.deepEqual(actual.slice(0, 2), [left,right].map(ps => ps.join('  ') || 'No primes'));
+      for (const [j, value] of [sum, base, sum-base].entries())
+        assert.ok(Math.abs(value - Number(actual[j+2].replace('−','-'))) < .000501, [weight,i,j]);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+  await page.click('#pg-first [data-root="12"]');
+  await page.locator('[aria-labelledby="staircase"] summary').click();
+}
+
 async function checkRelease(page) {
-  for (const id of ['cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
+  for (const id of ['first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
+  for (const name of ['first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  for (const name of ['prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
+  for (const name of ['prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
     const link = page.locator('a[href$="/prime-geometry/' + name + '"]').first();
     const response = await page.request.get(await link.evaluate(a => a.href));
     assert.equal(response.status(), 200);
@@ -447,11 +489,19 @@ async function checkRelease(page) {
 async function main() {
   const browser = await chromium.launch();
   try {
+    const fallback = await browser.newPage({javaScriptEnabled: false});
+    await fallback.goto(origin + '/prime-geometry#first-pair');
+    const diagram = fallback.locator('#pg-first-picture img');
+    assert.ok(await diagram.isVisible());
+    assert.ok(await diagram.evaluate(img => img.naturalWidth > 0 && img.alt.trim()));
+    assert.ok(await fallback.locator('#pg-first-demo').isHidden());
+    await fallback.close();
     for (const width of [390, 1240]) {
       const page = await browser.newPage({viewport: {width, height: 900}});
       const errors = [];
       page.on('pageerror', e => errors.push(e.message));
       await page.goto(origin + '/prime-geometry');
+      await checkFirstPair(page);
       await checkSurvey(page);
       await checkHalf(page);
       await checkPaired(page);
@@ -477,7 +527,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, eight diagrams, three release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, 17 diagrams, four release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="622" viewBox="0 0 1000 622" role="img" aria-labelledby="title desc">
+  <title id="title">The same six operations can need seven readings or four</title>
+  <desc id="desc">At 324 twos, spend 12 on raises and 12 on repeats. Sizes 2, 4 and 6 on both sides require seven readings. Using size 4 throughout requires four. The counts after each reading are computed among 94,234 rivals.</desc>
+  <rect width="1000" height="622" rx="18" fill="#0c171e" />
+  <text x="36" y="52" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#f2f7f8" text-anchor="start" font-weight="700">Same budget, different minimum</text>
+  <text x="962" y="50" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="end" font-weight="700">324 TWOS</text>
+  <text x="36" y="91" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Three raises and three repeats. Each list costs 12. Both targets start with 94,234 rivals.</text>
+  <line x1="36" y1="117" x2="964" y2="117" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="156" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">Raise 2, 4, 6   ·   Repeat 2, 4, 6</text>
+  <text x="961" y="156" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#64d7ef" text-anchor="end" font-weight="700">7 readings needed</text>
+  <text x="36" y="203" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Position</text>
+  <text x="36" y="242" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Offset</text>
+  <text x="36" y="281" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Rivals left</text>
+  <rect x="177.0" y="175" width="104.1" height="127" rx="9" fill="#64d7ef" fill-opacity="0.08" />
+  <text x="229.1" y="204" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="700">0</text>
+  <text x="229.1" y="242" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">621</text>
+  <line x1="197.1" y1="254" x2="261.1" y2="254" stroke="#314651" stroke-width="1" />
+  <text x="229.1" y="285" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">13,945</text>
+  <rect x="289.1" y="175" width="104.1" height="127" rx="9" fill="#64d7ef" fill-opacity="0.08" />
+  <text x="341.2" y="204" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="700">2</text>
+  <text x="341.2" y="242" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">614</text>
+  <line x1="309.2" y1="254" x2="373.2" y2="254" stroke="#314651" stroke-width="1" />
+  <text x="341.2" y="285" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">2,739</text>
+  <rect x="401.3" y="175" width="104.1" height="127" rx="9" fill="#64d7ef" fill-opacity="0.08" />
+  <text x="453.4" y="204" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="700">4</text>
+  <text x="453.4" y="242" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">595</text>
+  <line x1="421.4" y1="254" x2="485.4" y2="254" stroke="#314651" stroke-width="1" />
+  <text x="453.4" y="285" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">372</text>
+  <rect x="513.4" y="175" width="104.1" height="127" rx="9" fill="#64d7ef" fill-opacity="0.08" />
+  <text x="565.5" y="204" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="700">6</text>
+  <text x="565.5" y="242" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">564</text>
+  <line x1="533.5" y1="254" x2="597.5" y2="254" stroke="#314651" stroke-width="1" />
+  <text x="565.5" y="285" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">76</text>
+  <rect x="625.5" y="175" width="104.1" height="127" rx="9" fill="#64d7ef" fill-opacity="0.08" />
+  <text x="677.6" y="204" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="700">19</text>
+  <text x="677.6" y="242" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">237</text>
+  <line x1="645.6" y1="254" x2="709.6" y2="254" stroke="#314651" stroke-width="1" />
+  <text x="677.6" y="285" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">9</text>
+  <rect x="737.7" y="175" width="104.1" height="127" rx="9" fill="#64d7ef" fill-opacity="0.08" />
+  <text x="789.8" y="204" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="700">21</text>
+  <text x="789.8" y="242" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">151</text>
+  <line x1="757.8" y1="254" x2="821.8" y2="254" stroke="#314651" stroke-width="1" />
+  <text x="789.8" y="285" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="849.8" y="175" width="104.1" height="127" rx="9" fill="#64d7ef" fill-opacity="0.18" />
+  <text x="901.9" y="204" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="700">23</text>
+  <text x="901.9" y="242" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">53</text>
+  <line x1="869.9" y1="254" x2="933.9" y2="254" stroke="#314651" stroke-width="1" />
+  <text x="901.9" y="285" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#64d7ef" text-anchor="middle" font-weight="700">0</text>
+  <line x1="36" y1="326" x2="964" y2="326" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="365" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">Raise 4, 4, 4   ·   Repeat 4, 4, 4</text>
+  <text x="961" y="365" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#ffd074" text-anchor="end" font-weight="700">4 readings needed</text>
+  <text x="36" y="412" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Position</text>
+  <text x="36" y="451" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Offset</text>
+  <text x="36" y="490" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Rivals left</text>
+  <rect x="177.0" y="384" width="188.2" height="127" rx="9" fill="#ffd074" fill-opacity="0.08" />
+  <text x="271.1" y="413" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffd074" text-anchor="middle" font-weight="700">0</text>
+  <text x="271.1" y="451" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">621</text>
+  <line x1="239.10000000000002" y1="463" x2="303.1" y2="463" stroke="#314651" stroke-width="1" />
+  <text x="271.1" y="494" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">13,945</text>
+  <rect x="373.3" y="384" width="188.2" height="127" rx="9" fill="#ffd074" fill-opacity="0.08" />
+  <text x="467.4" y="413" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffd074" text-anchor="middle" font-weight="700">4</text>
+  <text x="467.4" y="451" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">584</text>
+  <line x1="435.4" y1="463" x2="499.4" y2="463" stroke="#314651" stroke-width="1" />
+  <text x="467.4" y="494" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">76</text>
+  <rect x="569.5" y="384" width="188.2" height="127" rx="9" fill="#ffd074" fill-opacity="0.08" />
+  <text x="663.6" y="413" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffd074" text-anchor="middle" font-weight="700">20</text>
+  <text x="663.6" y="451" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">200</text>
+  <line x1="631.6" y1="463" x2="695.6" y2="463" stroke="#314651" stroke-width="1" />
+  <text x="663.6" y="494" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">33</text>
+  <rect x="765.8" y="384" width="188.2" height="127" rx="9" fill="#ffd074" fill-opacity="0.18" />
+  <text x="859.9" y="413" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffd074" text-anchor="middle" font-weight="700">23</text>
+  <text x="859.9" y="451" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">53</text>
+  <line x1="827.9" y1="463" x2="891.9" y2="463" stroke="#314651" stroke-width="1" />
+  <text x="859.9" y="494" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#ffd074" text-anchor="middle" font-weight="700">0</text>
+  <line x1="36" y1="535" x2="964" y2="535" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="572" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2f7f8" text-anchor="start" font-weight="400">Read from left to right. Each position rules out rivals whose offset differs.</text>
+  <text x="36" y="602" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Positions start at zero. The minimum holds over all choices of positions.</text>
+</svg>

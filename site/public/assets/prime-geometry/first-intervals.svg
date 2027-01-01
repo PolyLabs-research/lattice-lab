@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="393" viewBox="0 0 1000 393" role="img" aria-labelledby="title desc">
+  <title id="title">One pair of neighbouring intervals at m = 12</title>
+  <desc id="desc">Count the logs of 29 and 31 twice. Subtract the logs of 37, 41, 43 and 47. The total is about −1.333, which is 3.733 below the main term.</desc>
+  <rect width="1000" height="393" rx="18" fill="#0c171e" />
+  <text x="40" y="53" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#f2f7f8" text-anchor="start" font-weight="700">One pair of intervals at height 144</text>
+  <text x="40" y="90" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Each dot marks a prime. The weight changes at 36, one quarter of 144.</text>
+  <text x="236.0" y="142" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="700">Add each log twice</text>
+  <text x="676.0" y="142" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#ff9878" text-anchor="middle" font-weight="700">Subtract each log once</text>
+  <line x1="60" y1="186" x2="412" y2="186" stroke="#64d7ef" stroke-width="3" />
+  <circle cx="104" cy="186" r="9" fill="#64d7ef" stroke="#0c171e" stroke-width="2" />
+  <text x="104" y="224" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="700">29</text>
+  <line x1="148" y1="181" x2="148" y2="191" stroke="#64d7ef" stroke-width="1.5" />
+  <circle cx="192" cy="186" r="9" fill="#64d7ef" stroke="#0c171e" stroke-width="2" />
+  <text x="192" y="224" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="700">31</text>
+  <line x1="236" y1="181" x2="236" y2="191" stroke="#64d7ef" stroke-width="1.5" />
+  <line x1="280" y1="181" x2="280" y2="191" stroke="#64d7ef" stroke-width="1.5" />
+  <line x1="324" y1="181" x2="324" y2="191" stroke="#64d7ef" stroke-width="1.5" />
+  <line x1="368" y1="181" x2="368" y2="191" stroke="#64d7ef" stroke-width="1.5" />
+  <line x1="412" y1="186" x2="940" y2="186" stroke="#ff9878" stroke-width="3" />
+  <circle cx="456" cy="186" r="9" fill="#ff9878" stroke="#0c171e" stroke-width="2" />
+  <text x="456" y="224" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="700">37</text>
+  <line x1="500" y1="181" x2="500" y2="191" stroke="#ff9878" stroke-width="1.5" />
+  <line x1="544" y1="181" x2="544" y2="191" stroke="#ff9878" stroke-width="1.5" />
+  <line x1="588" y1="181" x2="588" y2="191" stroke="#ff9878" stroke-width="1.5" />
+  <circle cx="632" cy="186" r="9" fill="#ff9878" stroke="#0c171e" stroke-width="2" />
+  <text x="632" y="224" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="700">41</text>
+  <line x1="676" y1="181" x2="676" y2="191" stroke="#ff9878" stroke-width="1.5" />
+  <circle cx="720" cy="186" r="9" fill="#ff9878" stroke="#0c171e" stroke-width="2" />
+  <text x="720" y="224" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="700">43</text>
+  <line x1="764" y1="181" x2="764" y2="191" stroke="#ff9878" stroke-width="1.5" />
+  <line x1="808" y1="181" x2="808" y2="191" stroke="#ff9878" stroke-width="1.5" />
+  <line x1="852" y1="181" x2="852" y2="191" stroke="#ff9878" stroke-width="1.5" />
+  <circle cx="896" cy="186" r="9" fill="#ff9878" stroke="#0c171e" stroke-width="2" />
+  <text x="896" y="224" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="700">47</text>
+  <line x1="60" y1="164" x2="60" y2="198" stroke="#adc2cd" stroke-width="2" />
+  <text x="60" y="224" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">28</text>
+  <line x1="412" y1="164" x2="412" y2="198" stroke="#adc2cd" stroke-width="2" />
+  <text x="412" y="224" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">36</text>
+  <line x1="940" y1="164" x2="940" y2="198" stroke="#adc2cd" stroke-width="2" />
+  <text x="940" y="224" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">48</text>
+  <line x1="40" y1="250" x2="960" y2="250" stroke="#314651" stroke-width="1.5" />
+  <text x="132" y="297" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Left × 2</text>
+  <text x="132" y="348" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#64d7ef" text-anchor="middle" font-weight="700">+13.603</text>
+  <text x="316" y="297" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Right × −1</text>
+  <text x="316" y="348" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#ff9878" text-anchor="middle" font-weight="700">−14.936</text>
+  <line x1="408" y1="276" x2="408" y2="360" stroke="#314651" stroke-width="1.5" />
+  <text x="500" y="297" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Total</text>
+  <text x="500" y="348" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#f2f7f8" text-anchor="middle" font-weight="700">−1.333</text>
+  <line x1="592" y1="276" x2="592" y2="360" stroke="#314651" stroke-width="1.5" />
+  <text x="684" y="297" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">144 / 60</text>
+  <text x="684" y="348" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#adc2cd" text-anchor="middle" font-weight="700">+2.400</text>
+  <text x="868" y="297" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Error</text>
+  <text x="868" y="348" font-family="DejaVu Sans Mono, monospace" font-size="27" fill="#ffd074" text-anchor="middle" font-weight="700">−3.733</text>
+</svg>
