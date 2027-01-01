@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="692" viewBox="0 0 1000 692" role="img" aria-labelledby="title desc">
+  <title id="title">The first loss at 44,404 twos</title>
+  <desc id="desc">A run of 147 falls two positions short. Both rows have distances 59,049 and 58,806. The right gap changes from 545 to 543, which contributes one factor of three to the saving at index 271.</desc>
+  <rect width="1000" height="692" rx="18" fill="#0c171e" />
+  <text x="38" y="53" font-family="Arial, Helvetica, sans-serif" font-size="35" fill="#f2f7f8" text-anchor="start" font-weight="700">Two positions short of the cutoff</text>
+  <text x="40" y="93" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">44,404 twos   /   298 offsets   /   A candidate needs 149 consecutive squares.</text>
+  <line x1="38" y1="118" x2="962" y2="118" stroke="#314651" stroke-width="1.5" />
+  <text x="39" y="155" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">Longest run</text>
+  <line x1="819" y1="162" x2="819" y2="276" stroke="#adc2cd" stroke-width="1.5" stroke-dasharray="4 4" />
+  <text x="39" y="194" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#ff9878" text-anchor="start" font-weight="700">Discarded</text>
+  <rect x="223" y="170" width="588" height="34" fill="#ff9878" rx="4" />
+  <text x="238" y="194" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#0c171e" text-anchor="start" font-weight="700">Indices 125 to 271</text>
+  <text x="836" y="194" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ff9878" text-anchor="start" font-weight="400">147 / 149</text>
+  <text x="39" y="254" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#64d7ef" text-anchor="start" font-weight="700">Retained</text>
+  <rect x="223" y="230" width="596" height="34" fill="#64d7ef" rx="4" />
+  <text x="238" y="254" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#0c171e" text-anchor="start" font-weight="700">Indices 125 to 273</text>
+  <text x="836" y="254" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="start" font-weight="400">149 / 149</text>
+  <line x1="38" y1="295" x2="962" y2="295" stroke="#314651" stroke-width="1.5" />
+  <text x="39" y="337" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">The same two distances, a different neighbour</text>
+  <text x="142" y="382" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Index 121</text>
+  <text x="324" y="382" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">122</text>
+  <text x="619" y="382" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">271</text>
+  <text x="866" y="382" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">272</text>
+  <rect x="64" y="402" width="156" height="44" rx="6" fill="#314651" />
+  <text x="142" y="432" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#ffd074" text-anchor="middle" font-weight="700">73,869</text>
+  <rect x="246" y="402" width="156" height="44" rx="6" fill="#314651" />
+  <text x="324" y="432" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#ffd074" text-anchor="middle" font-weight="700">73,626</text>
+  <rect x="541" y="402" width="156" height="44" rx="6" fill="#314651" />
+  <text x="619" y="432" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#ff9878" text-anchor="middle" font-weight="700">14,820</text>
+  <rect x="788" y="402" width="156" height="44" rx="6" fill="#314651" />
+  <text x="866" y="432" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#ff9878" text-anchor="middle" font-weight="700">14,275</text>
+  <text x="432" y="429" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#adc2cd" text-anchor="middle" font-weight="400">· · ·</text>
+  <text x="742" y="430" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ff9878" text-anchor="middle" font-weight="700">−545</text>
+  <rect x="64" y="471" width="156" height="44" rx="6" fill="#314651" />
+  <text x="142" y="501" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#ffd074" text-anchor="middle" font-weight="700">73,865</text>
+  <rect x="246" y="471" width="156" height="44" rx="6" fill="#314651" />
+  <text x="324" y="501" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#ffd074" text-anchor="middle" font-weight="700">73,622</text>
+  <rect x="541" y="471" width="156" height="44" rx="6" fill="#314651" />
+  <text x="619" y="501" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#64d7ef" text-anchor="middle" font-weight="700">14,816</text>
+  <rect x="788" y="471" width="156" height="44" rx="6" fill="#314651" />
+  <text x="866" y="501" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#64d7ef" text-anchor="middle" font-weight="700">14,273</text>
+  <text x="432" y="498" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#adc2cd" text-anchor="middle" font-weight="400">· · ·</text>
+  <text x="742" y="499" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="700">−543</text>
+  <rect x="36" y="548" width="928" height="115" rx="10" fill="#15313c" />
+  <text x="57" y="591" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#ffd074" text-anchor="start" font-weight="700">The pair saves 10 + 5 factors of three in both rows.</text>
+  <text x="57" y="631" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2f7f8" text-anchor="start" font-weight="400">543 is divisible by three. That extra saving cuts the required power from 3¹⁵ to 3¹⁴.</text>
+</svg>

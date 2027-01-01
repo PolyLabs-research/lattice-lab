@@ -161,6 +161,9 @@
   <section class="prose" aria-labelledby="ga-primes">
     <div class="eyebrow">With Primes · Updated 1 January 2027</div>
     <h2 id="ga-primes"><a href="prime-geometry">When does a sum of primes come back?</a></h2>
+    <p><a href="prime-geometry#centres">Can we tell which partition wins by measuring stretches of squares?</a>
+      Two partitions can use the same square rule at different numbers of positions.
+      See how counting the positions in each stretch helps compare them.</p>
     <p>Can two different partitions keep exchanging first place?
       <a href="prime-geometry#seven">With seven twos they do</a>.
       The <a href="prime-geometry#quasi">formula for each remainder</a> eventually
@@ -170,7 +173,8 @@
       quadratic curve still wins at 72 pairs.</p>
     <p><a href="prime-geometry#half">What makes a run of squares long enough?</a>
       At 64 twos, five positions suffice and six are too many.
-      <a href="prime-geometry#half-survey">Compare the combined periods across 702 budgets</a>.</p>
+      <a href="prime-geometry#half-survey">Compare the first 702 budgets</a> and
+      <a href="prime-geometry#cutoff">see why the rule fails at 44,404</a>.</p>
     <p><a href="prime-geometry#periods">Explore the first 190 budgets.</a> At a triangular
       budget, differences of squares predict the repeat. One two above it, the two leading
       partitions together give the exact period. <a href="prime-geometry#square-core">Watch the shared square positions disappear</a> at 113 twos.</p>
@@ -452,6 +456,7 @@
           <tr id="result-63"><td>Growth · 31 Dec</td><td><a href="prime-geometry#growth-law">Which budgets change the growth exponent of the longest return?</a></td><td><span class="badge ok">proved in Lean</span> The exponent increases at each triangular number. Six twos give cubic growth and ten give quartic growth.</td></tr>
           <tr id="result-64"><td>Shortest periods · 31 Dec</td><td><a href="prime-geometry#period-rule-budget">When does the ten-twos formula take over?</a></td><td><span class="badge ok">proved in Lean</span> From 1,441 pairs onward one partition wins. Its divisor has least period 720.</td></tr>
           <tr id="result-65"><td>Repeating formulas · 31 Dec</td><td><a href="prime-geometry#quasi">Does the longest wait eventually follow a repeating set of polynomials?</a></td><td><span class="badge ok">proved in Lean</span> For every fixed budget the formula eventually depends only on the remainder of the width. All ties between winners repeat too.</td></tr>
+          <tr id="result-66"><td>Square stretches · 1 Jan</td><td><a href="prime-geometry#centres">Can several shifted square stretches win together?</a></td><td><span class="badge gold">partial result</span> For a fixed number of repeats and no raises, a written proof gives wins in every sufficiently large row. It uses <a href="proofs#prime-winners">identities checked in Lean</a>. The case of arbitrary raises and repeats remains open.</td></tr>
         </tbody>
       </table>
     </div>

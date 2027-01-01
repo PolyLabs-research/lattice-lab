@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="618" viewBox="0 0 1000 618" role="img" aria-labelledby="title desc">
+  <title id="title">A winner can hide its own period</title>
+  <desc id="desc">At 26 twos the only partition needing a factor of 243 wins at 405. Its divisor stays at 48 after steps of one third of the combined period. Starting at 1,259 its divisor changes from 8,748 to 2,916. A rival already has divisor 4 at all three widths.</desc>
+  <rect width="1000" height="618" rx="18" fill="#0c171e" />
+  <text x="40" y="60" font-family="Arial, Helvetica, sans-serif" font-size="39" fill="#f2f7f8" text-anchor="start" font-weight="700">A winner can hide its own period</text>
+  <text x="41" y="103" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">26 twos    /    36 candidates    /    Each column moves one third of the full period.</text>
+  <line x1="40" y1="130" x2="960" y2="130" stroke="#314651" stroke-width="1.5" />
+  <text x="40" y="175" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Width</text>
+  <text x="444" y="175" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="middle" font-weight="700">Start</text>
+  <text x="647" y="175" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="middle" font-weight="700">One step</text>
+  <text x="850" y="175" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="middle" font-weight="700">Two steps</text>
+  <text x="40" y="219" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#f2f7f8" text-anchor="start" font-weight="700">Start at 405 pairs</text>
+  <text x="41" y="269" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffd074" text-anchor="start" font-weight="400">Divisor of 8 + 5 + 4 + 3 + 2 + 1×4</text>
+  <rect x="359" y="242" width="170" height="40" rx="6" fill="#ffd074" />
+  <text x="444" y="270" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">48</text>
+  <text x="545" y="269" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">→</text>
+  <rect x="562" y="242" width="170" height="40" rx="6" fill="#ffd074" />
+  <text x="647" y="270" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">48</text>
+  <text x="748" y="269" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">→</text>
+  <rect x="765" y="242" width="170" height="40" rx="6" fill="#ffd074" />
+  <text x="850" y="270" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">48</text>
+  <text x="41" y="319" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="400">Best of the other 35</text>
+  <rect x="359" y="292" width="170" height="40" rx="6" fill="#192e39" />
+  <text x="444" y="320" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#64d7ef" text-anchor="middle" font-weight="700">112</text>
+  <text x="545" y="319" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">→</text>
+  <rect x="562" y="292" width="170" height="40" rx="6" fill="#192e39" />
+  <text x="647" y="320" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#64d7ef" text-anchor="middle" font-weight="700">112</text>
+  <text x="748" y="319" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">→</text>
+  <rect x="765" y="292" width="170" height="40" rx="6" fill="#192e39" />
+  <text x="850" y="320" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#64d7ef" text-anchor="middle" font-weight="700">112</text>
+  <line x1="40" y1="357" x2="960" y2="357" stroke="#314651" stroke-width="1.5" />
+  <text x="40" y="400" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#f2f7f8" text-anchor="start" font-weight="700">Start at 1,259 pairs</text>
+  <text x="41" y="450" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffd074" text-anchor="start" font-weight="400">Divisor of 8 + 5 + 4 + 3 + 2 + 1×4</text>
+  <rect x="359" y="423" width="170" height="40" rx="6" fill="#192e39" />
+  <text x="444" y="451" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">8,748</text>
+  <text x="545" y="450" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">→</text>
+  <rect x="562" y="423" width="170" height="40" rx="6" fill="#192e39" />
+  <text x="647" y="451" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">2,916</text>
+  <text x="748" y="450" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">→</text>
+  <rect x="765" y="423" width="170" height="40" rx="6" fill="#192e39" />
+  <text x="850" y="451" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">2,916</text>
+  <text x="41" y="500" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="400">Best of the other 35</text>
+  <rect x="359" y="473" width="170" height="40" rx="6" fill="#64d7ef" />
+  <text x="444" y="501" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">4</text>
+  <text x="545" y="500" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">→</text>
+  <rect x="562" y="473" width="170" height="40" rx="6" fill="#64d7ef" />
+  <text x="647" y="501" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">4</text>
+  <text x="748" y="500" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">→</text>
+  <rect x="765" y="473" width="170" height="40" rx="6" fill="#64d7ef" />
+  <text x="850" y="501" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">4</text>
+  <line x1="40" y1="538" x2="960" y2="538" stroke="#314651" stroke-width="1.5" />
+  <text x="500" y="583" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="700">The smaller divisor wins. The change from 8,748 to 2,916 never reaches the minimum.</text>
+</svg>

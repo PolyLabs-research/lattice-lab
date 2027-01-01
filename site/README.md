@@ -258,6 +258,15 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [winning partitions release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/centres-2027-01-01)
+supplies `prime-geometry-centres.zip`. Extract it and run `python3 winning_checks.py --example 26 19`
+for the partition shown at 26 twos. Run `python3 winning_checks.py --jobs 4` for all 113,209
+leading candidates and `python3 centre_checks.py` for the comparisons within each group.
+In `lean/` run `lake build`, then `lake env leanchecker --fresh CentrePrice`. Repeat the
+second command with `FirstCutoff`, `Cutoff`, `Sparse`, `ThreeTypes`, `FiveTypes` and `TypeBudget`.
+The [proof guide](https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/README.md)
+distinguishes these checks from the written arguments and the finite searches.
+
 The [half-length release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/half-2027-01-01)
 adds three diagrams, `half.csv`, `displaced.csv` and `prime-geometry-half.zip`.
 The new selector uses the 702 combined-period checks. The 190 winning periods

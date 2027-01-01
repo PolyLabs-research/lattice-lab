@@ -496,6 +496,8 @@
   const examples = survey.querySelectorAll("[data-example]");
   const fmt = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   const special = {
+    2: "The single part 2 wins ties against 1 + 1. At other pair counts the repeat of 1 wins outright.",
+    5: "The partitions 3 + 2 and 2 + 1 + 1 + 1 never win. At 15 pairs the partition 2 + 2 + 1 wins a three-way divisor tie.",
     7: "The partition repeats after 1,100 pairs. Its divisor needs the full 2,200.",
     9: "Two candidates need an extra factor of seven. Both lose at every width where that factor matters.",
     10: "Only 4 + 3 + 2 + 1 reaches degree four. Six differences of squares predict the repeat of 720 pairs.",
@@ -541,6 +543,13 @@
     set("budget-label", n);
     set("candidates", n + (n === 1 ? " two" : " twos") + " · " + fmt(count) + (count === "1" ? " candidate" : " candidates"));
     set("outcome", factor === "1" ? "Full period" : "Shorter by a factor of " + factor);
+    // ALL-WINNERS.md classifies the six exceptional entries in winning-widths.txt.
+    const excluded = n === 5 ? 2 : n === 9 ? 1 : 0;
+    set("win-count", fmt(String(Number(count) - excluded)) + " of " + fmt(count) + " can win");
+    set("win-detail", [2, 5, 9].includes(n) ?
+      "One winner needs a tie on the divisor. The polynomial decides it." :
+      count === "1" ? "The only leading partition wins for all sufficiently large pair counts." :
+      "Each has infinitely many pair counts where its divisor beats every rival’s.");
     survey.classList.toggle("pg-short", factor !== "1");
     // Avoid printing a long, identical number twice. Keep groups of three digits intact.
     const sameLong = joint === winning && joint.length > 30;

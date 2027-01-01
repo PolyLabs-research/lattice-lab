@@ -7,10 +7,14 @@
       At nine twos the rule for the longest wait repeats every 360,360 pairs.
       At ten twos it takes just 720. Why the sudden drop?</p>
     <div class="quick-links">
+      <a href="#winners">Who can win?</a>
+      <a href="#cutoff">The first failure at 44,404</a>
+      <a href="#types">Why four types suffice</a>
+      <a href="#centres">Several square centres</a>
       <a href="#half">Why three offsets matter</a>
       <a href="#half-survey">Test 702 budgets</a>
       <a href="#displaced">Move the squares</a>
-      <a href="#periods">Compare 190 winners</a>
+      <a href="#periods">Compare 190 budgets</a>
       <a href="#overlap">Two shared positions</a>
       <a href="#period-rule-budget">The square differences</a>
       <a href="#seven">Compare three widths</a>
@@ -44,12 +48,15 @@
         <label for="pg-budget">Budget <strong id="pg-budget-label">9</strong></label>
         <input id="pg-budget" type="range" min="1" max="190" value="9" aria-label="Budget in twos">
         <div class="seg" role="group" aria-label="Budgets to compare">
+          <button type="button" data-example="5">5</button>
           <button type="button" data-example="9">9</button>
           <button type="button" data-example="10">10</button>
           <button type="button" data-example="25">25</button>
           <button type="button" data-example="26">26</button>
           <button type="button" data-example="27">27</button>
+          <button type="button" data-example="54">54</button>
           <button type="button" data-example="187">187</button>
+          <button type="button" data-example="189">189</button>
         </div>
       </div>
       <div class="pg-survey-layout">
@@ -64,12 +71,51 @@
           <div><span id="pg-period-caption">Winning formula</span><strong id="pg-winning"></strong></div>
           <p id="pg-geometry"></p>
           <p id="pg-reason"></p>
+          <div class="pg-win-summary">
+            <strong id="pg-win-count"></strong>
+            <span id="pg-win-detail"></span>
+          </div>
         </div>
       </div>
       <p class="note">Both periods count additional pairs. The number of turns can change even when the same formula wins.</p>
     </div>
     <p>Only <strong>9, 26 and 27</strong> have shorter repeats among the first 190 budgets.
       <a href="assets/prime-geometry/survey-190.csv" download>Download all periods and checks (CSV)</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="winners">
+    <h2 id="winners">Does every candidate get a turn at the top?</h2>
+    <p>Imagine we wanted to shorten the calculation by throwing away every candidate
+      that always loses. How much work would we save?
+      At <strong>189 twos</strong> we would still need all <strong>12,230</strong> candidates.
+      For each one we found a sequence of pair counts where it gives the longest wait.</p>
+    <p>We checked all 113,209 leading candidates across the first 190 budgets.
+      A leading candidate is a partition of the budget with as many different part sizes as possible.
+      Once there are enough pairs, a smaller divisor wins. If two divisors tie,
+      the larger polynomial wins.</p>
+    <ul>
+      <li><strong>113,203</strong> candidates can take the lead with a strictly smaller divisor.</li>
+      <li><strong>Three</strong> need the polynomial to break a tie, one each at 2, 5 and 9 twos.</li>
+      <li><strong>Three</strong> never win. At five twos they are 3 + 2 and 2 + 1 + 1 + 1.
+        At nine the excluded partition is 4 + 2 + 1 + 1 + 1.</li>
+    </ul>
+    <h3>How can a winner hide its own period?</h3>
+    <p>Try <a href="#periods">26 in the selector</a>. All 36 candidates can win,
+      yet the winning formula repeats three times as often as the full list of divisors.
+      Only one candidate needs the extra factor of three. Follow it in gold below.
+      Each step adds one third of the full period to the pair count.</p>
+    <a href="assets/prime-geometry/winning.svg"><img class="pg-source" src="assets/prime-geometry/winning.svg"
+      width="1000" height="618" alt="At 405 pairs the gold partition wins with divisor 48 against 112 throughout. At 1,259 its divisor falls from 8,748 to 2,916, while the best rival stays at 4."></a>
+    <p>At 405 pairs it wins with 62,947,539,624,988 turns. Its divisor stays put across the three columns.
+      Start at 1,259 instead and the divisor changes, but a rival wins all three times.
+      The same pattern holds wherever the extra factor matters. At 27 twos all 65 candidates
+      can win and the winning formula again drops a factor of three.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/ALL-WINNERS.md">How we checked all 190 budgets</a>
+      <a href="assets/prime-geometry/winners-54.html">Explore 300 winners at 54 twos</a>
+      <a href="proofs.html#prime-winners">Lean proofs and checks</a>
+      <a href="assets/prime-geometry/prime-geometry-centres.zip" download>Download the full study</a>
+    </div>
   </section>
 
   <section class="prose" aria-labelledby="half">
@@ -100,7 +146,7 @@
       <span class="eyebrow">Combined period · 702 budgets</span>
     </div>
     <p>We checked 50,461,970 candidates. Setting aside the 3,493,854 with shorter runs
-      preserved the combined period in every budget tested. This period tracks all the
+      preserved the combined period through budget 702. The first failure comes <a href="#cutoff">much later</a>. This period tracks all the
       candidates together. The <a href="#periods">separate test of which formula wins</a>
       covers the first 190 budgets.</p>
     <div id="pg-half-data" hidden data-half="HALF_ROWS">
@@ -131,8 +177,83 @@
       </div>
     </div>
     <p><a href="assets/prime-geometry/half.csv" download>Download the 702 checks (CSV)</a>
-      · <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/HALF.md">Read the proof and open question</a>
+      · <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/HALF.md">Read the half-length argument</a>
       · <a href="proofs.html#prime-half">See what Lean checks</a></p>
+  </section>
+
+  <section class="prose" aria-labelledby="cutoff">
+    <h2 id="cutoff">Why does the half-length rule fail at 44,404?</h2>
+    <p>At <strong>44,404 twos</strong> only one candidate carries the full fifteenth power of three.
+      Its longest stretch covers 147 positions. The rule requires 149.
+      Even relaxing the cutoff to 148 still loses a factor of three.</p>
+    <a href="assets/prime-geometry/cutoff.svg"><img class="pg-source" src="assets/prime-geometry/cutoff.svg"
+      width="1000" height="692" loading="lazy" alt="The two lists agree on the marked distances of 59,049 and 58,806. The gap to the next offset changes from 545 to 543."></a>
+    <p>The distances between the three marked offsets agree. Look one step further.
+      The new gap of 543 is divisible by three. Skipping the two neighbours together
+      now saves an extra factor of three, so the replacement fails.</p>
+    <p>A finite search rules out an earlier failure. At 293,445 twos another example
+      loses a factor of five. We have not checked every budget between the two.
+      Both examples concern the combined period. Which changes survive in the winning
+      formula is a separate question.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/CUTOFF.md">The search and both counterexamples</a>
+      <a href="proofs.html#prime-cutoff">What Lean verifies</a>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="types">
+    <h2 id="types">Four types keep the period. Do they keep the winner?</h2>
+    <p>Start with a staircase such as 4 + 3 + 2 + 1. A <strong>raise</strong> of size two adds one
+      to each of the two largest sizes. A <strong>repeat</strong> of size two adds another two.
+      These count as different types. Using either operation many times still costs just
+      one type in that list.</p>
+    <p>At 8,777 twos a list using sixteen types can be replaced by one using four.
+      Both preserve the marked offsets and the power of five they require.
+      <a href="assets/prime-geometry/sparse.svg">Compare the two lists</a>.</p>
+    <h3>Why three fall short</h3>
+    <p>At 2,993 twos, three different repeat sizes are needed to keep the full power of three.
+      The extra unit must go on a raise. Spending it on a larger repeat changes a neighbouring
+      step from 121 to 123 and loses a factor of three.</p>
+    <a href="assets/prime-geometry/types.svg"><img class="pg-source" src="assets/prime-geometry/types.svg"
+      width="1000" height="620" loading="lazy" alt="A unit raise preserves the step of 121. Increasing a repeat changes the step to 123 and loses the twelfth power of three."></a>
+    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/FOUR.md">written proof</a> shows four types suffice for
+      the combined divisor period at every budget. Each prime power can come from a different candidate.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/TYPES.md">The first failure with three types</a> establishes that four is best possible.</p>
+    <h3>Two winners that need a fifth type</h3>
+    <p>To predict the longest wait we have to keep the right candidate at the right pair count.
+      At <strong>54 twos and 149 pairs</strong>, keeping four types reduces the answer from
+      31,507,293,997,913,324 turns to 21,162,455,273,182,730.
+      Both formulas still have exactly the same period.</p>
+    <a href="assets/prime-geometry/winners.svg"><img class="pg-source" src="assets/prime-geometry/winners.svg"
+      width="1000" height="680" loading="lazy" alt="Of 300 winners at 54 twos, 298 use at most four types. The two exceptions have strict wins at 149 and 256 pairs."></a>
+    <p>This is the first such failure. No fixed limit on the number of types preserves
+      the longest wait for every budget.</p>
+    <div class="quick-links">
+      <a href="assets/prime-geometry/winners-54.html">Pick any of the 300 winners</a>
+      <a href="assets/prime-geometry/winners-54.csv" download>Winning widths (CSV)</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/WINNERS.md">Why no fixed limit works</a>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="centres">
+    <h2 id="centres">Can several square stretches work together?</h2>
+    <p>Spend 60 extra twos on repeats of 30, 20 and 10. Compare that with repeating 20
+      three times. Each stretch follows a rule of the form “centre minus a square”.
+      The shorter list of centres is entirely contained in the longer one.
+      How can we tell the candidates apart?</p>
+    <a href="assets/prime-geometry/centres.svg"><img class="pg-source" src="assets/prime-geometry/centres.svg"
+      width="1000" height="553" loading="lazy" alt="Giving the four centres weights of 9, 4, 1 and 0 yields totals of 320 and 360 because the lengths differ."></a>
+    <p>Count how long each rule lasts. A weight for each centre gives a total of 320
+      for the first list and 360 for the second. These scores describe the geometry.
+      The proof then constructs pair counts where the divisors favour the chosen candidate.</p>
+    <p>Fix a limit on the number of repeats and use no raises. At every sufficiently
+      large staircase height, every such candidate can beat all rivals, even at the
+      last budget before the next staircase. The proof allows some extra costs too.
+      It gives no numerical starting height. The general case with large raises
+      and repeats together remains open.</p>
+    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/CENTRES.md">general argument</a> awaits independent review.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/CentrePrice.lean">Lean checks the identities for these weights</a>.
+      The choice of pair counts and the estimates in the argument are written proofs.</p>
   </section>
 
   <section class="prose" aria-labelledby="displaced">
@@ -159,8 +280,8 @@
       to protect individual periods near the end of sufficiently large staircase rows.</p>
     <p>For the half-length rule, the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/HALF.md">general argument</a>
       covers powers of two and every prime larger than the staircase height.
-      It leaves one question about smaller odd primes. When three offsets together
-      require an extra power, can a candidate with a long run always supply it?
+      For smaller odd primes, <a href="#cutoff">the example at 44,404</a> shows that three
+      offsets can require a power which all the long runs miss.
       Both written arguments await independent review.</p>
     <div class="quick-links">
       <a href="assets/prime-geometry/displaced.csv" download>Compare shifted and unshifted runs (CSV)</a>
@@ -874,10 +995,16 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-half.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, twenty diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/half-2027-01-01">GitHub release and checksum</a>.</p>
-    <p>Extract the ZIP. Run <code>python3 periods.py 8 9 10 26 27</code> to predict five repeats.
+    <p><a href="assets/prime-geometry/prime-geometry-centres.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 26 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/centres-2027-01-01">GitHub release and checksum</a>.</p>
+    <p>Run <code>python3 winning_checks.py --example 26 19</code> in the extracted folder
+      to find a sequence of winning widths for the gold partition.
+      Run <code>python3 winning_checks.py --jobs 4</code> for all 190 budgets and
+      <code>python3 centre_checks.py</code> for the group comparisons.
+      The <a href="proofs.html#prime-winners">proof guide</a> separates the Lean results
+      from the finite checks and written arguments.</p>
+    <p>Run <code>python3 periods.py 8 9 10 26 27</code> to predict five repeats.
       Verify the three parts of the survey with <code>python3 loss_checks.py</code>,
       <code>python3 extension_checks.py</code> and <code>python3 range_checks.py --jobs 4</code>.
       Run <code>python3 square_core_checks.py</code>, <code>python3 overlap_checks.py</code>
@@ -899,7 +1026,7 @@
       for the general repetition theorem and the exact seven-twos proofs.
       Run <code>lake env leanchecker --fresh PeriodCheck</code> for six and ten twos
       and <code>lake env leanchecker --fresh Visibility</code> for the comparison test.
-      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/lean/README.md">proof guide</a> explains each step.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/README.md">proof guide</a> explains each step.
       The Python and browser calculations are tested separately.</p>
     <p>See the <a href="proofs.html#prime-half">half-length proofs and replay commands</a>.
       For the shifted runs, use <code>python3 displaced_checks.py</code> and

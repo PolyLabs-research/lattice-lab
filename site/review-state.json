@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "01871c6be753e731d24b502f41cb57aa603cfffb",
+      "commit": "0e21504748e6c5f49aadfd8cfd53120e01e06b56",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 1 January 2027. Three diagrams, two tables and the ZIP match half-2027-01-01. The combined-period cutoff was checked through 702 and winning formulas through 190. Lean covers the shifted centres, a triple construction and examples at 19 and 64. The general arguments await independent review."
+      "note": "Reviewed on 1 January 2027. Six diagrams, the 54-twos explorer and CSV, and the ZIP match centres-2027-01-01. The winning progressions cover 113,209 candidates through 190 twos. The half-length rule first fails at 44,404 and three types at 2,993. Lean covers selected arguments and examples. The general proofs await independent review."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

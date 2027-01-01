@@ -10,6 +10,8 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-winners">Winning partitions</a>
+      <a href="#prime-cutoff">Where the cutoff fails</a>
       <a href="#prime-half">Half-length rule</a>
       <a href="#prime-overlap">Shared square positions</a>
       <a href="#prime-periods">Shortest formula periods</a>
@@ -95,6 +97,56 @@
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-winners">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-winners">Which partitions can give the longest wait?</h2>
+    <p>At <a href="prime-geometry.html#winners">54 twos</a>, two of the 300 leading partitions need five
+      different types of raise or repeat.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/FiveTypes.lean">Lean checks the count and two strict wins</a>.
+      Keep only four types and the minimum divisor rises from 12 to 16 at 149 pairs and from 32 to 48 at 256 pairs.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/TypeBudget.lean">cost calculation</a>
+      gives the smallest surplus that can pay for any given number of types.</p>
+    <p>Some candidates follow different square rules along different stretches.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/CentrePrice.lean">Lean checks three identities</a>
+      for assigning each stretch a price and adding the prices over all positions.
+      The <a href="prime-geometry.html#centres">argument for several centres</a>
+      also needs estimates outside Lean. It gives wins for any fixed number of repeats with no raises
+      in every sufficiently large row. The general case remains open.</p>
+    <p>Extract the <a href="assets/prime-geometry/prime-geometry-centres.zip" download>complete project</a>.
+      In <code>lean/</code> run <code>lake build</code> and
+      <code>lake env leanchecker --fresh FiveTypes</code>. Repeat the second command with
+      <code>TypeBudget</code> and <code>CentrePrice</code>.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/ALL-WINNERS.md">survey through 190 twos</a>
+      uses Python. Run <code>python3 winning_checks.py --jobs 4</code> at the project root
+      to check all 113,209 leading candidates.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="prime-cutoff">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-cutoff">Where does the half-length rule fail?</h2>
+    <p>At <a href="prime-geometry.html#cutoff">44,404 twos</a> the rule discards a candidate
+      whose longest square run has 147 positions. The cutoff requires 149.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/FirstCutoff.lean">FirstCutoff.lean</a>
+      checks the offsets, powers of three and run bounds.
+      At 293,445 twos, <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/Cutoff.lean">Cutoff.lean</a>
+      classifies the 70 possibilities at the maximum score.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/CUTOFF.md">written argument</a>
+      deduces the losses of factors of three and five respectively. Finding the first failure also takes a finite search.</p>
+    <p><a href="prime-geometry.html#types">Can we limit the types of raise and repeat instead?</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/Sparse.lean">Sparse.lean</a>
+      checks how to preserve marked positions and adjacent steps when regrouping costs.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/SPARSE.md">first construction</a> uses at most 15 types.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/ThreeTypes.lean">ThreeTypes.lean</a>
+      checks the arithmetic forcing a fourth type at 2,993 twos.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/FOUR.md">proof that four types always preserve the combined period</a>
+      uses further arguments and finite checks. It awaits independent review.</p>
+    <p>After building the <a href="assets/prime-geometry/prime-geometry-centres.zip" download>project</a>,
+      run <code>lake env leanchecker --fresh FirstCutoff</code> in <code>lean/</code> and repeat with
+      <code>Cutoff</code>, <code>Sparse</code> and <code>ThreeTypes</code>.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/README.md">proof guide</a>
+      lists the hypotheses and the separate computations.</p>
+  </section>
+
   <section class="prose" aria-labelledby="prime-half">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-half">What do the shifted squares prove?</h2>
@@ -108,8 +160,9 @@
       For heights of at least 128, it also constructs a long run with three congruent offsets
       for every odd modulus above the height and at most twice the height plus one,
       provided the surplus is at least half the height.</p>
-    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/HALF.md">general half-length rule</a> remains open.
-      The <a href="prime-geometry.html#half-survey">702-budget test</a> uses C++ and Python.
+    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/HALF.md">original half-length rule</a>
+      passed a <a href="prime-geometry.html#half-survey">702-budget test</a> in C++ and Python.
+      A later search found <a href="#prime-cutoff">two counterexamples</a>.
       The period deductions and the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/DISPLACED.md">argument for large repeats</a>
       are written proofs awaiting independent review.</p>
     <p>Extract the <a href="assets/prime-geometry/prime-geometry-half.zip" download>complete project</a>.

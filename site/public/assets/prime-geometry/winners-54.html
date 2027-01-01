@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>All 300 can win · Prime geometry</title>
+<style>
+:root {
+  --paper: #0c171e; --panel: #12232d; --ink: #f2f7f8; --muted: #adc2cd;
+  --line: #314651; --blue: #64d7ef; --gold: #ffd074; --coral: #ff9878;
+}
+* {box-sizing: border-box}
+body {margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; -webkit-text-size-adjust: 100%}
+main {width: min(1140px, 94%); margin: auto; padding: 24px 0 38px}
+h1, h2, h3, p {margin: 0}
+h1 {font-size: clamp(33px, 5vw, 56px); font-weight: 660; letter-spacing: -.045em; line-height: 1.1;
+  margin: 24px 0 12px}
+h2 {font-size: 23px; letter-spacing: -.025em; font-weight: 650}
+h3 {font-size: 16px; font-weight: 600}
+p {color: var(--muted)}
+a {color: var(--blue); text-underline-offset: 4px}
+strong {color: var(--ink)}
+small, .minor {font-size: 14px; color: var(--muted)}
+button, input, label, summary {cursor: pointer; touch-action: manipulation}
+button {background: transparent; font: inherit; color: inherit; min-height: 42px; min-width: 42px;
+  border: 1px solid var(--line); border-radius: 9px; display: grid; place-items: center}
+button:hover {background: var(--line)}
+:focus-visible {outline: 3px solid white; outline-offset: 3px}
+.flex {display: flex; align-items: center; justify-content: space-between; gap: 12px}
+.kicker {font-size: 12px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700}
+header {border-bottom: 1px solid var(--line); padding-bottom: 16px}
+.logo {color: var(--blue); display: inline-flex; gap: 10px; align-items: center}
+.intro {font-size: clamp(16px, 1.7vw, 19px); max-width: 830px; text-wrap: pretty}
+.layout {display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 68px); margin-top: 30px; align-items: start}
+#map {min-width: 0; scroll-margin: 16px}
+#map p {margin: 5px 0 16px}
+.group {display: grid; grid-template-columns: 78px minmax(0,1fr); align-items: start; gap: 12px;
+  border-top: 1px solid var(--line); padding: 10px 0; --cell: var(--blue)}
+.group:first-child {--cell: var(--coral)}
+.group h3 {font-weight: 560; font-size: 15px; line-height: 1.2; padding: 3px 0 1px}
+.group small {display: block; font-size: 13px}
+.group:first-child h3 {color: var(--coral)}
+.cells {display: grid; grid-template-columns: repeat(auto-fill, minmax(24px,1fr)); align-items: center}
+.cells input {appearance: none; -webkit-appearance: none; border: none; margin: 0; min-width: 0;
+  width: 100%; height: 26px; background: none; display: grid; place-items: center;
+  border-radius: 5px}
+.cells input::after {content: ''; height: 15px; width: 15px; border-radius: 3px;
+  background: var(--cell)}
+.cells input:hover::after {outline: 1px solid var(--ink); outline-offset: 2px}
+.cells input:checked::after {background: var(--paper); border: 4px solid var(--cell);
+  outline: 2px solid var(--ink); outline-offset: 1px; width: 7px; height: 7px}
+.cells input:focus-visible {outline: 2px dashed var(--ink); outline-offset: 0}
+.group:first-child .cells {display: flex; gap: 10px; flex-wrap: wrap}
+.pick {display: flex; align-items: center; gap: 6px; padding: 6px 12px 6px 6px; font-weight: 600;
+  border: 1px solid var(--line); border-radius: 9px}
+.pick input {width: 29px}
+.pick:has(:checked) {background: #302728; border-color: var(--coral)}
+#detail {background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+  padding: clamp(18px, 2.5vw, 30px); scroll-margin: 16px; min-width: 0}
+#detail:focus {outline: none}
+.nav {display: flex; gap: 6px}
+.nav svg {height: 19px; width: 19px; fill: none; stroke: currentColor; stroke-width: 1.8}
+#title {color: var(--blue)}
+#detail.five #title {color: var(--coral)}
+#compare {color: var(--blue); font-size: 14px; min-height: 36px; margin: 8px 0 0; padding: 4px 10px}
+#compare[hidden] {display:none}
+#width {font-size: clamp(29px, 4vw, 42px); letter-spacing: -.04em; margin: 2px 0 0;
+  line-height: 1.2; font-weight: 660}
+.divisors {margin-top: 19px; display: grid; gap: 12px}
+.meter {height: 7px; background: var(--line); border-radius: 8px; margin-top: 5px}
+.meter span {display: block; height: 100%; border-radius: inherit; background: var(--blue)}
+.five #bestBar {background: var(--coral)}
+#nextBar {background: var(--muted)}
+.rule {margin-top: 21px; padding-top: 18px; border-top: 1px solid var(--line)}
+#costs {display: flex; gap: 6px; margin: 12px 0; width: 100%}
+.cost {background: var(--blue); flex-basis: 0; color: var(--paper); text-align: center;
+  font-weight: 700; padding: 7px 0; border-radius: 5px}
+.cost.repeat {background: var(--gold)}
+#h, #v {font-weight: 550; text-align: right; overflow-wrap: anywhere}
+.raiseText {color: var(--blue)}
+.repeatText {color: var(--gold)}
+#parts {font-size: 17px; margin-top: 6px; line-height: 1.6; font-weight: 550; text-wrap: pretty}
+#turns {font: 560 16px/1.5 ui-monospace, monospace; margin-top: 5px; overflow-wrap: anywhere}
+#check {margin-top: 17px; font-size: 13px}
+#check[data-failed] {color: var(--coral)}
+.jump {display: none}
+footer {margin-top: 22px; padding: 20px 0; border-top: 1px solid var(--line); font-size: 15px}
+summary {color: var(--ink); width: fit-content; padding: 5px 0}
+details p {margin-top: 10px; max-width: 85ch}
+@media (max-width: 930px) {
+  main {max-width: 680px}
+  .layout {grid-template-columns: 1fr; gap: 28px}
+  #detail {grid-row: 1}
+  .jump {display: inline-block; margin-top: 14px; font-size: 14px}
+  .cells {grid-template-columns: repeat(auto-fill, minmax(30px,1fr))}
+  .cells input {height: 30px}
+}
+@media (max-width: 520px) {
+  main {width: 92%; padding-top: 15px}
+  h1 {margin-top: 18px}
+  .layout {margin-top: 20px}
+  .group {grid-template-columns: 1fr; gap: 4px}
+  .group h3, .group small {display: inline-block}
+  .group small {padding-left: 8px}
+  #detail {padding: 16px}
+  #costs {gap: 4px}
+  .divisors {margin-top: 14px}
+  .rule {margin-top: 15px; padding-top: 14px}
+}
+@media (forced-colors: active) {
+  .cells input::after {border: 1px solid ButtonText}
+  .cells input:checked::after {background: Highlight; border: 4px solid Highlight}
+  .cost {outline: 1px solid ButtonText}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="flex">
+    <span class="logo kicker"><svg width="26" height="24" viewBox="0 0 26 24" fill="currentColor" aria-hidden="true"><path d="M0 17h5v6H0zM7 12h5v11H7zM14 7h5v16h-5zM21 2h5v21h-5z"/></svg>Prime geometry</span>
+    <a id="download" download="winners-54.csv" style="font-size:14px">Download CSV</a>
+  </header>
+  <h1>All 300 can win</h1>
+  <p class="intro">With <strong>54 spare twos</strong>, 300 partitions have the maximum nine distinct sizes.
+    Each has a width where its divisor beats all 299 rivals. The two in coral need <strong>five cost types</strong>.</p>
+  <noscript>Enable JavaScript to inspect the 300 examples and check their divisors.</noscript>
+  <div class="layout">
+    <section id="map" aria-labelledby="map-title">
+      <h2 id="map-title">Pick a partition</h2>
+      <p id="guide" class="minor">Each square is one partition. Within each group, widths increase from left to right down the rows. Use the arrow keys to move between squares.</p>
+      <div id="groups" role="radiogroup" aria-labelledby="map-title" aria-describedby="guide"></div>
+    </section>
+    <section id="detail" tabindex="-1" aria-labelledby="width">
+      <div class="flex">
+        <h2 class="kicker" id="title"></h2>
+        <div class="nav">
+          <button type="button" id="prev" aria-label="Previous partition" title="Previous partition"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3M10 3l-7 7 7 7"/></svg></button>
+          <button type="button" id="next" aria-label="Next partition" title="Next partition"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <div id="width"></div>
+        <p class="minor" id="caption">One verified width for this partition. It may win earlier.</p>
+        <button type="button" id="compare" hidden></button>
+        <div class="divisors">
+          <div>
+            <div class="flex"><span>Winning divisor</span><strong id="best"></strong></div>
+            <div class="meter" aria-hidden="true"><span id="bestBar"></span></div>
+          </div>
+          <div>
+            <div class="flex"><span id="rival">Next smallest divisor</span><strong id="second"></strong></div>
+            <div class="meter" aria-hidden="true"><span id="nextBar"></span></div>
+          </div>
+        </div>
+        <div class="rule">
+          <h3>How the nine extra twos are spent</h3>
+          <div id="costs" aria-hidden="true"></div>
+          <div class="flex"><span class="raiseText">Raises</span><span id="h"></span></div>
+          <div class="flex"><span class="repeatText">Repeats</span><span id="v"></span></div>
+        </div>
+        <div class="rule">
+          <h3>Partition of 54</h3>
+          <div id="parts"></div>
+        </div>
+        <div class="rule">
+          <h3>Longest return in turns</h3>
+          <div id="turns"></div>
+        </div>
+        <p id="check"></p>
+      </div>
+      <a class="jump" href="#map">Choose another partition ↓</a>
+    </section>
+  </div>
+  <footer>
+    <p>Start with the staircase 9 + 8 + … + 1 = 45. A raise of size 2 adds one to each of the first two sizes. A repeat of size 2 adds another 2. Each size counts once per list, however often it appears.</p>
+    <details>
+      <summary>What does a smaller divisor tell us?</summary>
+      <p>Width counts the number of prime pairs in the walk. The aim is to find the longest wait for a starting choice to return. Each of these 300 candidates gives a degree-nine polynomial divided by a periodic integer. The polynomials all have leading coefficient one.</p>
+      <p>On widths where the divisors repeat, a strictly smaller divisor wins for all sufficiently large widths in that progression. Keeping four cost types can preserve the period of the full list of divisors and still lose a winning formula.</p>
+      <p>The page rebuilds the 300 partitions from the two cost lists and recomputes their divisors and returns at the selected width, using exact integer arithmetic. The separate proof bounds all lower-degree candidates. The CSV records one width per candidate. It gives no measure of how often that candidate wins.</p>
+    </details>
+  </footer>
+</main>
+<script type="text/plain" id="certificates">raises,repeats,types,width,divisor,next_divisor
+1 1 1 1 1 1 1 1 1,,1,3243,216,320
+1 1 1 1 1 1 1 2,,2,1618,8,24
+1 1 1 1 1 2 2,,2,37083,72,216
+1 1 1 1 1 1 3,,2,4939,8,24
+1 1 1 2 2 2,,2,1306,8,32
+1 1 1 1 2 3,,3,12631,56,64
+1 2 2 2 2,,2,124611,72,96
+1 1 1 1 1 1 1 1,1,2,26904,400,768
+1 1 2 2 3,,3,108779,72,96
+1 1 1 1 1 1 2,1,3,3078,448,648
+1 1 1 1 1 4,,2,2966,72,120
+1 1 1 3 3,,2,3091,8,24
+2 2 2 3,,2,9361,128,320
+1 1 1 1 2 2,1,3,7280,192,512
+1 1 1 2 4,,3,16951,24,56
+1 2 3 3,,3,5566,8,88
+1 1 1 1 1 3,1,3,9320,96,192
+1 1 2 2 2,1,3,2460,16,80
+1 1 1 1 1 1 1,2,2,7223,8,16
+1 2 2 4,,3,1882,8,24
+1 1 1 2 3,1,4,1661,12,64
+2 2 2 2,1,2,1512,80,560
+1 1 1 1 1 1 1,1 1,2,3223,24,56
+1 1 1 1 1 2,2,3,7730,40,80
+1 1 3 4,,3,2178,72,128
+3 3 3,,1,9673,64,80
+1 2 2 3,1,4,16790976,288,576
+1 1 1 1 1 2,1 1,3,5830,120,320
+1 1 1 2 2,2,3,2543,8,16
+1 1 1 1 5,,2,1507,8,40
+2 3 4,,3,1402,8,24
+1 1 1 1 4,1,3,2120,48,96
+1 1 3 3,1,3,1773,16,36
+1 1 1 2 2,1 1,3,262403,8,32
+1 1 1 1 3,2,3,8885,160,240
+1 2 2 2,2,3,2246,40,72
+1 1 2 5,,3,6511,40,72
+1 1 1 1 1 1,3,2,1672,224,512
+1 1 2 4,1,4,1869,48,96
+2 3 3,1,3,8073,48,60
+1 1 1 1 3,1 1,3,3575,40,72
+1 2 2 2,1 1,3,8294,40,80
+1 1 2 3,2,4,13677,144,192
+2 2 5,,2,3289,64,224
+1 4 4,,2,5527,8,16
+1 1 1 1 1 1,1 2,3,2212,16,32
+1 1 1 1 2,3,3,2128,96,1216
+2 2 4,1,3,13524,288,576
+1 1 2 3,1 1,4,291447,648,1664
+1 1 1 1 1 1,1 1 1,2,2140,16,32
+2 2 3,2,3,21197,48,56
+1 3 5,,3,7975,40,72
+1 1 1 1 2,1 2,4,2200,16,96
+1 1 2 2,3,3,3853,16,48
+1 3 4,1,4,2045,16,32
+2 2 3,1 1,3,5123,24,32
+1 1 1 1 2,1 1 1,3,3256,80,128
+1 1 1 1 1,4,2,1421,16,128
+1 1 1 4,2,3,18462,72,96
+1 3 3,2,3,2057,16,32
+1 1 2 2,1 2,4,7744,32,80
+1 1 1 3,3,3,8909,48,64
+2 2 2,3,2,2842,32,56
+1 1 1 5,1,3,1689,16,48
+1 1 1 4,1 1,3,3998,24,32
+1 3 3,1 1,3,3113,32,48
+1 1 2 2,1 1 1,3,5656,160,288
+1 1 1 2,4,3,2118,24,64
+1 2 4,2,4,10697,16,32
+1 1 1 6,,2,1758,24,72
+1 1 1 3,1 2,4,5077,16,68
+2 2 2,1 2,3,3949,16,32
+1 2 3,3,4,1145,4,32
+1 2 5,1,4,1365,12,96
+1 1 1 1 1,1 3,3,2415,40,120
+1 2 4,1 1,4,2603,8,32
+1 1 1 3,1 1 1,3,35209,16,32
+2 2 2,1 1 1,2,1886797,16,48
+1 1 1 1 1,2 2,2,3402,32,64
+1 2 2,4,3,4823,16,56
+1 2 6,,3,1989,432,816
+4 5,,2,2679,72,168
+1 2 3,1 2,5,149,12,16
+1 1 1 1,5,2,1901,16,36
+4 4,1,2,1820,64,288
+1 1 1 1 1,1 1 2,3,2457,32,64
+1 1 1 2,1 3,4,1332,32,256
+1 2 3,1 1 1,4,1825,4,16
+1 1 1 1 1,1 1 1 1,2,1791,8,24
+1 1 1 2,2 2,3,9138,40,64
+1 1 3,4,3,3377,16,32
+3 4,2,3,3518,8,16
+1 1 2,5,3,2702,16,32
+1 1 4,3,3,5852,64,128
+3 3,3,2,2345,32,80
+3 5,1,3,2310,96,320
+1 1 1 2,1 1 2,4,2586,8,40
+1 2 2,1 3,4,2163,120,280
+3 4,1 1,3,1538,8,24
+1 1 1 2,1 1 1 1,3,1542,8,24
+1 2 2,2 2,3,2223,120,288
+1 1 1,6,2,1705,120,360
+2 3,4,3,2303,16,32
+1 1 5,2,3,55271,40,48
+3 6,,2,3430,120,192
+1 1 1 1,1 4,3,1288,16,128
+1 1 4,1 2,4,7108,160,288
+3 3,1 2,3,2695,32,64
+2 2,5,2,4370,80,160
+2 4,3,3,6149,32,64
+1 2 2,1 1 2,4,5667,24,40
+1 1 3,1 3,4,2035,40,88
+1 1 5,1 1,3,1679,8,24
+1 1 4,1 1 1,3,15730,320,800
+3 3,1 1 1,2,16849,32,64
+1 2 2,1 1 1 1,3,4851,24,72
+1 1 3,2 2,3,5434,96,120
+1 2,6,3,1886,8,32
+2 5,2,3,4883,8,40
+1 1 1 1,2 3,3,2192,64,112
+1 1 2,1 4,4,1652,32,96
+2 4,1 2,4,72628,96,160
+1 1,7,2,23405,80,192
+1 3,5,3,3821,16,48
+1 1 6,1,3,1892,32,64
+1 1 3,1 1 2,4,2071,24,80
+2 3,1 3,4,6627,72,128
+2 5,1 1,3,3743,8,40
+1 1 1 1,1 1 3,3,2681,48,80
+2 4,1 1 1,3,13944,576,768
+1 1 3,1 1 1 1,3,4046,96,160
+2 3,2 2,3,51747,72,264
+1,8,2,3713,8,16
+1 4,4,3,1286,8,32
+1 1 1 1,1 2 2,3,11428,48,64
+1 1 2,2 3,4,3572,64,128
+2 2,1 4,3,2723,32,56
+,9,1,3782,16,24
+2,7,2,4265,80,132
+2 6,1,3,2408,64,112
+2 3,1 1 2,4,1551,24,72
+1 1 1,1 5,3,2635,56,120
+1 1 1 1,1 1 1 2,3,1853,16,32
+1 1 2,1 1 3,4,3332,64,320
+2 3,1 1 1 1,3,2607,24,40
+3,6,2,1301,8,40
+1 1 7,,2,1631,8,24
+1 1 1 1,1 1 1 1 1,2,1916,16,32
+1 1 2,1 2 2,4,12389,16,32
+2 2,2 3,3,25109,32,48
+1 3,1 4,4,3744,288,624
+1 5,3,3,4606,48,64
+1 2,1 5,4,1528,16,48
+1 4,1 3,4,2970,120,512
+1 1 2,1 1 1 2,4,8588,32,48
+2 2,1 1 3,3,2093,16,32
+1 1 1,2 4,3,1843,8,80
+1 4,2 2,3,3834,24,72
+2 7,,2,1451,8,24
+1 1 2,1 1 1 1 1,3,4313,16,32
+2 2,1 2 2,3,30629,16,20
+1 3,2 3,4,5684,64,96
+1 1,1 6,3,2403,48,120
+1 5,1 2,4,3124,64,96
+4,5,2,87446,96,128
+1 1 1,1 1 4,3,1501,16,80
+1 1 1,3 3,2,72439,8,24
+1 4,1 1 2,4,3444,192,448
+2 2,1 1 1 2,3,19244,32,48
+1 3,1 1 3,4,2193,48,144
+1 5,1 1 1,3,1561,16,48
+1 4,1 1 1 1,3,3794,24,32
+1 2,2 4,4,1926,24,56
+1 6,2,3,4758,72,120
+2 2,1 1 1 1 1,2,10013,112,136
+1 3,1 2 2,4,65936,96,144
+2,1 6,3,1240,16,64
+1 1 1,1 2 3,4,14899,8,16
+1 2,1 1 4,4,2874,24,72
+1 2,3 3,3,5974,24,32
+1,1 7,3,2587,8,16
+3,1 5,3,6040,64,80
+1 6,1 1,3,3454,24,56
+1 3,1 1 1 2,4,6044,32,48
+1 1 1,1 1 1 3,3,10699,8,16
+1 1 1,2 2 2,2,88125,864,1520
+5,4,2,2613,48,144
+1 3,1 1 1 1 1,3,1949,16,32
+1 1,2 5,3,1998,64,144
+,1 8,2,1300,16,64
+4,1 4,3,3184,16,32
+1 1 1,1 1 2 2,3,14550,864,2592
+1 2,1 2 3,5,256,32,48
+1 1,1 1 5,3,4452,448,784
+1 1 1,1 1 1 1 2,3,3133,32,64
+1 2,1 1 1 3,4,19154,72,80
+1 2,2 2 2,3,27586,8,24
+3,2 4,3,2439,24,64
+1 1,3 4,3,11663,32,40
+2,2 5,3,3369,32,48
+4,2 3,3,28652,96,128
+1 7,1,3,2961,144,576
+1 1 1,1 1 1 1 1 1,2,7591,8,32
+1 2,1 1 2 2,4,63918,72,160
+3,1 1 4,3,4329,48,96
+3,3 3,2,2979,72,120
+5,1 3,3,2295,8,40
+2,1 1 5,3,2166,32,64
+4,1 1 3,3,5772,96,208
+1 2,1 1 1 1 2,4,1366,8,24
+1,2 6,3,3569,48,80
+5,2 2,2,4323,40,96
+1 1,1 2 4,4,16316,48,64
+4,1 2 2,3,9984,144,192
+2,3 4,3,13959,96,216
+6,3,2,2900,96,144
+1 2,1 1 1 1 1 1,3,1378,8,24
+3,1 2 3,4,13135,8,16
+1,1 1 6,3,2262,96,192
+5,1 1 2,3,3621,32,48
+1 1,1 1 1 4,3,1496,16,48
+1 1,1 3 3,3,2553,48,192
+4,1 1 1 2,3,5576,48,144
+3,1 1 1 3,3,3335,24,40
+3,2 2 2,2,124111,8,24
+5,1 1 1 1,2,4203,40,216
+1 1,2 2 3,3,10212,32,64
+4,1 1 1 1 1,2,2584,144,432
+2,1 2 4,4,2544,48,80
+,2 7,2,4602,48,96
+6,1 2,3,6084,48,144
+3,1 1 2 2,3,604050,576,600
+1,3 5,3,9167,8,16
+1 1,1 1 2 3,4,3933,32,112
+2,1 1 1 4,3,2256,48,288
+2,1 3 3,3,6688,720,1248
+,1 1 7,2,6906,48,56
+6,1 1 1,2,3960,48,80
+3,1 1 1 1 2,3,1975,8,16
+1,4 4,2,12995,40,64
+1 8,,2,1309,64,224
+1 1,1 1 1 1 3,3,5321,48,80
+1 1,1 2 2 2,3,14552,48,80
+2,2 2 3,3,4161,16,48
+3,1 1 1 1 1 1,2,17835,72,200
+1,1 2 5,4,17167,24,32
+1 1,1 1 1 2 2,3,8613,112,192
+2,1 1 2 3,4,9918,128,256
+1,1 1 1 5,3,1559,8,24
+7,2,2,5835,24,88
+1 1,1 1 1 1 1 2,3,5712,784,1008
+2,1 1 1 1 3,3,3321,16,64
+2,1 2 2 2,3,2292,16,32
+,3 6,2,2924,32,48
+1,1 3 4,4,4009,16,128
+7,1 1,2,1824,192,400
+1 1,1 1 1 1 1 1 1,2,2217,16,32
+2,1 1 1 2 2,3,3468,16,32
+1,2 2 4,3,1930,32,96
+2,1 1 1 1 1 2,3,9012,16,32
+,1 2 6,3,1864,16,32
+,4 5,2,9802,64,80
+1,1 1 2 4,4,4835,24,40
+1,2 3 3,3,6395,24,40
+2,1 1 1 1 1 1 1,2,5217,16,32
+,1 1 1 6,2,1076,16,144
+1,1 1 1 1 4,3,3325,112,208
+1,1 1 3 3,3,687515,24,40
+1,1 2 2 3,4,12335,8,24
+,1 3 5,3,4036,32,48
+1,1 1 1 2 3,4,4745,32,40
+1,2 2 2 2,2,25415,56,72
+,2 2 5,2,4462,32,56
+,1 4 4,2,3676,16,32
+8,1,2,1920,16,32
+1,1 1 1 1 1 3,3,78907,24,40
+1,1 1 2 2 2,3,21689,32,48
+,1 1 2 5,3,16813,80,144
+1,1 1 1 1 2 2,3,772915,264,416
+,1 1 1 1 5,2,4981,16,80
+,2 3 4,3,18357,144,192
+1,1 1 1 1 1 1 2,3,1625,32,96
+,1 1 3 4,3,1239657,288,304
+,3 3 3,1,7552,32,64
+1,1 1 1 1 1 1 1 1,2,4295,8,24
+,1 2 2 4,3,25584,720,800
+,1 1 1 2 4,3,5848,80,144
+,1 2 3 3,3,13096,16,48
+,1 1 1 1 1 4,2,10696,112,128
+,1 1 1 3 3,2,6616,16,32
+,2 2 2 3,2,1642516,32,48
+,1 1 2 2 3,3,521110,320,416
+9,,1,1755,8,40
+,1 1 1 1 2 3,3,2611822,64,72
+,1 2 2 2 2,2,2670076,16,32
+,1 1 1 1 1 1 3,2,360281,144,160
+,1 1 1 2 2 2,2,426901,16,32
+,1 1 1 1 1 2 2,2,802276,16,32
+,1 1 1 1 1 1 1 2,2,848476,16,32
+,1 1 1 1 1 1 1 1 1,1,238516,16,32
+</script>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const csv = byId('certificates').textContent;
+byId('download').href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'}));
+const fmt = n => n.toLocaleString('en-US');
+const readCosts = s => s ? s.split(' ').map(Number) : [];
+const typesLabel = n => n === 1 ? '1 cost type' : n + ' cost types';
+
+function candidate(line) {
+  const [h, v, types, width, divisor, next] = line.split(',');
+  const raises = readCosts(h), repeats = readCosts(v);
+  const sizes = Array.from({length: 9}, (_, i) => 9 - i + raises.filter(a => a > i).length);
+  const parts = sizes.concat(repeats).sort((a,b) => b - a);
+  sizes.push(0);
+  const offsets = sizes.map(s => BigInt(2 * parts.reduce((sum, part) => sum + Math.min(s, part), 0) - s));
+  const gaps = sizes.slice(0,-1).map((s,i) => BigInt(s - sizes[i+1]));
+  return {raises, repeats, parts, offsets, gaps, types: +types, width: +width,
+          divisor: BigInt(divisor), next: BigInt(next)};
+}
+const records = csv.trim().split(/\r?\n/).slice(1).map(candidate)
+                   .sort((a,b) => b.types - a.types || a.width - b.width);
+
+// This is the integer recurrence in quasi.py, evaluated without a period table.
+function gcd(a, b) {
+  while (b) [a, b] = [b, a % b];
+  return a;
+}
+function evaluate(row, n) {
+  let f = 1n, product = 1n, d = 1n;
+  for (let j = 0; j < row.gaps.length; j++) {
+    const h = n - row.offsets[j];
+    d = gcd(d * h, f);
+    f = (n - row.offsets[j+1]) * f + row.gaps[j] * product;
+    product *= h;
+  }
+  d = gcd(d * n, f);
+  return {divisor: d, turns: f / d};
+}
+function verify(selected, sample) {
+  const n = BigInt(sample.width);
+  const winner = evaluate(selected, n);
+  let next = null;
+  for (const row of records) {
+    if (row === selected) continue;
+    const rival = evaluate(row, n);
+    if (rival.turns >= winner.turns) return null;
+    if (next === null || rival.divisor < next) next = rival.divisor;
+  }
+  return winner.divisor === sample.divisor && winner.divisor <= next && sample.next === next
+    ? winner.turns : null;
+}
+
+const choices = [];
+const narrow = matchMedia('(max-width: 930px)');
+for (let t = 5; t >= 1; t--) {
+  const rows = records.filter(row => row.types === t);
+  const section = document.createElement('div');
+  section.className = 'group';
+  const heading = document.createElement('div');
+  heading.innerHTML = '<h3>' + t + (t === 1 ? ' type' : ' types') +
+    '</h3><small>' + rows.length + ' total</small>';
+  section.append(heading);
+  const grid = document.createElement('div');
+  grid.className = 'cells';
+  for (const row of rows) {
+    const i = choices.length;
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'partition';
+    input.value = row.width;
+    input.title = typesLabel(t) + ' · ' + fmt(row.width) + ' pairs · divisor ' + fmt(row.divisor);
+    input.setAttribute('aria-label', input.title);
+    input.addEventListener('change', () => show(i));
+    input.addEventListener('click', e => {
+      if (narrow.matches && e.detail > 0) {
+        byId('detail').focus({preventScroll: true});
+        byId('detail').scrollIntoView({block:'start'});
+      }
+    });
+    if (t === 5) {
+      const label = document.createElement('label');
+      label.className = 'pick';
+      label.append(input, fmt(row.width));
+      grid.append(label);
+    } else grid.append(input);
+    choices.push(input);
+  }
+  section.append(grid);
+  byId('groups').append(section);
+}
+let position = 0;
+function show(i, tie = false) {
+  position = (i + records.length) % records.length;
+  const selected = records[position];
+  const row = tie ? {...selected, width: 109, divisor: 4n, next: 4n} : selected;
+  byId('caption').textContent = tie
+    ? 'The divisors tie. Moving one offset from 23 to 21 gives this partition the larger numerator.'
+    : 'One verified width for this partition. It may win earlier.';
+  const compare = byId('compare');
+  compare.hidden = selected.width !== 149;
+  compare.textContent = tie ? 'See the strict win at 149 pairs' : 'See the divisor tie at 109 pairs';
+  compare.onclick = () => show(position, !tie);
+  byId('rival').textContent = tie ? 'Best rival divisor' : 'Next smallest divisor';
+  choices[position].checked = true;
+  byId('detail').classList.toggle('five', row.types === 5);
+  byId('title').textContent = typesLabel(row.types);
+  byId('width').textContent = fmt(row.width) + ' pairs';
+  byId('best').textContent = fmt(row.divisor);
+  byId('second').textContent = fmt(row.next);
+  byId('bestBar').style.width = (100 * Number(row.divisor) / Number(row.next)) + '%';
+  byId('h').textContent = row.raises.join(' + ') || 'None';
+  byId('v').textContent = row.repeats.join(' + ') || 'None';
+  byId('parts').textContent = row.parts.join(' + ');
+  const costs = byId('costs');
+  costs.replaceChildren();
+  for (const [list, kind] of [[row.raises, 'raise'], [row.repeats, 'repeat']]) {
+    for (const n of list) {
+      const cell = document.createElement('span');
+      cell.className = 'cost ' + kind;
+      cell.style.flexGrow = n;
+      cell.textContent = n;
+      costs.append(cell);
+    }
+  }
+  const turns = verify(selected, row);
+  byId('turns').textContent = turns ? fmt(turns) : '—';
+  byId('check').toggleAttribute('data-failed', !turns);
+  byId('check').textContent = turns ? '✓ All 300 leading candidates checked at this width' : 'Candidate check failed';
+  if (location.hash !== '#' + row.width) {
+    try { history.replaceState(null, '', '#' + row.width); } catch (_) { /* Local file preview. */ }
+  }
+}
+byId('prev').addEventListener('click', () => show(position - 1));
+byId('next').addEventListener('click', () => show(position + 1));
+function readLink() {
+  if (location.hash === '#109') return show(0, true);
+  const i = records.findIndex(row => '#' + row.width === location.hash);
+  if (i >= 0 || !location.hash) show(Math.max(0,i));
+}
+window.addEventListener('hashchange', readLink);
+if (location.hash === '#109') show(0, true);
+else show(Math.max(0, records.findIndex(row => '#' + row.width === location.hash)));
+</script>
+</body>
+</html>
