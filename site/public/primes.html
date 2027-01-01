@@ -122,6 +122,11 @@
   <section class="prose" aria-labelledby="primes-geometry">
     <div class="eyebrow">With Geometry atlas · Updated 1 January 2027</div>
     <h2 id="primes-geometry"><a href="prime-geometry">The geometry of prime sums</a></h2>
+    <p><a href="prime-geometry#shift-band">What can four primes do in 59 rows?</a>
+      At 2,766², one band contains four primes and 55 composite numbers. Their weighted
+      contributions have absolute values totalling 363.41, yet their signed sum is about −76.59.
+      <a href="proofs#prime-shift-band">Lean proves why we must allow different rows to cancel</a>
+      even after we combine all copies of each row.</p>
     <p><a href="prime-geometry#stretches">Can we allow individual groups to exceed their limits?</a>
       At 920², the group starting at band 210 cost about 9,010 against an allowance of 6,278.
       <a href="assets/prime-geometry/stretch-total.svg">All three together cost about 14,613</a>
@@ -300,6 +305,8 @@
           <tr id="result-37"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#neighbours">Did every complete group stay within <i>m</i> log <i>m</i> in the scan?</a></td><td><span class="badge ok">445,620 groups checked</span> All passed through <i>m</i> = 65,536. The largest normalised reading occurred at <i>m</i> = 602. <a href="proofs#prime-neighbours">A uniform bound would imply RH</a> and remains open.</td></tr>
           <tr id="result-38"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#stretches">Does every late group stay within <i>m</i> log <i>m</i> when each stretch counts separately?</a></td><td><span class="badge bad">12 exceptions</span> All twelve groups start at band 210. At <i>m</i> = 920 the cost reached 143.5% of the allowance. <a href="assets/prime-geometry/stretch-exceptions.csv">See all twelve cases (CSV)</a>.</td></tr>
           <tr id="result-39"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#stretches">What if we pair consecutive stretches in late groups?</a></td><td><span class="badge ok">1,008,821 groups checked</span> With the early readings unchanged, every complete group passed through <i>m</i> = 131,072. In the second half of the scan both rules passed. <a href="proofs#prime-stretches">The uniform estimate remains open</a>.</td></tr>
+          <tr id="result-40"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#combined">How many complete groups did the tail estimate cover?</a></td><td><span class="badge ok">1,008,821 groups checked</span> Through <i>m</i> = 131,072, it covered 527,619 complete groups and 33,907,734 of the 34,351,238 late stretches. <a href="assets/prime-geometry/combined-scan.csv">See the counts (CSV)</a>.</td></tr>
+          <tr id="result-41"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#shift">Does moving a group always preserve its sign?</a></td><td><span class="badge bad">counterexample</span> At <i>m</i> = 65,536, the first group went from about −13,201 to +13,413. <a href="assets/prime-geometry/shift-examples.csv">Compare 19 groups at six heights (CSV)</a>.</td></tr>
         </tbody>
       </table>
     </div>

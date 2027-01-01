@@ -92,6 +92,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-shift">Moving prime intervals to smaller rows</a>
       <a href="#prime-stretches">The combined bound for prime intervals</a>
       <a href="#prime-neighbours">Neighbouring prime intervals</a>
       <a href="#prime-first">A single pair of prime intervals</a>
@@ -185,6 +186,78 @@
     <p>Or try to <a href="emergent-mathematics#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-shift">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-shift">How much of the prime table do we need?</h2>
+    <p>At 131,072², the first four groups of intervals together span rows 5,965,233
+      to 95,443,717. We can <a href="prime-geometry#shift">replace all four readings
+      using only the first 5,965,232 rows</a>. The fifth group already fits there.
+      Two estimates explain why the smaller table suffices.</p>
+    <h3 id="prime-combined">Which groups can we set aside?</h3>
+    <p>At height <i>m</i>², take the <a href="#prime-stretches">combined cost without pairing</a>.
+      Divide the height by each row number and round down. Rows with the same quotient form
+      one band. Each complete group starts at a band <i>Q</i> and ends just before
+      2<i>Q</i>, where the next group starts. <a href="prime-geometry#combined">The two
+      groups share an endpoint</a>. When we add the bounds on consecutive groups,
+      their shared endpoints cancel.</p>
+    <p>Put <i>L</i> = 1 + ⌊log <i>m</i>⌋ and <i>K</i> = 5<i>L</i> − 1, using natural logarithms.
+      Let <i>W</i> be the sum of the absolute values of the first <i>K</i>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/COMBINED.md#why-the-tail-fits">coefficients used to remove overlapping copies</a>.
+      Set aside all complete groups with <i>QK</i>² ≥ <i>mW</i>.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/analytic/CombinedTail.lean">Lean bounds their total cost</a>
+      by 15<i>mK</i>² for every integer <i>m</i> ≥ 2. At 920² that covers
+      <a href="assets/prime-geometry/combined-cut.svg">all three groups</a>.
+      At 131,072² five groups still need an estimate.</p>
+    <h3>What does moving a group cost?</h3>
+    <p>Keep each band’s weight fixed and read the same bands at smaller heights.
+      Alternate the signs and combine copies so that the first few terms after the
+      original cancel. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/analytic/ShiftIdentity.lean">exact difference</a>
+      between the original and replacement readings is a sum of alternating comparisons.
+      Within each comparison, the interior endpoints cancel.</p>
+    <p>Move the groups starting below <i>P</i>, the smaller of <i>K</i>³ and
+      ⌊√(<i>Km</i>)⌋. All the readings now depend only on rows through
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/analytic/ShiftWindow.lean">⌊<i>m</i>²/<i>P</i>⌋</a>.
+      Add the absolute errors of the moves and divide by <i>m</i> (log <i>m</i>)².
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/analytic/ShiftLimit.lean">Lean proves this ratio tends to zero</a>
+      as <i>m</i> grows. The <a href="assets/prime-geometry/shift-examples.csv">19 examples (CSV)</a>
+      illustrate the move at six heights.</p>
+    <h3>Which bound would imply the Riemann hypothesis?</h3>
+    <p>Use a single constant <i>C</i> and the allowance <i>C m</i> (log <i>m</i>)²
+      for all integers <i>m</i> ≥ 2. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/analytic/ShiftCriterion.lean">two theorems in Lean</a>
+      apply to the groups we kept, after moving the early ones below the cutoff.</p>
+    <ul>
+      <li><strong>Keep the signs throughout.</strong> Bounding the absolute value of the
+        final sum is equivalent to the Riemann hypothesis (RH).</li>
+      <li><strong>Count each early group and each late stretch separately.</strong>
+        Bounding the sum of their absolute values is equivalent to the full unpaired
+        bound and would imply RH. The converse from RH remains unknown.</li>
+    </ul>
+    <p><strong>Both estimates remain open.</strong> The proof controls the error of
+      replacing the readings. The new readings themselves still need a bound.</p>
+    <h3 id="prime-shift-band">Why keep different rows signed?</h3>
+    <p>Combine all copies of the same row. The first surviving copy still
+      <a href="prime-geometry#shift-band">has a band to itself</a>. At 2,766²,
+      that band has 59 rows. Four primes contribute about +143.41 between them.
+      The other rows contribute −220. The signed total is about −76.59.</p>
+    <p>On an unbounded sequence of heights, this band alone
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/analytic/ShiftBarrier.lean">breaks the allowance for any fixed constant</a>
+      if we take each row’s absolute value separately. Both open estimates allow
+      rows in the same group to cancel.</p>
+    <h3>Replay the proofs</h3>
+    <p>Download the <a href="assets/prime-geometry/prime-geometry-shift.zip" download>studies, data and Lean proofs (ZIP)</a>
+      and check the archive against the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/shift-2027-01-01">release checksum</a>.
+      On Linux with Elan, Bash and Python 3, start in the extracted <code>prime-geometry</code> folder.</p>
+    <pre><code>cd analytic
+lake exe cache get
+lake build
+lake env lean Audit.lean
+./verify.sh</code></pre>
+    <p>Nanoda, con-ron and Lean accepted all 270 exported results. The axiom audit
+      found only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+      See the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/analytic/README.md#moving-early-groups-to-smaller-rows">proof map</a>
+      and the instructions for reproducing the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/COMBINED.md#reproduce">combined scan</a>
+      and <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/SHIFT.md#reproduce">smaller row examples</a>.</p>
+  </section>
   <section class="prose" aria-labelledby="prime-stretches">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-stretches">Can we bound the total without pairing?</h2>
@@ -208,8 +281,9 @@
     <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/StretchCriterion.lean">The theorem
       <code>RH_of_totalSeparateCost</code></a> proves that one constant <i>C</i> bounding the
       combined cost by <i>C m</i> (log <i>m</i>)² for every integer <i>m</i> ≥ 2 would imply RH.
-      <strong>That uniform estimate remains open.</strong> Only the
-      <a href="#prime-neighbours">earlier signed test</a> has been proved equivalent to RH.</p>
+      <strong>That uniform estimate remains open.</strong> The
+      <a href="#prime-neighbours">signed test</a> and its <a href="#prime-shift">version on smaller rows</a>
+      are equivalent to RH.</p>
     <h3>What does the geometry guarantee?</h3>
     <p>If a stretch has a negative subtotal, flip the sign of every weight in it. This
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/StretchDual.lean">turns each subtotal into its absolute value</a>.
@@ -240,7 +314,7 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 ./verify.sh</code></pre>
-    <p>Nanoda, con-ron and Lean accepted all 194 exported results. The axiom audit found only
+    <p>For this earlier release, Nanoda, con-ron and Lean accepted all 194 exported results. The axiom audit found only
       <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
       See the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/README.md#pairing-consecutive-stretches">proof map</a>
       and <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/STRETCHES.md#reproduce-and-verify">instructions for repeating the scan</a>.</p>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prime intervals, the Riemann hypothesis and the geometry of prime sums · PolyLabs Research</title>
-<meta name="description" content="Compare prime intervals separately and in pairs. See why the combined error matters for the Riemann hypothesis, explore the data and replay the Lean proofs.">
+<meta name="description" content="See how smaller prime intervals can test the Riemann hypothesis, why cancellation matters and which bounds remain open. Explore the data and replay the Lean proofs.">
 <link rel="canonical" href="https://polylabs-research.net/prime-geometry">
 <meta property="og:url" content="https://polylabs-research.net/prime-geometry">
 <meta property="og:site_name" content="PolyLabs Research">
 <meta property="og:title" content="Prime intervals, the Riemann hypothesis and the geometry of prime sums">
-<meta property="og:description" content="Compare prime intervals separately and in pairs. See why the combined error matters for the Riemann hypothesis, explore the data and replay the Lean proofs.">
+<meta property="og:description" content="See how smaller prime intervals can test the Riemann hypothesis, why cancellation matters and which bounds remain open. Explore the data and replay the Lean proofs.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,8 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
-<link rel="stylesheet" href="assets/prime-geometry.css?v=2edc85cc82f1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "Prime intervals, the Riemann hypothesis and the geometry of prime sums", "description": "Compare prime intervals separately and in pairs. See why the combined error matters for the Riemann hypothesis, explore the data and replay the Lean proofs.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
+<link rel="stylesheet" href="assets/prime-geometry.css?v=a6ed7cc7b33c">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "Prime intervals, the Riemann hypothesis and the geometry of prime sums", "description": "See how smaller prime intervals can test the Riemann hypothesis, why cancellation matters and which bounds remain open. Explore the data and replay the Lean proofs.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -83,6 +83,9 @@
       A staircase of square differences led to a second question. Can the primes in two
       neighbouring intervals tell us how closely primes follow their predicted growth?</p>
     <div class="quick-links">
+      <a href="#shift">Move four groups to smaller rows</a>
+      <a href="#shift-band">Try the 59 rows</a>
+      <a href="#combined">Bound the final groups</a>
       <a href="#stretches">Count stretches separately or in pairs</a>
       <a href="#neighbours">Follow 209 changes</a>
       <a href="#interval-overlap">Where smaller intervals overlap</a>
@@ -368,6 +371,103 @@
       <a href="assets/prime-geometry/stretch-exceptions.csv" download>Twelve exceptions</a>
       <a href="assets/prime-geometry/stretch-peaks.csv" download>Peak intervals</a>
       <a href="assets/prime-geometry/prime-geometry-stretches.zip" download>Full study (ZIP)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="combined">
+    <div class="figure-head">
+      <h2 id="combined">How far can we get without pairing?</h2>
+      <span class="eyebrow">A bound for the final groups</span>
+    </div>
+    <p>Look back at <i>m</i> = 920. Why does the combined cost fit when one group
+      goes over its individual allowance? Each group covers consecutive rows.
+      Its last row is next to the first row of its neighbour. When we add the bounds,
+      the shared endpoints cancel.</p>
+    <p><span class="badge ok">Proved in Lean</span> This handles all three groups
+      at 920. At every height it covers a final sequence of groups chosen from the
+      weights alone. The theorem allows a fixed constant larger than one.</p>
+    <a href="assets/prime-geometry/combined-cut.svg"><img class="pg-source" width="1000" height="546" loading="lazy"
+      src="assets/prime-geometry/combined-cut.svg" alt="The tail estimate covers every group at 920. Two groups remain at 9,497 and five remain at 131,072."></a>
+    <p>The estimate covers 33,907,734 of the 34,351,238 late stretches in the scan through
+      <i>m</i> = 131,072. That is 98.71% of the stretches by count. How much the
+      remaining groups cost is a separate question.</p>
+    <div class="quick-links">
+      <a href="proofs#prime-combined">Check the cutoff</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/COMBINED.md">Follow the proof</a>
+      <a href="assets/prime-geometry/combined-scan.csv" download>Group counts and bounds</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="shift">
+    <div class="figure-head">
+      <h2 id="shift">How far up the prime table must we look?</h2>
+      <span class="eyebrow">Four groups, one smaller range</span>
+    </div>
+    <p>Each row is an integer. A prime contributes its logarithm to the table, and every other integer contributes zero. At <i>m</i> = 131,072 the first group reaches row <strong>95,443,717</strong>.
+      Can we replace the four early groups using only the first <strong>5,965,232</strong>
+      rows? The last remaining group already fits there.</p>
+    <a href="assets/prime-geometry/shift-window.svg"><img class="pg-source" width="1000" height="508" loading="lazy"
+      src="assets/prime-geometry/shift-window.svg" alt="Four consecutive blue intervals are replaced by readings in the same gold region up to row 5,965,232. Each group start times its first possible denominator equals 2,880."></a>
+    <p>Keep the weights fixed and repeat the group at smaller heights. With the right
+      signs, the nearest copies cancel exactly. The first possible denominator left
+      is <i>R</i> + 1. In this example multiplying it by the group start <i>Q</i>
+      always gives 2,880, so the new readings all stop at the same row.</p>
+    <p><span class="badge ok">Proved in Lean</span> Add up the absolute errors of
+      these replacements and divide by <i>m</i>(log <i>m</i>)². The result tends to
+      zero as <i>m</i> grows. The price of moving becomes negligible on that scale.
+      An individual reading can still grow or even change sign.</p>
+    <p><span class="badge muted">Open</span> We still need to bound the readings themselves.
+      Keeping every sign until the end gives a bound equivalent to the Riemann hypothesis.
+      Counting each early group and each late stretch separately gives a sufficient condition.</p>
+    <div class="quick-links">
+      <a href="proofs#prime-shift">What Lean proves</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/SHIFT.md">Read the argument</a>
+      <a href="assets/prime-geometry/shift-examples.csv" download>19 checked groups</a>
+      <a href="assets/prime-geometry/prime-geometry-shift.zip" download>Full study (ZIP)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" id="pg-shift-band" aria-labelledby="shift-band">
+    <div class="figure-head">
+      <h2 id="shift-band">Why keep the signs on different rows?</h2>
+      <span class="eyebrow">A band with just one copy</span>
+    </div>
+    <p>At <i>m</i> = 2,766, only one copy reaches the first surviving band.
+      All 59 rows have weight four. A composite row contributes −4.
+      For a prime, subtract one from its natural logarithm and multiply the result by four.</p>
+    <div id="pg-shift-demo" hidden>
+      <div class="row pg-controls">
+        <label for="pg-shift-count">Rows included <strong id="pg-shift-label">59</strong> / 59</label>
+        <input type="range" id="pg-shift-count" min="1" max="59" step="1" value="59">
+        <div class="seg" role="group" aria-label="Stop before or at the first prime, or include every row">
+          <button type="button" data-shift-count="17">Before prime</button>
+          <button type="button" data-shift-count="18">Add prime</button>
+          <button type="button" data-shift-count="59">All rows</button>
+        </div>
+      </div>
+      <div class="pg-shift-chart">
+        <svg id="pg-shift-bars" viewBox="0 0 590 126" preserveAspectRatio="none" role="img"
+             aria-label="Four prime rows rise above zero. The other 55 fall below it."></svg>
+        <div class="pg-shift-axis"><span>21,194</span><span>21,252</span></div>
+      </div>
+      <p id="pg-shift-current" class="note"></p>
+      <div class="pg-st-subtotals" aria-live="polite" aria-atomic="true">
+        <div>Sum with signs<strong id="pg-shift-signed"></strong></div>
+        <div>Sum of sizes<strong id="pg-shift-absolute"></strong></div>
+      </div>
+    </div>
+    <a id="pg-shift-picture" href="assets/prime-geometry/shift-first-band.svg"><img class="pg-source" width="1000" height="530" loading="lazy"
+      src="assets/prime-geometry/shift-first-band.svg" alt="The four prime rows are 21,211, 21,221, 21,227 and 21,247. Keeping signs gives −76.59. The sum of sizes is 363.41."></a>
+    <p>The four primes offset part of the loss on 55 composite rows.
+      The signed sum is about −76.59. Taking the size of every step first gives 363.41.</p>
+    <p><span class="badge ok">Proved in Lean</span> Even after we combine all copies
+      of the same row, charging rows separately exceeds any fixed multiple of
+      <i>m</i>(log <i>m</i>)² at arbitrarily large heights. The first surviving copy
+      has a band to itself. We need cancellation between different rows within a group.</p>
+    <div class="quick-links">
+      <a href="assets/prime-geometry/shift-first-band.svg">See the 59 rows</a>
+      <a href="proofs#prime-shift-band">Check the obstruction</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/shift-2027-01-01">Release and checksum</a>
     </div>
   </section>
 
@@ -1611,11 +1711,11 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-stretches.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, 44 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/stretches-2027-01-01">GitHub release and checksum</a>.</p>
-    <p>The <a href="proofs#prime-stretches">stretch proof guide</a>
-      covers the 194-result audit and the scan through 131,072.</p>
+    <p><a href="assets/prime-geometry/prime-geometry-shift.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 47 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/shift-2027-01-01">GitHub release and checksum</a>.</p>
+    <p>The <a href="proofs#prime-shift">proof guide for smaller rows</a>
+      covers the 270-result audit and the scan through 131,072.</p>
     <p>Use <a href="proofs#prime-first">the proof guide</a> to replay the interval, staircase
       and reading theorems. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/FIRST-PAIR.md#reproduce-the-results">scan instructions</a>
       reproduce the finite checks through 16,384.</p>
@@ -1703,6 +1803,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=c513d23d2adf"></script>
-<script src="assets/js/prime-geometry.js?v=2edc85cc82f1"></script>
+<script src="assets/js/prime-geometry.js?v=a6ed7cc7b33c"></script>
 </body>
 </html>
