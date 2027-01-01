@@ -442,6 +442,23 @@ async function checkFirstPair(page) {
   await page.locator('[aria-labelledby="staircase"] summary').click();
 }
 
+// All demo heights have K = 34 and use bands below 840.
+function comparisonData() {
+  // Build the weights by stretched masks, independently of the page's interval sums.
+  const f = Math.floor, mask = q => 3*(f(q/4)%2)-2*(f(q/5)%2)-f(q/3)%2;
+  const a = [0,1];
+  for (let d = 2; d <= 34; ++d) {
+    a[d] = 0;
+    for (let r = 1; r < d; ++r) if (d%r === 0) a[d] -= a[r]*(-1)**(d/r-1);
+  }
+  const prime = Array(f(1096**2/105)+1).fill(true);
+  for (let i = 2; i*i < prime.length; ++i) if (prime[i])
+    for (let j = i*i; j < prime.length; j += i) prime[j] = false;
+  const weights = Array.from({length:840}, (_, q) =>
+    a.slice(1).reduce((v, x, r) => v+x*mask(f(q/(r+1))), 0));
+  return {prime, weights};
+}
+
 async function checkNeighbours(page) {
   await page.locator('#pg-neighbour-demo').waitFor();
   await page.click('[data-terms="99"]');
@@ -458,21 +475,12 @@ async function checkNeighbours(page) {
         .map(id => Number(document.getElementById(id).textContent.replace('−','-').replaceAll(',','')));
     });
   });
-  // Build the weights by stretched masks, independently of the page's interval sums.
-  const f = Math.floor, mask = q => 3*(f(q/4)%2)-2*(f(q/5)%2)-f(q/3)%2;
-  const a = [0,1];
-  for (let d = 2; d <= 34; ++d) {
-    a[d] = 0;
-    for (let r = 1; r < d; ++r) if (d%r === 0) a[d] -= a[r]*(-1)**(d/r-1);
-  }
-  const prime = Array(1726).fill(true);
-  for (let i = 2; i*i < prime.length; ++i) if (prime[i])
-    for (let j = i*i; j < prime.length; j += i) prime[j] = false;
+  const f = Math.floor, {prime, weights} = comparisonData();
   const bands = Array.from({length:210}, (_, i) => {
     const q = i+210, b = f(602**2/q), l = f(602**2/(q+1));
     let sum = 0;
     for (let j = l+1; j <= b; ++j) if (prime[j]) sum += Math.log(j);
-    return {d:sum/(b-l), w:a.slice(1).reduce((v, x, r) => v+x*mask(f(q/(r+1))), 0), size:b-l};
+    return {d:sum/(b-l), w:weights[q], size:b-l};
   });
   let prefix = 0, net = 0, gross = 0;
   for (const [i, actual] of shown.entries()) {
@@ -489,18 +497,108 @@ async function checkNeighbours(page) {
   await page.locator('#pg-neighbours summary').click();
 }
 
+async function checkStretches(page) {
+  await page.locator('#pg-stretch-demo').waitFor();
+  const slider = page.locator('#pg-stretch-m');
+  assert.deepEqual(await slider.evaluate(x => [x.min, x.max, x.value]), ['420','1096','920']);
+  assert.equal(await page.textContent('#pg-stretch-local'), '1.435074');
+  for (const m of [602,654,920]) {
+    await page.click('[data-stretch-m="' + m + '"]');
+    assert.equal(await slider.inputValue(), String(m));
+  }
+
+  // Reconstruct the costs from a separate prime log table. At each band,
+  // charge its incoming and outgoing prefix terms to their own stretches.
+  const {prime, weights} = comparisonData();
+  const theta = [0, 0];
+  for (let i = 2; i < prime.length; ++i)
+    theta.push(theta[i-1] + (prime[i] ? Math.log(i) : 0));
+  const expected = [];
+  for (let m = 420; m <= 1096; ++m) {
+    const edge = q => Math.floor(m*m/q);
+    const caps = m*Math.log(m);
+    const result = {m, separate:0, paired:0};
+    for (let a = 105; 2*a <= m; a *= 2) {
+      const length = edge(a)-edge(2*a);
+      let drift = 0, raw = 0;
+      for (let q = a; q < 2*a; ++q) {
+        drift += weights[q]*(edge(q)-edge(q+1));
+        raw += weights[q]*(theta[edge(q)]-theta[edge(q+1)]);
+      }
+      if (a === 105) {
+        result.separate = result.paired = Math.abs(raw-drift);
+        continue;
+      }
+      const runs = [];
+      let prefix = 0;
+      for (let q = a; q < 2*a; ++q) {
+        const size = edge(q)-edge(q+1);
+        const density = (theta[edge(q)]-theta[edge(q+1)])/size;
+        const next = prefix + (weights[q]*length-drift)*size;
+        if (prefix) runs[runs.length-1] -= prefix*density/length;
+        if (next) {
+          if (Math.sign(next) !== Math.sign(prefix)) runs.push(0);
+          runs[runs.length-1] += next*density/length;
+          if (a === 210 && next < 0 && !result.split) result.split = q;
+        }
+        prefix = next;
+      }
+      assert.equal(prefix, 0);
+      const separate = runs.reduce((s, x) => s+Math.abs(x), 0);
+      let paired = 0;
+      for (let i = 0; i < runs.length; i += 2) paired += Math.abs(runs[i]+(runs[i+1] ?? 0));
+      if (a === 210) {
+        assert.equal(runs.length, 2);
+        result.local = {separate:separate/caps, paired:paired/caps};
+      }
+      result.separate += separate;
+      result.paired += paired;
+    }
+    for (const mode of ['separate','paired']) result[mode] /= caps*Math.log(m);
+    expected.push(result);
+  }
+
+  for (const mode of ['separate', 'paired']) {
+    await page.click('[data-stretch-mode="' + mode + '"]');
+    const rows = await slider.evaluate(input => {
+      const read = name => document.getElementById('pg-stretch-' + name).textContent;
+      return Array.from({length:677}, (_, i) => {
+        input.value = i+420;
+        input.dispatchEvent(new Event('input'));
+        return {m:Number(input.value), split:Number(read('split')), local:read('local'), total:read('total')};
+      });
+    });
+    for (const [i, row] of rows.entries()) {
+      const want = expected[i];
+      assert.deepEqual([row.m, row.split, row.local, row.total],
+        [want.m, want.split, want.local[mode].toFixed(6), want[mode].toFixed(6)], mode+' at '+want.m);
+    }
+    assert.deepEqual(rows.filter(r => r.split === 310).map(r => r.m), [423,427,437,451]);
+    assert.deepEqual(rows.filter(r => Number(r.local) > 1).map(r => r.m),
+      mode === 'paired' ? [] : [647,648,649,652,654,656,660,918,919,920,921,922]);
+    const peak = k => rows.reduce((x, y) => Number(y[k]) > Number(x[k]) ? y : x).m;
+    assert.equal(peak('local'), mode === 'paired' ? 602 : 920);
+    assert.equal(peak('total'), mode === 'paired' ? 852 : 920);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+  await page.click('[data-stretch-m="920"]');
+  await page.click('[data-stretch-mode="separate"]');
+  if (!await page.locator('#pg-stretch-figures').evaluate(x => x.open))
+    await page.locator('#pg-stretch-figures summary').click();
+}
+
 async function checkRelease(page) {
-  for (const id of ['interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
+  for (const id of ['stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
+  for (const name of ['stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  for (const name of ['prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
+  for (const name of ['prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
     const link = page.locator('a[href$="/prime-geometry/' + name + '"]').first();
     const response = await page.request.get(await link.evaluate(a => a.href));
     assert.equal(response.status(), 200);
@@ -546,6 +644,11 @@ async function main() {
     assert.ok(await peak.isVisible());
     assert.ok(await peak.evaluate(img => img.naturalWidth > 0 && img.alt.trim()));
     assert.ok(await fallback.locator('#pg-neighbour-demo').isHidden());
+    assert.ok(await fallback.locator('#pg-stretch-demo').isHidden());
+    const sum = fallback.locator('img[src$="/stretch-total.svg"]');
+    await sum.scrollIntoViewIfNeeded();
+    await sum.evaluate(img => img.decode());
+    assert.ok(await sum.evaluate(img => img.naturalWidth > 0 && img.alt.trim()));
     await fallback.close();
     for (const width of [390, 1240]) {
       const page = await browser.newPage({viewport: {width, height: 900}});
@@ -554,6 +657,7 @@ async function main() {
       await page.goto(origin + '/prime-geometry');
       await checkFirstPair(page);
       await checkNeighbours(page);
+      await checkStretches(page);
       await checkSurvey(page);
       await checkHalf(page);
       await checkPaired(page);
@@ -579,7 +683,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, 21 diagrams, five release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, six release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

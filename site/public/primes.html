@@ -122,6 +122,11 @@
   <section class="prose" aria-labelledby="primes-geometry">
     <div class="eyebrow">With Geometry atlas · Updated 1 January 2027</div>
     <h2 id="primes-geometry"><a href="prime-geometry">The geometry of prime sums</a></h2>
+    <p><a href="prime-geometry#stretches">Can we allow individual groups to exceed their limits?</a>
+      At 920², the group starting at band 210 cost about 9,010 against an allowance of 6,278.
+      <a href="assets/prime-geometry/stretch-total.svg">All three together cost about 14,613</a>
+      against 42,846. <a href="proofs#prime-stretches">Lean shows why a bound on the total would imply RH</a>.
+      Proving it for all heights remains open.</p>
     <p><a href="prime-geometry#neighbours">Do neighbours always cancel?</a>
       At 16,384², the first two groups give about +45,857 and −43,434.
       At 360² both are positive. <a href="proofs#prime-neighbours">See what Lean proves</a>
@@ -293,6 +298,8 @@
           <tr id="result-35"><td>Prime sums · 1 Jan</td><td><a href="prime-geometry#paired">Can two raises and two repeats win together?</a></td><td><span class="badge ok">2,186 splits checked</span> Every split tested at the six row ends from height 19 through 24 wins at its own pair count. <a href="proofs#prime-paired">What Lean verifies</a>.</td></tr>
           <tr id="result-36"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#neighbours">Do consecutive groups always have opposite signs?</a></td><td><span class="badge bad">counterexample</span> At 360² the first two groups give about +103 and +203. Across the scan, 167,231 adjacent pairs of complete groups had the same sign. <a href="assets/prime-geometry/neighbour-signs.svg">See the counts</a>.</td></tr>
           <tr id="result-37"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#neighbours">Did every complete group stay within <i>m</i> log <i>m</i> in the scan?</a></td><td><span class="badge ok">445,620 groups checked</span> All passed through <i>m</i> = 65,536. The largest normalised reading occurred at <i>m</i> = 602. <a href="proofs#prime-neighbours">A uniform bound would imply RH</a> and remains open.</td></tr>
+          <tr id="result-38"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#stretches">Does every late group stay within <i>m</i> log <i>m</i> when each stretch counts separately?</a></td><td><span class="badge bad">12 exceptions</span> All twelve groups start at band 210. At <i>m</i> = 920 the cost reached 143.5% of the allowance. <a href="assets/prime-geometry/stretch-exceptions.csv">See all twelve cases (CSV)</a>.</td></tr>
+          <tr id="result-39"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#stretches">What if we pair consecutive stretches in late groups?</a></td><td><span class="badge ok">1,008,821 groups checked</span> With the early readings unchanged, every complete group passed through <i>m</i> = 131,072. In the second half of the scan both rules passed. <a href="proofs#prime-stretches">The uniform estimate remains open</a>.</td></tr>
         </tbody>
       </table>
     </div>

@@ -938,13 +938,11 @@
   demo.hidden = false;
 })();
 
-// The largest normalised local reading in the tagged scan. Compute the 210
-// bands directly so the slider can stop after any of the 209 differences.
-(() => {
-  const el = id => document.getElementById(id);
-  const demo = el('pg-neighbour-demo');
-  if (!demo) return;
-  const m = 602, n = m*m, start = 210, end = 420;
+// Each group has integer lengths, so use an integer multiple of each centred
+// prefix to decide where the sign changes. Only the log sums need floating point.
+{
+function primeDensityGroup(m, start) {
+  const n = m*m, end = 2*start;
   const floor = Math.floor;
   const k = 5*(floor(Math.log(m))+1)-1;
   const coefficients = Array(end).fill(0);
@@ -969,6 +967,17 @@
     length += size;
     drift += weight*size;
   }
+  return {bands, length, drift};
+}
+
+// The largest normalised local reading in the tagged scan. Compute the 210
+// bands directly so the slider can stop after any of the 209 differences.
+(() => {
+  const el = id => document.getElementById(id);
+  const demo = el('pg-neighbour-demo');
+  if (!demo) return;
+  const start = 210;
+  const {bands, length, drift} = primeDensityGroup(602, start);
   const svg = el('pg-neighbour-bars');
   function line(x1, y1, x2, y2, kind) {
     const mark = document.createElementNS('http://www.w3.org/2000/svg','line');
@@ -1013,3 +1022,75 @@
   el('pg-nb-picture').hidden = true;
   demo.hidden = false;
 })();
+
+// In this window L = 7, so 105 is early and 210 and (from m = 840)
+// 420 are late. A zero prefix ends a stretch without taking a pairing slot.
+(() => {
+  const el = id => document.getElementById('pg-stretch-' + id);
+  const demo = el('demo');
+  if (!demo) return;
+  function stretches(m, start) {
+    const {bands, drift, length} = primeDensityGroup(m, start);
+    const runs = [];
+    let prefix = 0, sign = 0;
+    for (let i = 0; i < bands.length-1; ++i) {
+      const {weight, size, density} = bands[i];
+      prefix += (weight*length-drift)*size;
+      const next = Math.sign(prefix);
+      if (next && sign !== next) runs.push({q:start+i, value:0});
+      sign = next;
+      if (sign) runs[runs.length-1].value += prefix*(density-bands[i+1].density)/length;
+    }
+    return runs;
+  }
+  const slider = el('m');
+  const presets = demo.querySelectorAll('[data-stretch-m]');
+  const modes = demo.querySelectorAll('[data-stretch-mode]');
+  const format = x => x.toLocaleString('en-GB', {maximumFractionDigits:1}).replace('-', '−');
+  let paired = false;
+  function cost(runs) {
+    let sum = 0;
+    for (let i = 0; i < runs.length; i += paired ? 2 : 1)
+      sum += Math.abs(runs[i].value + (paired && i+1 < runs.length ? runs[i+1].value : 0));
+    return sum;
+  }
+  function ratio(id, value) {
+    const label = el(id);
+    label.textContent = value.toFixed(6);
+    label.parentElement.classList.toggle('pg-st-over', value > 1);
+    label.parentElement.querySelector('.pg-st-track div').style.width = (100*value/1.5) + '%';
+  }
+  function update() {
+    const m = Number(slider.value);
+    const early = Math.abs(primeDensityGroup(m, 105).bands.reduce(
+      (sum, b) => sum + b.weight*b.size*(b.density-1), 0));
+    const runs = stretches(m, 210);
+    const local = cost(runs);
+    const costs = [early, local];
+    if (m >= 840) costs.push(cost(stretches(m, 420)));
+    const total = costs.reduce((x, y) => x+y, 0);
+    el('root').textContent = m;
+    el('end').textContent = runs[1].q-1;
+    el('split').textContent = runs[1].q;
+    for (const [i, name] of ['first', 'second'].entries())
+      el(name).textContent = (runs[i].value > 0 ? '+' : '') + format(runs[i].value);
+    ratio('local', local/(m*Math.log(m)));
+    ratio('total', total/(m*Math.log(m)**2));
+    el('note').textContent = 'At ' + m + '² the ' + costs.length + ' complete groups cost ' +
+      costs.map(format).join(' + ') + ', about ' + format(total) + ' in total.';
+    for (const button of presets) button.setAttribute('aria-pressed', Number(button.dataset.stretchM) === m);
+    for (const button of modes) button.setAttribute('aria-pressed', (button.dataset.stretchMode === 'paired') === paired);
+  }
+  for (const button of presets) button.addEventListener('click', () => {
+    slider.value = button.dataset.stretchM;
+    update();
+  });
+  for (const button of modes) button.addEventListener('click', () => {
+    paired = button.dataset.stretchMode === 'paired';
+    update();
+  });
+  slider.addEventListener('input', update);
+  update();
+  demo.hidden = false;
+})();
+}

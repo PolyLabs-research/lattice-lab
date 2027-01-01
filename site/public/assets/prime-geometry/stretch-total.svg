@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">
+  <title id="title">One group exceeds its allowance while the total fits</title>
+  <desc id="desc">At m = 920, Q = 210 reaches 143.5% of its individual allowance. The three complete groups together use just 34.1% of the total allowance, even when every stretch is counted separately.</desc>
+  <rect width="1000" height="470" rx="18" fill="#0c171e" />
+  <text x="38" y="52" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#f2f7f8" text-anchor="start" font-weight="700">One group exceeds its allowance. The total fits.</text>
+  <text x="38" y="90" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">At m = 920, count every stretch separately and keep the early group intact.</text>
+  <text x="38" y="137" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Group</text>
+  <text x="181" y="137" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Share of allowance used</text>
+  <text x="794" y="137" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">Cost</text>
+  <text x="958" y="137" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">Allowance</text>
+  <text x="38" y="188" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">Q = 105</text>
+  <line x1="181" y1="181" x2="487" y2="181" stroke="#314651" stroke-width="21" />
+  <line x1="181" y1="181" x2="267.6685906713774" y2="181" stroke="#64d7ef" stroke-width="21" />
+  <text x="277.6685906713774" y="188" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="700">28.3%</text>
+  <text x="794" y="188" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="end" font-weight="700">1,778</text>
+  <text x="958" y="188" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="end" font-weight="400">6,278</text>
+  <text x="38" y="242" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">Q = 210</text>
+  <line x1="181" y1="235" x2="487" y2="235" stroke="#314651" stroke-width="21" />
+  <line x1="181" y1="235" x2="620.132754396052" y2="235" stroke="#ff9878" stroke-width="21" />
+  <text x="630.132754396052" y="242" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="start" font-weight="700">143.5%</text>
+  <text x="794" y="242" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="end" font-weight="700">9,010</text>
+  <text x="958" y="242" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="end" font-weight="400">6,278</text>
+  <text x="38" y="296" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">Q = 420</text>
+  <line x1="181" y1="289" x2="487" y2="289" stroke="#314651" stroke-width="21" />
+  <line x1="181" y1="289" x2="367.4353007749126" y2="289" stroke="#64d7ef" stroke-width="21" />
+  <text x="377.4353007749126" y="296" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="700">60.9%</text>
+  <text x="794" y="296" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="end" font-weight="700">3,825</text>
+  <text x="958" y="296" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="end" font-weight="400">6,278</text>
+  <text x="38" y="372" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">All three</text>
+  <line x1="181" y1="365" x2="487" y2="365" stroke="#314651" stroke-width="21" />
+  <line x1="181" y1="365" x2="285.36659542381784" y2="365" stroke="#ffd074" stroke-width="21" />
+  <text x="295.36659542381784" y="372" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ffd074" text-anchor="start" font-weight="700">34.1%</text>
+  <text x="794" y="372" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="end" font-weight="700">14,613</text>
+  <text x="958" y="372" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="end" font-weight="400">42,846</text>
+  <line x1="487" y1="157" x2="487" y2="391" stroke="#f2f7f8" stroke-width="1.5" stroke-dasharray="4 4" />
+  <text x="487" y="137" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">100%</text>
+  <line x1="38" y1="326" x2="962" y2="326" stroke="#314651" stroke-width="1.5" />
+  <line x1="38" y1="405" x2="962" y2="405" stroke="#314651" stroke-width="1.5" />
+  <text x="38" y="444" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Each group is tested against m log m. The total is tested against m (log m)².</text>
+</svg>

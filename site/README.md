@@ -258,6 +258,15 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [stretch study](https://github.com/PolyLabs-research/prime-geometry/releases/tag/stretches-2027-01-01)
+supplies `stretch-pairs.svg`, `stretch-total.svg`, the peak and exception CSVs
+and `prime-geometry-stretches.zip`. Check the archive against the release checksum.
+The [reproduction guide](https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/STRETCHES.md#reproduce-and-verify)
+covers both scan ranges through 131,072 and links to the 194-result Lean audit.
+The browser check reconstructs all 677 heights at which the complete group
+starting at 210 occurs. It compares separate and paired costs at each height
+with independent sums over the bands and checks both diagrams.
+
 The [neighbouring intervals release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/neighbours-2027-01-01)
 supplies `interval-overlap.svg`, `interval-window.svg`, `neighbour-peak.svg`,
 `neighbour-signs.svg`, the three `neighbour-*.csv` tables and

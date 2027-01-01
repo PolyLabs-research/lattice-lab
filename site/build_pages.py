@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "Prime intervals, the Riemann hypothesis and the geometry of prime sums",
-        "See where neighbouring prime intervals cancel. Explore two tests equivalent to the Riemann hypothesis, replay the Lean proofs and trace cycles in prime sums.",
+        "Compare prime intervals separately and in pairs. See why the combined error matters for the Riemann hypothesis, explore the data and replay the Lean proofs.",
         "geometry-atlas",
     ),
     "geometric-computation": (
