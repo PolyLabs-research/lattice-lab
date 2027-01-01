@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "0e21504748e6c5f49aadfd8cfd53120e01e06b56",
+      "commit": "fca2c8edc6451971130ad1072fa87a353764be7b",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 1 January 2027. Six diagrams, the 54-twos explorer and CSV, and the ZIP match centres-2027-01-01. The winning progressions cover 113,209 candidates through 190 twos. The half-length rule first fails at 44,404 and three types at 2,993. Lean covers selected arguments and examples. The general proofs await independent review."
+      "note": "Reviewed on 1 January 2027. The mixed diagram, 123 additional widths and ZIP match mixed-2027-01-01. The explorer compares all 17 positive splits at 189 twos. Lean verifies the geometry and those splits. Python checks all 12,229 rivals and the six additional budgets. The written proof awaits independent review."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

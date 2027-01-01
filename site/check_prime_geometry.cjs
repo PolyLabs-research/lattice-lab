@@ -252,18 +252,54 @@ async function checkHalf(page) {
   }
 }
 
+// Rebuild each partition from the staircase and derive offsets from the
+// part sizes. The omission products give the gcd without a period table.
+function mixedRow(a) {
+  const n = 149826367704096962041731198043184299807584366365337674n;
+  const sizes = Array.from({length: 18}, (_, i) => 18-i + Number(i < a));
+  const parts = sizes.concat(18-a);
+  sizes.push(0);
+  const factors = sizes.map(s => n - BigInt(2*parts.reduce((sum, x) => sum + Math.min(s,x), 0) - s));
+  const product = factors.reduce((acc, x) => acc*x, 1n);
+  let divisor = product / factors[0];
+  for (let i = 0; i < sizes.length-1; ++i) {
+    let other = BigInt(sizes[i]-sizes[i+1]) * product / (factors[i]*factors[i+1]);
+    while (other) [divisor, other] = [other, divisor % other];
+  }
+  const hits = p => String(factors.filter(x => x % p === 0n).length);
+  return [divisor.toLocaleString('en-GB'), hits(11n), hits(23n)];
+}
+
+async function checkMixed(page) {
+  const slider = page.locator('#pg-split');
+  assert.deepEqual(await slider.evaluate(s => [s.min, s.max, s.value]), ['1', '17', '9']);
+  const states = await slider.evaluate(s => {
+    const read = () => ['pg-split-divisor', 'pg-hit-11', 'pg-hit-23']
+      .map(id => document.getElementById(id).textContent.trim());
+    const initial = read();
+    const values = Array.from({length: 17}, (_, i) => {
+      s.value = String(i+1);
+      s.dispatchEvent(new Event('input'));
+      return [...read(), document.documentElement.scrollWidth <= innerWidth+1];
+    });
+    return {initial, values};
+  });
+  assert.deepEqual(states.initial, ['92,160', '1', '1']);
+  states.values.forEach((shown, i) => assert.deepEqual(shown, [...mixedRow(i+1), true], 'Raise ' + (i+1)));
+}
+
 async function checkRelease(page) {
-  for (const id of ['cutoff', 'types', 'winners', 'centres']) {
+  for (const id of ['cutoff', 'types', 'winners', 'centres', 'mixed']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['cutoff', 'types', 'winners', 'winning', 'centres']) {
+  for (const name of ['cutoff', 'types', 'winners', 'winning', 'centres', 'mixed']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  const zip = 'prime-geometry-centres.zip';
+  const zip = 'prime-geometry-mixed.zip';
   const link = page.locator('a[href$="/prime-geometry/' + zip + '"]').first();
   const response = await page.request.get(await link.evaluate(a => a.href));
   assert.equal(response.status(), 200);
@@ -305,6 +341,7 @@ async function main() {
       await page.goto(origin + '/prime-geometry');
       await checkSurvey(page);
       await checkHalf(page);
+      await checkMixed(page);
       await checkSeven(page);
       await checkGrowth(page);
       await checkSpacing(page);
@@ -325,7 +362,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 702 cutoffs, 190 periods and winner counts, 300 winning partitions, five diagrams, the release archive, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 702 cutoffs, 190 periods and winner counts, 17 mixed splits, 300 winning partitions, six diagrams, the release archive, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

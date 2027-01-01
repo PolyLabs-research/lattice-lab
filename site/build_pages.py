@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "The geometry of prime sums and their return times",
-        "Which partitions give the longest wait? Explore 113,209 candidates, see why the half-length rule fails at 44,404 twos and replay the Lean proofs.",
+        "See why splitting 18 extra twos equally can beat 12,229 rivals. Compare winning partitions, explore square patterns and replay the Lean proofs.",
         "geometry-atlas",
     ),
     "geometric-computation": (

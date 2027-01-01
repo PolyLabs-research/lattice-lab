@@ -616,3 +616,64 @@
   show();
   area.hidden = false;
 })();
+
+// MIXED.md, budget 189. The two centre rules supply the offsets.
+// Use integer products throughout, since even the pair count has 54 digits.
+(() => {
+  const get = id => document.getElementById('pg-' + id);
+  const area = get('split-demo');
+  if (!area) return;
+  const n = BigInt(get('split-width').textContent);
+  const slider = get('split');
+  const buttons = area.querySelectorAll('[data-split]');
+  function gcd(a, b) {
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+  function show() {
+    const a = Number(slider.value);
+    const xs = Array.from({length:19}, (_, i) => i < a ? 359-i*i : 361-(i+1)**2);
+    const terms = xs.map(x => n - BigInt(x));
+    // Each product omits the first term or a neighbouring pair.
+    // At the change in rule the gap in part sizes is two.
+    let divisor = terms.slice(1).reduce((x, y) => x*y, 1n);
+    for (let i = 0; i < 18; ++i) {
+      let product = (i+1 === a) ? 2n : 1n;
+      terms.forEach((term, j) => { if (j !== i && j !== i+1) product *= term; });
+      divisor = gcd(divisor, product);
+    }
+    get('raise').textContent = a;
+    get('repeat').textContent = 18-a;
+    get('split-divisor').textContent = divisor.toLocaleString('en-GB');
+    const hits = {11:[], 23:[]};
+    get('split-track').replaceChildren(...xs.map((x, i) => {
+      const cell = document.createElement('span');
+      cell.title = 'Offset ' + x + ' at position ' + i;
+      if (i === a) cell.classList.add('pg-boundary');
+      for (const q of [11,23]) {
+        if (terms[i] % BigInt(q) !== 0n) continue;
+        hits[q].push(x);
+        cell.classList.add('pg-mark-' + q);
+        cell.textContent = q === 11 ? '●' : '◆';
+      }
+      return cell;
+    }));
+    for (const q of [11,23]) get('hit-' + q).textContent = hits[q].length;
+    const describe = q => hits[q].join(' and ') || 'none';
+    get('split-offsets').textContent = 'Offsets leaving remainder 3 modulo 11 — ' +
+      describe(11) + '. Offsets leaving remainder 4 modulo 23 — ' + describe(23) + '.';
+    get('split-reason').textContent = a === 9 ?
+      'One hit at each prime. Neither factor survives. This is the winning split.' :
+      'The hits at ' + describe(a < 9 ? 23 : 11) + ' are separated. A factor of ' +
+      (a < 9 ? '23' : '11') + ' stays in the divisor.';
+    slider.setAttribute('aria-valuetext', 'Raise ' + a + ', repeat ' + (18-a));
+    buttons.forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.split) === a));
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    slider.value = b.dataset.split;
+    show();
+  }));
+  slider.addEventListener('input', show);
+  show();
+  area.hidden = false;
+})();

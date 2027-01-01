@@ -258,6 +258,15 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [one raise and one repeat release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/mixed-2027-01-01)
+supplies `mixed.svg`, `mixed-widths.txt` and `prime-geometry-mixed.zip`. Extract the ZIP and run
+`python3 mixed_checks.py --example` for the equal split at 189 twos. Run `python3 mixed_checks.py`
+to include the geometry through height 18 and the 6,182,650 comparisons for 123 splits at six
+additional budgets. Inside `lean/` run `lake build`, `lake env leanchecker --fresh Mixed` and
+`lake env leanchecker --fresh MixedExample`. These check the square identities and a comparison
+of 17 splits at 189. The [general argument](https://github.com/PolyLabs-research/prime-geometry/blob/mixed-2027-01-01/MIXED.md)
+uses estimates outside Lean.
+
 The [winning partitions release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/centres-2027-01-01)
 supplies `prime-geometry-centres.zip`. Extract it and run `python3 winning_checks.py --example 26 19`
 for the partition shown at 26 twos. Run `python3 winning_checks.py --jobs 4` for all 113,209
