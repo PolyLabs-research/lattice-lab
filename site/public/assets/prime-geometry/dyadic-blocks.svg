@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="728" viewBox="0 0 1000 728" role="img" aria-labelledby="title desc">
+  <title id="title">How many pairs still need a bound?</title>
+  <desc id="desc">At m = 16,384, 173 of 4,096 pairs remain in the signed sum. The bars show the largest normalized second moments over early blocks. Both series peak in the block starting at pair 2.</desc>
+  <rect width="1000" height="728" rx="18" fill="#0c171e" />
+  <text x="40" y="54" font-family="Arial, Helvetica, sans-serif" font-size="35" fill="#f2f7f8" text-anchor="start" font-weight="700">From 4,096 pairs down to 173</text>
+  <text x="40" y="92" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">At m = 16,384, the signed sum needs an estimate only up to pair 173.</text>
+  <rect x="40" y="119" width="38.86" height="30" fill="#64d7ef" rx="3" />
+  <rect x="81.86" y="119" width="878.14" height="30" fill="#314651" rx="3" />
+  <text x="40" y="181" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64d7ef" text-anchor="start" font-weight="700">Pairs 1–173</text>
+  <text x="960" y="181" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2f7f8" text-anchor="end" font-weight="400">Lean bounds the remaining 3,923 together</text>
+  <text x="40" y="239" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2f7f8" text-anchor="start" font-weight="700">Last early block</text>
+  <rect x="320" y="211" width="230.0" height="41" rx="3" fill="#64d7ef" />
+  <rect x="553.0" y="211" width="407.0" height="41" rx="3" fill="#314651" />
+  <text x="435.0" y="238" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#0c171e" text-anchor="middle" font-weight="700">128–173 kept</text>
+  <text x="755.0" y="238" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="400">174–255 covered by the tail bound</text>
+  <line x1="40" y1="276" x2="960" y2="276" stroke="#314651" stroke-width="1.5" />
+  <text x="40" y="322" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#f2f7f8" text-anchor="start" font-weight="700">How large can one early block get?</text>
+  <text x="40" y="359" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Largest weighted sum of squares divided by m² log² m, for 4 ≤ m ≤ 16,384.</text>
+  <rect x="42" y="383" width="17" height="17" fill="#64d7ef" rx="2" />
+  <text x="70" y="398" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="start" font-weight="700">Staircase LCM</text>
+  <rect x="257" y="383" width="17" height="17" fill="#ffd074" rx="2" />
+  <text x="285" y="398" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="start" font-weight="700">Primes alone</text>
+  <text x="960" y="398" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="end" font-weight="400">Each bar has its own maximizing m.</text>
+  <line x1="89" y1="638" x2="961" y2="638" stroke="#314651" stroke-width="1.5" />
+  <text x="74" y="644" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#adc2cd" text-anchor="end" font-weight="400">0.00</text>
+  <line x1="89" y1="589.25" x2="961" y2="589.25" stroke="#314651" stroke-width="1.5" />
+  <text x="74" y="595.25" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#adc2cd" text-anchor="end" font-weight="400">0.05</text>
+  <line x1="89" y1="540.5" x2="961" y2="540.5" stroke="#314651" stroke-width="1.5" />
+  <text x="74" y="546.5" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#adc2cd" text-anchor="end" font-weight="400">0.10</text>
+  <line x1="89" y1="491.75" x2="961" y2="491.75" stroke="#314651" stroke-width="1.5" />
+  <text x="74" y="497.75" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#adc2cd" text-anchor="end" font-weight="400">0.15</text>
+  <line x1="89" y1="443.0" x2="961" y2="443.0" stroke="#314651" stroke-width="1.5" />
+  <text x="74" y="449.0" font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#adc2cd" text-anchor="end" font-weight="400">0.20</text>
+  <rect x="100" y="519.1" width="38" height="118.9" fill="#64d7ef" rx="3" />
+  <text x="119" y="511.1" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#64d7ef" text-anchor="middle" font-weight="700">0.122</text>
+  <rect x="150" y="564.03" width="38" height="73.97" fill="#ffd074" rx="3" />
+  <text x="169" y="556.03" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#ffd074" text-anchor="middle" font-weight="700">0.076</text>
+  <text x="144" y="667" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="700">1</text>
+  <rect x="209" y="434.64" width="38" height="203.36" fill="#64d7ef" rx="3" />
+  <text x="228" y="426.64" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#64d7ef" text-anchor="middle" font-weight="700">0.209</text>
+  <rect x="259" y="500.69" width="38" height="137.31" fill="#ffd074" rx="3" />
+  <text x="278" y="492.69" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#ffd074" text-anchor="middle" font-weight="700">0.141</text>
+  <text x="253" y="667" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="700">2</text>
+  <rect x="318" y="553.92" width="38" height="84.08" fill="#64d7ef" rx="3" />
+  <text x="337" y="545.92" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#64d7ef" text-anchor="middle" font-weight="700">0.086</text>
+  <rect x="368" y="528.19" width="38" height="109.81" fill="#ffd074" rx="3" />
+  <text x="387" y="520.19" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#ffd074" text-anchor="middle" font-weight="700">0.113</text>
+  <text x="362" y="667" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="700">4</text>
+  <rect x="427" y="562.14" width="38" height="75.86" fill="#64d7ef" rx="3" />
+  <text x="446" y="554.14" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#64d7ef" text-anchor="middle" font-weight="700">0.078</text>
+  <rect x="477" y="575.92" width="38" height="62.08" fill="#ffd074" rx="3" />
+  <text x="496" y="567.92" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#ffd074" text-anchor="middle" font-weight="700">0.064</text>
+  <text x="471" y="667" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="700">8</text>
+  <rect x="536" y="599.89" width="38" height="38.11" fill="#64d7ef" rx="3" />
+  <text x="555" y="591.89" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#64d7ef" text-anchor="middle" font-weight="700">0.039</text>
+  <rect x="586" y="600.49" width="38" height="37.51" fill="#ffd074" rx="3" />
+  <text x="605" y="592.49" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#ffd074" text-anchor="middle" font-weight="700">0.038</text>
+  <text x="580" y="667" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="700">16</text>
+  <rect x="645" y="602.84" width="38" height="35.16" fill="#64d7ef" rx="3" />
+  <text x="664" y="594.84" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#64d7ef" text-anchor="middle" font-weight="700">0.036</text>
+  <rect x="695" y="604.08" width="38" height="33.92" fill="#ffd074" rx="3" />
+  <text x="714" y="596.08" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#ffd074" text-anchor="middle" font-weight="700">0.035</text>
+  <text x="689" y="667" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="700">32</text>
+  <rect x="754" y="610.24" width="38" height="27.76" fill="#64d7ef" rx="3" />
+  <text x="773" y="602.24" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#64d7ef" text-anchor="middle" font-weight="700">0.028</text>
+  <rect x="804" y="610.55" width="38" height="27.45" fill="#ffd074" rx="3" />
+  <text x="823" y="602.55" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#ffd074" text-anchor="middle" font-weight="700">0.028</text>
+  <text x="798" y="667" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="700">64</text>
+  <rect x="863" y="615.39" width="38" height="22.61" fill="#64d7ef" rx="3" />
+  <text x="882" y="607.39" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#64d7ef" text-anchor="middle" font-weight="700">0.023</text>
+  <rect x="913" y="615.66" width="38" height="22.34" fill="#ffd074" rx="3" />
+  <text x="932" y="607.66" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#ffd074" text-anchor="middle" font-weight="700">0.023</text>
+  <text x="907" y="667" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="700">128</text>
+  <text x="525" y="705" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">First pair in the block, R</text>
+</svg>

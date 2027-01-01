@@ -886,3 +886,54 @@
   select(four);
   demo.hidden = false;
 })();
+
+// Prime logs in adjacent intervals. Use the unrounded lengths for the main term.
+(() => {
+  const el = id => document.getElementById(id);
+  const demo = el('pg-first-demo');
+  const slider = el('pg-first-m');
+  const primes = [];
+  for (let p = 2; p <= Number(slider.max) ** 2 / 3; ++p) {
+    if (!primes.some(q => q * q <= p && p % q === 0)) primes.push(p);
+  }
+  const format = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(3);
+  const presets = demo.querySelectorAll('[data-root]');
+  let weight = 2;
+  function show() {
+    const m = Number(slider.value);
+    const n = m * m;
+    const a = Math.floor(n / 5), b = Math.floor(n / 4), c = Math.floor(n / 3);
+    function band(id, label, lo, hi) {
+      const list = primes.filter(p => lo < p && p <= hi);
+      el('pg-first-' + id).textContent = label + ' · (' + lo + ', ' + hi + ']';
+      el('pg-' + id + '-list').textContent = list.length ? list.join('  ') : 'No primes';
+      return list.reduce((sum, p) => sum + Math.log(p), 0);
+    }
+    const left = band('left', 'Add × ' + weight, a, b);
+    const right = band('right', 'Subtract × 1', b, c);
+    const total = weight * left - right;
+    const main = weight === 2 ? n / 60 : -n / 30;
+    el('pg-first-label').textContent = m;
+    el('pg-first-height').textContent = m + '² = ' + n;
+    el('pg-first-base').textContent = weight === 2 ? 'N / 60' : '−N / 30';
+    el('pg-first-sum').textContent = format(total);
+    el('pg-first-main').textContent = format(main);
+    el('pg-first-error').textContent = format(total - main);
+    el('pg-first-rule').textContent = weight === 2
+      ? 'This is the comparison in the Lean criterion. The boxes show the integer endpoints.'
+      : 'With equal weights the left length minus the right is −N/30. Switch back to Double left for the RH criterion.';
+    el('pg-twice').setAttribute('aria-pressed', weight === 2);
+    el('pg-equal').setAttribute('aria-pressed', weight === 1);
+    for (const button of presets) button.setAttribute('aria-pressed', Number(button.dataset.root) === m);
+  }
+  for (const button of presets) button.addEventListener('click', () => {
+    slider.value = button.dataset.root;
+    show();
+  });
+  el('pg-twice').addEventListener('click', () => { weight = 2; show(); });
+  el('pg-equal').addEventListener('click', () => { weight = 1; show(); });
+  slider.addEventListener('input', show);
+  show();
+  el('pg-first-picture').hidden = true;
+  demo.hidden = false;
+})();

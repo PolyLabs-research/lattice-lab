@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="625" viewBox="0 0 1000 625" role="img" aria-labelledby="title desc">
+  <title id="title">One step at most</title>
+  <desc id="desc">Four targets each spend 23 extra twos. Their reading minima fall at height 24, rise at height 28, rise at height 25 or stay at four. No target changes twice.</desc>
+  <rect width="1000" height="625" rx="18" fill="#0c171e" />
+  <text x="36" y="53" font-family="Arial, Helvetica, sans-serif" font-size="37" fill="#f2f7f8" text-anchor="start" font-weight="700">One step at most</text>
+  <text x="961" y="49" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="end" font-weight="700">23 EXTRA TWOS</text>
+  <text x="36" y="93" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Keep both lists fixed and add rows. Each circle gives the fewest readings needed.</text>
+  <line x1="36" y1="119" x2="964" y2="119" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="157" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="700">Raises</text>
+  <text x="205" y="157" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="700">Repeats</text>
+  <text x="360" y="157" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">Height</text>
+  <text x="409" y="157" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="700">23</text>
+  <text x="502" y="157" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="700">24</text>
+  <text x="595" y="157" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="700">25</text>
+  <text x="688" y="157" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="700">26</text>
+  <text x="781" y="157" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="700">27</text>
+  <text x="874" y="157" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="700">28</text>
+  <rect x="837" y="171" width="74" height="314" rx="14" fill="#f2f7f8" fill-opacity="0.06" />
+  <text x="36" y="216" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">1</text>
+  <text x="205" y="216" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">22</text>
+  <line x1="409" y1="209" x2="955" y2="209" stroke="#314651" stroke-width="3" />
+  <line x1="434" y1="209" x2="955" y2="209" stroke="#64d7ef" stroke-width="3" />
+  <line x1="945" y1="202" x2="957" y2="209" stroke="#64d7ef" stroke-width="3" />
+  <line x1="945" y1="216" x2="957" y2="209" stroke="#64d7ef" stroke-width="3" />
+  <circle cx="409" cy="209" r="24" fill="#0c171e" stroke="#64d7ef" stroke-width="2" />
+  <text x="409" y="217" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#64d7ef" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="502" cy="209" r="24" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="502" y="217" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="595" cy="209" r="24" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="595" y="217" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="688" cy="209" r="24" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="688" y="217" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="781" cy="209" r="24" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="781" y="217" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">2</text>
+  <circle cx="874" cy="209" r="24" fill="#64d7ef" stroke="#64d7ef" stroke-width="2" />
+  <text x="874" y="217" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">2</text>
+  <text x="36" y="295" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">9, 9</text>
+  <text x="205" y="295" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">2, 3</text>
+  <line x1="409" y1="288" x2="955" y2="288" stroke="#314651" stroke-width="3" />
+  <line x1="806" y1="288" x2="955" y2="288" stroke="#ffd074" stroke-width="3" />
+  <line x1="945" y1="281" x2="957" y2="288" stroke="#ffd074" stroke-width="3" />
+  <line x1="945" y1="295" x2="957" y2="288" stroke="#ffd074" stroke-width="3" />
+  <circle cx="409" cy="288" r="24" fill="#0c171e" stroke="#ffd074" stroke-width="2" />
+  <text x="409" y="296" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="502" cy="288" r="24" fill="#0c171e" stroke="#ffd074" stroke-width="2" />
+  <text x="502" y="296" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="595" cy="288" r="24" fill="#0c171e" stroke="#ffd074" stroke-width="2" />
+  <text x="595" y="296" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="688" cy="288" r="24" fill="#0c171e" stroke="#ffd074" stroke-width="2" />
+  <text x="688" y="296" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="781" cy="288" r="24" fill="#0c171e" stroke="#ffd074" stroke-width="2" />
+  <text x="781" y="296" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <circle cx="874" cy="288" r="24" fill="#ffd074" stroke="#ffd074" stroke-width="2" />
+  <text x="874" y="296" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">4</text>
+  <line x1="36" y1="327" x2="964" y2="327" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="374" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">2, 8, 8</text>
+  <text x="205" y="374" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">2, 3</text>
+  <line x1="409" y1="367" x2="955" y2="367" stroke="#314651" stroke-width="3" />
+  <line x1="527" y1="367" x2="955" y2="367" stroke="#ff9878" stroke-width="3" />
+  <line x1="945" y1="360" x2="957" y2="367" stroke="#ff9878" stroke-width="3" />
+  <line x1="945" y1="374" x2="957" y2="367" stroke="#ff9878" stroke-width="3" />
+  <circle cx="409" cy="367" r="24" fill="#0c171e" stroke="#ff9878" stroke-width="2" />
+  <text x="409" y="375" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ff9878" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="502" cy="367" r="24" fill="#0c171e" stroke="#ff9878" stroke-width="2" />
+  <text x="502" y="375" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ff9878" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="595" cy="367" r="24" fill="#ff9878" stroke="#ff9878" stroke-width="2" />
+  <text x="595" y="375" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">5</text>
+  <circle cx="688" cy="367" r="24" fill="#ff9878" stroke="#ff9878" stroke-width="2" />
+  <text x="688" y="375" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">5</text>
+  <circle cx="781" cy="367" r="24" fill="#ff9878" stroke="#ff9878" stroke-width="2" />
+  <text x="781" y="375" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">5</text>
+  <circle cx="874" cy="367" r="24" fill="#ff9878" stroke="#ff9878" stroke-width="2" />
+  <text x="874" y="375" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">5</text>
+  <text x="36" y="453" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">1, 1, 8, 8</text>
+  <text x="205" y="453" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">2, 3</text>
+  <line x1="409" y1="446" x2="955" y2="446" stroke="#314651" stroke-width="3" />
+  <line x1="945" y1="439" x2="957" y2="446" stroke="#adc2cd" stroke-width="3" />
+  <line x1="945" y1="453" x2="957" y2="446" stroke="#adc2cd" stroke-width="3" />
+  <circle cx="409" cy="446" r="24" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="409" y="454" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="502" cy="446" r="24" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="502" y="454" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="595" cy="446" r="24" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="595" y="454" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="688" cy="446" r="24" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="688" y="454" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="781" cy="446" r="24" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="781" y="454" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <circle cx="874" cy="446" r="24" fill="#0c171e" stroke="#adc2cd" stroke-width="2" />
+  <text x="874" y="454" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">4</text>
+  <line x1="36" y1="504" x2="964" y2="504" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="546" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f2f7f8" text-anchor="start" font-weight="700">At height 25, the bottom two targets diverge.</text>
+  <text x="36" y="581" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Both have two raises of 8 and repeats of 2 and 3. Only the smaller raises differ.</text>
+  <text x="36" y="610" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Every target at this surplus has reached its final minimum by height 28.</text>
+</svg>

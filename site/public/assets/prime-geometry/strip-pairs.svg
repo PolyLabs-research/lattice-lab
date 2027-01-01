@@ -1,0 +1,136 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="655" viewBox="0 0 1000 655" role="img" aria-labelledby="title desc">
+  <title id="title">Four positive strips and the rows that remain at height 144</title>
+  <desc id="desc">Square strips eight to eleven have total excess 10.864. At 144, paired bands remain only in the lower third. The three leading pairs compare rows 29–36 with 37–48, 17–18 with 19–20, and 12 with 13.</desc>
+  <rect width="1000" height="655" rx="18" fill="#0c171e" />
+  <text x="40" y="52" font-family="Arial, Helvetica, sans-serif" font-size="33" fill="#f2f7f8" text-anchor="start" font-weight="700">Four strips grow faster than the line</text>
+  <text x="40" y="88" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Each strip runs from one square height to the next. The bars show excess growth.</text>
+  <text x="166" y="133" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="end" font-weight="400">64 → 81</text>
+  <rect x="185" y="116" width="400.15" height="20" fill="#64d7ef" rx="3" />
+  <text x="598.15" y="133" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="700">+5.885</text>
+  <text x="166" y="171" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="end" font-weight="400">81 → 100</text>
+  <rect x="185" y="154" width="87.68" height="20" fill="#64d7ef" rx="3" />
+  <text x="285.68" y="171" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="700">+1.289</text>
+  <text x="166" y="209" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="end" font-weight="400">100 → 121</text>
+  <rect x="185" y="192" width="39.29" height="20" fill="#64d7ef" rx="3" />
+  <text x="237.29" y="209" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="700">+0.578</text>
+  <text x="166" y="247" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="end" font-weight="400">121 → 144</text>
+  <rect x="185" y="230" width="211.65" height="20" fill="#64d7ef" rx="3" />
+  <text x="409.65" y="247" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="700">+3.113</text>
+  <line x1="725" y1="112" x2="725" y2="255" stroke="#314651" stroke-width="1.5" />
+  <text x="844" y="163" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">Total excess</text>
+  <text x="844" y="213" font-family="DejaVu Sans Mono, monospace" font-size="35" fill="#ffd074" text-anchor="middle" font-weight="700">+10.864</text>
+  <line x1="40" y1="281" x2="960" y2="281" stroke="#314651" stroke-width="1.5" />
+  <text x="40" y="327" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#f2f7f8" text-anchor="start" font-weight="700">Which rows still need a bound at height 144?</text>
+  <text x="40" y="362" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Rows 49–144 are accounted for. Here are the first 48, grouped by the quotient 144 ÷ j.</text>
+  <rect x="44" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="52" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <text x="52" y="451" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <rect x="63" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="71" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="82" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="90" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="101" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="109" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="120" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="128" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="139" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="147" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <text x="147" y="451" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">6</text>
+  <rect x="158" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="166" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="177" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="196" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="204" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="215" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="234" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="253" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="261" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <text x="261" y="451" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">12</text>
+  <rect x="272" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="280" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="291" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="310" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="329" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="348" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="356" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="367" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="375" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <text x="375" y="451" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">18</text>
+  <rect x="386" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="394" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="405" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="413" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="424" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="443" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="462" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="481" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <text x="489" y="451" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">24</text>
+  <rect x="500" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="519" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="538" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="557" y="392" width="16" height="36" rx="2" fill="#314651" />
+  <rect x="576" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="584" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <text x="584" y="451" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">29</text>
+  <rect x="595" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="603" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="614" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="622" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="633" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="641" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="652" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="660" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="671" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="679" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="690" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="698" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <rect x="709" y="392" width="16" height="36" rx="2" fill="#64d7ef" />
+  <text x="717" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <text x="717" y="451" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">36</text>
+  <rect x="728" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="736" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="747" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="755" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="766" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="774" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="785" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="793" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="804" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="812" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="823" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="831" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <text x="831" y="451" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">42</text>
+  <rect x="842" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="850" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="861" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="869" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="880" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="888" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="899" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="907" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="918" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="926" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <rect x="937" y="392" width="16" height="36" rx="2" fill="#ff9878" />
+  <text x="945" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <text x="945" y="451" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">48</text>
+  <text x="44" y="492" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">First three pairs</text>
+  <text x="318" y="492" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">Add these rows</text>
+  <text x="567" y="492" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ff9878" text-anchor="middle" font-weight="700">Subtract these rows</text>
+  <text x="935" y="492" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="end" font-weight="700">Net change</text>
+  <line x1="42" y1="508" x2="958" y2="508" stroke="#314651" stroke-width="1.5" />
+  <text x="44" y="535" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Pair 1</text>
+  <text x="318" y="535" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="400">29–36</text>
+  <text x="567" y="535" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ff9878" text-anchor="middle" font-weight="400">37–48</text>
+  <text x="935" y="535" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffd074" text-anchor="end" font-weight="700">-5.572</text>
+  <line x1="42" y1="549" x2="958" y2="549" stroke="#314651" stroke-width="1.5" />
+  <text x="44" y="576" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Pair 2</text>
+  <text x="318" y="576" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="400">17–18</text>
+  <text x="567" y="576" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ff9878" text-anchor="middle" font-weight="400">19–20</text>
+  <text x="935" y="576" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffd074" text-anchor="end" font-weight="700">+0.810</text>
+  <line x1="42" y1="590" x2="958" y2="590" stroke="#314651" stroke-width="1.5" />
+  <text x="44" y="617" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Pair 3</text>
+  <text x="318" y="617" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="middle" font-weight="400">12</text>
+  <text x="567" y="617" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ff9878" text-anchor="middle" font-weight="400">13</text>
+  <text x="935" y="617" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffd074" text-anchor="end" font-weight="700">-5.007</text>
+</svg>
