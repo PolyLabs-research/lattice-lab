@@ -84,6 +84,10 @@
   <section class="prose" aria-labelledby="ga-primes">
     <div class="eyebrow">With Primes · Updated 1 January 2027</div>
     <h2 id="ga-primes"><a href="prime-geometry.html">When does a sum of primes come back?</a></h2>
+    <p><a href="prime-geometry.html#interval-overlap">Can smaller intervals recover the first comparison?</a>
+      At 16,384², each position left in the new sum belongs to at least 20 original intervals.
+      <a href="prime-geometry.html#neighbours">See how neighbouring bands cancel</a> and
+      <a href="proofs.html#prime-neighbours">replay the proof in Lean</a>.</p>
     <p><a href="prime-geometry.html#first-pair">Can a single pair of prime intervals test RH?</a>
       Try the two weights at each square. <a href="proofs.html#prime-first">Lean verifies
       the equivalence with the Riemann hypothesis</a>. The uniform bound remains open.</p>
@@ -399,6 +403,8 @@
           <tr><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry.html#first-pair">Can one weighted comparison at each square test RH?</a></td><td><span class="badge ok">equivalence in Lean</span> Twice the first prime log sum minus the second has main term one sixtieth of the square. <a href="proofs.html#prime-first">The stated error bound is equivalent to RH</a>. Proving the bound remains open.</td></tr>
           <tr><td>Square stretches · 1 Jan</td><td><a href="prime-geometry.html#readings">Can six moves require different numbers of readings?</a></td><td><span class="badge ok">proved in Lean</span> At 324 twos, three raises and three repeats can need seven readings or four. <a href="proofs.html#prime-first">The minimum for fixed costs changes at most once</a> as the staircase grows.</td></tr>
           <tr><td>Square stretches · 1 Jan</td><td><a href="prime-geometry.html#paired">How many readings identify two raises and two repeats?</a></td><td><span class="badge ok">proved in Lean</span> Five always suffice. <a href="proofs.html#prime-paired">Five are necessary</a> if each pair has smaller size at least two and its two sizes differ by at least two.</td></tr>
+          <tr><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry.html#interval-overlap">Can we isolate the first comparison using only overlapping intervals?</a></td><td><span class="badge ok">proved in Lean</span> Combining three heights leaves a signed sum on positions through <i>m</i>²/12. Each belongs to at least two smaller copies. The recovery error is at most a constant times <i>m</i>.</td></tr>
+          <tr><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry.html#neighbours">Can we drop the average density in later groups?</a></td><td><span class="badge ok">proved in Lean</span> Beyond the cutoff, the combined cost fits the error allowance. <a href="proofs.html#prime-neighbours">The bound on the remaining signed sum is equivalent to RH</a> and remains open.</td></tr>
         </tbody>
       </table>
     </div>

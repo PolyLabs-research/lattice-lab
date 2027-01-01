@@ -92,6 +92,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-neighbours">Neighbouring prime intervals</a>
       <a href="#prime-first">A single pair of prime intervals</a>
       <a href="#prime-paired">Why five readings suffice</a>
       <a href="#prime-double">Two raises and a repeat</a>
@@ -183,6 +184,52 @@
     <p>Or try to <a href="emergent-mathematics#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-neighbours">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-neighbours">Where do neighbouring prime intervals cancel?</h2>
+    <p>At the square <i>m</i>², start with the <a href="#prime-first">first pair of intervals</a>.
+      Can we estimate its weighted error using smaller intervals alone?
+      <a href="prime-geometry#interval-overlap">Combine three heights</a> and the first pair
+      survives. Every other integer position left over belongs to at least two smaller copies.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/analytic/OverlapFilter.lean">Lean bounds the recovery error</a>
+      without assuming the Riemann hypothesis (RH).</p>
+    <p>As <i>m</i> grows we can <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/analytic/OverlapCore.lean">require more overlap</a>.
+      To <a href="prime-geometry#neighbours">sort the remaining positions into bands</a>,
+      divide <i>m</i>² by the position and take the whole part. Positions with the same answer
+      form one band. Add the natural logarithms of its primes and divide by the number of
+      positions to get its prime log density.</p>
+    <p>Take consecutive groups of bands, doubling the group size each time.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/analytic/NeighbourAverage.lean">An exact identity</a>
+      separates changes in density between neighbours from a correction for the group average.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/analytic/NeighbourBlocks.lean">Beyond the cutoff</a>,
+      the corrections together fit the error allowance, even if they have the same sign.</p>
+    <h3>Which estimate would settle the question?</h3>
+    <p>Set aside any incomplete final group. Keep the signed totals for early groups
+      and the weighted density changes for later ones.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/analytic/NeighbourCriterion.lean">Lean proves that RH is equivalent</a>
+      to bounding the absolute value of their sum by <i>C m</i> (log <i>m</i>)² for all integers
+      <i>m</i> ≥ 2, with one constant <i>C</i>. A bound of <i>C m</i> log <i>m</i> on the absolute
+      value of <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/analytic/NeighbourTarget.lean">each complete group would suffice</a>.
+      <strong>Both estimates remain open.</strong></p>
+    <p>In a <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/NEIGHBOURS.md#how-large-is-a-single-reading">separate numerical check</a>,
+      all 445,620 complete groups through <i>m</i> = 65,536 passed the individual test with
+      <i>C</i> = 1. The <a href="assets/prime-geometry/neighbour-peak.svg">largest normalised reading</a>
+      occurred at <i>m</i> = 602. The Lean proofs do not depend on this scan.</p>
+    <h3>Replay the proofs</h3>
+    <p>Download the <a href="assets/prime-geometry/prime-geometry-neighbours.zip" download>complete study (ZIP)</a>
+      and compare its checksum with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/neighbours-2027-01-01">GitHub release</a>.
+      On Linux with Elan, Bash and Python 3, run these commands from the extracted
+      <code>prime-geometry</code> folder.</p>
+    <pre><code>cd analytic
+lake exe cache get
+lake build
+lake env lean Audit.lean
+./verify.sh</code></pre>
+    <p>Nanoda, con-ron and Lean accepted the export of 172 results. The axiom audit found only
+      <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/analytic/README.md">proof map</a> lists the dependencies.
+      To check the numbers, follow the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/NEIGHBOURS.md#reproduce-the-scan">scan instructions</a>.</p>
+  </section>
   <section class="prose" aria-labelledby="prime-first">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-first">One comparison at each square</h2>
@@ -206,7 +253,7 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 ./verify.sh</code></pre>
-    <p>Nanoda, con-ron and Lean accepted the export of 106 results. The axiom audit found only
+    <p>For this earlier release, Nanoda, con-ron and Lean accepted the export of 106 results. The axiom audit found only
       <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
       The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/README.md">proof map</a> lists the conditional analytic implications
       we use and the pinned dependencies. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/FIRST-PAIR.md#finite-checks">numerical scan</a>

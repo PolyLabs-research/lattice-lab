@@ -937,3 +937,79 @@
   el('pg-first-picture').hidden = true;
   demo.hidden = false;
 })();
+
+// The largest normalised local reading in the tagged scan. Compute the 210
+// bands directly so the slider can stop after any of the 209 differences.
+(() => {
+  const el = id => document.getElementById(id);
+  const demo = el('pg-neighbour-demo');
+  if (!demo) return;
+  const m = 602, n = m*m, start = 210, end = 420;
+  const floor = Math.floor;
+  const k = 5*(floor(Math.log(m))+1)-1;
+  const coefficients = Array(end).fill(0);
+  for (let r = 1; r <= k; ++r) {
+    const correction = r === 1 ? 1 : -coefficients[r];
+    for (let d = r; d < end; d += r)
+      coefficients[d] += d/r % 2 ? correction : -correction;
+  }
+  const isPrime = p => {
+    for (let i = 2; i*i <= p; ++i) if (p % i === 0) return false;
+    return p > 1;
+  };
+  const bands = [];
+  let drift = 0, length = 0;
+  for (let q = start; q < end; ++q) {
+    let weight = 0, sum = 0;
+    for (let d = floor(q/5)+1; 3*d <= q; ++d)
+      weight += coefficients[d] * (4*d <= q ? 2 : -1);
+    const bottom = floor(n/(q+1)), top = floor(n/q), size = top-bottom;
+    for (let p = bottom+1; p <= top; ++p) if (isPrime(p)) sum += Math.log(p);
+    bands.push({weight, size, density:sum/size});
+    length += size;
+    drift += weight*size;
+  }
+  const svg = el('pg-neighbour-bars');
+  function line(x1, y1, x2, y2, kind) {
+    const mark = document.createElementNS('http://www.w3.org/2000/svg','line');
+    for (const [key, value] of Object.entries({x1, y1, x2, y2, class:kind}))
+      mark.setAttribute(key, value);
+    svg.appendChild(mark);
+    return mark;
+  }
+  line(0, 96, 836, 96, 'pg-nb-zero');
+  line(396, 0, 396, 192, 'pg-nb-split');
+  let prefix = 0, gross = 0, signed = 0;
+  const changes = bands.slice(0,-1).map(({weight, size, density}, i) => {
+    prefix += (weight*length-drift)*size;
+    const delta = prefix*(density-bands[i+1].density)/length;
+    gross += Math.abs(delta);
+    signed += delta;
+    const x = 4*i+2;
+    const mark = line(x, 96, x, 96-delta/355, delta < 0 ? 'pg-nb-minus' : 'pg-nb-plus');
+    return {mark, gross, signed, delta};
+  });
+  const slider = el('pg-neighbour-count');
+  const presets = demo.querySelectorAll('[data-terms]');
+  const format = x => x.toLocaleString('en-GB', {maximumFractionDigits:1}).replace('-', '−');
+  function update() {
+    const count = Number(slider.value), q = start+count-1;
+    const {gross, signed, delta} = changes[count-1];
+    el('pg-neighbour-label').textContent = count;
+    el('pg-nb-gross').textContent = format(gross);
+    el('pg-nb-signed').textContent = format(signed);
+    el('pg-nb-last').textContent = format(delta);
+    el('pg-nb-note').textContent = 'Last comparison • bands ' + q + ' and ' + (q+1) +
+      '. Blue rises above zero. Orange falls below it. Faded lines are excluded.';
+    for (const button of presets) button.setAttribute('aria-pressed', Number(button.dataset.terms) === count);
+    changes.forEach(({mark}, i) => mark.setAttribute('opacity', i < count ? '1' : '0.14'));
+  }
+  for (const button of presets) button.addEventListener('click', () => {
+    slider.value = button.dataset.terms;
+    update();
+  });
+  slider.addEventListener('input', update);
+  update();
+  el('pg-nb-picture').hidden = true;
+  demo.hidden = false;
+})();

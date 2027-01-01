@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prime intervals, the Riemann hypothesis and the geometry of prime sums · PolyLabs Research</title>
-<meta name="description" content="Try two prime intervals at each square. Replay the Lean equivalence with the Riemann hypothesis, explore return times and find the minimum number of readings.">
+<meta name="description" content="See where neighbouring prime intervals cancel. Explore two tests equivalent to the Riemann hypothesis, replay the Lean proofs and trace cycles in prime sums.">
 <link rel="canonical" href="https://polylabs-research.net/prime-geometry">
 <meta property="og:url" content="https://polylabs-research.net/prime-geometry">
 <meta property="og:site_name" content="PolyLabs Research">
 <meta property="og:title" content="Prime intervals, the Riemann hypothesis and the geometry of prime sums">
-<meta property="og:description" content="Try two prime intervals at each square. Replay the Lean equivalence with the Riemann hypothesis, explore return times and find the minimum number of readings.">
+<meta property="og:description" content="See where neighbouring prime intervals cancel. Explore two tests equivalent to the Riemann hypothesis, replay the Lean proofs and trace cycles in prime sums.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,8 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
-<link rel="stylesheet" href="assets/prime-geometry.css?v=80aea6d48de8">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "Prime intervals, the Riemann hypothesis and the geometry of prime sums", "description": "Try two prime intervals at each square. Replay the Lean equivalence with the Riemann hypothesis, explore return times and find the minimum number of readings.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
+<link rel="stylesheet" href="assets/prime-geometry.css?v=a1f64a97e7de">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "Prime intervals, the Riemann hypothesis and the geometry of prime sums", "description": "See where neighbouring prime intervals cancel. Explore two tests equivalent to the Riemann hypothesis, replay the Lean proofs and trace cycles in prime sums.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -83,6 +83,8 @@
       A staircase of square differences led to a second question. Can the primes in two
       neighbouring intervals tell us how closely primes follow their predicted growth?</p>
     <div class="quick-links">
+      <a href="#neighbours">Follow 209 changes</a>
+      <a href="#interval-overlap">Where smaller intervals overlap</a>
       <a href="#first-pair">Try the two intervals</a>
       <a href="#first-wave">Why double one weight?</a>
       <a href="#staircase">The staircase and RH</a>
@@ -189,6 +191,112 @@
       subtract it at half that height, add it at one third and keep alternating.
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/analytic/FirstDilation.lean">The proof covers both weights</a>.
       The open question is how to control the first comparison on its own.</p>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="interval-overlap">
+    <div class="figure-head">
+      <h2 id="interval-overlap">Could we cover up the first pair of intervals?</h2>
+      <span class="eyebrow">Three heights</span>
+    </div>
+    <p>Imagine hiding the primes between one fifth and one third of <i>N</i>.
+      Can the smaller copies tell us how far the hidden pair strays from its expected value?</p>
+    <p><strong>Yes, up to a controlled error.</strong> Take the alternating total at full height,
+      add the total at half height and subtract the one at a third of the height.
+      This preserves the first pair and removes copies two and three.
+      All other contributions now come from rows at or below <i>N</i>/12.</p>
+    <a href="assets/prime-geometry/interval-overlap.svg"><img class="pg-source" width="1000" height="508" loading="lazy"
+      src="assets/prime-geometry/interval-overlap.svg" alt="Adding the three lines keeps the first weights at quotients 3 and 4 and cancels quotients 6 to 11. At 12 the weight is two."></a>
+    <p>A row is an integer position <i>j</i>. Its quotient <i>q</i> is the whole part of <i>N</i>/<i>j</i>.
+      At <i>q</i> = 9 the three weights give −3 + 2 + 1 = 0.
+      Every row after the gap lies in at least two original copies.
+      The first comparison and the remaining signed sum together have an error of order √<i>N</i>.</p>
+    <details class="numbers">
+      <summary>How far down can we move the remaining rows?</summary>
+      <p>At <i>N</i> = 16,384² we can remove copies 2 through 49 and discard rows through 16,384.
+        Each row left belongs to at least 20 original copies. About 0.645% of the square height
+        has nonzero weight in this sum.</p>
+      <a href="assets/prime-geometry/interval-window.svg"><img class="pg-source" width="1000" height="414" loading="lazy"
+        src="assets/prime-geometry/interval-window.svg" alt="Only rows 16,385 through 1,789,569 remain. The hidden first comparison starts above row 53,687,091."></a>
+      <p>In general let <i>L</i> = 1 + ⌊log <i>m</i>⌋. Lean reduces the problem to rows
+        <i>m</i> &lt; <i>j</i> ≤ <i>m</i>²/(15<i>L</i>). Each belongs to at least 2<i>L</i> copies.
+        The cost of that reduction is of order <i>m</i> (log <i>m</i>)².
+        Proving the same bound for the remaining signed sum is equivalent to RH.</p>
+    </details>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/INTERVAL-OVERLAP.md">Trace the overlap weights</a>
+      <a href="proofs#prime-neighbours">Check the Lean proofs</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" id="pg-neighbours" aria-labelledby="neighbours">
+    <div class="figure-head">
+      <h2 id="neighbours">How much cancels between neighbours?</h2>
+      <span class="eyebrow">Inside 602²</span>
+    </div>
+    <p>Group rows with the same quotient into a band. Add the natural logs of its primes and divide
+      by the number of rows. This gives the band's <strong>prime log density</strong>.
+      Compare it with the density of the next band and multiply the difference by a signed weight.</p>
+    <p>At <i>m</i> = 602, one group covers 210 bands, with quotients 210 through 419.
+      Its 209 weighted changes have absolute values adding to about <strong>1.17 million</strong>.
+      Keep their signs and the sum is just <strong>3,587</strong>.</p>
+    <div id="pg-neighbour-demo" hidden>
+      <div class="row pg-controls">
+        <label for="pg-neighbour-count">Changes included <strong id="pg-neighbour-label">209</strong> / 209</label>
+        <input id="pg-neighbour-count" type="range" min="1" max="209" value="209">
+        <div class="seg" role="group" aria-label="Choose how many changes to include">
+          <button type="button" data-terms="1">First</button>
+          <button type="button" data-terms="99">To the split</button>
+          <button type="button" data-terms="209">All</button>
+        </div>
+      </div>
+      <div class="pg-nb-plot">
+        <svg id="pg-neighbour-bars" viewBox="0 0 836 192" preserveAspectRatio="none"
+          role="img" aria-label="Weighted changes between bands 210 and 419. Positive changes rise in blue and negative changes fall in orange. The dashed line marks a change in sign of the cumulative weight."></svg>
+        <div class="pg-nb-axis"><span>210</span><span>308 | 309</span><span>418</span></div>
+      </div>
+      <div class="pg-first-totals" role="status" aria-atomic="true">
+        <div>Sum of sizes<strong id="pg-nb-gross"></strong></div>
+        <div>Signed sum<strong id="pg-nb-signed"></strong></div>
+        <div>Last change<strong id="pg-nb-last"></strong></div>
+      </div>
+      <p class="note" id="pg-nb-note"></p>
+    </div>
+    <a id="pg-nb-picture" href="assets/prime-geometry/neighbour-peak.svg"><img class="pg-source" width="1000" height="511"
+      src="assets/prime-geometry/neighbour-peak.svg" alt="The first 99 changes give about 2,789. The other 110 give about 798. Both subtotals are positive."></a>
+    <p>At the dashed line, the cumulative weight changes sign. The first 99 changes contribute
+      about +2,789 and the next 110 give +798. Both subtotals are positive.
+      The large cancellations happen <strong>inside each stretch</strong>.</p>
+    <details class="numbers">
+      <summary>Which groups need their averages?</summary>
+      <p>We group bands starting at <i>Q</i> = 15<i>L</i>, doubling <i>Q</i> each time.
+        A group is complete when its bands from <i>Q</i> through 2<i>Q</i> − 1 all lie below <i>m</i>.
+        For each band, subtract its row count from the sum of its prime logarithms.
+        Multiply by its overlap weight and add the signed results to get the group total.</p>
+      <p>Set <i>K</i> = 5<i>L</i> − 1 with <i>L</i> = 1 + ⌊log <i>m</i>⌋.
+        Keep the group total while <i>Q</i>² &lt; <i>Km</i>.
+        From <i>Q</i>² ≥ <i>Km</i> onwards we can discard the group's average density contribution.
+        For each change of density, the multiplier is the running sum of the overlap weights
+        after subtracting their group average, counting once per integer row.</p>
+      <p>The signs of adjacent group totals need not alternate.
+        At 360², the first two groups both have positive totals. At 16,384² they have opposite signs.</p>
+      <a href="assets/prime-geometry/neighbour-signs.svg"><img class="pg-source" width="1000" height="400" loading="lazy"
+        src="assets/prime-geometry/neighbour-signs.svg" alt="Adjacent complete groups had opposite signs in 60.1% of early pairs, 55.8% across the cutoff and 52.1% of late pairs."></a>
+    </details>
+    <p><span class="badge ok">Proved in Lean</span> A single constant bounding every complete group's
+      absolute reading by that constant times <i>m</i> log <i>m</i> would imply the Riemann hypothesis.
+      <strong>The general estimate is open.</strong></p>
+    <p>We checked all 445,620 complete groups through <i>m</i> = 65,536.
+      The largest absolute reading divided by <i>m</i> log <i>m</i> was about 0.930884, at the example above.
+      The scan covers finitely many squares.</p>
+    <div class="quick-links">
+      <a href="proofs#prime-neighbours">Replay the proofs</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/NEIGHBOURS.md">Read the argument</a>
+      <a href="assets/prime-geometry/neighbour-peak.svg">Peak diagram</a>
+      <a href="assets/prime-geometry/neighbour-peaks.csv" download>Peaks</a>
+      <a href="assets/prime-geometry/neighbour-signs.csv" download>Signs</a>
+      <a href="assets/prime-geometry/neighbour-examples.csv" download>Examples</a>
+      <a href="assets/prime-geometry/prime-geometry-neighbours.zip" download>Full study (ZIP)</a>
+    </div>
   </section>
 
   <section class="figure pg-compare" aria-labelledby="staircase">
@@ -1431,9 +1539,11 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-first-pair.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, 38 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/first-pair-2027-01-01">GitHub release and checksum</a>.</p>
+    <p><a href="assets/prime-geometry/prime-geometry-neighbours.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 42 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/neighbours-2027-01-01">GitHub release and checksum</a>.</p>
+    <p>The <a href="proofs#prime-neighbours">overlap and density proof guide</a>
+      covers the 172-result audit and the scan through 65,536.</p>
     <p>Use <a href="proofs#prime-first">the proof guide</a> to replay the interval, staircase
       and reading theorems. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/FIRST-PAIR.md#reproduce-the-results">scan instructions</a>
       reproduce the finite checks through 16,384.</p>
@@ -1521,6 +1631,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=c513d23d2adf"></script>
-<script src="assets/js/prime-geometry.js?v=80aea6d48de8"></script>
+<script src="assets/js/prime-geometry.js?v=a1f64a97e7de"></script>
 </body>
 </html>

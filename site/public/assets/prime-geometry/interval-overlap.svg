@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="508" viewBox="0 0 1000 508" role="img" aria-labelledby="title desc">
+  <title id="title">Three heights isolate the first comparison</title>
+  <desc id="desc">For q from 3 to 20, add the weights at full and half height, then subtract those at one third. Quotients 3 and 4 survive. The next nonzero weight is at 12, where two original copies overlap.</desc>
+  <rect width="1000" height="508" rx="18" fill="#0c171e" />
+  <text x="38" y="51" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#f2f7f8" text-anchor="start" font-weight="700">How the smaller intervals cancel</text>
+  <text x="38" y="91" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Each column follows one row j. Its quotient q is the whole part of N / j.</text>
+  <line x1="166" y1="145" x2="248" y2="145" stroke="#ffd074" stroke-width="2.5" />
+  <text x="207.0" y="134" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffd074" text-anchor="middle" font-weight="700">First</text>
+  <line x1="254" y1="145" x2="556" y2="145" stroke="#adc2cd" stroke-width="2.5" />
+  <text x="405.0" y="134" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="700">Gap</text>
+  <line x1="562" y1="145" x2="952" y2="145" stroke="#64d7ef" stroke-width="2.5" />
+  <text x="757.0" y="134" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="700">At least two copies</text>
+  <text x="38" y="177" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Quotient q</text>
+  <text x="185" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">3</text>
+  <text x="229" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">4</text>
+  <text x="273" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">5</text>
+  <text x="317" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">6</text>
+  <text x="361" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">7</text>
+  <text x="405" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">8</text>
+  <text x="449" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">9</text>
+  <text x="493" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">10</text>
+  <text x="537" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">11</text>
+  <text x="581" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">12</text>
+  <text x="625" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">13</text>
+  <text x="669" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">14</text>
+  <text x="713" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">15</text>
+  <text x="757" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">16</text>
+  <text x="801" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">17</text>
+  <text x="845" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">18</text>
+  <text x="889" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">19</text>
+  <text x="933" y="177" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">20</text>
+  <text x="38" y="222" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Full</text>
+  <text x="185" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−1</text>
+  <text x="229" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+2</text>
+  <text x="273" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="317" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+1</text>
+  <text x="361" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+1</text>
+  <text x="405" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−2</text>
+  <text x="449" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−3</text>
+  <text x="493" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−1</text>
+  <text x="537" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−1</text>
+  <text x="581" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+3</text>
+  <text x="625" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+3</text>
+  <text x="669" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+3</text>
+  <text x="713" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="757" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−3</text>
+  <text x="801" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−3</text>
+  <text x="845" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−2</text>
+  <text x="889" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−2</text>
+  <text x="933" y="222" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+3</text>
+  <text x="38" y="265" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Add half</text>
+  <text x="185" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="229" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="273" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="317" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−1</text>
+  <text x="361" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−1</text>
+  <text x="405" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+2</text>
+  <text x="449" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+2</text>
+  <text x="493" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="537" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="581" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+1</text>
+  <text x="625" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+1</text>
+  <text x="669" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+1</text>
+  <text x="713" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+1</text>
+  <text x="757" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−2</text>
+  <text x="801" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−2</text>
+  <text x="845" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−3</text>
+  <text x="889" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−3</text>
+  <text x="933" y="265" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−1</text>
+  <text x="38" y="308" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Subtract ⅓</text>
+  <text x="185" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="229" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="273" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="317" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="361" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="405" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="449" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+1</text>
+  <text x="493" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+1</text>
+  <text x="537" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="400">+1</text>
+  <text x="581" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−2</text>
+  <text x="625" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−2</text>
+  <text x="669" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−2</text>
+  <text x="713" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="757" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="801" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="845" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−1</text>
+  <text x="889" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−1</text>
+  <text x="933" y="308" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ff9878" text-anchor="middle" font-weight="400">−1</text>
+  <text x="38" y="367" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f2f7f8" text-anchor="start" font-weight="700">Net weight</text>
+  <rect x="165" y="341" width="40" height="36" rx="6" fill="#ff9878" />
+  <text x="185" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">−1</text>
+  <rect x="209" y="341" width="40" height="36" rx="6" fill="#64d7ef" />
+  <text x="229" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">+2</text>
+  <text x="273" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="317" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="361" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="405" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="449" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="493" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <text x="537" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="700">0</text>
+  <rect x="561" y="341" width="40" height="36" rx="6" fill="#64d7ef" />
+  <text x="581" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">+2</text>
+  <rect x="605" y="341" width="40" height="36" rx="6" fill="#64d7ef" />
+  <text x="625" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">+2</text>
+  <rect x="649" y="341" width="40" height="36" rx="6" fill="#64d7ef" />
+  <text x="669" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">+2</text>
+  <rect x="693" y="341" width="40" height="36" rx="6" fill="#64d7ef" />
+  <text x="713" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">+1</text>
+  <rect x="737" y="341" width="40" height="36" rx="6" fill="#ff9878" />
+  <text x="757" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">−5</text>
+  <rect x="781" y="341" width="40" height="36" rx="6" fill="#ff9878" />
+  <text x="801" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">−5</text>
+  <rect x="825" y="341" width="40" height="36" rx="6" fill="#ff9878" />
+  <text x="845" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">−6</text>
+  <rect x="869" y="341" width="40" height="36" rx="6" fill="#ff9878" />
+  <text x="889" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">−6</text>
+  <rect x="913" y="341" width="40" height="36" rx="6" fill="#64d7ef" />
+  <text x="933" y="367" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">+1</text>
+  <text x="38" y="418" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Copies</text>
+  <text x="185" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <text x="229" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <text x="273" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="317" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <text x="361" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <text x="405" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <text x="449" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">2</text>
+  <text x="493" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <text x="537" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <text x="581" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">2</text>
+  <text x="625" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">2</text>
+  <text x="669" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">2</text>
+  <text x="713" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">2</text>
+  <text x="757" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">2</text>
+  <text x="801" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">2</text>
+  <text x="845" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">3</text>
+  <text x="889" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">3</text>
+  <text x="933" y="418" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="middle" font-weight="400">2</text>
+  <line x1="251" y1="157" x2="251" y2="427" stroke="#314651" stroke-width="1.5" />
+  <line x1="559" y1="157" x2="559" y2="427" stroke="#314651" stroke-width="1.5" />
+  <line x1="38" y1="328" x2="954" y2="328" stroke="#314651" stroke-width="2" />
+  <line x1="38" y1="443" x2="954" y2="443" stroke="#314651" stroke-width="1.5" />
+  <text x="38" y="482" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2f7f8" text-anchor="start" font-weight="400">At q = 9 the weights add to −3 + 2 + 1 = 0. Every row after the gap has j ≤ N / 12.</text>
+</svg>

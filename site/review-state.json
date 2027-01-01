@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "d4d30f33add96fe0d9cdf43a8ea9a5fba71fe224",
+      "commit": "a390914de09fe39021d8531fc5e7d4f018890845",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 1 January 2027 against first-pair-2027-01-01. The two-interval RH equivalence, equal-weight obstruction and alternating cancellation are checked in Lean. The bound remains open. The interval scan covers m through 16,384. The minimum number of readings changes at most once for fixed costs."
+      "note": "Reviewed on 1 January 2027 against neighbours-2027-01-01. Lean proves the overlap and neighbouring-band reductions. The signed estimate is equivalent to RH. The sufficient bound on each complete group remains open and held for 445,620 groups through m = 65,536. The analytic proof audit covers 172 results."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",
