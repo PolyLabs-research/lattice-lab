@@ -258,6 +258,15 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [smaller intervals release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/shift-2027-01-01)
+supplies `combined-cut.svg`, `shift-window.svg`, `shift-first-band.svg`,
+`combined-scan.csv`, `shift-examples.csv` and `prime-geometry-shift.zip`.
+Check the ZIP against the release checksum. The [combined cost guide](https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/COMBINED.md#reproduce)
+reuses the scans through 131,072. The [smaller rows guide](https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/SHIFT.md#reproduce)
+covers 19 groups at six selected heights and both diagrams of the move.
+Follow the [proof map](https://github.com/PolyLabs-research/prime-geometry/blob/shift-2027-01-01/analytic/README.md#moving-early-groups-to-smaller-rows)
+to replay the 270-result Lean audit.
+
 The [stretch study](https://github.com/PolyLabs-research/prime-geometry/releases/tag/stretches-2027-01-01)
 supplies `stretch-pairs.svg`, `stretch-total.svg`, the peak and exception CSVs
 and `prime-geometry-stretches.zip`. Check the archive against the release checksum.

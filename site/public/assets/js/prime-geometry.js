@@ -1094,3 +1094,53 @@ function primeDensityGroup(m, start) {
   demo.hidden = false;
 })();
 }
+
+// The first shifted band has quotient 360 and a combined weight of +4.
+(() => {
+  const el = name => document.getElementById('pg-shift-' + name);
+  const slider = el('count'), bars = el('bars');
+  const presets = el('demo').querySelectorAll('[data-shift-count]');
+  const first = Math.floor(2766 ** 2 / 361) + 1;
+  const format = x => x.toFixed(2).replace('-', '−');
+  const rows = Array.from({length: Number(slider.max)}, (_, i) => {
+    const j = first + i;
+    let prime = true;
+    for (let p = 2; p*p <= j; ++p) {
+      if (j % p === 0) { prime = false; break; }
+    }
+    const value = 4 * ((prime ? Math.log(j) : 0) - 1);
+    const bar = document.createElementNS(bars.namespaceURI, 'rect');
+    bar.setAttribute('x', i * 10 + 1.5);
+    bar.setAttribute('width', 7);
+    bar.setAttribute('height', Math.abs(value) * 3);
+    bar.setAttribute('y', 110 - Math.max(value, 0) * 3);
+    bar.setAttribute('class', prime ? 'pg-shift-prime' : 'pg-shift-other');
+    bars.appendChild(bar);
+    return {j, prime, value, bar};
+  });
+  function draw() {
+    const n = Number(slider.value);
+    let signed = 0, absolute = 0;
+    rows.forEach(({value, bar}, i) => {
+      bar.setAttribute('opacity', i < n ? '1' : '0.18');
+      if (i < n) { signed += value; absolute += Math.abs(value); }
+    });
+    const row = rows[n - 1];
+    const info = row.j.toLocaleString('en-GB') + (row.prime ? ' is prime. Add ' : ' is composite. Subtract ') +
+      format(Math.abs(row.value)) + '.';
+    el('current').textContent = info;
+    el('label').textContent = n;
+    slider.setAttribute('aria-valuetext', n + ' rows. ' + info);
+    el('signed').textContent = format(signed);
+    el('absolute').textContent = format(absolute);
+    for (const button of presets) button.setAttribute('aria-pressed', Number(button.dataset.shiftCount) === n);
+  }
+  for (const button of presets) button.addEventListener('click', () => {
+    slider.value = button.dataset.shiftCount;
+    draw();
+  });
+  slider.addEventListener('input', draw);
+  draw();
+  el('picture').hidden = true;
+  el('demo').hidden = false;
+})();

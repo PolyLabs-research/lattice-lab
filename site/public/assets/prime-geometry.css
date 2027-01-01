@@ -348,3 +348,17 @@
   .pg-st-subtotals > div { padding:8px; font-size:.8rem; }
   .pg-st-subtotals { gap:6px; }
 }
+
+#pg-shift-demo:not([hidden]) { display:grid; gap:14px; }
+#pg-shift-count { flex:1 1 140px; }
+#pg-shift-label { display:inline-block; min-width:2ch; font-family:var(--mono); }
+.pg-shift-chart { border-radius:8px; padding:14px; background:var(--paper); }
+#pg-shift-bars { display:block; width:100%; height:clamp(100px,16vw,155px); }
+.pg-shift-prime { fill:var(--cell); }
+.pg-shift-other { fill:var(--bad); }
+.pg-shift-axis { display:flex; justify-content:space-between; color:var(--muted); font:500 .8rem/1.7 var(--mono); }
+@media(max-width:660px) {
+  #pg-shift-demo .row { justify-content:center; }
+  #pg-shift-demo button { font-size:.78rem; padding:9px 6px; }
+  #pg-shift-demo .seg { flex-wrap:wrap; }
+}

@@ -587,18 +587,53 @@ async function checkStretches(page) {
     await page.locator('#pg-stretch-figures summary').click();
 }
 
+async function checkShift(page) {
+  await page.locator('#pg-shift-demo').waitFor();
+  assert.equal(await page.locator('#pg-shift-bars rect').count(), 59);
+  assert.equal(await page.locator('#pg-shift-bars .pg-shift-prime').count(), 4);
+  for (const n of [17, 18, 59]) {
+    await page.click('[data-shift-count="' + n + '"]');
+    assert.equal(await page.inputValue('#pg-shift-count'), String(n));
+  }
+  const states = await page.evaluate(() => Array.from({length: 59}, (_, i) => {
+    const el = id => document.getElementById('pg-shift-' + id);
+    el('count').value = i + 1;
+    el('count').dispatchEvent(new Event('input'));
+    return ['signed', 'absolute', 'label', 'current'].map(name => el(name).textContent)
+      .concat(el('bars').querySelectorAll('rect[opacity="1"]').length);
+  }));
+  const fmt = x => x.toFixed(2).replace('-', '−');
+  let added = 0, size = 0;
+  states.forEach(([signed, absolute, label, current, bars], i) => {
+    const j = 21194 + i;
+    const prime = [21211, 21221, 21227, 21247].includes(j);
+    const step = (prime ? 4*Math.log(j) : 0) - 4;
+    added += step;
+    size += Math.abs(step);
+    assert.equal(bars, i+1);
+    assert.equal(label, String(i+1));
+    assert.ok(current.includes(j.toLocaleString('en-GB')) && current.includes(prime ? 'prime' : 'composite'));
+    assert.equal(signed, fmt(added));
+    assert.equal(absolute, fmt(size));
+  });
+  assert.deepEqual(states[58].slice(0, 2), ['−76.59', '363.41']);
+  const image = page.locator('#pg-shift-picture img');
+  await image.evaluate(img => { img.loading = 'eager'; return img.decode(); });
+  assert.ok(await image.evaluate(img => img.naturalWidth && img.alt.trim()));
+}
+
 async function checkRelease(page) {
-  for (const id of ['stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
+  for (const id of ['shift-band', 'shift', 'combined', 'stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
+  for (const name of ['shift-window', 'combined-cut', 'stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  for (const name of ['prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
+  for (const name of ['prime-geometry-shift.zip', 'shift-examples.csv', 'combined-scan.csv', 'prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
     const link = page.locator('a[href$="/prime-geometry/' + name + '"]').first();
     const response = await page.request.get(await link.evaluate(a => a.href));
     assert.equal(response.status(), 200);
@@ -649,6 +684,11 @@ async function main() {
     await sum.scrollIntoViewIfNeeded();
     await sum.evaluate(img => img.decode());
     assert.ok(await sum.evaluate(img => img.naturalWidth > 0 && img.alt.trim()));
+    assert.ok(await fallback.locator('#pg-shift-demo').isHidden());
+    const band = fallback.locator('#pg-shift-picture img');
+    await band.scrollIntoViewIfNeeded();
+    await band.evaluate(img => img.decode());
+    assert.ok(await band.isVisible());
     await fallback.close();
     for (const width of [390, 1240]) {
       const page = await browser.newPage({viewport: {width, height: 900}});
@@ -658,6 +698,7 @@ async function main() {
       await checkFirstPair(page);
       await checkNeighbours(page);
       await checkStretches(page);
+      await checkShift(page);
       await checkSurvey(page);
       await checkHalf(page);
       await checkPaired(page);
@@ -683,7 +724,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, six release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed all 59 shifted rows, 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, seven release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

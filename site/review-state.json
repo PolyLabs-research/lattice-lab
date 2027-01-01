@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "3aee686c76cfd81c633e59a6584458ebeefa1cad",
+      "commit": "e24361b3c161253c73069f0958a7c36bb896d657",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 1 January 2027 against stretches-2027-01-01. The local test with separate stretches has 12 exceptions for constant one. The summed estimate would imply RH and remains open. The scan covers 1,008,821 complete groups through m = 131,072. The audit covers 194 results."
+      "note": "Reviewed on 1 January 2027 against shift-2027-01-01. Lean bounds the final groups, proves a vanishing cost for moving the early readings, and rules out charging the shifted rows separately. The unpaired bound remains open. The audit covers 270 results."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

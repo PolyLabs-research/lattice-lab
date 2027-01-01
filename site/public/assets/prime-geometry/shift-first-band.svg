@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="530" viewBox="0 0 1000 530" role="img" aria-labelledby="title desc">
+  <title id="title">The first surviving copy has a band to itself</title>
+  <desc id="desc">At m = 2,766 and Q = 120, only the copy with d = 3 reaches quotient 360. Rows 21,194 through 21,252 all have weight 4. The four primes give positive terms. The other 55 rows each contribute −4. The signed sum is -76.59 and the absolute row cost is 363.41.</desc>
+  <rect width="1000" height="530" rx="18" fill="#0c171e" />
+  <text x="36" y="52" font-family="Arial, Helvetica, sans-serif" font-size="35" fill="#f2f7f8" text-anchor="start" font-weight="700">The first surviving copy has a band to itself</text>
+  <text x="36" y="88" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#adc2cd" text-anchor="start" font-weight="400">At m = 2,766 the first copy starts at quotient 360. The next one starts at 480.</text>
+  <line x1="82.0" y1="148" x2="367.3333333333333" y2="148" stroke="#ffd074" stroke-width="32" />
+  <text x="224.66666666666666" y="155" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">1 copy</text>
+  <text x="82.0" y="125" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="400">360</text>
+  <line x1="367.3333333333333" y1="148" x2="652.6666666666666" y2="148" stroke="#64d7ef" stroke-width="32" />
+  <text x="510.0" y="155" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">2 copies</text>
+  <text x="367.3333333333333" y="125" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="400">480</text>
+  <line x1="652.6666666666666" y1="148" x2="938.0" y2="148" stroke="#64d7ef" stroke-width="32" />
+  <text x="795.3333333333333" y="155" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#0c171e" text-anchor="middle" font-weight="700">3 copies</text>
+  <text x="652.6666666666666" y="125" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="400">600</text>
+  <text x="938.0" y="125" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="middle" font-weight="400">720</text>
+  <line x1="82.0" y1="131" x2="82.0" y2="170" stroke="#f2f7f8" stroke-width="2" />
+  <line x1="367.3333333333333" y1="131" x2="367.3333333333333" y2="170" stroke="#f2f7f8" stroke-width="2" />
+  <line x1="652.6666666666666" y1="131" x2="652.6666666666666" y2="170" stroke="#f2f7f8" stroke-width="2" />
+  <line x1="938.0" y1="131" x2="938.0" y2="170" stroke="#f2f7f8" stroke-width="2" />
+  <line x1="82" y1="171" x2="82" y2="203" stroke="#ffd074" stroke-width="2" />
+  <text x="96" y="205" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#ffd074" text-anchor="start" font-weight="700">Quotient 360 covers 59 rows, all with weight +4.</text>
+  <line x1="82.0" y1="367" x2="82.0" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="96.75862068965517" y1="367" x2="96.75862068965517" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="111.51724137931035" y1="367" x2="111.51724137931035" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="126.27586206896552" y1="367" x2="126.27586206896552" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="141.0344827586207" y1="367" x2="141.0344827586207" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="155.79310344827587" y1="367" x2="155.79310344827587" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="170.55172413793105" y1="367" x2="170.55172413793105" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="185.31034482758622" y1="367" x2="185.31034482758622" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="200.0689655172414" y1="367" x2="200.0689655172414" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="214.82758620689654" y1="367" x2="214.82758620689654" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="229.58620689655172" y1="367" x2="229.58620689655172" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="244.3448275862069" y1="367" x2="244.3448275862069" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="259.1034482758621" y1="367" x2="259.1034482758621" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="273.8620689655172" y1="367" x2="273.8620689655172" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="288.62068965517244" y1="367" x2="288.62068965517244" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="303.37931034482756" y1="367" x2="303.37931034482756" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="318.1379310344828" y1="367" x2="318.1379310344828" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="332.8965517241379" y1="367" x2="332.8965517241379" y2="250.4904224777502" stroke="#64d7ef" stroke-width="10" />
+  <text x="332.8965517241379" y="238" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="400">21,211</text>
+  <line x1="347.6551724137931" y1="367" x2="347.6551724137931" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="362.41379310344826" y1="367" x2="362.41379310344826" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="377.17241379310343" y1="367" x2="377.17241379310343" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="391.9310344827586" y1="367" x2="391.9310344827586" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="406.6896551724138" y1="367" x2="406.6896551724138" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="421.44827586206895" y1="367" x2="421.44827586206895" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="436.2068965517241" y1="367" x2="436.2068965517241" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="450.9655172413793" y1="367" x2="450.9655172413793" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="465.7241379310345" y1="367" x2="465.7241379310345" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="480.48275862068965" y1="367" x2="480.48275862068965" y2="250.48429502665635" stroke="#64d7ef" stroke-width="10" />
+  <text x="480.48275862068965" y="238" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="400">21,221</text>
+  <line x1="495.2413793103448" y1="367" x2="495.2413793103448" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="510.0" y1="367" x2="510.0" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="524.7586206896551" y1="367" x2="524.7586206896551" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="539.5172413793103" y1="367" x2="539.5172413793103" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="554.2758620689656" y1="367" x2="554.2758620689656" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="569.0344827586207" y1="367" x2="569.0344827586207" y2="250.48061994182223" stroke="#64d7ef" stroke-width="10" />
+  <text x="569.0344827586207" y="238" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="400">21,227</text>
+  <line x1="583.7931034482758" y1="367" x2="583.7931034482758" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="598.551724137931" y1="367" x2="598.551724137931" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="613.3103448275862" y1="367" x2="613.3103448275862" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="628.0689655172414" y1="367" x2="628.0689655172414" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="642.8275862068965" y1="367" x2="642.8275862068965" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="657.5862068965517" y1="367" x2="657.5862068965517" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="672.3448275862069" y1="367" x2="672.3448275862069" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="687.1034482758621" y1="367" x2="687.1034482758621" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="701.8620689655172" y1="367" x2="701.8620689655172" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="716.6206896551724" y1="367" x2="716.6206896551724" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="731.3793103448276" y1="367" x2="731.3793103448276" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="746.1379310344828" y1="367" x2="746.1379310344828" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="760.8965517241379" y1="367" x2="760.8965517241379" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="775.6551724137931" y1="367" x2="775.6551724137931" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="790.4137931034483" y1="367" x2="790.4137931034483" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="805.1724137931035" y1="367" x2="805.1724137931035" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="819.9310344827586" y1="367" x2="819.9310344827586" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="834.6896551724138" y1="367" x2="834.6896551724138" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="849.448275862069" y1="367" x2="849.448275862069" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="864.2068965517242" y1="367" x2="864.2068965517242" y2="250.4683771570967" stroke="#64d7ef" stroke-width="10" />
+  <text x="864.2068965517242" y="238" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#64d7ef" text-anchor="middle" font-weight="400">21,247</text>
+  <line x1="878.9655172413793" y1="367" x2="878.9655172413793" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="893.7241379310345" y1="367" x2="893.7241379310345" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="908.4827586206897" y1="367" x2="908.4827586206897" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="923.2413793103449" y1="367" x2="923.2413793103449" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="938.0" y1="367" x2="938.0" y2="380.0" stroke="#ff9878" stroke-width="10" />
+  <line x1="75" y1="367" x2="945" y2="367" stroke="#f2f7f8" stroke-width="1.5" />
+  <text x="64" y="373" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#adc2cd" text-anchor="end" font-weight="400">0</text>
+  <text x="64" y="390" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#ff9878" text-anchor="end" font-weight="400">−4</text>
+  <text x="82" y="412" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">21,194</text>
+  <text x="938" y="412" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">21,252</text>
+  <text x="500" y="412" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">4 prime rows above zero, 55 other rows below</text>
+  <line x1="36" y1="438" x2="964" y2="438" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="475" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Sum with signs</text>
+  <text x="36" y="510" font-family="DejaVu Sans Mono, monospace" font-size="29" fill="#ffd074" text-anchor="start" font-weight="700">−76.59</text>
+  <text x="542" y="475" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Sum of absolute values</text>
+  <text x="542" y="510" font-family="DejaVu Sans Mono, monospace" font-size="29" fill="#ff9878" text-anchor="start" font-weight="700">363.41</text>
+</svg>
