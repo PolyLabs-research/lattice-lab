@@ -10,6 +10,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-stretches">The combined bound for prime intervals</a>
       <a href="#prime-neighbours">Neighbouring prime intervals</a>
       <a href="#prime-first">A single pair of prime intervals</a>
       <a href="#prime-paired">Why five readings suffice</a>
@@ -102,6 +103,66 @@
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-stretches">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-stretches">Can we bound the total without pairing?</h2>
+    <p>At 920², one group of prime intervals uses 143.5% of its proposed allowance.
+      Yet <a href="prime-geometry.html#stretches">all three complete groups together</a>
+      use only 34.1% of the allowance for the whole height. Which bound would we need
+      to prove the Riemann hypothesis (RH)?</p>
+    <h3>What goes into the total?</h3>
+    <p>Start with the <a href="#prime-neighbours">groups of neighbouring bands</a> at
+      <i>m</i>². For each early group, take the absolute value of its signed reading.
+      In each later group, compare the prime log densities of neighbouring bands.
+      Each comparison has a weight. A <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/StretchDefs.lean">stretch</a>
+      is a run of strictly positive or strictly negative weights. A zero ends it.</p>
+    <p>Add the weighted comparisons within each stretch. Take the absolute value of
+      each subtotal and add these to the early costs. This gives the <strong>combined cost
+      without pairing</strong>. <a href="assets/prime-geometry/stretch-pairs.svg">Adding consecutive
+      subtotals in pairs</a> before taking absolute values can only lower that cost or leave it
+      unchanged. If one stretch remains, count it on its own.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/StretchPairs.lean">Either way</a>, the cost covers
+      the absolute value of the signed sum.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/StretchCriterion.lean">The theorem
+      <code>RH_of_totalSeparateCost</code></a> proves that one constant <i>C</i> bounding the
+      combined cost by <i>C m</i> (log <i>m</i>)² for every integer <i>m</i> ≥ 2 would imply RH.
+      <strong>That uniform estimate remains open.</strong> Only the
+      <a href="#prime-neighbours">earlier signed test</a> has been proved equivalent to RH.</p>
+    <h3>What does the geometry guarantee?</h3>
+    <p>If a stretch has a negative subtotal, flip the sign of every weight in it. This
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/StretchDual.lean">turns each subtotal into its absolute value</a>.
+      Within a stretch the distance between consecutive weights stays the same. Across
+      a break, opposite signs or a zero already give the largest possible distance.
+      So <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/StretchAbel.lean">no step grows</a>. Lean uses this to
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/StretchBound.lean">bound the cost by the deviations of the bands
+      from a chosen density</a>, with no extra factor for the number of stretches.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/StretchSharp.lean">Artificial densities of 0 and 2</a>
+      can attain that last bound exactly. Any guaranteed saving would need more information
+      about the densities.</p>
+    <h3>What did the scan test?</h3>
+    <p>Counting stretches separately gave <a href="assets/prime-geometry/stretch-exceptions.csv">12 exceptions (CSV)</a>
+      to the individual allowance <i>m</i> log <i>m</i> through <i>m</i> = 65,536.
+      We chose pairing after seeing those cases. Both rules passed on the next 65,536
+      integers. Across the full scan through <i>m</i> = 131,072, the
+      <a href="assets/prime-geometry/stretch-total.svg">combined cost without pairing</a>
+      peaked at about 34.1% of <i>m</i> (log <i>m</i>)².
+      The <a href="assets/prime-geometry/stretch-peaks.csv">peak intervals (CSV)</a>
+      cover this finite range. The proofs do not depend on them.</p>
+    <h3>Replay the proofs</h3>
+    <p>Download the <a href="assets/prime-geometry/prime-geometry-stretches.zip" download>study and Lean sources (ZIP)</a>
+      and check the archive against the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/stretches-2027-01-01">release checksum</a>.
+      On Linux with Elan, Bash and Python 3, run these commands from the extracted
+      <code>prime-geometry</code> folder.</p>
+    <pre><code>cd analytic
+lake exe cache get
+lake build
+lake env lean Audit.lean
+./verify.sh</code></pre>
+    <p>Nanoda, con-ron and Lean accepted all 194 exported results. The axiom audit found only
+      <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+      See the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/analytic/README.md#pairing-consecutive-stretches">proof map</a>
+      and <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/STRETCHES.md#reproduce-and-verify">instructions for repeating the scan</a>.</p>
+  </section>
   <section class="prose" aria-labelledby="prime-neighbours">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-neighbours">Where do neighbouring prime intervals cancel?</h2>
@@ -143,7 +204,7 @@ lake exe cache get
 lake build
 lake env lean Audit.lean
 ./verify.sh</code></pre>
-    <p>Nanoda, con-ron and Lean accepted the export of 172 results. The axiom audit found only
+    <p>For this earlier release, Nanoda, con-ron and Lean accepted the export of 172 results. The axiom audit found only
       <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
       The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/analytic/README.md">proof map</a> lists the dependencies.
       To check the numbers, follow the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/neighbours-2027-01-01/NEIGHBOURS.md#reproduce-the-scan">scan instructions</a>.</p>

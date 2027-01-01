@@ -6,6 +6,7 @@
       A staircase of square differences led to a second question. Can the primes in two
       neighbouring intervals tell us how closely primes follow their predicted growth?</p>
     <div class="quick-links">
+      <a href="#stretches">Count stretches separately or in pairs</a>
       <a href="#neighbours">Follow 209 changes</a>
       <a href="#interval-overlap">Where smaller intervals overlap</a>
       <a href="#first-pair">Try the two intervals</a>
@@ -219,6 +220,77 @@
       <a href="assets/prime-geometry/neighbour-signs.csv" download>Signs</a>
       <a href="assets/prime-geometry/neighbour-examples.csv" download>Examples</a>
       <a href="assets/prime-geometry/prime-geometry-neighbours.zip" download>Full study (ZIP)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" id="pg-stretches" aria-labelledby="stretches">
+    <div class="figure-head">
+      <h2 id="stretches">What if we count each stretch separately?</h2>
+      <span class="eyebrow">One group and the whole square</span>
+    </div>
+    <p>At <i>m</i> = 654, the same two stretches we saw at 602 contribute about
+      −2,429 and +2,381. Add their sizes and the cost is 4,810. Add them first and
+      the cost is only 49. How much of this cancellation do we need?</p>
+    <p>Start a new stretch whenever the running weight changes sign or reaches zero.
+      The weights determine the split before we count any primes.
+      The group starting at <i>Q</i> = 210 has exactly two stretches at every height you can try here.</p>
+    <div id="pg-stretch-demo" hidden>
+      <div class="row pg-controls">
+        <label for="pg-stretch-m">Square root <i>m</i> <strong id="pg-stretch-root">920</strong></label>
+        <input type="range" id="pg-stretch-m" min="420" max="1096" value="920" step="1">
+        <div class="seg" role="group" aria-label="Example square roots">
+          <button type="button" data-stretch-m="602">602</button>
+          <button type="button" data-stretch-m="654">654</button>
+          <button type="button" data-stretch-m="920">920</button>
+        </div>
+      </div>
+      <div class="pg-st-subtotals">
+        <div>From 210 to <span id="pg-stretch-end"></span><strong id="pg-stretch-first"></strong></div>
+        <div>From <span id="pg-stretch-split"></span> to 418<strong id="pg-stretch-second"></strong></div>
+      </div>
+      <div class="row pg-st-mode">
+        <div class="seg" role="group" aria-label="How to count stretches in every late group">
+          <button type="button" data-stretch-mode="separate">Count separately</button>
+          <button type="button" data-stretch-mode="paired">Pair first</button>
+        </div>
+        <span class="note">The dashed line marks the proposed limit of 1.</span>
+      </div>
+      <div class="pg-st-budgets" role="status" aria-atomic="true">
+        <div class="pg-st-ratio">
+          <span>Group at 210</span><div class="pg-st-track"><div></div></div><strong id="pg-stretch-local"></strong>
+        </div>
+        <div class="pg-st-ratio">
+          <span>All complete groups</span><div class="pg-st-track"><div></div></div><strong id="pg-stretch-total"></strong>
+        </div>
+        <p class="note" id="pg-stretch-note"></p>
+      </div>
+    </div>
+    <p>For one group, divide its cost by <i>m</i> log <i>m</i>. For the whole square, add the costs
+      of all complete groups and divide by <i>m</i> (log <i>m</i>)². Early groups keep their
+      original absolute reading. In the later groups we can take the size of each subtotal
+      separately, or add consecutive pairs first. A last unpaired stretch stands alone.</p>
+    <details class="numbers" id="pg-stretch-figures">
+      <summary>Compare the same split at three heights</summary>
+      <a href="assets/prime-geometry/stretch-pairs.svg"><img class="pg-source" width="1000" height="482"
+        src="assets/prime-geometry/stretch-pairs.svg" alt="At 602 the subtotals reinforce each other. At 654 pairing cuts the ratio from 1.135 to 0.011. At 920 it falls from 1.435 to 0.250."></a>
+    </details>
+    <p><span class="badge bad">12 exceptions</span> Counting separately took the ratio above one in
+      twelve groups, all starting at 210. We chose pairing after seeing those exceptions, then
+      tested both rules on the next 65,536 values of <i>m</i>. Both passed throughout that second range.</p>
+    <p>With pairing, all <strong>1,008,821 complete groups</strong> through <i>m</i> = 131,072
+      passed the individual test. Even without pairing, the combined ratio never exceeded 0.342.
+      Its largest value was about 0.341067 at <i>m</i> = 920.</p>
+    <a href="assets/prime-geometry/stretch-total.svg"><img class="pg-source" width="1000" height="470" loading="lazy"
+      src="assets/prime-geometry/stretch-total.svg" alt="At m = 920 one group uses 143.5% of its individual allowance. The three groups together use 34.1% of the combined allowance."></a>
+    <p><span class="badge ok">Proved in Lean</span> If the combined ratio without pairing stays
+      below some fixed constant for every integer <i>m</i> ≥ 2, the Riemann hypothesis follows.
+      <strong>That bound remains open.</strong> The scan covers finitely many heights.</p>
+    <div class="quick-links">
+      <a href="proofs.html#prime-stretches">What Lean proves</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/stretches-2027-01-01/STRETCHES.md">Read the study</a>
+      <a href="assets/prime-geometry/stretch-exceptions.csv" download>Twelve exceptions</a>
+      <a href="assets/prime-geometry/stretch-peaks.csv" download>Peak intervals</a>
+      <a href="assets/prime-geometry/prime-geometry-stretches.zip" download>Full study (ZIP)</a>
     </div>
   </section>
 
@@ -1462,11 +1534,11 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-neighbours.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, 42 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/neighbours-2027-01-01">GitHub release and checksum</a>.</p>
-    <p>The <a href="proofs.html#prime-neighbours">overlap and density proof guide</a>
-      covers the 172-result audit and the scan through 65,536.</p>
+    <p><a href="assets/prime-geometry/prime-geometry-stretches.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 44 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/stretches-2027-01-01">GitHub release and checksum</a>.</p>
+    <p>The <a href="proofs.html#prime-stretches">stretch proof guide</a>
+      covers the 194-result audit and the scan through 131,072.</p>
     <p>Use <a href="proofs.html#prime-first">the proof guide</a> to replay the interval, staircase
       and reading theorems. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/first-pair-2027-01-01/FIRST-PAIR.md#reproduce-the-results">scan instructions</a>
       reproduce the finite checks through 16,384.</p>

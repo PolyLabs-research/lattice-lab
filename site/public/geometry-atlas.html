@@ -161,6 +161,11 @@
   <section class="prose" aria-labelledby="ga-primes">
     <div class="eyebrow">With Primes · Updated 1 January 2027</div>
     <h2 id="ga-primes"><a href="prime-geometry">When does a sum of primes come back?</a></h2>
+    <p><a href="prime-geometry#stretches">How much cancellation do we need?</a>
+      At 654² two stretches contribute about −2,429 and +2,381. Their sizes add up to
+      about 4,810. Add them first and the size drops below 49.
+      <a href="proofs#prime-stretches">See why a bound on the combined cost would suffice</a>
+      even if we count those stretches separately.</p>
     <p><a href="prime-geometry#interval-overlap">Can smaller intervals recover the first comparison?</a>
       At 16,384², each position left in the new sum belongs to at least 20 original intervals.
       <a href="prime-geometry#neighbours">See how neighbouring bands cancel</a> and
@@ -482,6 +487,7 @@
           <tr id="result-71"><td>Square stretches · 1 Jan</td><td><a href="prime-geometry#paired">How many readings identify two raises and two repeats?</a></td><td><span class="badge ok">proved in Lean</span> Five always suffice. <a href="proofs#prime-paired">Five are necessary</a> if each pair has smaller size at least two and its two sizes differ by at least two.</td></tr>
           <tr id="result-72"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#interval-overlap">Can we isolate the first comparison using only overlapping intervals?</a></td><td><span class="badge ok">proved in Lean</span> Combining three heights leaves a signed sum on positions through <i>m</i>²/12. Each belongs to at least two smaller copies. The recovery error is at most a constant times <i>m</i>.</td></tr>
           <tr id="result-73"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#neighbours">Can we drop the average density in later groups?</a></td><td><span class="badge ok">proved in Lean</span> Beyond the cutoff, the combined cost fits the error allowance. <a href="proofs#prime-neighbours">The bound on the remaining signed sum is equivalent to RH</a> and remains open.</td></tr>
+          <tr id="result-74"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#stretches">Does pairing consecutive stretches ever increase the cost?</a></td><td><span class="badge ok">proved in Lean</span> Pairing can only reduce the cost or leave it unchanged. A <a href="proofs#prime-stretches">uniform bound on the combined cost without pairing</a> would imply RH. The bound remains open.</td></tr>
         </tbody>
       </table>
     </div>
