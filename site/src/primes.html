@@ -39,9 +39,14 @@
   <section class="prose" aria-labelledby="primes-geometry">
     <div class="eyebrow">With Geometry atlas · Updated 1 January 2027</div>
     <h2 id="primes-geometry"><a href="prime-geometry.html">The geometry of prime sums</a></h2>
+    <p><a href="prime-geometry.html#winners">Which partition gives the longest wait?</a>
+      At 54 twos all 300 leading partitions win somewhere. At 149 pairs,
+      <a href="prime-geometry.html#types">keeping just four types of raise or repeat</a>
+      cuts the predicted wait from 31.5 quadrillion turns to 21.2 quadrillion.</p>
     <p><a href="prime-geometry.html#half">What makes a run of squares long enough?</a>
       At 64 twos, five positions suffice and six are too many.
-      <a href="prime-geometry.html#half-survey">Compare the combined periods across 702 budgets</a>.</p>
+      <a href="prime-geometry.html#half-survey">Compare the first 702 budgets</a> and
+      <a href="prime-geometry.html#cutoff">see why the rule fails at 44,404</a>.</p>
     <p>How many more pairs bring back the same formula for the longest wait?
       <a href="prime-geometry.html#periods">Compare 190 budgets</a> and see why
       <a href="prime-geometry.html#period-rule-budget">nine and ten twos</a> give such different answers.</p>
@@ -175,9 +180,12 @@
           <tr><td>Chains · 16 Dec</td><td><a href="prime-geometry.html#chains">When does one cycle cover the triangular grid?</a></td><td><span class="badge ok">proved for two pieces</span> With one spare two per link at the bottom, a test using the length of the chain and powers of 2 decides the two-piece case. It fails for three pieces at nine links, where there are seven cycles.</td></tr>
           <tr><td>Prime sums · 31 Dec</td><td><a href="prime-geometry.html#checks">How well do the predicted cycle counts match direct exchanges?</a></td><td><span class="badge ok">171 grids checked</span> The counts agreed at every positive budget through 18 disjoint pairs, covering 4,980,717 starting choices.</td></tr>
           <tr><td>Prime sums · 31 Dec</td><td><a href="prime-geometry.html#billion">How long can a return take with 100 pairs and 18 twos?</a></td><td><span class="badge ok">proved in Lean</span> The maximum is 1,190,030,047 turns. Exactly four cycles reach it.</td></tr>
-          <tr><td>Prime sums · 1 Jan</td><td><a href="prime-geometry.html#half-survey">Can we discard candidates with shorter square runs?</a></td><td><span class="badge ok">702 budgets checked</span> The combined period survives the half-length cutoff in all 702 cases. The general rule remains open.</td></tr>
+          <tr><td>Prime sums · 1 Jan</td><td><a href="prime-geometry.html#half-survey">Can we discard candidates with shorter square runs?</a></td><td><span class="badge ok">702 budgets checked</span> The combined period survives the half-length cutoff in all 702 cases. A <a href="prime-geometry.html#cutoff">later search found the first failure</a>.</td></tr>
           <tr><td>Prime sums · 31 Dec</td><td><a href="prime-geometry.html#periods">When does the winning formula repeat sooner?</a></td><td><span class="badge ok">190 budgets checked</span> Only 9, 26 and 27 have shorter periods in this range. <a href="prime-geometry.html#overlap">The two-position conjecture</a> remains open.</td></tr>
           <tr><td>Prime sums · 31 Dec</td><td><a href="prime-geometry.html#seven">With seven twos, how soon does the winner repeat?</a></td><td><span class="badge ok">proved in Lean</span> From 21 pairs the winning partition repeats every 1,100 widths. The winning partition and divisor repeat together every 2,200.</td></tr>
+          <tr><td>Prime sums · 1 Jan</td><td><a href="prime-geometry.html#cutoff">Does the half-length rule work at every budget?</a></td><td><span class="badge bad">counterexample</span> At 44,404 twos, the cutoff asks for 149 positions. The only candidate supplying the full power of three reaches 147. Discarding it divides the combined period by three.</td></tr>
+          <tr><td>Prime sums · 1 Jan</td><td><a href="prime-geometry.html#types">How many types of raise or repeat preserve the combined period?</a></td><td><span class="badge ok">written proof</span> Four suffice. Three first fail at 2,993 twos. The argument uses finite checks and awaits independent review.</td></tr>
+          <tr><td>Prime sums · 1 Jan</td><td><a href="prime-geometry.html#winners">Which leading partitions can give the longest wait?</a></td><td><span class="badge ok">113,209 candidates checked</span> All but three win at infinitely many widths through budget 190. The three that never win occur at 5 and 9 twos.</td></tr>
         </tbody>
       </table>
     </div>

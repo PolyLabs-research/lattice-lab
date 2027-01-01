@@ -1,4 +1,4 @@
-// Check the cycles from SHORT-RETURNS.md, ELIMINATION.md, GROWTH.md and QUASI.md in the browser.
+// Check the walks, period surveys and winning partitions in the browser.
 'use strict';
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
@@ -178,6 +178,7 @@ async function checkSurvey(page) {
       slider.value = i+1;
       slider.dispatchEvent(new Event('input'));
       return [text('budget-label'), text('candidates'), text('joint'), text('winning'), text('outcome'), text('geometry'),
+        document.querySelector('#pg-win-count').textContent.trim(), text('win-detail').trim(),
         document.querySelector('#pg-map [aria-pressed=true]').textContent, document.documentElement.scrollWidth <= innerWidth+1];
     });
   });
@@ -191,9 +192,14 @@ async function checkSurvey(page) {
     const geometry = !r ? "Staircase height " + k + ". One centre." :
       "Height " + k + " · " + base + " + " + r + " = " + n + ". Neighbouring centres share " +
       overlap + (overlap === 1 ? " position." : " positions.");
+    const losses = n === '5' ? 2 : n === '9' ? 1 : 0;
+    const winners = (count-losses).toLocaleString('en-GB') + ' of ' + Number(count).toLocaleString('en-GB') + ' can win';
+    const detail = actual[i][7];
+    assert.ok(detail.length > 0, 'Missing explanation at budget ' + n);
+    if (['2','5','9'].includes(n)) assert.match(detail, /tie|equal/i);
     assert.deepEqual(actual[i], [n, n + (n === '1' ? ' two' : ' twos') + ' · ' + count +
       (count === '1' ? ' candidate' : ' candidates'), joint, period,
-      removed === '1' ? 'Full period' : 'Shorter by a factor of ' + removed, geometry, n, true]);
+      removed === '1' ? 'Full period' : 'Shorter by a factor of ' + removed, geometry, winners, detail, n, true]);
   });
   await page.click('[data-example="187"]');
   assert.ok(await page.locator('#pg-combined').isHidden());
@@ -246,6 +252,49 @@ async function checkHalf(page) {
   }
 }
 
+async function checkRelease(page) {
+  for (const id of ['cutoff', 'types', 'winners', 'centres']) {
+    assert.equal(await page.locator('#' + id).count(), 1);
+    assert.ok(await page.locator('#' + id).isVisible(), id);
+  }
+  for (const name of ['cutoff', 'types', 'winners', 'winning', 'centres']) {
+    const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(img => img.decode());
+    assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
+  }
+  const zip = 'prime-geometry-centres.zip';
+  const link = page.locator('a[href$="/prime-geometry/' + zip + '"]').first();
+  const response = await page.request.get(await link.evaluate(a => a.href));
+  assert.equal(response.status(), 200);
+  const expected = require('node:fs').readFileSync(__dirname + '/public/assets/prime-geometry/' + zip);
+  assert.ok((await response.body()).equals(expected), 'Release archive differs from the local copy');
+
+  // Follow the actual explorer link, including the host's clean URL redirect.
+  const explorer = page.locator('#winners').locator('xpath=ancestor-or-self::section[1]')
+    .locator('a[href*="/prime-geometry/winners-54"]').first();
+  await page.goto(await explorer.evaluate(a => a.href));
+  assert.equal(await page.locator('#groups input[name=partition]').count(), 300);
+  const detail = () => page.evaluate(() => ['width', 'best', 'second', 'turns']
+    .map(id => document.getElementById(id).textContent));
+  assert.deepEqual(await detail(), ['149 pairs', '12', '16', '31,507,293,997,913,324']);
+  await page.click('#compare');
+  assert.deepEqual(await detail(), ['109 pairs', '4', '4', '221,389,580,948,332']);
+  await page.click('#next');
+  assert.deepEqual(await detail(), ['256 pairs', '32', '48', '13,014,696,338,979,739,643']);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+  const failed = await page.evaluate(() => {
+    const inputs = document.querySelectorAll('#groups input[name=partition]');
+    const shown = id => document.getElementById(id).textContent.replaceAll(',', '');
+    return [...inputs].filter(input => {
+      input.dispatchEvent(new Event('change'));
+      return !input.checked || shown('width') !== input.value + ' pairs' ||
+        BigInt(shown('best')) >= BigInt(shown('second')) || document.querySelector('#check[data-failed]');
+    }).map(input => input.value);
+  });
+  assert.deepEqual(failed, []);
+}
+
 async function main() {
   const browser = await chromium.launch();
   try {
@@ -273,9 +322,10 @@ async function main() {
       assert.ok((await page.textContent('#sum')).endsWith('= 163'));
       await page.click('#blocked');
       assert.ok((await page.textContent('#sum')).endsWith('= 161'));
+      await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 702 cutoffs, 190 winning periods, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 702 cutoffs, 190 periods and winner counts, 300 winning partitions, five diagrams, the release archive, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

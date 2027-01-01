@@ -174,3 +174,7 @@
   .pg-half-result { grid-template-columns:minmax(0,1fr); gap:10px; }
   .pg-half-result > div { padding:14px; }
 }
+
+.pg-win-summary { border-top:1px solid var(--line); padding-top:14px; }
+.pg-win-summary #pg-win-count { color:var(--cell); font-size:1.05rem; margin-bottom:4px; }
+#pg-survey .seg { flex-wrap:wrap; }

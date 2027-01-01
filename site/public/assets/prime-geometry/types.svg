@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">The extra unit at 2,993 twos</title>
+  <desc id="desc">At 2,992 three repeat sizes give twelve factors of three. At 2,993 a larger repeat changes 121 to 123 and costs a factor. A unit raise keeps 121 but introduces a fourth type.</desc>
+  <rect width="1000" height="620" rx="18" fill="#0c171e" />
+  <text x="40" y="54" font-family="Arial, Helvetica, sans-serif" font-size="35" fill="#f2f7f8" text-anchor="start" font-weight="700">Where can the extra unit go?</text>
+  <text x="40" y="95" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#adc2cd" text-anchor="start" font-weight="400">All three lists give the same offsets at positions 61, 75 and 76.</text>
+  <rect x="60" y="120" width="212" height="64" rx="9" fill="#163540" />
+  <text x="166" y="162" font-family="DejaVu Sans Mono, monospace" font-size="31" fill="#f2f7f8" text-anchor="middle" font-weight="700">2,187</text>
+  <rect x="394" y="120" width="212" height="64" rx="9" fill="#163540" />
+  <text x="500" y="162" font-family="DejaVu Sans Mono, monospace" font-size="31" fill="#f2f7f8" text-anchor="middle" font-weight="700">243</text>
+  <rect x="728" y="120" width="212" height="64" rx="9" fill="#163540" />
+  <text x="834" y="162" font-family="DejaVu Sans Mono, monospace" font-size="31" fill="#f2f7f8" text-anchor="middle" font-weight="700">0</text>
+  <text x="333" y="160" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#adc2cd" text-anchor="middle" font-weight="700">− 1,944</text>
+  <text x="667" y="160" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#adc2cd" text-anchor="middle" font-weight="700">− 243</text>
+  <line x1="40" y1="215" x2="960" y2="215" stroke="#314651" stroke-width="1.5" />
+  <text x="96" y="258" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Budget</text>
+  <text x="360" y="258" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Repeats</text>
+  <text x="612" y="258" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Raise</text>
+  <text x="755" y="258" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Left step at 61</text>
+  <text x="909" y="258" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">Score</text>
+  <text x="96" y="322" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">2,992</text>
+  <rect x="150" y="291" width="126" height="46" rx="7" fill="#ffd074" />
+  <text x="213" y="322" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">39 × 1</text>
+  <rect x="297" y="291" width="126" height="46" rx="7" fill="#ffd074" />
+  <text x="360" y="322" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">6 × 2</text>
+  <rect x="444" y="291" width="126" height="46" rx="7" fill="#ffd074" />
+  <text x="507" y="322" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">1 × 15</text>
+  <rect x="583" y="291" width="59" height="46" rx="7" fill="#314651" />
+  <text x="612" y="322" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">–</text>
+  <text x="755" y="322" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#64d7ef" text-anchor="middle" font-weight="700">121</text>
+  <text x="909" y="322" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#64d7ef" text-anchor="middle" font-weight="700">12</text>
+  <text x="96" y="396" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">2,993</text>
+  <rect x="150" y="365" width="126" height="46" rx="7" fill="#ffd074" />
+  <text x="213" y="396" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">39 × 1</text>
+  <rect x="297" y="365" width="126" height="46" rx="7" fill="#ffd074" />
+  <text x="360" y="396" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">6 × 2</text>
+  <rect x="444" y="365" width="126" height="46" rx="7" fill="#ff9878" />
+  <text x="507" y="396" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">1 × 16</text>
+  <rect x="583" y="365" width="59" height="46" rx="7" fill="#314651" />
+  <text x="612" y="396" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="700">–</text>
+  <text x="755" y="396" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#ff9878" text-anchor="middle" font-weight="700">123</text>
+  <text x="909" y="396" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#ff9878" text-anchor="middle" font-weight="700">11</text>
+  <text x="96" y="470" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#f2f7f8" text-anchor="middle" font-weight="700">2,993</text>
+  <rect x="150" y="439" width="126" height="46" rx="7" fill="#ffd074" />
+  <text x="213" y="470" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">39 × 1</text>
+  <rect x="297" y="439" width="126" height="46" rx="7" fill="#ffd074" />
+  <text x="360" y="470" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">6 × 2</text>
+  <rect x="444" y="439" width="126" height="46" rx="7" fill="#ffd074" />
+  <text x="507" y="470" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">1 × 15</text>
+  <rect x="583" y="439" width="59" height="46" rx="7" fill="#64d7ef" />
+  <text x="612" y="470" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">1</text>
+  <text x="755" y="470" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#64d7ef" text-anchor="middle" font-weight="700">121</text>
+  <text x="909" y="470" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#64d7ef" text-anchor="middle" font-weight="700">12</text>
+  <line x1="40" y1="505" x2="960" y2="505" stroke="#314651" stroke-width="1.5" />
+  <text x="40" y="548" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Changing 15 to 16 makes the left step divisible by three. The score falls by one.</text>
+  <text x="40" y="585" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="700">A unit raise keeps all twelve factors. It also introduces a fourth cost type.</text>
+</svg>

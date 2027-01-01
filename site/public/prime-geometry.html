@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The geometry of prime sums and their return times · PolyLabs Research</title>
-<meta name="description" content="Explore the half-length rule across 702 budgets, compare winning formulas through 190 twos and replay the Lean proofs for shifted squares.">
+<meta name="description" content="Which partitions give the longest wait? Explore 113,209 candidates, see why the half-length rule fails at 44,404 twos and replay the Lean proofs.">
 <link rel="canonical" href="https://polylabs-research.net/prime-geometry">
 <meta property="og:url" content="https://polylabs-research.net/prime-geometry">
 <meta property="og:site_name" content="PolyLabs Research">
 <meta property="og:title" content="The geometry of prime sums and their return times">
-<meta property="og:description" content="Explore the half-length rule across 702 budgets, compare winning formulas through 190 twos and replay the Lean proofs for shifted squares.">
+<meta property="og:description" content="Which partitions give the longest wait? Explore 113,209 candidates, see why the half-length rule fails at 44,404 twos and replay the Lean proofs.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,8 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
-<link rel="stylesheet" href="assets/prime-geometry.css?v=1ea8fac2d521">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "The geometry of prime sums and their return times", "description": "Explore the half-length rule across 702 budgets, compare winning formulas through 190 twos and replay the Lean proofs for shifted squares.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
+<link rel="stylesheet" href="assets/prime-geometry.css?v=8e2788b0a340">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "The geometry of prime sums and their return times", "description": "Which partitions give the longest wait? Explore 113,209 candidates, see why the half-length rule fails at 44,404 twos and replay the Lean proofs.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -84,10 +84,14 @@
       At nine twos the rule for the longest wait repeats every 360,360 pairs.
       At ten twos it takes just 720. Why the sudden drop?</p>
     <div class="quick-links">
+      <a href="#winners">Who can win?</a>
+      <a href="#cutoff">The first failure at 44,404</a>
+      <a href="#types">Why four types suffice</a>
+      <a href="#centres">Several square centres</a>
       <a href="#half">Why three offsets matter</a>
       <a href="#half-survey">Test 702 budgets</a>
       <a href="#displaced">Move the squares</a>
-      <a href="#periods">Compare 190 winners</a>
+      <a href="#periods">Compare 190 budgets</a>
       <a href="#overlap">Two shared positions</a>
       <a href="#period-rule-budget">The square differences</a>
       <a href="#seven">Compare three widths</a>
@@ -121,12 +125,15 @@
         <label for="pg-budget">Budget <strong id="pg-budget-label">9</strong></label>
         <input id="pg-budget" type="range" min="1" max="190" value="9" aria-label="Budget in twos">
         <div class="seg" role="group" aria-label="Budgets to compare">
+          <button type="button" data-example="5">5</button>
           <button type="button" data-example="9">9</button>
           <button type="button" data-example="10">10</button>
           <button type="button" data-example="25">25</button>
           <button type="button" data-example="26">26</button>
           <button type="button" data-example="27">27</button>
+          <button type="button" data-example="54">54</button>
           <button type="button" data-example="187">187</button>
+          <button type="button" data-example="189">189</button>
         </div>
       </div>
       <div class="pg-survey-layout">
@@ -141,12 +148,51 @@
           <div><span id="pg-period-caption">Winning formula</span><strong id="pg-winning"></strong></div>
           <p id="pg-geometry"></p>
           <p id="pg-reason"></p>
+          <div class="pg-win-summary">
+            <strong id="pg-win-count"></strong>
+            <span id="pg-win-detail"></span>
+          </div>
         </div>
       </div>
       <p class="note">Both periods count additional pairs. The number of turns can change even when the same formula wins.</p>
     </div>
     <p>Only <strong>9, 26 and 27</strong> have shorter repeats among the first 190 budgets.
       <a href="assets/prime-geometry/survey-190.csv" download>Download all periods and checks (CSV)</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="winners">
+    <h2 id="winners">Does every candidate get a turn at the top?</h2>
+    <p>Imagine we wanted to shorten the calculation by throwing away every candidate
+      that always loses. How much work would we save?
+      At <strong>189 twos</strong> we would still need all <strong>12,230</strong> candidates.
+      For each one we found a sequence of pair counts where it gives the longest wait.</p>
+    <p>We checked all 113,209 leading candidates across the first 190 budgets.
+      A leading candidate is a partition of the budget with as many different part sizes as possible.
+      Once there are enough pairs, a smaller divisor wins. If two divisors tie,
+      the larger polynomial wins.</p>
+    <ul>
+      <li><strong>113,203</strong> candidates can take the lead with a strictly smaller divisor.</li>
+      <li><strong>Three</strong> need the polynomial to break a tie, one each at 2, 5 and 9 twos.</li>
+      <li><strong>Three</strong> never win. At five twos they are 3 + 2 and 2 + 1 + 1 + 1.
+        At nine the excluded partition is 4 + 2 + 1 + 1 + 1.</li>
+    </ul>
+    <h3>How can a winner hide its own period?</h3>
+    <p>Try <a href="#periods">26 in the selector</a>. All 36 candidates can win,
+      yet the winning formula repeats three times as often as the full list of divisors.
+      Only one candidate needs the extra factor of three. Follow it in gold below.
+      Each step adds one third of the full period to the pair count.</p>
+    <a href="assets/prime-geometry/winning.svg"><img class="pg-source" src="assets/prime-geometry/winning.svg"
+      width="1000" height="618" alt="At 405 pairs the gold partition wins with divisor 48 against 112 throughout. At 1,259 its divisor falls from 8,748 to 2,916, while the best rival stays at 4."></a>
+    <p>At 405 pairs it wins with 62,947,539,624,988 turns. Its divisor stays put across the three columns.
+      Start at 1,259 instead and the divisor changes, but a rival wins all three times.
+      The same pattern holds wherever the extra factor matters. At 27 twos all 65 candidates
+      can win and the winning formula again drops a factor of three.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/ALL-WINNERS.md">How we checked all 190 budgets</a>
+      <a href="assets/prime-geometry/winners-54.html">Explore 300 winners at 54 twos</a>
+      <a href="proofs#prime-winners">Lean proofs and checks</a>
+      <a href="assets/prime-geometry/prime-geometry-centres.zip" download>Download the full study</a>
+    </div>
   </section>
 
   <section class="prose" aria-labelledby="half">
@@ -177,7 +223,7 @@
       <span class="eyebrow">Combined period · 702 budgets</span>
     </div>
     <p>We checked 50,461,970 candidates. Setting aside the 3,493,854 with shorter runs
-      preserved the combined period in every budget tested. This period tracks all the
+      preserved the combined period through budget 702. The first failure comes <a href="#cutoff">much later</a>. This period tracks all the
       candidates together. The <a href="#periods">separate test of which formula wins</a>
       covers the first 190 budgets.</p>
     <div id="pg-half-data" hidden data-half="[[1,1,1,0],[1,1,2,0],[2,1,1,0],[2,1,2,0],[2,1,5,0],[3,2,1,0],[3,2,2,0],[3,2,5,0],[3,2,10,0],[4,2,1,0],[4,2,2,0],[4,2,5,0],[4,2,10,0],[4,2,20,0],[5,3,1,0],[5,3,2,0],[5,3,5,0],[5,3,10,0],[5,3,20,0],[5,3,36,2],[6,3,1,0],[6,3,2,0],[6,3,5,0],[6,3,10,0],[6,3,20,0],[6,3,36,0],[6,3,65,0],[7,4,1,0],[7,4,2,0],[7,4,5,0],[7,4,10,0],[7,4,20,0],[7,4,36,1],[7,4,65,4],[7,4,110,15],[8,4,1,0],[8,4,2,0],[8,4,5,0],[8,4,10,0],[8,4,20,0],[8,4,36,0],[8,4,65,0],[8,4,110,2],[8,4,185,8],[9,5,1,0],[9,5,2,0],[9,5,5,0],[9,5,10,0],[9,5,20,0],[9,5,36,0],[9,5,65,2],[9,5,110,7],[9,5,185,22],[9,5,300,53],[10,5,1,0],[10,5,2,0],[10,5,5,0],[10,5,10,0],[10,5,20,0],[10,5,36,0],[10,5,65,0],[10,5,110,1],[10,5,185,4],[10,5,300,15],[10,5,481,40],[11,6,1,0],[11,6,2,0],[11,6,5,0],[11,6,10,0],[11,6,20,0],[11,6,36,0],[11,6,65,0],[11,6,110,3],[11,6,185,10],[11,6,300,30],[11,6,481,70],[11,6,752,150],[12,6,1,0],[12,6,2,0],[12,6,5,0],[12,6,10,0],[12,6,20,0],[12,6,36,0],[12,6,65,0],[12,6,110,0],[12,6,185,2],[12,6,300,7],[12,6,481,22],[12,6,752,57],[12,6,1165,129],[13,7,1,0],[13,7,2,0],[13,7,5,0],[13,7,10,0],[13,7,20,0],[13,7,36,0],[13,7,65,0],[13,7,110,0],[13,7,185,4],[13,7,300,13],[13,7,481,38],[13,7,752,88],[13,7,1165,187],[13,7,1770,360],[14,7,1,0],[14,7,2,0],[14,7,5,0],[14,7,10,0],[14,7,20,0],[14,7,36,0],[14,7,65,0],[14,7,110,0],[14,7,185,0],[14,7,300,3],[14,7,481,10],[14,7,752,30],[14,7,1165,74],[14,7,1770,166],[14,7,2665,332],[15,8,1,0],[15,8,2,0],[15,8,5,0],[15,8,10,0],[15,8,20,0],[15,8,36,0],[15,8,65,0],[15,8,110,0],[15,8,185,0],[15,8,300,5],[15,8,481,16],[15,8,752,46],[15,8,1165,106],[15,8,1770,225],[15,8,2665,433],[15,8,3956,800],[16,8,1,0],[16,8,2,0],[16,8,5,0],[16,8,10,0],[16,8,20,0],[16,8,36,0],[16,8,65,0],[16,8,110,0],[16,8,185,0],[16,8,300,0],[16,8,481,4],[16,8,752,13],[16,8,1165,38],[16,8,1770,92],[16,8,2665,203],[16,8,3956,405],[16,8,5822,768],[17,9,1,0],[17,9,2,0],[17,9,5,0],[17,9,10,0],[17,9,20,0],[17,9,36,0],[17,9,65,0],[17,9,110,0],[17,9,185,0],[17,9,300,0],[17,9,481,6],[17,9,752,19],[17,9,1165,54],[17,9,1770,124],[17,9,2665,263],[17,9,3956,507],[17,9,5822,938],[17,9,8470,1644],[18,9,1,0],[18,9,2,0],[18,9,5,0],[18,9,10,0],[18,9,20,0],[18,9,36,0],[18,9,65,0],[18,9,110,0],[18,9,185,0],[18,9,300,0],[18,9,481,0],[18,9,752,5],[18,9,1165,16],[18,9,1770,46],[18,9,2665,110],[18,9,3956,241],[18,9,5822,478],[18,9,8470,906],[18,9,12230,1619],[19,10,1,0],[19,10,2,0],[19,10,5,0],[19,10,10,0],[19,10,20,0],[19,10,36,0],[19,10,65,0],[19,10,110,0],[19,10,185,0],[19,10,300,0],[19,10,481,0],[19,10,752,7],[19,10,1165,22],[19,10,1770,62],[19,10,2665,142],[19,10,3956,301],[19,10,5822,581],[19,10,8470,1077],[19,10,12230,1892],[19,10,17490,3226],[20,10,1,0],[20,10,2,0],[20,10,5,0],[20,10,10,0],[20,10,20,0],[20,10,36,0],[20,10,65,0],[20,10,110,0],[20,10,185,0],[20,10,300,0],[20,10,481,0],[20,10,752,0],[20,10,1165,6],[20,10,1770,19],[20,10,2665,54],[20,10,3956,128],[20,10,5822,279],[20,10,8470,552],[20,10,12230,1044],[20,10,17490,1867],[20,10,24842,3231],[21,11,1,0],[21,11,2,0],[21,11,5,0],[21,11,10,0],[21,11,20,0],[21,11,36,0],[21,11,65,0],[21,11,110,0],[21,11,185,0],[21,11,300,0],[21,11,481,0],[21,11,752,0],[21,11,1165,8],[21,11,1770,25],[21,11,2665,70],[21,11,3956,160],[21,11,5822,339],[21,11,8470,655],[21,11,12230,1216],[21,11,17490,2141],[21,11,24842,3659],[21,11,35002,6054],[22,11,1,0],[22,11,2,0],[22,11,5,0],[22,11,10,0],[22,11,20,0],[22,11,36,0],[22,11,65,0],[22,11,110,0],[22,11,185,0],[22,11,300,0],[22,11,481,0],[22,11,752,0],[22,11,1165,0],[22,11,1770,7],[22,11,2665,22],[22,11,3956,62],[22,11,5822,146],[22,11,8470,317],[22,11,12230,626],[22,11,17490,1183],[22,11,24842,2115],[22,11,35002,3664],[22,11,49010,6130],[23,12,1,0],[23,12,2,0],[23,12,5,0],[23,12,10,0],[23,12,20,0],[23,12,36,0],[23,12,65,0],[23,12,110,0],[23,12,185,0],[23,12,300,0],[23,12,481,0],[23,12,752,0],[23,12,1165,0],[23,12,1770,9],[23,12,2665,28],[23,12,3956,78],[23,12,5822,178],[23,12,8470,377],[23,12,12230,729],[23,12,17490,1355],[23,12,24842,2390],[23,12,35002,4093],[23,12,49010,6787],[23,12,68150,10998],[24,12,1,0],[24,12,2,0],[24,12,5,0],[24,12,10,0],[24,12,20,0],[24,12,36,0],[24,12,65,0],[24,12,110,0],[24,12,185,0],[24,12,300,0],[24,12,481,0],[24,12,752,0],[24,12,1165,0],[24,12,1770,0],[24,12,2665,8],[24,12,3956,25],[24,12,5822,70],[24,12,8470,164],[24,12,12230,355],[24,12,17490,700],[24,12,24842,1322],[24,12,35002,2364],[24,12,49010,4097],[24,12,68150,6863],[24,12,94235,11222],[25,13,1,0],[25,13,2,0],[25,13,5,0],[25,13,10,0],[25,13,20,0],[25,13,36,0],[25,13,65,0],[25,13,110,0],[25,13,185,0],[25,13,300,0],[25,13,481,0],[25,13,752,0],[25,13,1165,0],[25,13,1770,0],[25,13,2665,10],[25,13,3956,31],[25,13,5822,86],[25,13,8470,196],[25,13,12230,415],[25,13,17490,803],[25,13,24842,1494],[25,13,35002,2639],[25,13,49010,4527],[25,13,68150,7521],[25,13,94235,12212],[25,13,129512,19370],[26,13,1,0],[26,13,2,0],[26,13,5,0],[26,13,10,0],[26,13,20,0],[26,13,36,0],[26,13,65,0],[26,13,110,0],[26,13,185,0],[26,13,300,0],[26,13,481,0],[26,13,752,0],[26,13,1165,0],[26,13,1770,0],[26,13,2665,0],[26,13,3956,9],[26,13,5822,28],[26,13,8470,78],[26,13,12230,182],[26,13,17490,393],[26,13,24842,774],[26,13,35002,1461],[26,13,49010,2613],[26,13,68150,4531],[26,13,94235,7596],[26,13,129512,12436],[26,13,177087,19867],[27,14,1,0],[27,14,2,0],[27,14,5,0],[27,14,10,0],[27,14,20,0],[27,14,36,0],[27,14,65,0],[27,14,110,0],[27,14,185,0],[27,14,300,0],[27,14,481,0],[27,14,752,0],[27,14,1165,0],[27,14,1770,0],[27,14,2665,0],[27,14,3956,11],[27,14,5822,34],[27,14,8470,94],[27,14,12230,214],[27,14,17490,453],[27,14,24842,877],[27,14,35002,1633],[27,14,49010,2888],[27,14,68150,4961],[27,14,94235,8255],[27,14,129512,13427],[27,14,177087,21336],[27,14,240840,33322],[28,14,1,0],[28,14,2,0],[28,14,5,0],[28,14,10,0],[28,14,20,0],[28,14,36,0],[28,14,65,0],[28,14,110,0],[28,14,185,0],[28,14,300,0],[28,14,481,0],[28,14,752,0],[28,14,1165,0],[28,14,1770,0],[28,14,2665,0],[28,14,3956,0],[28,14,5822,10],[28,14,8470,31],[28,14,12230,86],[28,14,17490,200],[28,14,24842,431],[28,14,35002,848],[28,14,49010,1600],[28,14,68150,2862],[28,14,94235,4965],[28,14,129512,8330],[28,14,177087,13650],[28,14,240840,21833],[28,14,326015,34299],[29,15,1,0],[29,15,2,0],[29,15,5,0],[29,15,10,0],[29,15,20,0],[29,15,36,0],[29,15,65,0],[29,15,110,0],[29,15,185,0],[29,15,300,0],[29,15,481,0],[29,15,752,0],[29,15,1165,0],[29,15,1770,0],[29,15,2665,0],[29,15,3956,0],[29,15,5822,12],[29,15,8470,37],[29,15,12230,102],[29,15,17490,232],[29,15,24842,491],[29,15,35002,951],[29,15,49010,1772],[29,15,68150,3137],[29,15,94235,5395],[29,15,129512,8989],[29,15,177087,14642],[29,15,240840,23303],[29,15,326015,36453],[29,15,439190,56012],[30,15,1,0],[30,15,2,0],[30,15,5,0],[30,15,10,0],[30,15,20,0],[30,15,36,0],[30,15,65,0],[30,15,110,0],[30,15,185,0],[30,15,300,0],[30,15,481,0],[30,15,752,0],[30,15,1165,0],[30,15,1770,0],[30,15,2665,0],[30,15,3956,0],[30,15,5822,0],[30,15,8470,11],[30,15,12230,34],[30,15,17490,94],[30,15,24842,218],[30,15,35002,469],[30,15,49010,922],[30,15,68150,1739],[30,15,94235,3111],[30,15,129512,5399],[30,15,177087,9064],[30,15,240840,14865],[30,15,326015,23799],[30,15,439190,37430],[30,15,589128,57791],[31,16,1,0],[31,16,2,0],[31,16,5,0],[31,16,10,0],[31,16,20,0],[31,16,36,0],[31,16,65,0],[31,16,110,0],[31,16,185,0],[31,16,300,0],[31,16,481,0],[31,16,752,0],[31,16,1165,0],[31,16,1770,0],[31,16,2665,0],[31,16,3956,0],[31,16,5822,0],[31,16,8470,13],[31,16,12230,40],[31,16,17490,110],[31,16,24842,250],[31,16,35002,529],[31,16,49010,1025],[31,16,68150,1911],[31,16,94235,3386],[31,16,129512,5829],[31,16,177087,9723],[31,16,240840,15857],[31,16,326015,25270],[31,16,439190,39585],[31,16,589128,60913],[31,16,786814,92403],[32,16,1,0],[32,16,2,0],[32,16,5,0],[32,16,10,0],[32,16,20,0],[32,16,36,0],[32,16,65,0],[32,16,110,0],[32,16,185,0],[32,16,300,0],[32,16,481,0],[32,16,752,0],[32,16,1165,0],[32,16,1770,0],[32,16,2665,0],[32,16,3956,0],[32,16,5822,0],[32,16,8470,0],[32,16,12230,12],[32,16,17490,37],[32,16,24842,102],[32,16,35002,236],[32,16,49010,507],[32,16,68150,996],[32,16,94235,1878],[32,16,129512,3360],[32,16,177087,5833],[32,16,240840,9798],[32,16,326015,16080],[32,16,439190,25766],[32,16,589128,40561],[32,16,786814,62692],[32,16,1046705,95491],[33,17,1,0],[33,17,2,0],[33,17,5,0],[33,17,10,0],[33,17,20,0],[33,17,36,0],[33,17,65,0],[33,17,110,0],[33,17,185,0],[33,17,300,0],[33,17,481,0],[33,17,752,0],[33,17,1165,0],[33,17,1770,0],[33,17,2665,0],[33,17,3956,0],[33,17,5822,0],[33,17,8470,0],[33,17,12230,14],[33,17,17490,43],[33,17,24842,118],[33,17,35002,268],[33,17,49010,567],[33,17,68150,1099],[33,17,94235,2050],[33,17,129512,3635],[33,17,177087,6263],[33,17,240840,10457],[33,17,326015,17072],[33,17,439190,27237],[33,17,589128,42717],[33,17,786814,65815],[33,17,1046705,99969],[33,17,1386930,149739],[34,17,1,0],[34,17,2,0],[34,17,5,0],[34,17,10,0],[34,17,20,0],[34,17,36,0],[34,17,65,0],[34,17,110,0],[34,17,185,0],[34,17,300,0],[34,17,481,0],[34,17,752,0],[34,17,1165,0],[34,17,1770,0],[34,17,2665,0],[34,17,3956,0],[34,17,5822,0],[34,17,8470,0],[34,17,12230,0],[34,17,17490,13],[34,17,24842,40],[34,17,35002,110],[34,17,49010,254],[34,17,68150,545],[34,17,94235,1070],[34,17,129512,2017],[34,17,177087,3609],[34,17,240840,6267],[34,17,326015,10532],[34,17,439190,17295],[34,17,589128,27733],[34,17,786814,43693],[34,17,1046705,67593],[34,17,1386930,103057],[34,17,1831065,154892],[35,18,1,0],[35,18,2,0],[35,18,5,0],[35,18,10,0],[35,18,20,0],[35,18,36,0],[35,18,65,0],[35,18,110,0],[35,18,185,0],[35,18,300,0],[35,18,481,0],[35,18,752,0],[35,18,1165,0],[35,18,1770,0],[35,18,2665,0],[35,18,3956,0],[35,18,5822,0],[35,18,8470,0],[35,18,12230,0],[35,18,17490,15],[35,18,24842,46],[35,18,35002,126],[35,18,49010,286],[35,18,68150,605],[35,18,94235,1173],[35,18,129512,2189],[35,18,177087,3884],[35,18,240840,6697],[35,18,326015,11191],[35,18,439190,18287],[35,18,589128,29204],[35,18,786814,45849],[35,18,1046705,70717],[35,18,1386930,107536],[35,18,1831065,161261],[35,18,2408658,238969],[36,18,1,0],[36,18,2,0],[36,18,5,0],[36,18,10,0],[36,18,20,0],[36,18,36,0],[36,18,65,0],[36,18,110,0],[36,18,185,0],[36,18,300,0],[36,18,481,0],[36,18,752,0],[36,18,1165,0],[36,18,1770,0],[36,18,2665,0],[36,18,3956,0],[36,18,5822,0],[36,18,8470,0],[36,18,12230,0],[36,18,17490,0],[36,18,24842,14],[36,18,35002,43],[36,18,49010,118],[36,18,68150,272],[36,18,94235,583],[36,18,129512,1144],[36,18,177087,2156],[36,18,240840,3858],[36,18,326015,6701],[36,18,439190,11266],[36,18,589128,18510],[36,18,786814,29700],[36,18,1046705,46825],[36,18,1386930,72495],[36,18,1831065,110623],[36,18,2408658,166414],[36,18,3157789,247333]]">
@@ -208,8 +254,83 @@
       </div>
     </div>
     <p><a href="assets/prime-geometry/half.csv" download>Download the 702 checks (CSV)</a>
-      · <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/HALF.md">Read the proof and open question</a>
+      · <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/HALF.md">Read the half-length argument</a>
       · <a href="proofs#prime-half">See what Lean checks</a></p>
+  </section>
+
+  <section class="prose" aria-labelledby="cutoff">
+    <h2 id="cutoff">Why does the half-length rule fail at 44,404?</h2>
+    <p>At <strong>44,404 twos</strong> only one candidate carries the full fifteenth power of three.
+      Its longest stretch covers 147 positions. The rule requires 149.
+      Even relaxing the cutoff to 148 still loses a factor of three.</p>
+    <a href="assets/prime-geometry/cutoff.svg"><img class="pg-source" src="assets/prime-geometry/cutoff.svg"
+      width="1000" height="692" loading="lazy" alt="The two lists agree on the marked distances of 59,049 and 58,806. The gap to the next offset changes from 545 to 543."></a>
+    <p>The distances between the three marked offsets agree. Look one step further.
+      The new gap of 543 is divisible by three. Skipping the two neighbours together
+      now saves an extra factor of three, so the replacement fails.</p>
+    <p>A finite search rules out an earlier failure. At 293,445 twos another example
+      loses a factor of five. We have not checked every budget between the two.
+      Both examples concern the combined period. Which changes survive in the winning
+      formula is a separate question.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/CUTOFF.md">The search and both counterexamples</a>
+      <a href="proofs#prime-cutoff">What Lean verifies</a>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="types">
+    <h2 id="types">Four types keep the period. Do they keep the winner?</h2>
+    <p>Start with a staircase such as 4 + 3 + 2 + 1. A <strong>raise</strong> of size two adds one
+      to each of the two largest sizes. A <strong>repeat</strong> of size two adds another two.
+      These count as different types. Using either operation many times still costs just
+      one type in that list.</p>
+    <p>At 8,777 twos a list using sixteen types can be replaced by one using four.
+      Both preserve the marked offsets and the power of five they require.
+      <a href="assets/prime-geometry/sparse.svg">Compare the two lists</a>.</p>
+    <h3>Why three fall short</h3>
+    <p>At 2,993 twos, three different repeat sizes are needed to keep the full power of three.
+      The extra unit must go on a raise. Spending it on a larger repeat changes a neighbouring
+      step from 121 to 123 and loses a factor of three.</p>
+    <a href="assets/prime-geometry/types.svg"><img class="pg-source" src="assets/prime-geometry/types.svg"
+      width="1000" height="620" loading="lazy" alt="A unit raise preserves the step of 121. Increasing a repeat changes the step to 123 and loses the twelfth power of three."></a>
+    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/FOUR.md">written proof</a> shows four types suffice for
+      the combined divisor period at every budget. Each prime power can come from a different candidate.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/TYPES.md">The first failure with three types</a> establishes that four is best possible.</p>
+    <h3>Two winners that need a fifth type</h3>
+    <p>To predict the longest wait we have to keep the right candidate at the right pair count.
+      At <strong>54 twos and 149 pairs</strong>, keeping four types reduces the answer from
+      31,507,293,997,913,324 turns to 21,162,455,273,182,730.
+      Both formulas still have exactly the same period.</p>
+    <a href="assets/prime-geometry/winners.svg"><img class="pg-source" src="assets/prime-geometry/winners.svg"
+      width="1000" height="680" loading="lazy" alt="Of 300 winners at 54 twos, 298 use at most four types. The two exceptions have strict wins at 149 and 256 pairs."></a>
+    <p>This is the first such failure. No fixed limit on the number of types preserves
+      the longest wait for every budget.</p>
+    <div class="quick-links">
+      <a href="assets/prime-geometry/winners-54.html">Pick any of the 300 winners</a>
+      <a href="assets/prime-geometry/winners-54.csv" download>Winning widths (CSV)</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/WINNERS.md">Why no fixed limit works</a>
+    </div>
+  </section>
+
+  <section class="prose" aria-labelledby="centres">
+    <h2 id="centres">Can several square stretches work together?</h2>
+    <p>Spend 60 extra twos on repeats of 30, 20 and 10. Compare that with repeating 20
+      three times. Each stretch follows a rule of the form “centre minus a square”.
+      The shorter list of centres is entirely contained in the longer one.
+      How can we tell the candidates apart?</p>
+    <a href="assets/prime-geometry/centres.svg"><img class="pg-source" src="assets/prime-geometry/centres.svg"
+      width="1000" height="553" loading="lazy" alt="Giving the four centres weights of 9, 4, 1 and 0 yields totals of 320 and 360 because the lengths differ."></a>
+    <p>Count how long each rule lasts. A weight for each centre gives a total of 320
+      for the first list and 360 for the second. These scores describe the geometry.
+      The proof then constructs pair counts where the divisors favour the chosen candidate.</p>
+    <p>Fix a limit on the number of repeats and use no raises. At every sufficiently
+      large staircase height, every such candidate can beat all rivals, even at the
+      last budget before the next staircase. The proof allows some extra costs too.
+      It gives no numerical starting height. The general case with large raises
+      and repeats together remains open.</p>
+    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/CENTRES.md">general argument</a> awaits independent review.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/CentrePrice.lean">Lean checks the identities for these weights</a>.
+      The choice of pair counts and the estimates in the argument are written proofs.</p>
   </section>
 
   <section class="prose" aria-labelledby="displaced">
@@ -236,8 +357,8 @@
       to protect individual periods near the end of sufficiently large staircase rows.</p>
     <p>For the half-length rule, the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/HALF.md">general argument</a>
       covers powers of two and every prime larger than the staircase height.
-      It leaves one question about smaller odd primes. When three offsets together
-      require an extra power, can a candidate with a long run always supply it?
+      For smaller odd primes, <a href="#cutoff">the example at 44,404</a> shows that three
+      offsets can require a power which all the long runs miss.
       Both written arguments await independent review.</p>
     <div class="quick-links">
       <a href="assets/prime-geometry/displaced.csv" download>Compare shifted and unshifted runs (CSV)</a>
@@ -951,10 +1072,16 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-half.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, twenty diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/half-2027-01-01">GitHub release and checksum</a>.</p>
-    <p>Extract the ZIP. Run <code>python3 periods.py 8 9 10 26 27</code> to predict five repeats.
+    <p><a href="assets/prime-geometry/prime-geometry-centres.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 26 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/centres-2027-01-01">GitHub release and checksum</a>.</p>
+    <p>Run <code>python3 winning_checks.py --example 26 19</code> in the extracted folder
+      to find a sequence of winning widths for the gold partition.
+      Run <code>python3 winning_checks.py --jobs 4</code> for all 190 budgets and
+      <code>python3 centre_checks.py</code> for the group comparisons.
+      The <a href="proofs#prime-winners">proof guide</a> separates the Lean results
+      from the finite checks and written arguments.</p>
+    <p>Run <code>python3 periods.py 8 9 10 26 27</code> to predict five repeats.
       Verify the three parts of the survey with <code>python3 loss_checks.py</code>,
       <code>python3 extension_checks.py</code> and <code>python3 range_checks.py --jobs 4</code>.
       Run <code>python3 square_core_checks.py</code>, <code>python3 overlap_checks.py</code>
@@ -976,7 +1103,7 @@
       for the general repetition theorem and the exact seven-twos proofs.
       Run <code>lake env leanchecker --fresh PeriodCheck</code> for six and ten twos
       and <code>lake env leanchecker --fresh Visibility</code> for the comparison test.
-      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/lean/README.md">proof guide</a> explains each step.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/centres-2027-01-01/lean/README.md">proof guide</a> explains each step.
       The Python and browser calculations are tested separately.</p>
     <p>See the <a href="proofs#prime-half">half-length proofs and replay commands</a>.
       For the shifted runs, use <code>python3 displaced_checks.py</code> and
@@ -1021,6 +1148,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=c513d23d2adf"></script>
-<script src="assets/js/prime-geometry.js?v=1ea8fac2d521"></script>
+<script src="assets/js/prime-geometry.js?v=8e2788b0a340"></script>
 </body>
 </html>
