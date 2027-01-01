@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="548" viewBox="0 0 1000 548" role="img" aria-labelledby="title desc">
+  <title id="title">Why the shifted stretch matters at 19 twos</title>
+  <desc id="desc">Repeating four gives offsets 33, 32, 27, 20, 11 and 0. The last five are 36 minus consecutive squares. This candidate wins before the shift by one eleventh of the combined period. Afterwards its divisor rises from 1980 to 21780 and it loses.</desc>
+  <rect width="1000" height="548" rx="18" fill="#0c171e" />
+  <text x="36" y="53" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#f2f7f8" text-anchor="start" font-weight="700">A single shifted stretch carries the extra 11</text>
+  <text x="37" y="94" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">19 twos   /   20 candidates   /   Only 5 + 4 + 4 + 3 + 2 + 1 needs a period divisible by 121.</text>
+  <line x1="37" y1="118" x2="963" y2="118" stroke="#314651" stroke-width="1.5" />
+  <text x="112" y="160" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">i = 0</text>
+  <rect x="43" y="176" width="138" height="54" rx="7" fill="#314651" />
+  <text x="112" y="214" font-family="DejaVu Sans Mono, monospace" font-size="31" fill="#f2f7f8" text-anchor="middle" font-weight="700">33</text>
+  <text x="112" y="264" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="middle" font-weight="400">Outside</text>
+  <text x="267" y="160" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">i = 1</text>
+  <rect x="198" y="176" width="138" height="54" rx="7" fill="#153843" />
+  <text x="267" y="214" font-family="DejaVu Sans Mono, monospace" font-size="31" fill="#64d7ef" text-anchor="middle" font-weight="700">32</text>
+  <text x="267" y="264" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="400">36 − 2²</text>
+  <text x="422" y="160" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">i = 2</text>
+  <rect x="353" y="176" width="138" height="54" rx="7" fill="#153843" />
+  <text x="422" y="214" font-family="DejaVu Sans Mono, monospace" font-size="31" fill="#64d7ef" text-anchor="middle" font-weight="700">27</text>
+  <text x="422" y="264" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="400">36 − 3²</text>
+  <text x="577" y="160" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">i = 3</text>
+  <rect x="508" y="176" width="138" height="54" rx="7" fill="#153843" />
+  <text x="577" y="214" font-family="DejaVu Sans Mono, monospace" font-size="31" fill="#64d7ef" text-anchor="middle" font-weight="700">20</text>
+  <text x="577" y="264" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="400">36 − 4²</text>
+  <text x="732" y="160" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">i = 4</text>
+  <rect x="663" y="176" width="138" height="54" rx="7" fill="#153843" />
+  <text x="732" y="214" font-family="DejaVu Sans Mono, monospace" font-size="31" fill="#64d7ef" text-anchor="middle" font-weight="700">11</text>
+  <text x="732" y="264" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="400">36 − 5²</text>
+  <text x="887" y="160" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">i = 5</text>
+  <rect x="818" y="176" width="138" height="54" rx="7" fill="#153843" />
+  <text x="887" y="214" font-family="DejaVu Sans Mono, monospace" font-size="31" fill="#64d7ef" text-anchor="middle" font-weight="700">0</text>
+  <text x="887" y="264" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="400">36 − 6²</text>
+  <line x1="199" y1="282" x2="956" y2="282" stroke="#64d7ef" stroke-width="3" />
+  <text x="37" y="330" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Two lowest divisors at the first width</text>
+  <text x="640" y="330" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">Before</text>
+  <text x="866" y="330" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">After adding U / 11</text>
+  <text x="37" y="380" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#64d7ef" text-anchor="start" font-weight="700">5 + 4 + 4 + 3 + 2 + 1</text>
+  <rect x="556" y="347" rx="6" width="168" height="48" fill="#64d7ef" />
+  <text x="640" y="380" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#0c171e" text-anchor="middle" font-weight="700">1,980</text>
+  <text x="866" y="380" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#f2f7f8" text-anchor="middle" font-weight="400">21,780</text>
+  <text x="37" y="437" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffd074" text-anchor="start" font-weight="700">6 + 4 + 3 + 2 + 2 + 1 + 1</text>
+  <text x="640" y="437" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#f2f7f8" text-anchor="middle" font-weight="400">2,640</text>
+  <rect x="782" y="404" rx="6" width="168" height="48" fill="#ffd074" />
+  <text x="866" y="437" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#0c171e" text-anchor="middle" font-weight="700">2,640</text>
+  <line x1="37" y1="474" x2="963" y2="474" stroke="#314651" stroke-width="1.5" />
+  <text x="37" y="518" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">The smaller divisor wins. Dropping one factor of 11 from the period changes the winner.</text>
+</svg>

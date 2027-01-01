@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="656" viewBox="0 0 1000 656" role="img" aria-labelledby="title desc">
+  <title id="title">Three offsets force a period factor of 2,187</title>
+  <desc id="desc">At budget 64, the first five entries follow 117 minus consecutive squares. The offset 108 competes with the adjacent pair 27 and 0. At widths 2,295 and 3,024 the divisor exponents at three are 11 and 10.</desc>
+  <rect width="1000" height="656" rx="18" fill="#0c171e" />
+  <text x="38" y="54" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#f2f7f8" text-anchor="start" font-weight="700">How can a list spanning 117 need a factor of 2,187?</text>
+  <text x="39" y="94" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">64 twos   /   11 offsets   /   The first five follow the rule 117 − i².</text>
+  <line x1="38" y1="119" x2="962" y2="119" stroke="#314651" stroke-width="1.5" />
+  <text x="39" y="158" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Index i</text>
+  <text x="39" y="210" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Offset</text>
+  <text x="197" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <rect x="165" y="176" rx="6" width="64" height="49" fill="#314651" />
+  <text x="197" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">117</text>
+  <text x="269" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <rect x="237" y="176" rx="6" width="64" height="49" fill="#314651" />
+  <text x="269" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">116</text>
+  <text x="341" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">2</text>
+  <rect x="309" y="176" rx="6" width="64" height="49" fill="#314651" />
+  <text x="341" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">113</text>
+  <text x="413" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">3</text>
+  <rect x="381" y="176" rx="6" width="64" height="49" fill="#64d7ef" />
+  <text x="413" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">108</text>
+  <text x="485" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">4</text>
+  <rect x="453" y="176" rx="6" width="64" height="49" fill="#314651" />
+  <text x="485" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">101</text>
+  <text x="557" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">5</text>
+  <rect x="525" y="176" rx="6" width="64" height="49" fill="#314651" />
+  <text x="557" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">83</text>
+  <text x="629" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">6</text>
+  <rect x="597" y="176" rx="6" width="64" height="49" fill="#314651" />
+  <text x="629" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">72</text>
+  <text x="701" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">7</text>
+  <rect x="669" y="176" rx="6" width="64" height="49" fill="#314651" />
+  <text x="701" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">59</text>
+  <text x="773" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">8</text>
+  <rect x="741" y="176" rx="6" width="64" height="49" fill="#314651" />
+  <text x="773" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">44</text>
+  <text x="845" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">9</text>
+  <rect x="813" y="176" rx="6" width="64" height="49" fill="#ffd074" />
+  <text x="845" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">27</text>
+  <text x="917" y="158" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">10</text>
+  <rect x="885" y="176" rx="6" width="64" height="49" fill="#ffd074" />
+  <text x="917" y="209" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#0c171e" text-anchor="middle" font-weight="700">0</text>
+  <line x1="166" y1="236" x2="516" y2="236" stroke="#64d7ef" stroke-width="3" />
+  <line x1="814" y1="236" x2="948" y2="236" stroke="#ffd074" stroke-width="3" />
+  <text x="39" y="280" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#f2f7f8" text-anchor="start" font-weight="700">How many factors of 3 divide the width minus each offset?</text>
+  <text x="39" y="326" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="start" font-weight="400">n = 2,295</text>
+  <text x="197" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">2</text>
+  <text x="269" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="341" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="413" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#64d7ef" text-anchor="middle" font-weight="700">7</text>
+  <text x="485" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="557" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="629" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">2</text>
+  <text x="701" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="773" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="845" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">4</text>
+  <text x="917" y="326" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <text x="39" y="374" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#f2f7f8" text-anchor="start" font-weight="400">n = 3,024</text>
+  <text x="197" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">2</text>
+  <text x="269" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="341" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="413" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#64d7ef" text-anchor="middle" font-weight="700">6</text>
+  <text x="485" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="557" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="629" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#f2f7f8" text-anchor="middle" font-weight="700">2</text>
+  <text x="701" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="773" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <text x="845" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">4</text>
+  <text x="917" y="374" font-family="DejaVu Sans Mono, monospace" font-size="23" fill="#ffd074" text-anchor="middle" font-weight="700">3</text>
+  <line x1="39" y1="402" x2="960" y2="402" stroke="#314651" stroke-width="1.5" />
+  <text x="39" y="445" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#64d7ef" text-anchor="start" font-weight="700">Omit 108</text>
+  <text x="458" y="445" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#ffd074" text-anchor="start" font-weight="700">Omit 27 and 0 together</text>
+  <text x="39" y="481" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Saves 7 factors, then 6.</text>
+  <text x="458" y="481" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Saves 4 + 3 = 7 at either width.</text>
+  <rect x="36" y="514" width="928" height="112" rx="10" fill="#15313c" />
+  <text x="58" y="557" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="start" font-weight="700">The divisor keeps 11 factors of 3 at the first width and 10 at the second.</text>
+  <text x="58" y="596" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="400">A shift of 729 changes the result, so the local period needs at least 3 × 729.</text>
+</svg>

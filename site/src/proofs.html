@@ -10,6 +10,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-half">Half-length rule</a>
       <a href="#prime-overlap">Shared square positions</a>
       <a href="#prime-periods">Shortest formula periods</a>
       <a href="#prime-quasi">Repeating formulas for prime sums</a>
@@ -94,6 +95,31 @@
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-half">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-half">What do the shifted squares prove?</h2>
+    <p>For each entry in a square run, take the offset and add back the shifted square.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/lean/Displaced.lean">Lean locates the result between consecutive squares</a>,
+      so its integer square root determines the shift. At <a href="prime-geometry.html#displaced">19 twos</a>,
+      the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/lean/DisplacedExample.lean">calculation over all twenty choices</a>
+      verifies the change of winner and the two minimum divisors, 1,980 and 2,640.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/lean/HalfLength.lean">HalfLength.lean</a> checks the two widths
+      in the <a href="prime-geometry.html#half">64-twos example</a> using the integer gcd.
+      For heights of at least 128, it also constructs a long run with three congruent offsets
+      for every odd modulus above the height and at most twice the height plus one,
+      provided the surplus is at least half the height.</p>
+    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/HALF.md">general half-length rule</a> remains open.
+      The <a href="prime-geometry.html#half-survey">702-budget test</a> uses C++ and Python.
+      The period deductions and the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/DISPLACED.md">argument for large repeats</a>
+      are written proofs awaiting independent review.</p>
+    <p>Extract the <a href="assets/prime-geometry/prime-geometry-half.zip" download>complete project</a>.
+      In its <code>lean</code> directory run <code>lake build</code>,
+      <code>lake env leanchecker --fresh DisplacedExample</code> and
+      <code>lake env leanchecker --fresh HalfLength</code>.
+      From the project root run <code>python3 half_checks.py --full --jobs 4</code>
+      with a C++17 compiler to replay the full survey.</p>
+  </section>
+
   <section class="prose" aria-labelledby="prime-overlap">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-overlap">How much square geometry survives?</h2>

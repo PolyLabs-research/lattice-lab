@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "The geometry of prime sums and their return times",
-        "Explore 190 prime-pair budgets. See why the winning formula repeats sooner at 9, 26 and 27 twos. Compare the square patterns and replay the Lean proofs.",
+        "Explore the half-length rule across 702 budgets, compare winning formulas through 190 twos and replay the Lean proofs for shifted squares.",
         "geometry-atlas",
     ),
     "geometric-computation": (
@@ -774,6 +774,12 @@ def build(page: str, html_links: bool = False) -> str:
             writer.writerows(rows)
         survey = [[r[k] for k in ("candidates", "joint", "period", "removed")] for r in rows]
         body = body.replace("SURVEY_ROWS", html.escape(json.dumps(survey, separators=(",", ":"))))
+        with (geometry / "half.csv").open(newline="") as stream:
+            half = list(csv.DictReader(stream))
+        if [int(r["budget"]) for r in half] != list(range(1, 703)):
+            raise ValueError("Expected the 702 half-length checks in order")
+        counts = [[int(r[k]) for k in ("height", "minimum_run", "candidates", "discarded")] for r in half]
+        body = body.replace("HALF_ROWS", json.dumps(counts, separators=(",", ":")))
     if page == "research":
         body = fill_record(body)
     if page == "experiments":

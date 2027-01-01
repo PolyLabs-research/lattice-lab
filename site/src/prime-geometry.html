@@ -1,13 +1,16 @@
 <main class="wrap gutter">
   <header class="prose">
-    <div class="eyebrow">Geometry atlas × Primes · Updated <time datetime="2026-12-31">31 December 2026</time></div>
+    <div class="eyebrow">Geometry atlas × Primes · Updated <time datetime="2027-01-01">1 January 2027</time></div>
     <h1>When does a sum of primes come back?</h1>
     <p class="lede">Trade a prime for a smaller prime and a two. Spend that two to raise another prime.
       The sum stays fixed. How many turns until every choice returns to its starting place?
       At nine twos the rule for the longest wait repeats every 360,360 pairs.
       At ten twos it takes just 720. Why the sudden drop?</p>
     <div class="quick-links">
-      <a href="#periods">Try 190 budgets</a>
+      <a href="#half">Why three offsets matter</a>
+      <a href="#half-survey">Test 702 budgets</a>
+      <a href="#displaced">Move the squares</a>
+      <a href="#periods">Compare 190 winners</a>
       <a href="#overlap">Two shared positions</a>
       <a href="#period-rule-budget">The square differences</a>
       <a href="#seven">Compare three widths</a>
@@ -67,6 +70,103 @@
     </div>
     <p>Only <strong>9, 26 and 27</strong> have shorter repeats among the first 190 budgets.
       <a href="assets/prime-geometry/survey-190.csv" download>Download all periods and checks (CSV)</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="half">
+    <h2 id="half">Can we keep just the long square stretches?</h2>
+    <p>At 64 twos there are 300 ways to build a candidate formula.
+      Each uses eleven numbers called offsets. A run of squares means that
+      these numbers come from subtracting consecutive squares from a fixed number.
+      The first five offsets below are 117 minus 0, 1, 4, 9 and 16.</p>
+    <p>Try keeping only the candidates with a run covering at least half
+      their offsets, rounded down. Five out of eleven will do here.
+      Both candidates that supply the full factor of <strong>2,187</strong>
+      have a longest run of exactly five. Ask for six, and a factor of three disappears.</p>
+    <a href="assets/prime-geometry/half.svg"><img class="pg-source" src="assets/prime-geometry/half.svg"
+      width="1000" height="656" loading="lazy" alt="Offset 108 saves seven factors of three at 2,295 pairs and six at 3,024. The adjacent offsets 27 and 0 together save seven at either width."></a>
+    <h3>How can three offsets do that?</h3>
+    <p>Subtract each offset from the number of pairs. For this example, count the
+      factors of three in each answer. We can leave out two neighbours.
+      At 2,295 pairs, leaving out 108 and its neighbour saves seven factors.
+      Leaving out 27 and 0 saves four plus three, also seven.
+      After adding 729 pairs only the second choice still saves seven.
+      The divisor keeps ten factors instead of eleven. That change rules out
+      729 as a repeat for the powers of three. The next possible power is 2,187.</p>
+  </section>
+
+  <section class="figure pg-compare" id="pg-half" aria-labelledby="half-survey">
+    <div class="figure-head">
+      <h2 id="half-survey">How many candidates can we set aside?</h2>
+      <span class="eyebrow">Combined period · 702 budgets</span>
+    </div>
+    <p>We checked 50,461,970 candidates. Setting aside the 3,493,854 with shorter runs
+      preserved the combined period in every budget tested. This period tracks all the
+      candidates together. The <a href="#periods">separate test of which formula wins</a>
+      covers the first 190 budgets.</p>
+    <div id="pg-half-data" hidden data-half="HALF_ROWS">
+      <div class="pg-controls row">
+        <label for="pg-half-budget">Budget <strong id="pg-half-label">64</strong></label>
+        <input type="range" id="pg-half-budget" min="1" max="702" value="64" aria-label="Half-length test budget in twos">
+        <div class="seg" role="group" aria-label="Half-length examples">
+          <button type="button" data-half-budget="19">19</button>
+          <button type="button" data-half-budget="64">64</button>
+          <button type="button" data-half-budget="65">65</button>
+          <button type="button" data-half-budget="187">187</button>
+          <button type="button" data-half-budget="702">702</button>
+        </div>
+      </div>
+      <div class="pg-half-result" role="status" aria-atomic="true">
+        <div>
+          <div class="eyebrow">Minimum run</div>
+          <strong id="pg-half-run"></strong>
+          <div id="pg-half-track" aria-hidden="true"></div>
+          <p class="note">Count consecutive positions. Allow the first square to move.</p>
+        </div>
+        <div>
+          <div class="eyebrow">Candidates retained</div>
+          <strong id="pg-half-kept"></strong>
+          <div class="pg-half-bar" aria-hidden="true"><div id="pg-half-fill"></div></div>
+          <p id="pg-half-summary" class="note"></p>
+        </div>
+      </div>
+    </div>
+    <p><a href="assets/prime-geometry/half.csv" download>Download the 702 checks (CSV)</a>
+      · <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/HALF.md">Read the proof and open question</a>
+      · <a href="proofs.html#prime-half">See what Lean checks</a></p>
+  </section>
+
+  <section class="prose" aria-labelledby="displaced">
+    <h2 id="displaced">Why does shifting the squares matter?</h2>
+    <p>At 19 twos, one candidate needs a period divisible by 121.
+      Its offsets are 33, 32, 27, 20, 11 and 0. Start counting squares
+      at the usual index and only two entries line up. Shift along one place
+      and the last five are 36 minus the squares of 2, 3, 4, 5 and 6.</p>
+    <a href="assets/prime-geometry/displaced-19.svg"><img class="pg-source" src="assets/prime-geometry/displaced-19.svg"
+      width="1000" height="548" loading="lazy" alt="At 19 twos, repeating four gives a shifted run of five. Adding one eleventh of the combined period changes the winning divisor from 1,980 to 2,640."></a>
+    <p>The smaller divisor wins. In this example, adding one eleventh of the combined
+      period changes which partition wins. Dropping the shifted run would have hidden the change.</p>
+    <h3>A way to favour one candidate</h3>
+    <p>At 117 twos, compare two choices. Repeating 12 gives thirteen offsets
+      of the form 225 minus a square. If the pair count leaves remainder 10 on
+      division by 17, none of these offsets can match it. Repeating 10 and 2
+      instead gives two matches three places apart. Skipping two neighbours
+      always leaves a factor of 17 in the second divisor.</p>
+    <a href="assets/prime-geometry/displaced.svg"><img class="pg-source" src="assets/prime-geometry/displaced.svg"
+      width="1000" height="624" loading="lazy" alt="At 117 twos, repeating 12 gives no matches. Repeating 10 and 2 gives matches at offsets 180 and 129."></a>
+    <p>We can read the shift from the number we subtract the squares from.
+      Counting how often each such number appears recovers the original partition.
+      A <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/DISPLACED.md">written proof</a> uses long shifted runs
+      to protect individual periods near the end of sufficiently large staircase rows.</p>
+    <p>For the half-length rule, the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/HALF.md">general argument</a>
+      covers powers of two and every prime larger than the staircase height.
+      It leaves one question about smaller odd primes. When three offsets together
+      require an extra power, can a candidate with a long run always supply it?
+      Both written arguments await independent review.</p>
+    <div class="quick-links">
+      <a href="assets/prime-geometry/displaced.csv" download>Compare shifted and unshifted runs (CSV)</a>
+      <a href="proofs.html#prime-half">Lean proofs and replay commands</a>
+      <a href="assets/prime-geometry/prime-geometry-half.zip" download>Download the research package</a>
+    </div>
   </section>
 
   <section class="prose" aria-labelledby="overlap">
@@ -774,9 +874,9 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-range.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, seventeen diagrams, survey, Python calculators, Lean proofs and independent C++ simulation.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/range-2026-12-31">GitHub release and checksum</a>.</p>
+    <p><a href="assets/prime-geometry/prime-geometry-half.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, twenty diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/half-2027-01-01">GitHub release and checksum</a>.</p>
     <p>Extract the ZIP. Run <code>python3 periods.py 8 9 10 26 27</code> to predict five repeats.
       Verify the three parts of the survey with <code>python3 loss_checks.py</code>,
       <code>python3 extension_checks.py</code> and <code>python3 range_checks.py --jobs 4</code>.
@@ -799,10 +899,13 @@
       for the general repetition theorem and the exact seven-twos proofs.
       Run <code>lake env leanchecker --fresh PeriodCheck</code> for six and ten twos
       and <code>lake env leanchecker --fresh Visibility</code> for the comparison test.
-      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/range-2026-12-31/lean/README.md">proof guide</a> explains each step.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/half-2027-01-01/lean/README.md">proof guide</a> explains each step.
       The Python and browser calculations are tested separately.</p>
-    <p>See the <a href="proofs.html#prime-overlap">overlap proofs and replay commands</a> for the latest results.</p>
+    <p>See the <a href="proofs.html#prime-half">half-length proofs and replay commands</a>.
+      For the shifted runs, use <code>python3 displaced_checks.py</code> and
+      <code>python3 displaced_survey.py --jobs 4</code>.</p>
     <h3>Earlier checks</h3>
+    <p><a href="assets/prime-geometry/prime-geometry-range.zip" download>Download the earlier 190-budget overlap package (ZIP)</a>.</p>
     <p><a href="assets/prime-geometry/prime-geometry-periods.zip" download>Download the original 105-budget package (ZIP)</a>.</p>
     <p><a href="assets/prime-geometry/prime-geometry-quasi.zip" download>Download the repeating formulas package (ZIP)</a>.</p>
     <p><a href="assets/prime-geometry/prime-geometry-growth.zip" download>Download the growth package (ZIP)</a>.</p>

@@ -154,3 +154,23 @@
   .pg-survey-result div strong { font-size:.94rem; }
   #pg-survey .pg-controls { justify-content:center; }
 }
+
+/* The 702-budget shape test is independent of the winning period. */
+#pg-half-data:not([hidden]) { display:grid; gap:18px; margin-block:20px; }
+#pg-half-data .pg-controls { gap:16px; font:500 .94rem var(--mono); }
+#pg-half-budget { flex:1 1 160px; }
+.pg-half-result { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.pg-half-result > div { background:var(--paper); padding:20px; border-radius:10px; }
+.pg-half-result strong { display:block; margin-top:6px; font:500 clamp(1.32rem,2.5vw,1.85rem)/1.2 var(--serif); }
+#pg-half-track, .pg-half-bar { height:16px; display:flex; gap:2px; margin-block:16px; }
+#pg-half-track span { flex:1; border:1px solid var(--muted); border-radius:2px; }
+#pg-half-track .pg-needed { border-color:var(--cell); background:var(--cell); }
+.pg-half-bar { background:var(--gold); border-radius:3px; overflow:hidden; }
+#pg-half-fill { background:var(--cell); }
+@media(max-width:780px) {
+  #pg-half-budget { order:3; flex-basis:100%; }
+  #pg-half-data .pg-controls { gap:10px; justify-content:center; }
+  #pg-half-data .seg button { padding:6px 9px; }
+  .pg-half-result { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .pg-half-result > div { padding:14px; }
+}
