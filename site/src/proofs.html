@@ -10,6 +10,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-double">Two raises and a repeat</a>
       <a href="#prime-mixed">One raise and one repeat</a>
       <a href="#prime-winners">Winning partitions</a>
       <a href="#prime-cutoff">Where the cutoff fails</a>
@@ -98,6 +99,33 @@
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-double">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-double">Can two primes pick out one split in a hundred?</h2>
+    <p>At <a href="prime-geometry.html#double">252 twos</a> the staircase from 21 down to one costs 231 twos.
+      Use the 21 left over to raise the five largest sizes by one, then the eleven largest by one.
+      Add a second copy of five. How can we tell this split apart from the other 99?</p>
+    <p>At the chosen pair count, nine splits have a divisor that avoids 5 and 26 have one that avoids 7.
+      Just one avoids both.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/double-2027-01-01/lean/DoubleExample.lean">DoubleExample.lean</a> checks all 100 splits,
+      including the winning divisor of 4,096 and the next smallest of 140,800.</p>
+    <p>Across all 35,002 leading partitions, 1,179 divisors avoid both primes.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/double-2027-01-01/double_checks.py">An integer comparison</a> confirms that 4,096 still wins.
+      The closest rival has divisor 16,384. The same checker verifies 634 winning splits
+      across six budgets from 209 to 324 twos, each at its own pair count.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/double-2027-01-01/lean/DoubleRaise.lean">DoubleRaise.lean</a>
+      proves how the four stretches of squares identify the two raises and the repeat.
+      When the raises are equal, the second stretch disappears. The end of the first stretch
+      gives the missing clue. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/double-2027-01-01/DOUBLE.md">general argument</a>
+      applies at sufficiently large heights when all three costs are at least a fixed positive
+      fraction of the height. The estimates are outside Lean and await independent review.</p>
+    <p>Extract the <a href="assets/prime-geometry/prime-geometry-double.zip" download>research package</a>.
+      In <code>lean/</code> run <code>lake build</code>, <code>lake env leanchecker --fresh DoubleRaise</code>
+      and <code>lake env leanchecker --fresh DoubleExample</code>. At the project root run
+      <code>python3 double_checks.py --example</code> for 252 twos or
+      <code>python3 double_checks.py --jobs 4</code> for all comparisons.</p>
+  </section>
+
   <section class="prose" aria-labelledby="prime-mixed">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
     <h2 id="prime-mixed">Why can a split of nine and nine win?</h2>

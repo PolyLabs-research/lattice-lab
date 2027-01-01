@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "The geometry of prime sums and their return times",
-        "See why splitting 18 extra twos equally can beat 12,229 rivals. Compare winning partitions, explore square patterns and replay the Lean proofs.",
+        "Which of 100 splits avoids both 5 and 7? Explore the two raises and one repeat at 252 twos, compare the longest waits and replay the Lean proofs.",
         "geometry-atlas",
     ),
     "geometric-computation": (

@@ -677,3 +677,111 @@
   show();
   area.hidden = false;
 })();
+
+// DOUBLE.md. Evaluate all 100 full divisors at one certified pair count.
+(() => {
+  const get = id => document.getElementById('pg-double-' + id);
+  const demo = get('demo');
+  if (!demo) return;
+  const n = BigInt(get('width').textContent);
+  const grid = get('grid');
+  const filters = demo.querySelectorAll('[data-avoid]');
+  const marks = {1:'★', 5:'●', 7:'◆', 35:'■'};
+  const description = {
+    1:'Neither 5 nor 7 divides this number.',
+    5:'5 divides this number, but 7 does not.',
+    7:'7 divides this number, but 5 does not.',
+    35:'Both 5 and 7 divide this number.'
+  };
+
+  function gcd(a, b) {
+    while (b) [a, b] = [b, a % b];
+    return a;
+  }
+
+  function divisor(a, b, d) {
+    // At position i each active raise contributes twice its size minus one.
+    const terms = Array.from({length:22}, (_, i) => {
+      const offset = 441 - i*i + (i < a ? 2*a-1 : 0) + (i < b ? 2*b-1 : 0) + 2*Math.min(d, 21-i);
+      return n - BigInt(offset);
+    });
+    // Start by omitting the first term. Each extension either keeps the
+    // new term or omits the last pair, weighted by the gap in part sizes.
+    let value = 1n, product = 1n;
+    for (let i = 1; i <= 21; ++i) {
+      const gap = 1 + Number(i === a) + Number(i === b);
+      value = gcd(value * terms[i], BigInt(gap) * product);
+      product *= terms[i-1];
+    }
+    return value;
+  }
+
+  const splits = [];
+  for (let a = 1; a <= 10; ++a) {
+    for (let b = a; a+b < 21; ++b) {
+      const d = 21-a-b;
+      const value = divisor(a, b, d);
+      splits.push({a, b, d, value, factor:Number(gcd(value, 35n))});
+    }
+  }
+  splits.sort((x, y) => x.value < y.value ? -1 : x.value > y.value ? 1 : 0);
+
+  let selected = 0, avoid = 1;
+  function inspect(index) {
+    buttons[selected].setAttribute('aria-pressed', 'false');
+    buttons[selected].tabIndex = -1;
+    selected = index;
+    const button = buttons[index];
+    button.setAttribute('aria-pressed', 'true');
+    button.tabIndex = 0;
+    const {a, b, d, value, factor} = splits[index];
+    get('a').textContent = a;
+    get('b').textContent = b;
+    get('d').textContent = d;
+    get('value').textContent = value.toLocaleString('en-GB');
+    const result = avoid === 1 ? '' : button.hasAttribute('data-rejected') ? 'Excluded. ' : 'Kept. ';
+    get('reason').textContent = result + description[factor];
+  }
+
+  const buttons = splits.map(({a, b, d, factor}, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.factor = factor;
+    button.title = 'Raises ' + a + ' and ' + b + ', repeat ' + d;
+    button.tabIndex = -1;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => inspect(i));
+    button.addEventListener('keydown', event => {
+      const next = {ArrowLeft:i-1, ArrowRight:i+1, ArrowUp:i-10, ArrowDown:i+10,
+        Home:0, End:buttons.length-1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      if (buttons[next]) {
+        inspect(next);
+        buttons[next].focus();
+      }
+    });
+    grid.append(button);
+    return button;
+  });
+
+  function filter(test) {
+    avoid = test;
+    let kept = 0;
+    buttons.forEach((button, i) => {
+      const {value, factor} = splits[i];
+      const rejected = gcd(value, BigInt(test)) !== 1n;
+      if (!rejected) ++kept;
+      button.toggleAttribute('data-rejected', rejected);
+      button.textContent = rejected ? '×' : marks[factor];
+      button.setAttribute('aria-label', button.title + (rejected ? '. Excluded.' : '. Kept.'));
+    });
+    filters.forEach(btn => btn.setAttribute('aria-pressed', Number(btn.dataset.avoid) === test));
+    get('count').textContent = kept + ' of 100 kept';
+    inspect(buttons[selected].hasAttribute('data-rejected') ?
+      buttons.findIndex(btn => !btn.hasAttribute('data-rejected')) : selected);
+  }
+  filters.forEach(btn => btn.addEventListener('click', () => filter(Number(btn.dataset.avoid))));
+  filter(1);
+  demo.hidden = false;
+})();

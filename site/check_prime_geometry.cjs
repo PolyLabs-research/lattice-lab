@@ -254,11 +254,9 @@ async function checkHalf(page) {
 
 // Rebuild each partition from the staircase and derive offsets from the
 // part sizes. The omission products give the gcd without a period table.
-function mixedRow(a) {
-  const n = 149826367704096962041731198043184299807584366365337674n;
-  const sizes = Array.from({length: 18}, (_, i) => 18-i + Number(i < a));
-  const parts = sizes.concat(18-a);
-  sizes.push(0);
+function divisorData(n, sizes, repeat) {
+  const parts = sizes.concat(repeat);
+  sizes = sizes.concat(0);
   const factors = sizes.map(s => n - BigInt(2*parts.reduce((sum, x) => sum + Math.min(s,x), 0) - s));
   const product = factors.reduce((acc, x) => acc*x, 1n);
   let divisor = product / factors[0];
@@ -266,6 +264,13 @@ function mixedRow(a) {
     let other = BigInt(sizes[i]-sizes[i+1]) * product / (factors[i]*factors[i+1]);
     while (other) [divisor, other] = [other, divisor % other];
   }
+  return {factors, divisor};
+}
+
+function mixedRow(a) {
+  const n = 149826367704096962041731198043184299807584366365337674n;
+  const sizes = Array.from({length: 18}, (_, i) => 18-i + Number(i < a));
+  const {factors, divisor} = divisorData(n, sizes, 18-a);
   const hits = p => String(factors.filter(x => x % p === 0n).length);
   return [divisor.toLocaleString('en-GB'), hits(11n), hits(23n)];
 }
@@ -288,23 +293,86 @@ async function checkMixed(page) {
   states.values.forEach((shown, i) => assert.deepEqual(shown, [...mixedRow(i+1), true], 'Raise ' + (i+1)));
 }
 
+async function checkDouble(page) {
+  const n = 2320723323423534803333591786517719908334n;
+  assert.equal(await page.textContent('#pg-double-width'), String(n));
+  assert.equal(n % 35n, 19n);
+  const rows = [];
+  for (let a = 1; a <= 10; ++a) {
+    for (let b = a; a+b < 21; ++b) {
+      const d = 21-a-b;
+      const sizes = Array.from({length:21}, (_, i) => 21-i + Number(i < a) + Number(i < b));
+      const {divisor} = divisorData(n, sizes, d);
+      const factor = (divisor % 5n ? 1 : 5) * (divisor % 7n ? 1 : 7);
+      rows.push({a, b, d, divisor, factor});
+    }
+  }
+  rows.sort((x,y) => x.divisor > y.divisor ? 1 : x.divisor < y.divisor ? -1 : 0);
+  assert.equal(rows.length, 100);
+  assert.deepEqual(rows.slice(0,2).map(r => r.divisor), [4096n, 140800n]);
+  const grid = page.locator('#pg-double-grid');
+  const cells = grid.locator('button');
+  assert.equal(await cells.count(), 100);
+  assert.equal(await page.textContent('#pg-double-count'), '100 of 100 kept');
+  const actual = await cells.evaluateAll(buttons => buttons.map(button => {
+    button.click();
+    return ['a','b','d','value'].map(id => document.getElementById('pg-double-' + id).textContent)
+      .concat(button.dataset.factor, button.getAttribute('aria-pressed'));
+  }));
+  assert.deepEqual(actual, rows.map(({a,b,d,divisor,factor}) => [
+    String(a), String(b), String(d), divisor.toLocaleString('en-GB'), String(factor), 'true'
+  ]));
+  for (const [test, count] of [[5,9],[7,26],[35,1],[1,100]]) {
+    const filter = page.locator('#pg-double-demo [data-avoid="' + test + '"]');
+    await filter.click();
+    assert.equal(await filter.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.textContent('#pg-double-count'), count + ' of 100 kept');
+    const visible = await cells.evaluateAll(buttons => buttons.map(b => b.textContent));
+    const symbols = {1:'★', 5:'●', 7:'◆', 35:'■'};
+    assert.deepEqual(visible, rows.map(({factor}) =>
+      [5,7].some(p => test % p === 0 && factor % p === 0) ? '×' : symbols[factor]));
+    if (test === 35) {
+      assert.equal(await page.textContent('#pg-double-value'), '4,096');
+      await cells.nth(1).click();
+      assert.match(await page.textContent('#pg-double-reason'), /^Excluded/);
+      await cells.first().click();
+      assert.match(await page.textContent('#pg-double-reason'), /^Kept/);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+  }
+  await cells.first().focus();
+  for (const [key,i] of [['ArrowRight',1],['ArrowDown',11],['ArrowLeft',10],
+                         ['ArrowUp',0],['End',99],['Home',0]]) {
+    await page.keyboard.press(key);
+    assert.equal(await cells.nth(i).getAttribute('aria-pressed'), 'true');
+    assert.ok(await cells.nth(i).evaluate(b => b === document.activeElement));
+    assert.equal(await grid.locator('button[tabindex="0"]').count(), 1);
+  }
+  const summary = page.locator('#pg-double summary');
+  await summary.click();
+  assert.ok(await page.locator('#pg-double-width').isVisible());
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+  await summary.click();
+}
+
 async function checkRelease(page) {
-  for (const id of ['cutoff', 'types', 'winners', 'centres', 'mixed']) {
+  for (const id of ['cutoff', 'types', 'winners', 'centres', 'mixed', 'double']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['cutoff', 'types', 'winners', 'winning', 'centres', 'mixed']) {
+  for (const name of ['cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  const zip = 'prime-geometry-mixed.zip';
-  const link = page.locator('a[href$="/prime-geometry/' + zip + '"]').first();
-  const response = await page.request.get(await link.evaluate(a => a.href));
-  assert.equal(response.status(), 200);
-  const expected = require('node:fs').readFileSync(__dirname + '/public/assets/prime-geometry/' + zip);
-  assert.ok((await response.body()).equals(expected), 'Release archive differs from the local copy');
+  for (const name of ['prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
+    const link = page.locator('a[href$="/prime-geometry/' + name + '"]').first();
+    const response = await page.request.get(await link.evaluate(a => a.href));
+    assert.equal(response.status(), 200);
+    const expected = require('node:fs').readFileSync(__dirname + '/public/assets/prime-geometry/' + name);
+    assert.ok((await response.body()).equals(expected), name + ' differs from the local copy');
+  }
 
   // Follow the actual explorer link, including the host's clean URL redirect.
   const explorer = page.locator('#winners').locator('xpath=ancestor-or-self::section[1]')
@@ -341,6 +409,7 @@ async function main() {
       await page.goto(origin + '/prime-geometry');
       await checkSurvey(page);
       await checkHalf(page);
+      await checkDouble(page);
       await checkMixed(page);
       await checkSeven(page);
       await checkGrowth(page);
@@ -362,7 +431,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 702 cutoffs, 190 periods and winner counts, 17 mixed splits, 300 winning partitions, six diagrams, the release archive, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 702 cutoffs, 190 periods and winner counts, 100 two-raise splits, 17 mixed splits, 300 winning partitions, seven diagrams, both release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();
