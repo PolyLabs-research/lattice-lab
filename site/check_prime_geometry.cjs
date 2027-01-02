@@ -736,18 +736,43 @@ async function checkReversal(page) {
   }
 }
 
+async function checkNested(page) {
+  await page.locator('#pg-nest-demo').waitFor({timeout: 6000});
+  const csv = require('node:fs').readFileSync(__dirname + '/public/assets/prime-geometry/nest-costs.csv', 'utf8');
+  const [header, ...rows] = csv.trim().split(/\r?\n/);
+  const cols = header.split(',');
+  assert.equal(rows.length, 12);
+  for (const row of rows) {
+    const cells = row.split(',');
+    const [m, kind, cut] = cells;
+    for (const [key, value] of Object.entries({m, kind, cut})) {
+      const button = page.locator('[data-nest-' + key + '="' + value + '"]');
+      await button.click();
+      assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    }
+    const shown = await page.locator('.pg-nest-plot strong').allTextContents();
+    const scale = 100/(Number(m) * Math.log(Number(m))**2 * 1e9);
+    for (const [i, key] of ['separate','grouped','depth','terminal'].entries()) {
+      for (const end of ['_lo','_hi']) {
+        assert.equal(shown[i], (Number(cells[cols.indexOf(key + end)]) * scale).toFixed(2) + '%');
+      }
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+  }
+}
+
 async function checkRelease(page) {
-  for (const id of ['class-endpoints', 'common', 'upper', 'front', 'reversal', 'reversal-rows', 'shift-band', 'shift', 'combined', 'stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
+  for (const id of ['repeat-endpoints', 'surviving-class', 'nested-intervals', 'class-endpoints', 'common', 'upper', 'front', 'reversal', 'reversal-rows', 'shift-band', 'shift', 'combined', 'stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['class-endpoint', 'common-shifts', 'upper-pairs', 'front-interval', 'reversal-rows', 'shift-window', 'combined-cut', 'stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
+  for (const name of ['repeat-endpoints', 'nest-class', 'nest-shells', 'class-endpoint', 'common-shifts', 'upper-pairs', 'front-interval', 'reversal-rows', 'shift-window', 'combined-cut', 'stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  for (const name of ['prime-geometry-class.zip', 'class-endpoint.csv', 'prime-geometry-common.zip', 'common-half.csv', 'common-trace.csv', 'upper-examples.csv', 'upper-spans.csv', 'prime-geometry-reversal.zip', 'front-examples.csv', 'mix-examples.csv', 'mix-trace.csv', 'mix-reversals.svg', 'reversal-examples.csv', 'prime-geometry-shift.zip', 'shift-examples.csv', 'combined-scan.csv', 'prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
+  for (const name of ['prime-geometry-nest.zip', 'repeat-endpoints.csv', 'nest-samples.csv', 'nest-costs.csv', 'prime-geometry-class.zip', 'class-endpoint.csv', 'prime-geometry-common.zip', 'common-half.csv', 'common-trace.csv', 'upper-examples.csv', 'upper-spans.csv', 'prime-geometry-reversal.zip', 'front-examples.csv', 'mix-examples.csv', 'mix-trace.csv', 'mix-reversals.svg', 'reversal-examples.csv', 'prime-geometry-shift.zip', 'shift-examples.csv', 'combined-scan.csv', 'prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
     const link = page.locator('a[href$="/prime-geometry/' + name + '"]').first();
     const response = await page.request.get(await link.evaluate(a => a.href));
     assert.equal(response.status(), 200);
@@ -818,6 +843,13 @@ async function main() {
     await endpoint.scrollIntoViewIfNeeded();
     await endpoint.evaluate(img => img.decode());
     assert.ok(await endpoint.isVisible());
+    assert.ok(await fallback.locator('#pg-nest-demo').isHidden());
+    for (const name of ['repeat-endpoints', 'nest-class', 'nest-shells']) {
+      const img = fallback.locator('img[src$="/prime-geometry/' + name + '.svg"]');
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(im => im.decode());
+      assert.ok(await img.isVisible());
+    }
     await fallback.close();
     for (const width of [390, 1240]) {
       const page = await browser.newPage({viewport: {width, height: 900}});
@@ -831,6 +863,7 @@ async function main() {
       await checkReversal(page);
       await checkCommon(page);
       await checkEndpoints(page);
+      await checkNested(page);
       await checkSurvey(page);
       await checkHalf(page);
       await checkPaired(page);
@@ -856,7 +889,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 13,792 widths, 36 class totals, both sign reversals, all 59 shifted rows, 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, nine release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed all 12 nested interval comparisons, 13,792 widths, 36 class totals, both sign reversals, all 59 shifted rows, 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, ten release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

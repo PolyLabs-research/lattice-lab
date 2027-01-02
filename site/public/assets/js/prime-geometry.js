@@ -1385,3 +1385,62 @@ function primeDensityGroup(m, start) {
   select(examples[0]);
   demo.hidden = false;
 })();
+
+// Each row retains the common term and the shells at or beyond the selected cut.
+(async () => {
+  const demo = document.getElementById('pg-nest-demo');
+  if (!demo || location.protocol === 'file:') return;
+  const bars = [...demo.querySelectorAll('.pg-nest-plot div')];
+  const fields = ['separate', 'grouped', 'depth', 'terminal'];
+  const data = new Map();
+  try {
+    const response = await fetch(document.getElementById('pg-nest-data').href);
+    if (!response.ok) return;
+    const [head, ...rows] = (await response.text()).trim().split(/\r?\n/);
+    const cols = head.split(',');
+    if (!head.startsWith('m,powers,cut,') || rows.length !== 12) return;
+    for (const row of rows) {
+      const values = row.split(',');
+      const [m, powers, cut] = values;
+      if (!['69694507', '87931248'].includes(m) || !['0','1'].includes(powers) ||
+          !['6','7','8'].includes(cut) || values.length !== cols.length) return;
+      const unit = 1e9 * Number(m) * Math.log(Number(m)) ** 2;
+      const percentages = fields.map(field => {
+        const lo = Number(values[cols.indexOf(field + '_lo')]);
+        const hi = Number(values[cols.indexOf(field + '_hi')]);
+        if (!(0 <= lo && lo <= hi && hi < 3*unit) ||
+            (100*lo/unit).toFixed(2) !== (100*hi/unit).toFixed(2)) throw Error('Invalid subtotal');
+        return 50*(lo + hi)/unit;
+      });
+      data.set([m,powers,cut].join(','), percentages);
+    }
+    if (data.size !== 12) return;
+  } catch {
+    // The release figure and the downloads remain available without the CSV.
+    return;
+  }
+
+  const controls = [...demo.querySelectorAll('.seg')];
+  function render() {
+    const [m, kind, cut] = controls.map((group, i) =>
+      group.querySelector('[aria-pressed="true"]').getAttribute('data-nest-' + ['m','kind','cut'][i]));
+    const values = data.get([m,kind,cut].join(','));
+    values.forEach((v, i) => {
+      bars[i].style.setProperty('--size', (v / 3) + '%');
+      bars[i].querySelector('strong').textContent = v.toFixed(2) + '%';
+    });
+    const part = cut === '8' ? 'depth 8' : 'depths ' + cut + ' to 8';
+    document.getElementById('pg-nest-text').textContent =
+      'For ' + part + ' plus the common term, keeping the signs within each class lowers the estimate by ' +
+      (100*(1-values[3]/values[0])).toFixed(1) + '%.';
+  }
+  for (const group of controls) {
+    const buttons = [...group.querySelectorAll('button')];
+    for (const button of buttons) button.addEventListener('click', () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      render();
+    });
+  }
+  render();
+  demo.hidden = false;
+})();

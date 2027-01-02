@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="836" viewBox="0 0 1000 836" role="img" aria-labelledby="title desc">
+  <title id="title">What cancels along a chain?</title>
+  <desc id="desc">At depth three, the shell weights across classes are −2, −1, 0 and +4. At both heights, adding signed contributions within each class lowers the cost for depths 6 to 8 plus the common term. With prime powers included, the two signed costs are about 59% and 26% of m times log squared m.</desc>
+  <rect width="1000" height="836" rx="18" fill="#0c171e" />
+  <text x="36" y="53" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#f2f7f8" text-anchor="start" font-weight="700">What cancels along a chain?</text>
+  <text x="37" y="94" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">One shell at depth 3 contributes to four nested samples. Add down each column.</text>
+  <text x="225" y="143" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">h</text>
+  <text x="319" y="143" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">h + 1</text>
+  <text x="413" y="143" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">h + 2</text>
+  <text x="507" y="143" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="middle" font-weight="400">h + 3</text>
+  <text x="38" y="143" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Denominator</text>
+  <rect x="380" y="225" width="66" height="133" rx="8" fill="#314651" />
+  <text x="40" y="181" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">p</text>
+  <text x="225" y="181" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="700">+1</text>
+  <text x="40" y="215" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">2p</text>
+  <text x="225" y="215" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="middle" font-weight="700">−1</text>
+  <text x="319" y="215" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="700">+1</text>
+  <text x="40" y="249" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">4p</text>
+  <text x="225" y="249" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="middle" font-weight="700">−1</text>
+  <text x="319" y="249" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="middle" font-weight="700">−1</text>
+  <text x="413" y="249" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="700">+2</text>
+  <text x="40" y="283" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">8p</text>
+  <text x="225" y="283" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="middle" font-weight="700">−1</text>
+  <text x="319" y="283" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="middle" font-weight="700">−1</text>
+  <text x="413" y="283" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ff9878" text-anchor="middle" font-weight="700">−2</text>
+  <text x="507" y="283" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="700">+4</text>
+  <line x1="37" y1="304" x2="548" y2="304" stroke="#adc2cd" stroke-width="1" />
+  <text x="38" y="342" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">Shell weight</text>
+  <text x="225" y="342" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#ff9878" text-anchor="middle" font-weight="700">−2</text>
+  <text x="319" y="342" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#ff9878" text-anchor="middle" font-weight="700">−1</text>
+  <text x="413" y="342" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#ffd074" text-anchor="middle" font-weight="700">0</text>
+  <text x="507" y="342" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#64d7ef" text-anchor="middle" font-weight="700">+4</text>
+  <text x="592" y="168" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#ffd074" text-anchor="start" font-weight="700">Class h + 2 drops out</text>
+  <text x="592" y="216" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Its two contributions have equal</text>
+  <text x="592" y="246" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">size and opposite signs.</text>
+  <text x="592" y="302" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Here h counts factors of 2 in p.</text>
+  <text x="592" y="332" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">All weights omit the common 2Jₚ.</text>
+  <line x1="37" y1="386" x2="963" y2="386" stroke="#314651" stroke-width="1.5" />
+  <text x="37" y="435" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#f2f7f8" text-anchor="start" font-weight="700">The last three depths in two scans</text>
+  <text x="37" y="473" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Cost as a percentage of m log² m, including the common term and depths 6, 7 and 8.</text>
+  <circle cx="51" cy="516" r="8" fill="#64d7ef" />
+  <text x="70" y="523" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64d7ef" text-anchor="start" font-weight="700">Signed sum within each class</text>
+  <circle cx="448" cy="516" r="8" fill="#ffd074" />
+  <text x="467" y="523" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#ffd074" text-anchor="start" font-weight="700">Each shell charged separately</text>
+  <text x="37" y="568" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Height m</text>
+  <text x="422.0" y="568" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">0%</text>
+  <line x1="422.0" y1="581" x2="422.0" y2="773" stroke="#314651" stroke-width="1.5" />
+  <text x="585.0" y="568" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">100%</text>
+  <line x1="585.0" y1="581" x2="585.0" y2="773" stroke="#314651" stroke-width="1.5" />
+  <text x="748.0" y="568" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">200%</text>
+  <line x1="748.0" y1="581" x2="748.0" y2="773" stroke="#314651" stroke-width="1.5" />
+  <text x="911.0" y="568" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="middle" font-weight="400">300%</text>
+  <line x1="911.0" y1="581" x2="911.0" y2="773" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="636" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="start" font-weight="700">69,694,507</text>
+  <text x="183" y="614" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Primes only</text>
+  <line x1="735.29" y1="607" x2="876.61" y2="607" stroke="#adc2cd" stroke-width="3" />
+  <circle cx="735.29" cy="607" r="8" fill="#64d7ef" />
+  <circle cx="876.61" cy="607" r="8" fill="#ffd074" />
+  <text x="719.29" y="614" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="end" font-weight="700">192.2%</text>
+  <text x="892.61" y="614" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ffd074" text-anchor="start" font-weight="700">278.9%</text>
+  <text x="183" y="656" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">All prime powers</text>
+  <line x1="518.33" y1="649" x2="662.1" y2="649" stroke="#adc2cd" stroke-width="3" />
+  <circle cx="518.33" cy="649" r="8" fill="#64d7ef" />
+  <circle cx="662.1" cy="649" r="8" fill="#ffd074" />
+  <text x="502.33000000000004" y="656" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="end" font-weight="700">59.1%</text>
+  <text x="678.1" y="656" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ffd074" text-anchor="start" font-weight="700">147.3%</text>
+  <text x="36" y="741" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="start" font-weight="700">87,931,248</text>
+  <text x="183" y="719" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Primes only</text>
+  <line x1="689.81" y1="712" x2="832.11" y2="712" stroke="#adc2cd" stroke-width="3" />
+  <circle cx="689.81" cy="712" r="8" fill="#64d7ef" />
+  <circle cx="832.11" cy="712" r="8" fill="#ffd074" />
+  <text x="673.81" y="719" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="end" font-weight="700">164.3%</text>
+  <text x="848.11" y="719" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ffd074" text-anchor="start" font-weight="700">251.6%</text>
+  <text x="183" y="761" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">All prime powers</text>
+  <line x1="464.05" y1="754" x2="553.87" y2="754" stroke="#adc2cd" stroke-width="3" />
+  <circle cx="464.05" cy="754" r="8" fill="#64d7ef" />
+  <circle cx="553.87" cy="754" r="8" fill="#ffd074" />
+  <text x="448.05" y="761" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="end" font-weight="700">25.8%</text>
+  <text x="569.87" y="761" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ffd074" text-anchor="start" font-weight="700">80.9%</text>
+  <text x="37" y="810" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">These subtotals exclude depths 0 through 5.</text>
+</svg>

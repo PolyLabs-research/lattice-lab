@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "Prime intervals, the Riemann hypothesis and the geometry of prime sums",
-        "Explore 13,792 widths in two prime sums. See why a class with one width forces a test for prime errors and follow the proof in Lean.",
+        "Explore nested prime counts, see which terms cancel and follow a Lean proof that one weighted error bound is equivalent to the Riemann hypothesis.",
         "geometry-atlas",
     ),
     "geometric-computation": (

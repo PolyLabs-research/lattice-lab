@@ -161,6 +161,11 @@
   <section class="prose" aria-labelledby="ga-primes">
     <div class="eyebrow">With Primes · Updated 2 January 2027</div>
     <h2 id="ga-primes"><a href="prime-geometry">When does a sum of primes come back?</a></h2>
+    <p><a href="prime-geometry#surviving-class">What survives when we halve a counting interval?</a>
+      Group widths by their number of factors of two. At every sufficiently large height,
+      one class retains just one width with a nonzero coefficient.
+      <a href="proofs#prime-nest">Lean identifies a bound equivalent to the Riemann hypothesis</a>
+      for the prime count that remains. The bound is open.</p>
     <p><a href="prime-geometry#class-endpoints">When does a whole class contain just one width?</a>
       In both scans, 131,072 fits and the next odd multiple is too large.
       <a href="proofs#prime-class">Lean proves that a width can stand alone at arbitrarily large heights</a>
@@ -510,8 +515,10 @@
           <tr id="result-76"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#shift">How much does moving the early groups cost?</a></td><td><span class="badge ok">proved in Lean</span> The sum of the absolute changes divided by <i>m</i> (log <i>m</i>)² tends to zero. The <a href="proofs#prime-shift">new signed bound is equivalent to RH</a> and remains open.</td></tr>
           <tr id="result-77"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#reversal">Must the relocated sum reverse sign?</a></td><td><span class="badge ok">proved in Lean</span> One average cancels every row. Every nonzero starting sum has a strictly opposite sign within an explicit number of shifts.</td></tr>
           <tr id="result-78"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#reversal-rows">How much can one step cost on the first <i>m</i> rows?</a></td><td><span class="badge ok">proved in Lean</span> The absolute row cost divided by <i>m</i> (log <i>m</i>)² tends to zero uniformly in the shift. <a href="proofs#prime-reversal">The full signed bound remains open</a>.</td></tr>
-          <tr id="result-79"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#class-endpoints">Can we focus on the endpoints?</a></td><td><span class="badge ok">proved in Lean</span> The class cost stays bounded relative to the target exactly when the endpoint cost does. <a href="proofs#prime-class">Both bounds remain open</a>.</td></tr>
-          <tr id="result-80"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#common">Can we read the starting sum directly?</a></td><td><span class="badge ok">proved in Lean</span> Summing the changes over one half-period per width gives minus twice the starting value. <a href="proofs#prime-common">See the identity and the open bound</a>.</td></tr>
+          <tr id="result-79"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#repeat-endpoints">Which endpoints survive?</a></td><td><span class="badge ok">proved in Lean</span> Before the common denominator, only <a href="proofs#prime-repeat">successive doublings of band locations</a> can contribute.</td></tr>
+          <tr id="result-80"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#surviving-class">How many depths does the selected class need?</a></td><td><span class="badge ok">proved in Lean</span> The common term and at most the last two depths retain its entire reading. <a href="proofs#prime-nest">A uniform bound on that subtotal would imply RH</a>.</td></tr>
+          <tr id="result-81"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#class-endpoints">Can we focus on the endpoints?</a></td><td><span class="badge ok">proved in Lean</span> The class cost stays bounded relative to the target exactly when the endpoint cost does. <a href="proofs#prime-class">Both bounds remain open</a>.</td></tr>
+          <tr id="result-82"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#common">Can we read the starting sum directly?</a></td><td><span class="badge ok">proved in Lean</span> Summing the changes over one half-period per width gives minus twice the starting value. <a href="proofs#prime-common">See the identity and the open bound</a>.</td></tr>
         </tbody>
       </table>
     </div>
