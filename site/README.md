@@ -258,6 +258,16 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [endpoint release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/class-2027-01-02)
+supplies `class-endpoint.svg`, `class-endpoint.csv` and `prime-geometry-class.zip`.
+Compare the ZIP with the release SHA256SUMS. Its SHA-256 is
+`d5ee6424a117ee8d67abf2a42acc62fbf7d0c69bd42c698cb1168e770860f28f`.
+From the extracted `prime-geometry` folder run `python3 class_checks.py` to
+check the 13,792 rows of the scan and the signed contribution of class 17 at
+both heights. The [study](https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/CLASS.md#reproduce)
+explains how to regenerate the CSV. The [Lean audit](https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/README.md#what-a-bound-on-the-class-totals-requires)
+covers 428 results. The bound on the class totals remains open.
+
 The [half-period release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/common-2027-01-02)
 supplies `upper-pairs.svg`, `common-shifts.svg`, `upper-examples.csv`, `upper-spans.csv`,
 `common-half.csv`, `common-trace.csv` and `prime-geometry-common.zip`. Match the

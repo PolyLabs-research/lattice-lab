@@ -39,6 +39,10 @@
   <section class="prose" aria-labelledby="primes-geometry">
     <div class="eyebrow">With Geometry atlas · Updated 2 January 2027</div>
     <h2 id="primes-geometry"><a href="prime-geometry.html">The geometry of prime sums</a></h2>
+    <p><a href="prime-geometry.html#class-endpoints">Why does width 131,072 contribute so little?</a>
+      In both scans two terms, each about 12% of the target, leave less than 0.44% when added.
+      <a href="proofs.html#prime-class">Lean shows what a uniform bound would require</a>
+      of the sum of the logarithms of the primes.</p>
     <p><a href="prime-geometry.html#common">Can we recover a prime sum without waiting for it to change sign?</a>
       Let each pattern run for half its period. In two scans their changes combine into
       18 signed totals. <a href="proofs.html#prime-common">Lean proves the identity</a>
@@ -234,6 +238,7 @@
           <tr><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry.html#shift">Does moving a group always preserve its sign?</a></td><td><span class="badge bad">counterexample</span> At <i>m</i> = 65,536, the first group went from about −13,201 to +13,413. <a href="assets/prime-geometry/shift-examples.csv">Compare 19 groups at six heights (CSV)</a>.</td></tr>
           <tr><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry.html#front">How many rows share the first weight?</a></td><td><span class="badge ok">two scans</span> In the larger example, all 264,111,069 rows before the second copy enters have weight −32. <a href="assets/prime-geometry/front-examples.csv">Compare both intervals (CSV)</a>.</td></tr>
           <tr><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry.html#reversal">When does the sum first reverse?</a></td><td><span class="badge ok">two scans</span> The first opposite sign comes at shift 3 for <i>m</i> = 69,694,507 and shift 1 for <i>m</i> = 87,931,248. <a href="assets/prime-geometry/mix-trace.csv">All shifts through 4,096 (CSV)</a>.</td></tr>
+          <tr><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry.html#class-endpoints">Can two terms cancel at a single width?</a></td><td><span class="badge ok">two scans</span> Class 17 contributes −0.4364% and −0.4082% of the target to the starting sum. <a href="assets/prime-geometry/class-endpoint.csv">Inspect the widths (CSV)</a>.</td></tr>
           <tr><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry.html#common">How much cancels between widths?</a></td><td><span class="badge ok">two scans</span> Adding the magnitudes of the 18 starting contributions costs 35.02% and 24.34% of the target. <a href="assets/prime-geometry/common-half.csv">Compare the classes (CSV)</a>.</td></tr>
         </tbody>
       </table>
