@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="686" viewBox="0 0 1000 686" role="img" aria-labelledby="title desc">
+  <title id="title">When one width fills a whole class</title>
+  <desc id="desc">In both scans the only width divisible by exactly seventeen factors of two is 131,072. Its two terms contribute about 12% and −12% of the target. The remaining contribution is less than half a percent in magnitude.</desc>
+  <rect width="1000" height="686" rx="18" fill="#0c171e" />
+  <text x="36" y="51" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#f2f7f8" text-anchor="start" font-weight="700">When one width fills a whole class</text>
+  <text x="37" y="91" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Class 17 contains odd multiples of 131,072. The next one, 393,216, lies past both limits.</text>
+  <text x="37" y="147" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f2f7f8" text-anchor="start" font-weight="700">Widths from the endpoint A to the limit U</text>
+  <line x1="575.9104" y1="187" x2="575.9104" y2="270" stroke="#64d7ef" stroke-width="2" stroke-dasharray="4 4" />
+  <text x="575.9104" y="180" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="700">131,072</text>
+  <line x1="37" y1="301" x2="963" y2="301" stroke="#314651" stroke-width="1.5" />
+  <text x="37" y="345" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#f2f7f8" text-anchor="start" font-weight="700">What survives at the starting point?</text>
+  <text x="37" y="379" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Signed contributions of class 17 as a percentage of the target S = m log² m</text>
+  <circle cx="45" cy="415" r="6" fill="#ffd074" />
+  <text x="60" y="422" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#ffd074" text-anchor="start" font-weight="700">Endpoint</text>
+  <circle cx="257" cy="415" r="6" fill="#ff9878" />
+  <text x="272" y="422" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#ff9878" text-anchor="start" font-weight="700">Alternating sum</text>
+  <circle cx="549" cy="415" r="6" fill="#64d7ef" />
+  <text x="564" y="422" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64d7ef" text-anchor="start" font-weight="700">Combined</text>
+  <line x1="590" y1="445" x2="590" y2="655" stroke="#adc2cd" stroke-width="1.4" />
+  <line x1="37" y1="550" x2="963" y2="550" stroke="#314651" stroke-width="1.5" />
+  <text x="37" y="215" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="start" font-weight="400">m = 69,694,507</text>
+  <line x1="293.407" y1="209" x2="751.5160000000001" y2="209" stroke="#314651" stroke-width="10" />
+  <circle cx="575.9104" cy="209" r="8" fill="#64d7ef" />
+  <line x1="293.407" y1="199" x2="293.407" y2="219" stroke="#adc2cd" stroke-width="2" />
+  <text x="283.407" y="215" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">81,510</text>
+  <line x1="751.5160000000001" y1="199" x2="751.5160000000001" y2="219" stroke="#adc2cd" stroke-width="2" />
+  <text x="761.5160000000001" y="215" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">161,880</text>
+  <text x="37" y="502" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="start" font-weight="400">m = 69,694,507</text>
+  <line x1="590" y1="467" x2="837.4036830012441" y2="467" stroke="#ffd074" stroke-width="13" />
+  <text x="847.4036830012441" y="473" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#ffd074" text-anchor="start" font-weight="700">+12.370%</text>
+  <line x1="590" y1="496" x2="333.86890686011435" y2="496" stroke="#ff9878" stroke-width="13" />
+  <text x="323.86890686011435" y="502" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#ff9878" text-anchor="end" font-weight="700">−12.807%</text>
+  <line x1="590" y1="525" x2="581.2725898606536" y2="525" stroke="#64d7ef" stroke-width="13" />
+  <text x="571.2725898606536" y="531" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#64d7ef" text-anchor="end" font-weight="700">−0.436%</text>
+  <text x="37" y="268" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="start" font-weight="400">m = 87,931,248</text>
+  <line x1="350.2645" y1="262" x2="865.231" y2="262" stroke="#314651" stroke-width="10" />
+  <circle cx="575.9104" cy="262" r="8" fill="#64d7ef" />
+  <line x1="350.2645" y1="252" x2="350.2645" y2="272" stroke="#adc2cd" stroke-width="2" />
+  <text x="340.2645" y="268" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">91,485</text>
+  <line x1="865.231" y1="252" x2="865.231" y2="272" stroke="#adc2cd" stroke-width="2" />
+  <text x="875.231" y="268" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">181,830</text>
+  <text x="37" y="610" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#f2f7f8" text-anchor="start" font-weight="400">m = 87,931,248</text>
+  <line x1="590" y1="575" x2="831.1016719989354" y2="575" stroke="#ffd074" stroke-width="13" />
+  <text x="841.1016719989354" y="581" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#ffd074" text-anchor="start" font-weight="700">+12.055%</text>
+  <line x1="590" y1="604" x2="340.7351376729233" y2="604" stroke="#ff9878" stroke-width="13" />
+  <text x="330.7351376729233" y="610" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#ff9878" text-anchor="end" font-weight="700">−12.463%</text>
+  <line x1="590" y1="633" x2="581.8368096710968" y2="633" stroke="#64d7ef" stroke-width="13" />
+  <text x="571.8368096710968" y="639" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#64d7ef" text-anchor="end" font-weight="700">−0.408%</text>
+</svg>

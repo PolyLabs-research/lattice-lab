@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "Prime intervals, the Riemann hypothesis and the geometry of prime sums",
-        "Explore how 18 groups of widths cancel in two prime sums. Compare 8,192 shifts and follow the Lean proof of the half-period identity and the open bound.",
+        "Explore 13,792 widths in two prime sums. See why a class with one width forces a test for prime errors and follow the proof in Lean.",
         "geometry-atlas",
     ),
     "geometric-computation": (

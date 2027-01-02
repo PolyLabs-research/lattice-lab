@@ -432,3 +432,34 @@
   #pg-common-demo .seg button { font-size:.77rem; padding:9px 6px; }
   .pg-common-plot { padding:10px; }
 }
+
+/* Signed contributions for a single width, all on the same ±13% scale. */
+#pg-endpoint-demo:not([hidden]) { display:grid; gap:14px; min-width:0; }
+#pg-endpoint-demo .seg button:focus-visible { outline-offset:-4px; }
+#pg-endpoint-width { font-family:var(--mono); display:inline-block; min-width:7ch; text-align:right; }
+#pg-endpoint-index { flex:1 1 170px; min-width:0; }
+.pg-endpoint-plot { background:var(--paper); padding:14px; border-radius:8px; }
+.pg-endpoint-term {
+  --mark:var(--gold); display:grid; grid-template-columns:7rem 1fr 10ch; align-items:center; gap:10px;
+  line-height:2; font-size:.95rem;
+}
+.pg-endpoint-term:nth-child(3) { --mark:var(--bad); }
+.pg-endpoint-term:last-child { --mark:var(--cell); }
+.pg-endpoint-term strong { text-align:right; color:var(--mark); font:600 .94rem var(--mono); }
+.pg-endpoint-term span { position:relative; height:100%; }
+.pg-endpoint-term span::before {
+  content:""; position:absolute; inset:0 auto 0 50%; width:1px; background:var(--muted);
+}
+.pg-endpoint-term span::after {
+  content:""; position:absolute; left:var(--from); width:var(--size); inset-block:28%; background:var(--mark);
+}
+@media(max-width:700px) {
+  #pg-endpoint-demo .row { justify-content:center; }
+  #pg-endpoint-index { flex-basis:100%; }
+}
+@media(max-width:520px) {
+  #pg-endpoint-demo .seg button { font-size:.77rem; padding:9px 6px; }
+  .pg-endpoint-plot { padding:10px; }
+  .pg-endpoint-term { grid-template-columns:1fr auto; gap:0; }
+  .pg-endpoint-term span { grid-column:1/-1; grid-row:2; height:24px; }
+}

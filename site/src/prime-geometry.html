@@ -5,10 +5,10 @@
     <p class="lede">We started by asking when a sum of primes would return to its starting point.
       A staircase of square differences led to a second question. Can the primes in two
       neighbouring intervals tell us how closely primes follow their predicted growth?</p>
-    <p>Our latest test asks how thousands of positive and negative contributions cancel.
-      <a href="#common">Try grouping them into 18 classes</a> and see how a small error
-      emerges from much larger sums.</p>
+    <p>Our latest test starts with a puzzle. Thousands of terms can cancel in groups.
+      <a href="#class-endpoints">What happens when one term has a whole group to itself?</a></p>
     <div class="quick-links">
+      <a href="#class-endpoints">Look inside class 17</a>
       <a href="#common">Explore the 18 classes</a>
       <a href="#upper">Pair the larger rows</a>
       <a href="#reversal">Find the first sign change</a>
@@ -658,6 +658,80 @@
       <a href="assets/prime-geometry/common-half.csv" id="pg-common-data" download>Class totals (CSV)</a>
       <a href="assets/prime-geometry/common-trace.csv" download>All 8,192 shifts (CSV, 8 MB)</a>
       <a href="assets/prime-geometry/prime-geometry-common.zip" download>Full study (ZIP)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="class-endpoints">
+    <div class="figure-head">
+      <h2 id="class-endpoints">What can cancel when a width stands alone?</h2>
+      <span class="eyebrow">Class 17 · 13,792 widths across two scans</span>
+    </div>
+    <p>Look at the last bar in the <a href="#common">18 classes</a>. Every width in
+      class 17 is an odd multiple of 2<sup>17</sup> = 131,072. The next one,
+      393,216, is too large for either scan. <strong>Only one width makes up that bar.</strong>
+      Why is it so small?</p>
+    <p>Split its contribution in two. One part measures the error in the sum of the
+      logarithms of the primes up to a shared endpoint. The other alternates signs
+      across intervals. Each part is about 12% of the target <i>S</i> = <i>m</i>(log <i>m</i>)².
+      Together they leave <strong>−0.4364%</strong> and <strong>−0.4082%</strong>
+      of <i>S</i> in the two examples.</p>
+    <a id="pg-endpoint-picture" href="assets/prime-geometry/class-endpoint.svg"><img class="pg-source" width="1000" height="686" loading="lazy"
+      src="assets/prime-geometry/class-endpoint.svg" alt="Width 131,072 lies below both limits. Its endpoint and alternating terms contribute +12.370% and −12.807% of the target in the first scan, +12.055% and −12.463% in the second."></a>
+    <div id="pg-endpoint-demo" hidden>
+      <p>Try another width. Which one leaves the largest contribution after the two parts combine?</p>
+      <div class="row pg-controls">
+        <span id="pg-endpoint-examples">Square root <i>m</i></span>
+        <div class="seg" role="group" aria-labelledby="pg-endpoint-examples">
+          <button type="button" data-endpoint-m="69694507" aria-pressed="true">69,694,507</button>
+          <button type="button" data-endpoint-m="87931248" aria-pressed="false">87,931,248</button>
+        </div>
+      </div>
+      <div class="row pg-endpoint-slider">
+        <label for="pg-endpoint-index">Width <strong id="pg-endpoint-width"></strong></label>
+        <input type="range" id="pg-endpoint-index" min="1" step="1" aria-describedby="pg-endpoint-tip">
+        <div class="seg" role="group" aria-label="Jump to a width">
+          <button type="button" id="pg-endpoint-single">Class 17</button>
+          <button type="button" id="pg-endpoint-largest">Largest size</button>
+        </div>
+      </div>
+      <div class="pg-endpoint-plot" role="status" aria-atomic="true">
+        <div class="pg-rev-head"><strong id="pg-endpoint-class"></strong><span id="pg-endpoint-position"></span></div>
+        <div class="pg-endpoint-term">Endpoint<span aria-hidden="true"></span><strong id="pg-endpoint-end"></strong></div>
+        <div class="pg-endpoint-term">Alternating<span aria-hidden="true"></span><strong id="pg-endpoint-alt"></strong></div>
+        <div class="pg-endpoint-term">Combined<span aria-hidden="true"></span><strong id="pg-endpoint-total"></strong></div>
+      </div>
+      <p class="note" id="pg-endpoint-tip">The slider visits every width with nonzero weight from
+        <i>A</i> to <i>U</i>. Bars show one width’s share of the starting sum, from −13% to +13% of <i>S</i>.
+        Values use independently rounded midpoints of the saved bounds.</p>
+    </div>
+    <p><span class="badge ok">Proved in Lean</span> As the height grows, the alternating
+      terms together take up a vanishing fraction of the target, even if we add their
+      sizes. The combined class totals stay bounded relative to the target exactly
+      when the class totals built from the endpoints alone do.</p>
+    <details class="numbers">
+      <summary>What does a single width tell us at much larger heights?</summary>
+      <p>Write <i>L</i> = 1 + ⌊log <i>m</i>⌋. Whenever <i>L</i> is three times a power
+        of two and <i>m</i> is sufficiently large, one class contains a single width
+        with a known weight. Such levels keep occurring. The two examples above
+        have <i>L</i> = 19 and illustrate the same effect at smaller heights.</p>
+      <p>Let <i>V</i> be the last row and θ(<i>V</i>) the sum of log <i>p</i> over
+        primes <i>p</i> up to <i>V</i>. A bound for the classes would force
+        |θ(<i>V</i>) − <i>V</i>| to stay below a fixed multiple of
+        <i>m</i> / log <i>m</i> on those special levels. That conclusion concerns
+        these endpoints only.</p>
+    </details>
+    <p><span class="badge muted">Open</span> We have a sufficient test too. It asks for
+      tighter estimates at a whole list of endpoints at each large height. Can we
+      narrow the gap by adding terms that share an endpoint before taking their sizes?
+      The uniform bound and the Riemann hypothesis remain open.</p>
+    <div class="quick-links">
+      <a href="proofs.html#prime-class">Replay 428 results</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/CLASS.md">Follow the argument</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassBound.lean">Endpoint equivalence in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassTest.lean">Necessary estimate in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassSufficient.lean">Sufficient estimate in Lean</a>
+      <a href="assets/prime-geometry/class-endpoint.csv" id="pg-endpoint-data" download>Both scans (CSV, 1.8 MB)</a>
+      <a href="assets/prime-geometry/prime-geometry-class.zip" download>Full study (ZIP)</a>
     </div>
   </section>
 

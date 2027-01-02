@@ -10,6 +10,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-class">When one width fills a whole class</a>
       <a href="#prime-common">Recovering the prime sum from half-periods</a>
       <a href="#prime-reversal">Why the prime sum changes sign</a>
       <a href="#prime-shift">Moving prime intervals to smaller rows</a>
@@ -105,6 +106,61 @@
     <p>Begin with 59 and 1,061. Multiply the latest number by 18 and subtract the previous number. A <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/EARLY-PROOFS.md">Lean proof about two families</a> shows where every term of this sequence appears as a divisor in another.</p>
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
+  </section>
+  <section class="prose" aria-labelledby="prime-class">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0 · 428 checked results</div>
+    <h2 id="prime-class">What can one width tell us about the primes?</h2>
+    <p>In <a href="prime-geometry.html#class-endpoints">both scans</a>, class 17 has just one
+      member. Its widths must be odd multiples of 2¹⁷. The first, 131,072, fits.
+      The next, 393,216, exceeds both limits. No other width in that class
+      can cancel its contribution. Why, then, does its share of the starting sum
+      have a magnitude below half a percent of the target in each scan?</p>
+    <h3>Two contributions at one width</h3>
+    <p>At height <i>m</i>², let <i>E</i>(<i>x</i>) be the sum of log <i>p</i> over primes
+      up to <i>x</i>, minus <i>x</i>. Call the last row <i>V</i>. Each width contributes
+      <a href="#prime-common">minus half its half-period change</a> to the starting sum. Lean
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassCut.lean#L50">splits each half-period change</a>
+      into an alternating sum and a weighted sum of errors at interval endpoints.
+      At width 131,072 the only endpoint error is <i>E</i>(<i>V</i>). In each scan
+      the alternating term almost cancels it.</p>
+    <p>How does this change with height? Divide the total cost of all the alternating
+      terms by <i>S</i> = <i>m</i> (log <i>m</i>)². Even if we take a
+      magnitude at each width, the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassScale.lean#L21">ratio tends to zero</a>.
+      Now add signed changes within each class and sum the magnitudes of those
+      totals. Lean proves this cost stays bounded relative to <i>S</i>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassBound.lean#L73">if and only if the same holds for the endpoint terms alone</a>.</p>
+    <h3>What would the bound require?</h3>
+    <p>Take levels 1 + ⌊log <i>m</i>⌋ = 3<i>s</i> with <i>s</i> a power of two.
+      These occur at <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassTest.lean#L69">arbitrarily large heights</a>.
+      For sufficiently large heights on these levels, width
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassFamily.lean#L19">4,096<i>s</i>³ stands alone</a>.
+      Its class adds exactly 768<i>s</i>³ |<i>E</i>(<i>V</i>)| to the endpoint cost.</p>
+    <p><strong>Necessary.</strong> A uniform bound on the class totals would
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassTest.lean#L45">force
+      |<i>E</i>(<i>V</i>)| log <i>m</i> ≤ <i>Cm</i></a> for a fixed constant
+      <i>C</i> on those levels. The two scans are at level 19, outside this family.</p>
+    <p><strong>Sufficient.</strong> A <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassQuotient.lean#L65">finite list of endpoints</a>
+      covers every width at each height. Lean gives a
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassSufficient.lean#L76">stronger estimate that would suffice</a>
+      across that entire list. Both estimates remain open. Bounding the class
+      totals would control the <a href="#prime-common">first shifted group</a>.
+      The <a href="#prime-shift">criterion for the Riemann hypothesis</a> also requires the other groups.</p>
+    <h3>Replay the proofs and the scan</h3>
+    <p>Download the <a href="assets/prime-geometry/prime-geometry-class.zip" download>research note, diagram, data and Lean proofs (ZIP)</a>
+      and check its SHA-256 against the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/class-2027-01-02">release checksum</a>.
+      On Linux with Elan, Bash and Python 3, start in the extracted <code>prime-geometry</code> folder.</p>
+    <pre><code>python3 class_checks.py
+cd analytic
+lake exe cache get
+lake build
+lake env lean Audit.lean
+./verify.sh</code></pre>
+    <p>Nanoda, con-ron and Lean accepted all 428 exported results at
+      <a href="https://github.com/PolyLabs-research/prime-geometry/commit/e9feeb0d368c19c3b054b2c150676592bf5e3a13">commit e9feeb0</a>.
+      The audit found only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+      Follow the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/README.md#what-a-bound-on-the-class-totals-requires">proof map</a>
+      or <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/CLASS.md#reproduce">regenerate the 13,792 observations</a>.
+      The proofs use none of the numerical data.</p>
   </section>
   <section class="prose" aria-labelledby="prime-common">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0 · 401 checked results</div>

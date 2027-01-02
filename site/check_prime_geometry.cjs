@@ -622,6 +622,44 @@ async function checkShift(page) {
   assert.ok(await image.evaluate(img => img.naturalWidth && img.alt.trim()));
 }
 
+async function checkEndpoints(page) {
+  await page.locator('#pg-endpoint-demo').waitFor();
+  const csv = require('node:fs').readFileSync(__dirname + '/public/assets/prime-geometry/class-endpoint.csv', 'utf8');
+  const rows = csv.trim().split('\n').slice(1).map(line => line.split(','));
+  for (const [m, count] of [['69694507', 6411], ['87931248', 7381]]) {
+    const sample = rows.filter(row => row[0] === m);
+    assert.equal(sample.length, count);
+    await page.click('[data-endpoint-m="' + m + '"]');
+    assert.equal(await page.textContent('#pg-endpoint-width'), '131,072');
+    await page.click('#pg-endpoint-largest');
+    assert.equal(await page.textContent('#pg-endpoint-width'), '98,304');
+    const shown = await page.evaluate(() => {
+      const el = id => document.getElementById('pg-endpoint-' + id);
+      const index = el('index');
+      return Array.from({length:Number(index.max)}, (_, i) => {
+        index.value = i+1;
+        index.dispatchEvent(new Event('input'));
+        return [Number(el('width').textContent.replaceAll(',', '')), el('class').textContent,
+          ...['end', 'alt', 'total'].map(id => parseFloat(el(id).textContent.replace('−', '-')))];
+      });
+    });
+    assert.equal(shown.length, count);
+    const unit = 4e7 * Number(m) * Math.log(Number(m)) ** 2;
+    sample.forEach((row, i) => {
+      const [u, group, endpoint, alt, total] = shown[i];
+      const [, width, c, , a, b, d, e, f, g] = row.map(BigInt);
+      assert.equal(u, Number(width));
+      assert.equal(group, 'Class ' + Math.log2(u & -u));
+      assert.ok(Math.abs(endpoint + Number(c*(a+b))/unit) < 0.000051);
+      assert.ok(Math.abs(alt - Number(2n*c*(d+e))/unit) < 0.000051);
+      assert.ok(Math.abs(total + Number(f+g)/unit) < 0.000051);
+    });
+    await page.click('#pg-endpoint-single');
+    assert.equal(await page.textContent('#pg-endpoint-class'), 'Class 17');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+}
+
 async function checkCommon(page) {
   await page.locator('#pg-common-demo').waitFor();
   const csv = require('node:fs').readFileSync(__dirname + '/public/assets/prime-geometry/common-half.csv', 'utf8');
@@ -699,17 +737,17 @@ async function checkReversal(page) {
 }
 
 async function checkRelease(page) {
-  for (const id of ['common', 'upper', 'front', 'reversal', 'reversal-rows', 'shift-band', 'shift', 'combined', 'stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
+  for (const id of ['class-endpoints', 'common', 'upper', 'front', 'reversal', 'reversal-rows', 'shift-band', 'shift', 'combined', 'stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['common-shifts', 'upper-pairs', 'front-interval', 'reversal-rows', 'shift-window', 'combined-cut', 'stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
+  for (const name of ['class-endpoint', 'common-shifts', 'upper-pairs', 'front-interval', 'reversal-rows', 'shift-window', 'combined-cut', 'stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  for (const name of ['prime-geometry-common.zip', 'common-half.csv', 'common-trace.csv', 'upper-examples.csv', 'upper-spans.csv', 'prime-geometry-reversal.zip', 'front-examples.csv', 'mix-examples.csv', 'mix-trace.csv', 'mix-reversals.svg', 'reversal-examples.csv', 'prime-geometry-shift.zip', 'shift-examples.csv', 'combined-scan.csv', 'prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
+  for (const name of ['prime-geometry-class.zip', 'class-endpoint.csv', 'prime-geometry-common.zip', 'common-half.csv', 'common-trace.csv', 'upper-examples.csv', 'upper-spans.csv', 'prime-geometry-reversal.zip', 'front-examples.csv', 'mix-examples.csv', 'mix-trace.csv', 'mix-reversals.svg', 'reversal-examples.csv', 'prime-geometry-shift.zip', 'shift-examples.csv', 'combined-scan.csv', 'prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
     const link = page.locator('a[href$="/prime-geometry/' + name + '"]').first();
     const response = await page.request.get(await link.evaluate(a => a.href));
     assert.equal(response.status(), 200);
@@ -775,6 +813,11 @@ async function main() {
     await common.scrollIntoViewIfNeeded();
     await common.evaluate(img => img.decode());
     assert.ok(await common.isVisible());
+    assert.ok(await fallback.locator('#pg-endpoint-demo').isHidden());
+    const endpoint = fallback.locator('#pg-endpoint-picture img');
+    await endpoint.scrollIntoViewIfNeeded();
+    await endpoint.evaluate(img => img.decode());
+    assert.ok(await endpoint.isVisible());
     await fallback.close();
     for (const width of [390, 1240]) {
       const page = await browser.newPage({viewport: {width, height: 900}});
@@ -787,6 +830,7 @@ async function main() {
       await checkShift(page);
       await checkReversal(page);
       await checkCommon(page);
+      await checkEndpoints(page);
       await checkSurvey(page);
       await checkHalf(page);
       await checkPaired(page);
@@ -812,7 +856,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed 36 class totals, both sign reversals, all 59 shifted rows, 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, nine release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 13,792 widths, 36 class totals, both sign reversals, all 59 shifted rows, 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, nine release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

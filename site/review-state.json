@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "31289cd8ce152e96198ad94783cb3a512ec12a41",
+      "commit": "e9feeb0d368c19c3b054b2c150676592bf5e3a13",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 2 January 2027 against common-2027-01-02. The half-period identity recovers the starting value for the relocated first group. The finite checks cover 8,192 shifts. A uniform bound on the class totals remains open. The Lean audit covers 401 results."
+      "note": "Reviewed on 2 January 2027 against class-2027-01-02. The endpoint test isolates a necessary prime error estimate. The two scans cover 13,792 active widths at or above the cutoff. The uniform class bound remains open. The Lean audit covers 428 results."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

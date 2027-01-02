@@ -1314,3 +1314,74 @@ function primeDensityGroup(m, start) {
   select(examples[0]);
   el('demo').hidden = false;
 })();
+
+// Scan the nonzero widths above the cut. Keep the saved figure if the scan is unavailable.
+(async () => {
+  const el = id => document.getElementById('pg-endpoint-' + id);
+  const demo = el('demo');
+  if (!demo || location.protocol === 'file:') return;
+  const examples = [...demo.querySelectorAll('[data-endpoint-m]')];
+  const scans = new Map(examples.map(button => [button.dataset.endpointM, []]));
+  const slider = el('index');
+  const singleton = 2 ** 17;
+  try {
+    const response = await fetch(el('data').href);
+    if (!response.ok) return;
+    const lines = (await response.text()).trim().split(/\r?\n/);
+    if (lines[0] !== 'm,u,coeff,V,theta_lo,theta_hi,alt_lo,alt_hi,half_lo,half_hi') return;
+    for (const line of lines.slice(1)) {
+      const [m, u, weight, , ...bounds] = line.split(',');
+      const rows = scans.get(m);
+      const width = Number(u), c = Number(weight);
+      if (!rows || bounds.length !== 6 || !Number.isInteger(width) || width <= 0 ||
+          (rows.length && width <= rows[rows.length-1].width) || !Number.isInteger(c) || !c) return;
+      const [a, b, d, e, f, g] = bounds.map(Number);
+      if (!(a <= b && d <= e && f <= g)) return;
+      // Midpoints in billionths. Apply −½ to the signed half-period.
+      const scale = 100 / (2e9 * Number(m) * Math.log(Number(m)) ** 2);
+      const terms = [-c * (a+b) / 2 * scale, c * (d+e) * scale, -(f+g) / 2 * scale];
+      if (!terms.every(v => Math.abs(v) <= 13) || Math.abs(terms[0] + terms[1] - terms[2]) > 1e-6) return;
+      rows.push({width, terms});
+    }
+    if (scans.get('69694507').length !== 6411 || scans.get('87931248').length !== 7381) return;
+    for (const rows of scans.values()) if (!rows.some(row => row.width === singleton)) return;
+  } catch {
+    return;
+  }
+
+  const format = new Intl.NumberFormat('en-US');
+  const signed = v => (v < 0 ? '−' : v > 0 ? '+' : '') + Math.abs(v).toFixed(4) + '%';
+  let rows, single, largest;
+  function show(index) {
+    slider.value = index + 1;
+    const {width, terms} = rows[index];
+    const label = 'Class ' + Math.log2(width & -width);
+    el('width').textContent = format.format(width);
+    el('class').textContent = label;
+    el('position').textContent = format.format(index + 1) + ' of ' + format.format(rows.length) + ' widths';
+    slider.setAttribute('aria-valuetext', 'Width ' + format.format(width) + ', ' + label);
+    ['end', 'alt', 'total'].forEach((key, i) => {
+      const value = terms[i], output = el(key);
+      output.textContent = signed(value);
+      const bar = output.previousElementSibling;
+      bar.style.setProperty('--from', (50 + Math.min(0, value) * 50 / 13) + '%');
+      bar.style.setProperty('--size', Math.abs(value) * 50 / 13 + '%');
+    });
+  }
+
+  function select(example) {
+    for (const button of examples) button.setAttribute('aria-pressed', button === example);
+    rows = scans.get(example.dataset.endpointM);
+    slider.max = rows.length;
+    single = rows.findIndex(row => row.width === singleton);
+    largest = rows.reduce((best, row, i) =>
+      Math.abs(row.terms[2]) > Math.abs(rows[best].terms[2]) ? i : best, 0);
+    show(single);
+  }
+  for (const button of examples) button.addEventListener('click', () => select(button));
+  slider.addEventListener('input', () => show(Number(slider.value) - 1));
+  el('single').addEventListener('click', () => show(single));
+  el('largest').addEventListener('click', () => show(largest));
+  select(examples[0]);
+  demo.hidden = false;
+})();
