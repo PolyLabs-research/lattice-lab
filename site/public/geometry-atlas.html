@@ -159,8 +159,13 @@
       <summary>Prime sums and geometric computation</summary>
       <div class="research-content">
   <section class="prose" aria-labelledby="ga-primes">
-    <div class="eyebrow">With Primes · Updated 1 January 2027</div>
+    <div class="eyebrow">With Primes · Updated 2 January 2027</div>
     <h2 id="ga-primes"><a href="prime-geometry">When does a sum of primes come back?</a></h2>
+    <p><a href="prime-geometry#reversal-rows">Which rows matter as a sum crosses zero?</a>
+      In the two scans, rows above <i>m</i> account for over 90% of the absolute
+      cost by band in the final step. <a href="proofs#prime-reversal">Lean
+      bounds every single step on the first <i>m</i> rows</a>. The full change
+      before the sign reversal still needs a bound.</p>
     <p><a href="prime-geometry#shift">Can we move four groups into the space below them?</a>
       At 131,072², the four groups span rows 5,965,233 to 95,443,717. Their replacements
       <a href="assets/prime-geometry/shift-window.svg">all fit below row 5,965,233</a>.
@@ -495,6 +500,8 @@
           <tr id="result-74"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#stretches">Does pairing consecutive stretches ever increase the cost?</a></td><td><span class="badge ok">proved in Lean</span> Pairing can only reduce the cost or leave it unchanged. A <a href="proofs#prime-stretches">uniform bound on the combined cost without pairing</a> would imply RH. The bound remains open.</td></tr>
           <tr id="result-75"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#combined">Can we bound the final groups without pairing?</a></td><td><span class="badge ok">proved in Lean</span> Adjacent groups share endpoints. Their bounds add up to <a href="proofs#prime-combined">one estimate for the whole tail</a>. The remaining groups still need a bound.</td></tr>
           <tr id="result-76"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#shift">How much does moving the early groups cost?</a></td><td><span class="badge ok">proved in Lean</span> The sum of the absolute changes divided by <i>m</i> (log <i>m</i>)² tends to zero. The <a href="proofs#prime-shift">new signed bound is equivalent to RH</a> and remains open.</td></tr>
+          <tr id="result-77"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#reversal">Must the relocated sum reverse sign?</a></td><td><span class="badge ok">proved in Lean</span> One average cancels every row. Every nonzero starting sum has a strictly opposite sign within an explicit number of shifts.</td></tr>
+          <tr id="result-78"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#reversal-rows">How much can one step cost on the first <i>m</i> rows?</a></td><td><span class="badge ok">proved in Lean</span> The absolute row cost divided by <i>m</i> (log <i>m</i>)² tends to zero uniformly in the shift. <a href="proofs#prime-reversal">The full signed bound remains open</a>.</td></tr>
         </tbody>
       </table>
     </div>

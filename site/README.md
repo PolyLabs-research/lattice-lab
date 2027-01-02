@@ -258,6 +258,15 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [first reversal release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/reversal-2027-01-02)
+supplies the front interval, mixed sum and reversal diagrams, four CSV files and
+`prime-geometry-reversal.zip`. Check the ZIP against the release checksum.
+The [scan guide](https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/MIX.md#reproduce-the-examples)
+explains the two sets of 4,097 values in `mix-trace.csv`. These are integer
+enclosures in billionths. The [boundary scan](https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/REVERSAL.md#reproduce)
+measures the last step separately. The audit now covers 352 results. See the
+[proof guide](https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/README.md).
+
 The [smaller intervals release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/shift-2027-01-01)
 supplies `combined-cut.svg`, `shift-window.svg`, `shift-first-band.svg`,
 `combined-scan.csv`, `shift-examples.csv` and `prime-geometry-shift.zip`.

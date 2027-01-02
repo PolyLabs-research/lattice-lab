@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "e24361b3c161253c73069f0958a7c36bb896d657",
+      "commit": "768ffc16484a960c5d25664d9a689cd1bab590da",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 1 January 2027 against shift-2027-01-01. Lean bounds the final groups, proves a vanishing cost for moving the early readings, and rules out charging the shifted rows separately. The unpaired bound remains open. The audit covers 270 results."
+      "note": "Reviewed on 2 January 2027 against reversal-2027-01-02. The first reversal is guaranteed for a nonzero starting sum. Lean bounds one step on the smaller rows uniformly in the shift. The full change remains open. The audit covers 352 results."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

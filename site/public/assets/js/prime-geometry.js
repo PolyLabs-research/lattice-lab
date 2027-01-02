@@ -1144,3 +1144,99 @@ function primeDensityGroup(m, start) {
   el('picture').hidden = true;
   el('demo').hidden = false;
 })();
+
+// The static comparison remains visible when offline or reading a downloaded page.
+(async () => {
+  const el = id => document.getElementById('pg-rev-' + id);
+  if (!el('demo') || location.protocol === 'file:') return;
+  const examples = [...el('demo').querySelectorAll('[data-rev-m]')];
+  const scans = new Map(examples.map(button => [button.dataset.revM, []]));
+  const slider = el('shift');
+  const last = Number(slider.max);
+  try {
+    const response = await fetch(el('data').href);
+    if (!response.ok) return;
+    const lines = (await response.text()).trim().split(/\r?\n/);
+    for (const line of lines.slice(1)) {
+      const [m, x, lower, upper] = line.split(',');
+      const scan = scans.get(m);
+      const lo = Number(lower), hi = Number(upper);
+      if (!scan || scan.length !== Number(x) || !(lo <= hi && lo * hi > 0)) return;
+      // Both endpoints certify the sign. Plot their midpoint in millions,
+      // converting from the billionths recorded in the downloadable trace.
+      scan.push((lo + hi) / 2e15);
+    }
+    for (const scan of scans.values()) {
+      if (scan.length !== last + 1 || !scan.some(v => v * scan[0] < 0)) return;
+    }
+  } catch {
+    return;
+  }
+
+  const format = v => (v < 0 ? '−' : v > 0 ? '+' : '') + Math.abs(v).toFixed(2) + ' M';
+  let values, first;
+  const bars = Array.from({ length: 7 }, () => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(document.createElement('span'), document.createTextNode(''));
+    button.addEventListener('click', () => show(Number(button.value)));
+    el('bars').append(button);
+    return button;
+  });
+
+  function show(x) {
+    const value = values[x];
+    slider.value = x;
+    slider.setAttribute('aria-valuetext', 'Shift ' + x + ', sum ' + format(value));
+    el('label').textContent = x.toLocaleString('en-GB');
+    el('start').disabled = el('prev').disabled = x === 0;
+    el('next').disabled = x === last;
+    el('total').textContent = format(value);
+    el('change').textContent = format(value - values[0]);
+    const sign = value > 0 ? 'positive' : 'negative';
+    el('note').textContent = x === first
+      ? 'Shift ' + first + ' is the first reversal. The sum is now ' + sign + '.'
+      : 'The sum at shift ' + x + ' is ' + sign + '. ' +
+        (x < first ? 'Move forward to find the first reversal.' : 'The first reversal was at shift ' + first + '.');
+
+    const cursor = Math.max(2, Math.min(998, 1000 * x / last));
+    el('cursor').setAttribute('x1', cursor);
+    el('cursor').setAttribute('x2', cursor);
+    const start = Math.min(last + 1 - bars.length, Math.floor(x / bars.length) * bars.length);
+    const peak = Math.max(...values.slice(start, start + bars.length).map(Math.abs));
+    const scale = Math.ceil(peak / 10) * 10;
+    el('scale').textContent = '±' + scale.toLocaleString('en-GB') + ' M';
+    bars.forEach((button, i) => {
+      const n = start + i, v = values[n];
+      button.value = n;
+      button.lastChild.textContent = n;
+      button.setAttribute('aria-pressed', n === x);
+      button.title = 'Shift ' + n + ', sum ' + format(v);
+      button.setAttribute('aria-label', button.title);
+      button.style.setProperty('--height', Math.abs(v) / scale * 50 + '%');
+      button.style.setProperty('--top', 50 - Math.max(0, v) / scale * 50 + '%');
+    });
+  }
+
+  function select(example) {
+    for (const button of examples) button.setAttribute('aria-pressed', button === example);
+    values = scans.get(example.dataset.revM);
+    first = values.findIndex(v => v * values[0] < 0);
+    const changes = values.filter((v, i) => i && v * values[i - 1] < 0).length;
+    el('count').textContent = changes + ' sign changes in 4,096 shifts';
+    el('initial').textContent = format(values[0]);
+    el('curve').setAttribute('points', values.map((v, i) =>
+      (1000 * i / last).toFixed(2) + ',' + (100 - 100 * v / 7000).toFixed(2)).join(' '));
+    show(0);
+  }
+
+  for (const button of examples) button.addEventListener('click', () => select(button));
+  slider.addEventListener('input', () => show(Number(slider.value)));
+  el('start').addEventListener('click', () => show(0));
+  el('prev').addEventListener('click', () => show(Number(slider.value) - 1));
+  el('next').addEventListener('click', () => show(Number(slider.value) + 1));
+  el('flip').addEventListener('click', () => show(first));
+  select(examples[0]);
+  el('picture').hidden = true;
+  el('demo').hidden = false;
+})();

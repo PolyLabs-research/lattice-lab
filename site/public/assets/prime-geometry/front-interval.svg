@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="521" viewBox="0 0 1000 521" role="img" aria-labelledby="title desc">
+  <title id="title">When does the second copy enter?</title>
+  <desc id="desc">Each line starts at the first surviving quotient. The next copy enters after 285 quotients. In the first example its arrival coincides with the band boundary. In the second it arrives 35 quotients before the boundary.</desc>
+  <rect width="1000" height="521" rx="18" fill="#0c171e" />
+  <text x="36" y="52" font-family="Arial, Helvetica, sans-serif" font-size="35" fill="#f2f7f8" text-anchor="start" font-weight="700">When does the second copy enter?</text>
+  <text x="36" y="90" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Start at the first surviving quotient and count to the right. Each bar spans one band.</text>
+  <text x="36" y="143" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Square root m</text>
+  <text x="297" y="143" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="400">First copy starts</text>
+  <text x="867" y="143" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffd074" text-anchor="middle" font-weight="400">Second copy enters</text>
+  <line x1="36" y1="159" x2="964" y2="159" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="217" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">69,694,507</text>
+  <text x="36" y="256" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">d = 285   e = 286</text>
+  <line x1="297" y1="211" x2="867" y2="211" stroke="#64d7ef" stroke-width="42" />
+  <text x="582.0" y="218" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#0c171e" text-anchor="middle" font-weight="700">285 quotients at weight −1</text>
+  <line x1="867" y1="184" x2="867" y2="238" stroke="#f2f7f8" stroke-width="2" />
+  <text x="297" y="264" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">209,093,893 rows</text>
+  <text x="867" y="264" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="end" font-weight="400">Band ends at +285</text>
+  <text x="36" y="338" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">87,931,248</text>
+  <text x="36" y="377" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">d = 320   e = 321</text>
+  <line x1="297" y1="332" x2="867" y2="332" stroke="#64d7ef" stroke-width="42" />
+  <line x1="867" y1="332" x2="937" y2="332" stroke="#ffd074" stroke-width="42" />
+  <text x="902.0" y="339" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#0c171e" text-anchor="middle" font-weight="700">35</text>
+  <text x="582.0" y="339" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#0c171e" text-anchor="middle" font-weight="700">285 quotients at weight −32</text>
+  <line x1="937" y1="305" x2="937" y2="359" stroke="#f2f7f8" stroke-width="2" />
+  <text x="297" y="385" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">264,111,069 rows</text>
+  <text x="937" y="385" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="end" font-weight="400">Band ends at +320</text>
+  <line x1="867" y1="162" x2="867" y2="187" stroke="#ffd074" stroke-width="2" stroke-dasharray="5 5" />
+  <line x1="867" y1="276" x2="867" y2="366" stroke="#ffd074" stroke-width="2" stroke-dasharray="5 5" />
+  <line x1="36" y1="415" x2="964" y2="415" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="456" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#64d7ef" text-anchor="start" font-weight="700">The blue interval has one weight throughout.</text>
+  <text x="36" y="491" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Its signed total needs just two values of the prime error, one at each endpoint.</text>
+</svg>

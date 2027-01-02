@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="652" viewBox="0 0 1000 652" role="img" aria-labelledby="title desc">
+  <title id="title">Which rows matter at the first reversal?</title>
+  <desc id="desc">In the last step, rows above m account for 91.7% and 92.2% of the absolute band totals. The signed sums are much smaller. Each range in the lower chart doubles the boundary index, starting at Qe.</desc>
+  <rect width="1000" height="652" rx="18" fill="#0c171e" />
+  <text x="36" y="54" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#f2f7f8" text-anchor="start" font-weight="700">Which rows matter at the first reversal?</text>
+  <text x="36" y="92" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Take the last step alone. Sum within each quotient band, then take its absolute value.</text>
+  <text x="36" y="149" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Square root m</text>
+  <text x="285" y="149" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Share of the absolute band totals</text>
+  <line x1="36" y1="164" x2="965" y2="164" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="219" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">69,694,507</text>
+  <line x1="285" y1="211" x2="903.99" y2="211" stroke="#64d7ef" stroke-width="46" />
+  <line x1="903.99" y1="211" x2="960" y2="211" stroke="#ff9878" stroke-width="46" />
+  <text x="303" y="219" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#0c171e" text-anchor="start" font-weight="700">Rows above m    91.7%</text>
+  <text x="888.99" y="218" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#0c171e" text-anchor="end" font-weight="700">Rows through m  →</text>
+  <text x="931.995" y="218" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#0c171e" text-anchor="middle" font-weight="700">8.3%</text>
+  <text x="36" y="295" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#f2f7f8" text-anchor="start" font-weight="700">87,931,248</text>
+  <line x1="285" y1="287" x2="907.32" y2="287" stroke="#64d7ef" stroke-width="46" />
+  <line x1="907.32" y1="287" x2="960" y2="287" stroke="#ff9878" stroke-width="46" />
+  <text x="303" y="295" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#0c171e" text-anchor="start" font-weight="700">Rows above m    92.2%</text>
+  <text x="892.32" y="294" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#0c171e" text-anchor="end" font-weight="700">Rows through m  →</text>
+  <text x="933.6600000000001" y="294" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#0c171e" text-anchor="middle" font-weight="700">7.8%</text>
+  <line x1="36" y1="340" x2="965" y2="340" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="382" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#f2f7f8" text-anchor="start" font-weight="700">Where the cost accumulates</text>
+  <text x="36" y="416" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Each pair of bars doubles the boundary index, starting at Qe. Heights use % of m log² m.</text>
+  <line x1="83" y1="562" x2="964" y2="562" stroke="#314651" stroke-width="1.5" />
+  <text x="68" y="568" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="end" font-weight="400">0%</text>
+  <line x1="83" y1="515" x2="964" y2="515" stroke="#314651" stroke-width="1.5" />
+  <text x="68" y="521" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="end" font-weight="400">1%</text>
+  <line x1="83" y1="468" x2="964" y2="468" stroke="#314651" stroke-width="1.5" />
+  <text x="68" y="474" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="end" font-weight="400">2%</text>
+  <line x1="100" y1="562" x2="100" y2="527.22" stroke="#64d7ef" stroke-width="17" />
+  <text x="110" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">0</text>
+  <line x1="159" y1="562" x2="159" y2="452.65" stroke="#64d7ef" stroke-width="17" />
+  <text x="169" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <line x1="218" y1="562" x2="218" y2="495.24" stroke="#64d7ef" stroke-width="17" />
+  <text x="228" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">2</text>
+  <line x1="277" y1="562" x2="277" y2="503.58" stroke="#64d7ef" stroke-width="17" />
+  <text x="287" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">3</text>
+  <line x1="336" y1="562" x2="336" y2="498.13" stroke="#64d7ef" stroke-width="17" />
+  <text x="346" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">4</text>
+  <line x1="395" y1="562" x2="395" y2="498.65" stroke="#64d7ef" stroke-width="17" />
+  <text x="405" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">5</text>
+  <line x1="454" y1="562" x2="454" y2="498.81" stroke="#64d7ef" stroke-width="17" />
+  <text x="464" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">6</text>
+  <line x1="513" y1="562" x2="513" y2="500.58" stroke="#64d7ef" stroke-width="17" />
+  <text x="523" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">7</text>
+  <line x1="572" y1="562" x2="572" y2="498.88" stroke="#64d7ef" stroke-width="17" />
+  <text x="582" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">8</text>
+  <line x1="631" y1="562" x2="631" y2="518.37" stroke="#64d7ef" stroke-width="17" />
+  <text x="641" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">9</text>
+  <line x1="690" y1="562" x2="690" y2="538.02" stroke="#64d7ef" stroke-width="17" />
+  <text x="700" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">10</text>
+  <line x1="749" y1="562" x2="749" y2="550.42" stroke="#64d7ef" stroke-width="17" />
+  <text x="759" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">11</text>
+  <line x1="808" y1="562" x2="808" y2="556.65" stroke="#64d7ef" stroke-width="17" />
+  <text x="818" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">12</text>
+  <line x1="867" y1="562" x2="867" y2="558.99" stroke="#64d7ef" stroke-width="17" />
+  <text x="877" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">13</text>
+  <line x1="926" y1="562" x2="926" y2="559.1" stroke="#64d7ef" stroke-width="17" />
+  <text x="936" y="586" font-family="DejaVu Sans Mono, monospace" font-size="16" fill="#adc2cd" text-anchor="middle" font-weight="400">14+</text>
+  <line x1="295" y1="620" x2="317" y2="620" stroke="#64d7ef" stroke-width="14" />
+  <text x="329" y="627" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#64d7ef" text-anchor="start" font-weight="400">m = 69,694,507</text>
+  <line x1="120" y1="562" x2="120" y2="529.61" stroke="#ffd074" stroke-width="17" />
+  <line x1="179" y1="562" x2="179" y2="452.29" stroke="#ffd074" stroke-width="17" />
+  <line x1="238" y1="562" x2="238" y2="492.52" stroke="#ffd074" stroke-width="17" />
+  <line x1="297" y1="562" x2="297" y2="502.43" stroke="#ffd074" stroke-width="17" />
+  <line x1="356" y1="562" x2="356" y2="502.26" stroke="#ffd074" stroke-width="17" />
+  <line x1="415" y1="562" x2="415" y2="500.22" stroke="#ffd074" stroke-width="17" />
+  <line x1="474" y1="562" x2="474" y2="497.46" stroke="#ffd074" stroke-width="17" />
+  <line x1="533" y1="562" x2="533" y2="501.85" stroke="#ffd074" stroke-width="17" />
+  <line x1="592" y1="562" x2="592" y2="497.54" stroke="#ffd074" stroke-width="17" />
+  <line x1="651" y1="562" x2="651" y2="515.77" stroke="#ffd074" stroke-width="17" />
+  <line x1="710" y1="562" x2="710" y2="537.43" stroke="#ffd074" stroke-width="17" />
+  <line x1="769" y1="562" x2="769" y2="549.14" stroke="#ffd074" stroke-width="17" />
+  <line x1="828" y1="562" x2="828" y2="555.63" stroke="#ffd074" stroke-width="17" />
+  <line x1="887" y1="562" x2="887" y2="558.8" stroke="#ffd074" stroke-width="17" />
+  <line x1="946" y1="562" x2="946" y2="559.27" stroke="#ffd074" stroke-width="17" />
+  <line x1="600" y1="620" x2="622" y2="620" stroke="#ffd074" stroke-width="14" />
+  <text x="634" y="627" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#ffd074" text-anchor="start" font-weight="400">m = 87,931,248</text>
+  <text x="36" y="627" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#adc2cd" text-anchor="start" font-weight="400">Boundary ranges</text>
+</svg>
