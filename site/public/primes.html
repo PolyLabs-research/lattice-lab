@@ -120,8 +120,12 @@
   </section>
 
   <section class="prose" aria-labelledby="primes-geometry">
-    <div class="eyebrow">With Geometry atlas · Updated 1 January 2027</div>
+    <div class="eyebrow">With Geometry atlas · Updated 2 January 2027</div>
     <h2 id="primes-geometry"><a href="prime-geometry">The geometry of prime sums</a></h2>
+    <p><a href="prime-geometry#reversal">Can sliding the weights change the sign of the sum?</a>
+      The prime rows stay fixed. Try the first four positions, then explore all 4,097.
+      A <a href="proofs#prime-reversal">single averaging argument</a> forces a
+      reversal whenever the relocated first group starts with a nonzero sum.</p>
     <p><a href="prime-geometry#shift-band">What can four primes do in 59 rows?</a>
       At 2,766², one band contains four primes and 55 composite numbers. Their weighted
       contributions have absolute values totalling 363.41, yet their signed sum is about −76.59.
@@ -307,6 +311,8 @@
           <tr id="result-39"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#stretches">What if we pair consecutive stretches in late groups?</a></td><td><span class="badge ok">1,008,821 groups checked</span> With the early readings unchanged, every complete group passed through <i>m</i> = 131,072. In the second half of the scan both rules passed. <a href="proofs#prime-stretches">The uniform estimate remains open</a>.</td></tr>
           <tr id="result-40"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#combined">How many complete groups did the tail estimate cover?</a></td><td><span class="badge ok">1,008,821 groups checked</span> Through <i>m</i> = 131,072, it covered 527,619 complete groups and 33,907,734 of the 34,351,238 late stretches. <a href="assets/prime-geometry/combined-scan.csv">See the counts (CSV)</a>.</td></tr>
           <tr id="result-41"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#shift">Does moving a group always preserve its sign?</a></td><td><span class="badge bad">counterexample</span> At <i>m</i> = 65,536, the first group went from about −13,201 to +13,413. <a href="assets/prime-geometry/shift-examples.csv">Compare 19 groups at six heights (CSV)</a>.</td></tr>
+          <tr id="result-42"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#front">How many rows share the first weight?</a></td><td><span class="badge ok">two scans</span> In the larger example, all 264,111,069 rows before the second copy enters have weight −32. <a href="assets/prime-geometry/front-examples.csv">Compare both intervals (CSV)</a>.</td></tr>
+          <tr id="result-43"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#reversal">When does the sum first reverse?</a></td><td><span class="badge ok">two scans</span> The first opposite sign comes at shift 3 for <i>m</i> = 69,694,507 and shift 1 for <i>m</i> = 87,931,248. <a href="assets/prime-geometry/mix-trace.csv">All shifts through 4,096 (CSV)</a>.</td></tr>
         </tbody>
       </table>
     </div>

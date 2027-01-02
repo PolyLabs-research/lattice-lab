@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "Prime intervals, the Riemann hypothesis and the geometry of prime sums",
-        "See how smaller prime intervals can test the Riemann hypothesis, why cancellation matters and which bounds remain open. Explore the data and replay the Lean proofs.",
+        "Slide the weights on two prime sums, find the first sign change and see which bounds remain open in the Riemann hypothesis study. Replay the Lean proofs.",
         "geometry-atlas",
     ),
     "geometric-computation": (

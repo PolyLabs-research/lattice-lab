@@ -622,18 +622,55 @@ async function checkShift(page) {
   assert.ok(await image.evaluate(img => img.naturalWidth && img.alt.trim()));
 }
 
+async function checkReversal(page) {
+  await page.locator('#pg-rev-demo').waitFor();
+  const csv = require('node:fs').readFileSync(__dirname + '/public/assets/prime-geometry/mix-trace.csv', 'utf8');
+  const rows = csv.trim().split('\n').slice(1).map(line => line.split(','));
+  for (const [m, first, flips] of [['69694507', 3, 67], ['87931248', 1, 55]]) {
+    const trace = rows.filter(row => row[0] === m).map(([, , lo, hi]) => Number(BigInt(lo) + BigInt(hi))/2e15);
+    assert.equal(trace.length, 4097);
+    await page.click('[data-rev-m="' + m + '"]');
+    await page.click('#pg-rev-next');
+    await page.click('#pg-rev-start');
+    assert.equal(await page.inputValue('#pg-rev-shift'), '0');
+    assert.match(await page.textContent('#pg-rev-count'), new RegExp(String(flips)));
+    await page.click('#pg-rev-flip');
+    assert.equal(await page.inputValue('#pg-rev-shift'), String(first));
+    await page.click('#pg-rev-prev');
+    assert.equal(await page.inputValue('#pg-rev-shift'), String(first-1));
+    await page.click('#pg-rev-next');
+    assert.equal(await page.inputValue('#pg-rev-shift'), String(first));
+    const read = await page.evaluate(() => {
+      const el = id => document.getElementById('pg-rev-' + id);
+      const indices = [0, 1, 2, 3, 4, 16, 255, 256, 1023, 1943, 1954, 2048, 4095, 4096];
+      return indices.map(i => {
+        el('shift').value = i;
+        el('shift').dispatchEvent(new Event('input'));
+        return [i, ...['initial', 'total', 'change'].map(name =>
+          parseFloat(el(name).textContent.replace(/,/g, '').replace('−', '-')))];
+      });
+    });
+    for (const [i, start, y, diff] of read) {
+      assert.ok(Math.abs(start-trace[0]) < 0.051);
+      assert.ok(Math.abs(y-trace[i]) < 0.051, m + ' at shift ' + i + ': ' + y);
+      assert.ok(Math.abs(diff-(trace[i]-trace[0])) < 0.051);
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  }
+}
+
 async function checkRelease(page) {
-  for (const id of ['shift-band', 'shift', 'combined', 'stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
+  for (const id of ['front', 'reversal', 'reversal-rows', 'shift-band', 'shift', 'combined', 'stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['shift-window', 'combined-cut', 'stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
+  for (const name of ['front-interval', 'reversal-rows', 'shift-window', 'combined-cut', 'stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  for (const name of ['prime-geometry-shift.zip', 'shift-examples.csv', 'combined-scan.csv', 'prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
+  for (const name of ['prime-geometry-reversal.zip', 'front-examples.csv', 'mix-examples.csv', 'mix-trace.csv', 'mix-reversals.svg', 'reversal-examples.csv', 'prime-geometry-shift.zip', 'shift-examples.csv', 'combined-scan.csv', 'prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
     const link = page.locator('a[href$="/prime-geometry/' + name + '"]').first();
     const response = await page.request.get(await link.evaluate(a => a.href));
     assert.equal(response.status(), 200);
@@ -689,6 +726,11 @@ async function main() {
     await band.scrollIntoViewIfNeeded();
     await band.evaluate(img => img.decode());
     assert.ok(await band.isVisible());
+    assert.ok(await fallback.locator('#pg-rev-demo').isHidden());
+    const rev = fallback.locator('#pg-rev-picture img');
+    await rev.scrollIntoViewIfNeeded();
+    await rev.evaluate(img => img.decode());
+    assert.ok(await rev.isVisible());
     await fallback.close();
     for (const width of [390, 1240]) {
       const page = await browser.newPage({viewport: {width, height: 900}});
@@ -699,6 +741,7 @@ async function main() {
       await checkNeighbours(page);
       await checkStretches(page);
       await checkShift(page);
+      await checkReversal(page);
       await checkSurvey(page);
       await checkHalf(page);
       await checkPaired(page);
@@ -724,7 +767,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed all 59 shifted rows, 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, seven release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed both sign reversals, all 59 shifted rows, 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, eight release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

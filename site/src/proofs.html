@@ -10,6 +10,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-reversal">Why the prime sum changes sign</a>
       <a href="#prime-shift">Moving prime intervals to smaller rows</a>
       <a href="#prime-stretches">The combined bound for prime intervals</a>
       <a href="#prime-neighbours">Neighbouring prime intervals</a>
@@ -103,6 +104,75 @@
     <p>Begin with 59 and 1,061. Multiply the latest number by 18 and subtract the previous number. A <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/EARLY-PROOFS.md">Lean proof about two families</a> shows where every term of this sequence appears as a divisor in another.</p>
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
+  </section>
+  <section class="prose" aria-labelledby="prime-reversal">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>
+    <h2 id="prime-reversal">Why must the sum change sign?</h2>
+    <p>At height <i>m</i>², row <i>j</i> contributes log <i>j</i> − 1 if <i>j</i> is prime
+      and −1 otherwise. The quotient ⌊<i>m</i>²/<i>j</i>⌋ tells us how much weight to give it.
+      What happens if we add one to each quotient, keeping the primes and rows fixed?
+      In the <a href="prime-geometry.html#reversal">two examples</a>, the sum for the
+      relocated first group reverses sign after three steps and one step respectively.
+      Lean proves that every nonzero starting sum for this construction must reverse.</p>
+    <h3>How do we move the first interval?</h3>
+    <p>After <a href="#prime-shift">moving the early groups to smaller rows</a>, the
+      first group has an interval reached by only one copy. At <i>m</i> = 87,931,248
+      its <a href="prime-geometry.html#front">264,111,069 rows</a> all have weight −32.
+      At all sufficiently large heights,
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/FrontInterval.lean">the second copy arrives</a>
+      before the first can change weight. So two endpoint values give the entire sum.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/FrontBound.lean">Lean replaces this interval</a>
+      using only rows below it. The error divided by <i>m</i> (log <i>m</i>)² tends
+      to zero. We can now <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/MixRows.lean">combine both weights</a>
+      on each remaining row before adding the prime errors.</p>
+    <h3>Which shifts cancel every row?</h3>
+    <p>The combined weight is a sum of weighted differences of patterns. Each pattern
+      alternates between a block of zeros and a block of ones of the same width.
+      For widths two and three, try shifts 0, 2, 3 and 5. Pair 0 with 2 and 3 with 5
+      to get two ones from the first pattern. Pair 0 with 3 and 2 with 5 to get two
+      ones from the second. Their difference averages to zero wherever we start.</p>
+    <p>If the first group starts at quotient <i>Q</i> and we remove copies through
+      index <i>R</i>, the widths are at most <i>U</i> = 2<i>QR</i>. Take every subset of
+      the integers from 1 through <i>U</i> and shift by its sum. Give each subset equal weight. Adding or removing
+      a particular width flips its pattern. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/MixKernel.lean">same
+      average</a> therefore cancels every row. The empty subset keeps the initial
+      value, so a nonzero sum must have an <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/MixTranslate.lean">opposite
+      sign by shift <i>U</i>(<i>U</i> + 1)/2</a>.</p>
+    <h3>How large is the step across zero?</h3>
+    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/MixBoundary.lean">change up to the first reversal</a>
+      comes from rows crossing weight boundaries. Its magnitude is the starting
+      magnitude plus the overshoot. <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/ReversalJump.lean">The final
+      step alone</a> bounds that overshoot, however long the wait.</p>
+    <p>A pattern of width <i>u</i> changes only at multiples of <i>u</i>. For
+      <i>u</i>⁵ ≤ <i>m</i>, the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/ReversalCount.lean">counting theorem</a>
+      allows at most 21<i>m</i>(1 + log <i>u</i>)/<i>u</i> hits in the first <i>m</i> rows
+      at any step. Combining the widths shows that the
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/ReversalTail.lean">absolute cost on these rows</a>
+      divided by <i>m</i> (log <i>m</i>)² tends to zero uniformly in the shift.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/ReversalWindow.lean">The estimate extends beyond row <i>m</i></a>.</p>
+    <p>In the <a href="prime-geometry.html#reversal-rows">two finite scans</a>,
+      rows above <i>m</i> account for 91.7% and 92.2% of the last step’s cost when
+      we sum within each band and take one absolute value per band.
+      <strong>A uniform bound on the full change remains open.</strong> We still need to control
+      cancellation among the larger rows and the change accumulated before the
+      final step. The <a href="#prime-shift">bound that would imply RH</a> concerns
+      all the retained groups.</p>
+    <h3>Replay the proofs</h3>
+    <p>Download the <a href="assets/prime-geometry/prime-geometry-reversal.zip" download>studies, data and Lean proofs (ZIP)</a>
+      and compare the archive with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/reversal-2027-01-02">release checksum</a>.
+      On Linux with Elan, Bash and Python 3, start in the extracted <code>prime-geometry</code> folder.</p>
+    <pre><code>cd analytic
+lake exe cache get
+lake build
+lake env lean Audit.lean
+./verify.sh</code></pre>
+    <p>Nanoda, con-ron and Lean accepted all 352 exported results at
+      <a href="https://github.com/PolyLabs-research/prime-geometry/commit/768ffc16484a960c5d25664d9a689cd1bab590da">commit 768ffc1</a>.
+      The audit found only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+      See the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/README.md#before-the-second-copy-arrives">proof map</a>
+      and the instructions for checking the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/FRONT.md#reproduce">isolated intervals</a>,
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/MIX.md#reproduce-the-examples">shift traces</a> and
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/REVERSAL.md#reproduce">boundary costs</a>.</p>
   </section>
   <section class="prose" aria-labelledby="prime-shift">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>

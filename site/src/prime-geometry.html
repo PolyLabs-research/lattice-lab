@@ -1,11 +1,14 @@
 <main class="wrap gutter">
   <header class="prose">
-    <div class="eyebrow">Geometry atlas × Primes · Updated <time datetime="2027-01-01">1 January 2027</time></div>
+    <div class="eyebrow">Geometry atlas × Primes · Updated <time datetime="2027-01-02">2 January 2027</time></div>
     <h1>What can a staircase tell us about primes?</h1>
     <p class="lede">We started by asking when a sum of primes would return to its starting point.
       A staircase of square differences led to a second question. Can the primes in two
       neighbouring intervals tell us how closely primes follow their predicted growth?</p>
     <div class="quick-links">
+      <a href="#reversal">Find the first sign change</a>
+      <a href="#reversal-rows">Which rows matter?</a>
+      <a href="#front">Move the exposed interval</a>
       <a href="#shift">Move four groups to smaller rows</a>
       <a href="#shift-band">Try the 59 rows</a>
       <a href="#combined">Bound the final groups</a>
@@ -391,6 +394,152 @@
       <a href="assets/prime-geometry/shift-first-band.svg">See the 59 rows</a>
       <a href="proofs.html#prime-shift-band">Check the obstruction</a>
       <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/shift-2027-01-01">Release and checksum</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="front">
+    <div class="figure-head">
+      <h2 id="front">What happens before the second copy arrives?</h2>
+      <span class="eyebrow">One weight across millions of rows</span>
+    </div>
+    <p>In the first group we moved, the top interval belongs to just one copy.
+      Could we read it using only the smaller rows where several copies overlap?</p>
+    <p>Start at the first occupied band and count quotient positions until another copy
+      enters. In both examples below it takes 285 positions. The first copy stays on
+      its opening band all the way to that point, so its weight stays constant.</p>
+    <a href="assets/prime-geometry/front-interval.svg"><img class="pg-source" width="1000" height="521" loading="lazy"
+      src="assets/prime-geometry/front-interval.svg" alt="In both examples the second copy enters after 285 positions. The first band lasts exactly 285 positions in one and 320 in the other."></a>
+    <p>At <i>m</i> = 87,931,248 that single weight is −32 on <strong>264,111,069 rows</strong>.
+      Subtract the row count from the sum of the prime logarithms in the interval, then
+      multiply once. The signed result is about −877,474. Adding the individual sizes
+      costs over 16 billion.</p>
+    <p><span class="badge ok">Proved in Lean</span> At every sufficiently large height
+      the first interval has one weight. Replacing it with copies on smaller rows costs
+      a vanishing fraction of <i>m</i>(log <i>m</i>)². What happens when we add these
+      new weights to the ones already there?</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/FRONT.md">Follow the substitution</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/FrontBound.lean">Replacement in Lean</a>
+      <a href="assets/prime-geometry/front-examples.csv" download>Both intervals (CSV)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="reversal">
+    <div class="figure-head">
+      <h2 id="reversal">How soon does the sum change sign?</h2>
+      <span class="eyebrow">Two scans · 4,096 shifts each</span>
+    </div>
+    <p>Adding the replacement shrank the signed sum in both examples. Yet adding the sizes
+      row by row gave a result <strong>16 million</strong> times the size of the first sum
+      and <strong>104 million</strong> times the size of the second. How can we keep that cancellation?</p>
+    <p>Keep every row fixed. A prime contributes its natural log minus one,
+      and every other row contributes −1. Multiply each contribution by the combined
+      weight at its quotient ⌊<i>m</i>²/<i>j</i>⌋ and add them up.
+      Now move the weights one position at a time. <strong>When does the total cross zero?</strong></p>
+    <div id="pg-rev-demo" hidden>
+      <div class="row pg-controls">
+        <span id="pg-rev-examples">Square root <i>m</i></span>
+        <div class="seg" role="group" aria-labelledby="pg-rev-examples">
+          <button type="button" data-rev-m="69694507" aria-pressed="true">69,694,507</button>
+          <button type="button" data-rev-m="87931248" aria-pressed="false">87,931,248</button>
+        </div>
+        <span class="note" id="pg-rev-count"></span>
+      </div>
+      <div class="pg-rev-panels">
+        <div>
+          <div class="pg-rev-head"><strong>Nearby shifts</strong><span id="pg-rev-scale"></span></div>
+          <div id="pg-rev-bars" role="group" aria-label="Select a nearby shift"></div>
+        </div>
+        <div>
+          <div class="pg-rev-head"><strong>Whole scan</strong><span>±7 billion</span></div>
+          <svg id="pg-rev-plot" role="img" aria-label="Signed sum across all shifts, with the current position marked."
+               viewBox="0 0 1000 200" preserveAspectRatio="none">
+            <line x1="0" y1="100" x2="1000" y2="100" stroke="var(--muted)"></line>
+            <polyline id="pg-rev-curve" fill="none" stroke="var(--cell)" stroke-width="1.7" vector-effect="non-scaling-stroke"></polyline>
+            <line id="pg-rev-cursor" y1="0" y2="200" stroke="var(--gold)" stroke-width="2" vector-effect="non-scaling-stroke"></line>
+          </svg>
+          <div class="pg-shift-axis"><span>0</span><span>2,048</span><span>4,096</span></div>
+        </div>
+      </div>
+      <div class="row pg-controls">
+        <label for="pg-rev-shift">Shift <strong id="pg-rev-label">0</strong></label>
+        <input type="range" id="pg-rev-shift" min="0" max="4096" value="0" step="1">
+        <div class="seg" role="group" aria-label="Move through the saved sums">
+          <button type="button" id="pg-rev-start">Start</button>
+          <button type="button" id="pg-rev-prev" aria-label="Back one shift">−1</button>
+          <button type="button" id="pg-rev-next" aria-label="Forward one shift">+1</button>
+          <button type="button" id="pg-rev-flip">First reversal</button>
+        </div>
+      </div>
+      <div role="status" aria-atomic="true">
+        <div class="pg-first-totals">
+          <div>Starting sum<strong id="pg-rev-initial"></strong></div>
+          <div>Selected sum<strong id="pg-rev-total"></strong></div>
+          <div>Change from start<strong id="pg-rev-change"></strong></div>
+        </div>
+        <p class="note" id="pg-rev-note"></p>
+      </div>
+      <p class="note">M means million. The middle line is zero. The sums show rounded midpoints of the saved bounds.
+        Select a bar or move the slider to explore the saved totals. The nearby bars rescale as you move.</p>
+    </div>
+    <a id="pg-rev-picture" href="assets/prime-geometry/mix-reversals.svg"><img class="pg-source" width="1000" height="678" loading="lazy"
+      src="assets/prime-geometry/mix-reversals.svg" alt="Starting at −86.5 million, the first sum turns positive at shift 3. The other starts at +21.6 million and turns negative at shift 1."></a>
+    <p>The first sum turns positive at shift <strong>3</strong>. The second turns negative
+      at shift <strong>1</strong>. Later shifts can take much longer to cross zero.
+      In the first scan every shift from 1,954 through 4,096 gives a positive result.</p>
+    <p><span class="badge ok">Proved in Lean</span> Any nonzero starting sum for this
+      relocated group must eventually reverse sign. We can guarantee a distance from the
+      widths of the bands alone. How much the sum changes on the way is still open.</p>
+    <details class="numbers">
+      <summary>How can one average cancel every row?</summary>
+      <p>The weights are combinations of differences between repeating blocks of zeros
+        and ones. For a block width of three, the pattern begins <code>000111000111</code>.
+        Adding three to a position always swaps zero and one.</p>
+      <p>For widths two and three, try the shifts 0, 2, 3 and 5. Pair 0 with 2 and
+        3 with 5 for the first pattern. Pair 0 with 3 and 2 with 5 for the other.
+        Both average to one half, so their difference averages to zero.</p>
+      <p>For each width in the proof, independently choose whether to add it or skip it.
+        Average over all the choices. The same pairing works for every width, so the
+        entire sum averages to zero. Choosing no widths includes the starting sum.
+        If it is nonzero, some other choice must give the opposite sign.</p>
+    </details>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/MIX.md">Why the sign reverses</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/MixTranslate.lean">Sign change in Lean</a>
+      <a href="assets/prime-geometry/mix-reversals.svg">Compare the two scans</a>
+      <a href="assets/prime-geometry/mix-examples.csv" download>Checked sums (CSV)</a>
+      <a href="assets/prime-geometry/mix-trace.csv" id="pg-rev-data" download>Every shift (CSV)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="reversal-rows">
+    <div class="figure-head">
+      <h2 id="reversal-rows">Which rows matter at the first reversal?</h2>
+      <span class="eyebrow">The cost of the last step</span>
+    </div>
+    <p>At the first reversal, the change covers the starting magnitude plus the overshoot
+      past zero. Only the final step can contribute that overshoot. Can we bound how much
+      that step costs, however long we wait for it?</p>
+    <p>Rows with the same quotient form a band. Add the signed contributions to the
+      final step within each band, then take the magnitude of each band total.
+      Rows above <i>m</i> account for more than 90% of this cost in both examples.</p>
+    <a href="assets/prime-geometry/reversal-rows.svg"><img class="pg-source" width="1000" height="652" loading="lazy"
+      src="assets/prime-geometry/reversal-rows.svg" alt="Rows above m account for 91.7% and 92.2% of the absolute band totals in the final step. Both scans peak in the second range of boundaries."></a>
+    <p><span class="badge ok">Proved in Lean</span> We counted how often a quotient
+      returns to the same remainder after division by a block width. For <strong>any single step</strong>,
+      even adding the sizes row by row through <i>m</i> costs a fraction of
+      <i>m</i>(log <i>m</i>)² that tends to zero. The estimate extends to a growing range beyond <i>m</i>.</p>
+    <p><span class="badge muted">Open</span> Adding this estimate over the whole wait
+      costs a factor equal to the number of steps. We still need to control the signed
+      change on larger rows and the accumulation over time. The two scans provide
+      examples. They cannot settle this bound or the Riemann hypothesis.</p>
+    <div class="quick-links">
+      <a href="proofs.html#prime-reversal">Replay the Lean proofs</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/REVERSAL.md">Follow the argument</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/ReversalTail.lean">First <i>m</i> rows in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/ReversalWindow.lean">Beyond <i>m</i> in Lean</a>
+      <a href="assets/prime-geometry/reversal-examples.csv" download>Boundary costs (CSV)</a>
+      <a href="assets/prime-geometry/prime-geometry-reversal.zip" download>Full study (ZIP)</a>
     </div>
   </section>
 
@@ -1634,9 +1783,13 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-shift.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, 47 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/shift-2027-01-01">GitHub release and checksum</a>.</p>
+    <p><a href="assets/prime-geometry/prime-geometry-reversal.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 50 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/reversal-2027-01-02">GitHub release and checksum</a>.</p>
+    <p>The <a href="proofs.html#prime-reversal">proof guide for the first reversal</a>
+      covers the 352-result audit. Follow the
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/REVERSAL.md#reproduce">boundary scan instructions</a>
+      to check the final steps at the two heights.</p>
     <p>The <a href="proofs.html#prime-shift">proof guide for smaller rows</a>
       covers the 270-result audit and the scan through 131,072.</p>
     <p>Use <a href="proofs.html#prime-first">the proof guide</a> to replay the interval, staircase
