@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prime intervals, the Riemann hypothesis and the geometry of prime sums · PolyLabs Research</title>
-<meta name="description" content="Slide the weights on two prime sums, find the first sign change and see which bounds remain open in the Riemann hypothesis study. Replay the Lean proofs.">
+<meta name="description" content="Explore how 18 groups of widths cancel in two prime sums. Compare 8,192 shifts and follow the Lean proof of the half-period identity and the open bound.">
 <link rel="canonical" href="https://polylabs-research.net/prime-geometry">
 <meta property="og:url" content="https://polylabs-research.net/prime-geometry">
 <meta property="og:site_name" content="PolyLabs Research">
 <meta property="og:title" content="Prime intervals, the Riemann hypothesis and the geometry of prime sums">
-<meta property="og:description" content="Slide the weights on two prime sums, find the first sign change and see which bounds remain open in the Riemann hypothesis study. Replay the Lean proofs.">
+<meta property="og:description" content="Explore how 18 groups of widths cancel in two prime sums. Compare 8,192 shifts and follow the Lean proof of the half-period identity and the open bound.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,8 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
-<link rel="stylesheet" href="assets/prime-geometry.css?v=6d08bd9bf90b">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "Prime intervals, the Riemann hypothesis and the geometry of prime sums", "description": "Slide the weights on two prime sums, find the first sign change and see which bounds remain open in the Riemann hypothesis study. Replay the Lean proofs.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
+<link rel="stylesheet" href="assets/prime-geometry.css?v=bd17da9c5a22">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "Prime intervals, the Riemann hypothesis and the geometry of prime sums", "description": "Explore how 18 groups of widths cancel in two prime sums. Compare 8,192 shifts and follow the Lean proof of the half-period identity and the open bound.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -82,7 +82,12 @@
     <p class="lede">We started by asking when a sum of primes would return to its starting point.
       A staircase of square differences led to a second question. Can the primes in two
       neighbouring intervals tell us how closely primes follow their predicted growth?</p>
+    <p>Our latest test asks how thousands of positive and negative contributions cancel.
+      <a href="#common">Try grouping them into 18 classes</a> and see how a small error
+      emerges from much larger sums.</p>
     <div class="quick-links">
+      <a href="#common">Explore the 18 classes</a>
+      <a href="#upper">Pair the larger rows</a>
       <a href="#reversal">Find the first sign change</a>
       <a href="#reversal-rows">Which rows matter?</a>
       <a href="#front">Move the exposed interval</a>
@@ -617,6 +622,119 @@
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/ReversalWindow.lean">Beyond <i>m</i> in Lean</a>
       <a href="assets/prime-geometry/reversal-examples.csv" download>Boundary costs (CSV)</a>
       <a href="assets/prime-geometry/prime-geometry-reversal.zip" download>Full study (ZIP)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="upper">
+    <div class="figure-head">
+      <h2 id="upper">Can we pair the larger rows?</h2>
+      <span class="eyebrow">One width at a time</span>
+    </div>
+    <p>Most of the cost of the last step comes from rows above <i>m</i>. Can we make
+      opposite signs cancel before we add up the sizes? Start with a weight that switches
+      between zero and one every three positions. At multiples of three, its jumps alternate
+      between +1 and −1. Each jump picks out one band of rows.</p>
+    <p>In the example below, moving the weights two places selects five bands.
+      <strong>Subtract band 16 from band 13, then band 22 from band 19.</strong>
+      That leaves band 25, where there are very few rows.</p>
+    <a href="assets/prime-geometry/upper-pairs.svg"><img class="pg-source" width="1000" height="728" loading="lazy"
+      src="assets/prime-geometry/upper-pairs.svg" alt="Five hits make two pairs and a leftover at the narrow end. Taking magnitudes per pair costs about 75% of the target in both scans. Adding the pairs at each width first costs less than 8%."></a>
+    <p><span class="badge ok">Proved in Lean</span> Pairing from the widest bands leaves at most
+      one unmatched hit per width in a step. Once <i>m</i> is at least twice the largest width,
+      that band contains at most five rows. Every full period of shifts cancels.
+      Even over a long wait, the combined leftover becomes negligible compared with
+      our target <i>S</i> = <i>m</i>(log <i>m</i>)² as <i>m</i> grows.</p>
+    <p>For the complete change on rows above <i>m</i> up to the first reversal,
+      the bound at the actual shift costs <strong>13.48%</strong> of <i>S</i> in the first scan
+      and <strong>7.45%</strong> in the second, including the allowance for unmatched hits.
+      What if we move the weights much further?</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/UPPER.md">Pairing and the two estimates</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/UpperSaving.lean">Leftovers in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/UpperWeights.lean">Common shift in Lean</a>
+      <a href="assets/prime-geometry/upper-examples.csv" download>Measured steps (CSV)</a>
+      <a href="assets/prime-geometry/upper-spans.csv" download>Interval tests (CSV)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="common">
+    <div class="figure-head">
+      <h2 id="common">How much cancels between widths?</h2>
+      <span class="eyebrow">18 classes · 8,192 shifts</span>
+    </div>
+    <p>Even after pairing, adding the sizes at separate widths can cost more than
+      our target <i>S</i> = <i>m</i>(log <i>m</i>)². Can we keep the signs a little longer?
+      <strong>Group widths by how many times you can halve them before reaching an odd number.</strong>
+      Widths 6 and 10 both go in class 1. Width 12 goes in class 2.</p>
+    <p>In the upper plots, the cost of the complete pairs first passes <i>S</i> at shifts
+      <strong>457</strong> and <strong>384</strong> when we charge each width separately.
+      Adding within classes first keeps that cost below <i>S</i> throughout both scans.</p>
+    <a id="pg-common-picture" href="assets/prime-geometry/common-shifts.svg"><img class="pg-source" width="1000" height="815" loading="lazy"
+      src="assets/prime-geometry/common-shifts.svg" alt="Across 4,096 shifts at each height, the cost by class stays below 62% of the target. At shift zero, the class bounds on the starting magnitude are 35.02% and 24.34%."></a>
+    <p><span class="badge ok">Proved in Lean</span> We can recover the starting sum for this
+      group directly. Each width has its own repeating pattern. At width 6,
+      move 6 positions, half a period. At width 12, move 12. Add the changes for
+      all widths and <strong>multiply by −½</strong> to get the original sum.
+      This works on all rows, however long a sign reversal would take.</p>
+    <div id="pg-common-demo" hidden>
+      <div class="row pg-controls">
+        <span id="pg-common-examples">Square root <i>m</i></span>
+        <div class="seg" role="group" aria-labelledby="pg-common-examples">
+          <button type="button" data-common-m="69694507" aria-pressed="true">69,694,507</button>
+          <button type="button" data-common-m="87931248" aria-pressed="false">87,931,248</button>
+        </div>
+      </div>
+      <p>Build the lower plot one class at a time. Compare the signed sum with
+        the bound you get by adding the sizes of the same bars.</p>
+      <div class="pg-common-plot">
+        <div class="pg-rev-head"><strong>Contribution to the starting sum</strong><span>±7% of S</span></div>
+        <div id="pg-common-bars" aria-hidden="true"></div>
+        <div class="pg-shift-axis" aria-hidden="true"><span>Class 0</span><span>Class 17</span></div>
+      </div>
+      <div class="row pg-controls">
+        <label for="pg-common-count">Classes included <strong id="pg-common-label">18</strong> of 18</label>
+        <input type="range" id="pg-common-count" min="1" max="18" step="1" value="18" aria-describedby="pg-common-tip">
+        <div class="seg" role="group" aria-label="Change the number of classes">
+          <button type="button" id="pg-common-first">One</button>
+          <button type="button" id="pg-common-prev" aria-label="Remove last class">−1</button>
+          <button type="button" id="pg-common-next" aria-label="Add next class">+1</button>
+          <button type="button" id="pg-common-all">All 18</button>
+        </div>
+      </div>
+      <div role="status" aria-atomic="true">
+        <div class="pg-first-totals">
+          <div><span id="pg-common-class">Class 17</span><strong id="pg-common-value"></strong></div>
+          <div>Signed sum<strong id="pg-common-total"></strong></div>
+          <div>Sum of sizes<strong id="pg-common-cost"></strong></div>
+        </div>
+      </div>
+      <p class="note" id="pg-common-tip">Percentages use the target <i>S</i>. The outlined bar is the last class included.
+        Faint bars are excluded. Values use rounded midpoints of the saved bounds.</p>
+    </div>
+    <p>With all 18 classes the signed sums are <strong>−0.3807%</strong> and
+      <strong>+0.0735%</strong> of <i>S</i>. Adding the sizes instead gives upper bounds
+      of <strong>35.02%</strong> and <strong>24.34%</strong>.</p>
+    <details class="numbers">
+      <summary>Why do different classes cancel on average?</summary>
+      <p>Take a fixed number of steps. Move the start ahead by 12. The width-6 pattern
+        repeats, while the width-12 contribution reverses sign. Multiply the two
+        contributions together. The product at the new start cancels the product at the old one.</p>
+      <p>For any two widths in different classes there is a shift with this property.
+        Lean checks that one weighted average over starting positions cancels every
+        such product. The average uses all subset sums of the integers from 1 through
+        the square of the largest allowed width, counting repetitions.</p>
+    </details>
+    <p><span class="badge muted">Open</span> The averaging theorem alone cannot control
+      one particular start. We still need a bound for the combined class totals that works
+      as the height grows. The two examples cannot settle the Riemann hypothesis.</p>
+    <div class="quick-links">
+      <a href="proofs#prime-common">Replay the Lean proofs</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/COMMON.md">How the classes work</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/CommonHalf.lean">Half-period identity in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/CommonMean.lean">Mean squares in Lean</a>
+      <a href="assets/prime-geometry/common-half.csv" id="pg-common-data" download>Class totals (CSV)</a>
+      <a href="assets/prime-geometry/common-trace.csv" download>All 8,192 shifts (CSV, 8 MB)</a>
+      <a href="assets/prime-geometry/prime-geometry-common.zip" download>Full study (ZIP)</a>
     </div>
   </section>
 
@@ -1860,9 +1978,13 @@
 
   <section class="prose" aria-labelledby="checks">
     <h2 id="checks">Reproduce the results</h2>
-    <p><a href="assets/prime-geometry/prime-geometry-reversal.zip" download>Download the complete research package (ZIP)</a>
-      with the notes, 50 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
-      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/reversal-2027-01-02">GitHub release and checksum</a>.</p>
+    <p><a href="assets/prime-geometry/prime-geometry-common.zip" download>Download the complete research package (ZIP)</a>
+      with the notes, 52 diagrams, survey tables, Python calculators, Lean proofs and C++ checks.
+      Compare the file with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/common-2027-01-02">GitHub release and checksum</a>.</p>
+    <p>The <a href="proofs#prime-common">proof guide for the half-period identity</a>
+      covers the 401-result audit. Reproduce the
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/UPPER.md#reproduce">larger-row pairs</a>
+      and the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/COMMON.md#reproduce">18 classes and common shifts</a>.</p>
     <p>The <a href="proofs#prime-reversal">proof guide for the first reversal</a>
       covers the 352-result audit. Follow the
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/REVERSAL.md#reproduce">boundary scan instructions</a>
@@ -1956,6 +2078,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=c513d23d2adf"></script>
-<script src="assets/js/prime-geometry.js?v=6d08bd9bf90b"></script>
+<script src="assets/js/prime-geometry.js?v=bd17da9c5a22"></script>
 </body>
 </html>

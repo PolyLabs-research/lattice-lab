@@ -1240,3 +1240,77 @@ function primeDensityGroup(m, start) {
   el('picture').hidden = true;
   el('demo').hidden = false;
 })();
+
+// Keep both static plots available. The small table drives the starting-point explorer.
+(async () => {
+  const el = id => document.getElementById('pg-common-' + id);
+  if (!el('demo') || location.protocol === 'file:') return;
+  const examples = [...el('demo').querySelectorAll('[data-common-m]')];
+  const heights = new Map(examples.map(button => [button.dataset.commonM, []]));
+  const slider = el('count'), last = Number(slider.max);
+  try {
+    const response = await fetch(el('data').href);
+    if (!response.ok) return;
+    const lines = (await response.text()).trim().split(/\r?\n/);
+    if (lines[0] !== 'm,k,large_lo,large_hi,small_lo,small_hi') return;
+    for (const line of lines.slice(1)) {
+      const [m, k, ...bounds] = line.split(',');
+      const values = heights.get(m);
+      if (!values || values.length !== Number(k) || bounds.length !== 4) return;
+      const [a, b, c, d] = bounds.map(Number);
+      if (!(a <= b && c <= d)) return;
+      // The raw endpoints are billionths. Take both row sets' signed midpoint,
+      // then multiply by −½ to recover this class's share of the original sum.
+      const target = Number(m) * Math.log(Number(m)) ** 2;
+      const percent = -(a + b + c + d) / 4e9 / target * 100;
+      if (!(Math.abs(percent) <= 7)) return;
+      values.push(percent);
+    }
+    for (const values of heights.values()) if (values.length !== last) return;
+  } catch {
+    return;
+  }
+
+  const signed = value => (value < 0 ? '−' : value > 0 ? '+' : '') + Math.abs(value).toFixed(4) + '%';
+  let values;
+  const bars = Array.from({length: last}, () => el('bars').appendChild(document.createElement('span')));
+  function show(count) {
+    slider.value = count;
+    el('label').textContent = count;
+    el('first').disabled = el('prev').disabled = count === 1;
+    el('all').disabled = el('next').disabled = count === last;
+    el('class').textContent = 'Class ' + (count - 1);
+    el('value').textContent = signed(values[count - 1]);
+    const active = values.slice(0, count);
+    const total = signed(active.reduce((s, v) => s + v, 0));
+    el('total').textContent = total;
+    el('cost').textContent = active.reduce((s, v) => s + Math.abs(v), 0).toFixed(3) + '%';
+    slider.setAttribute('aria-valuetext', count + ' of ' + last + ' classes, signed sum ' + total);
+    bars.forEach((bar, k) => {
+      bar.classList.toggle('current', k === count - 1);
+      bar.classList.toggle('excluded', k >= count);
+    });
+  }
+
+  function select(example) {
+    for (const button of examples) button.setAttribute('aria-pressed', button === example);
+    values = heights.get(example.dataset.commonM);
+    bars.forEach((bar, k) => {
+      const v = values[k];
+      bar.title = 'Class ' + k + ', ' + signed(v);
+      bar.classList.toggle('negative', v < 0);
+      bar.style.setProperty('--top', 50 - Math.max(0, v) / 7 * 50 + '%');
+      bar.style.setProperty('--height', Math.abs(v) / 7 * 50 + '%');
+    });
+    show(Number(slider.value));
+  }
+
+  for (const button of examples) button.addEventListener('click', () => select(button));
+  slider.addEventListener('input', () => show(Number(slider.value)));
+  el('first').addEventListener('click', () => show(1));
+  el('prev').addEventListener('click', () => show(Number(slider.value) - 1));
+  el('next').addEventListener('click', () => show(Number(slider.value) + 1));
+  el('all').addEventListener('click', () => show(last));
+  select(examples[0]);
+  el('demo').hidden = false;
+})();

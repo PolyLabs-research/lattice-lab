@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "768ffc16484a960c5d25664d9a689cd1bab590da",
+      "commit": "31289cd8ce152e96198ad94783cb3a512ec12a41",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 2 January 2027 against reversal-2027-01-02. The first reversal is guaranteed for a nonzero starting sum. Lean bounds one step on the smaller rows uniformly in the shift. The full change remains open. The audit covers 352 results."
+      "note": "Reviewed on 2 January 2027 against common-2027-01-02. The half-period identity recovers the starting value for the relocated first group. The finite checks cover 8,192 shifts. A uniform bound on the class totals remains open. The Lean audit covers 401 results."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

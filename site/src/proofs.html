@@ -10,6 +10,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-common">Recovering the prime sum from half-periods</a>
       <a href="#prime-reversal">Why the prime sum changes sign</a>
       <a href="#prime-shift">Moving prime intervals to smaller rows</a>
       <a href="#prime-stretches">The combined bound for prime intervals</a>
@@ -104,6 +105,77 @@
     <p>Begin with 59 and 1,061. Multiply the latest number by 18 and subtract the previous number. A <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/EARLY-PROOFS.md">Lean proof about two families</a> shows where every term of this sequence appears as a divisor in another.</p>
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
+  </section>
+  <section class="prose" aria-labelledby="prime-common">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0 · 401 checked results</div>
+    <h2 id="prime-common">Can we recover the sum without waiting for it to change sign?</h2>
+    <p>At height <i>m</i>² we shift the weights while keeping the prime rows fixed.
+      Call the starting sum for the <a href="#prime-reversal">relocated first group</a>
+      <i>T</i>(0). Its weights combine patterns of different widths. Each pattern
+      alternates between <i>u</i> zeros and <i>u</i> ones. Move it forward by
+      <i>u</i> places and every zero becomes a one, and every one a zero.</p>
+    <p>Call the change from moving just that width by half its period
+      <i>H</i><sub>u</sub>, including its coefficient and every row.
+      Each row <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/CommonRows.lean#L43">crosses exactly one boundary</a>
+      during that move. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/CommonHalf.lean#L60">half-period identity</a>
+      gives the starting sum directly.</p>
+    <p><strong><i>T</i>(0) = −½ ∑<sub>u</sub> <i>H</i><sub>u</sub></strong></p>
+    <p>Why the factor of one half? For each width the initial pattern and its
+      half-period shift average to a constant. The weights are built from
+      differences of patterns, so those constants cancel in the sum.
+      The total change is therefore −2<i>T</i>(0).</p>
+    <h3>Which signs can we keep together?</h3>
+    <p>Start with <a href="prime-geometry.html#upper">rows above <i>m</i></a>.
+      Rows with the same quotient ⌊<i>m</i>²/<i>j</i>⌋ form a band.
+      At each width successive boundary hits have opposite signs.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/UpperPairs.lean#L62">Pairing from the widest end</a>
+      leaves at most one hit per step. If 2<i>u</i> ≤ <i>m</i>, its band has
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/UpperEdge.lean#L54">at most five rows</a>.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/UpperFold.lean#L24">Complete periods cancel</a>, so
+      at most <i>u</i> steps count at that width, however long we wait.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/UpperSaving.lean#L43">combined unmatched contribution</a>
+      divided by the target <i>S</i> = <i>m</i> (log <i>m</i>)² tends to zero
+      uniformly in the shift.</p>
+    <p>Now group widths by how often we can halve them before reaching an odd number.
+      Consider widths 6 and 20. Moving the start by 60 advances the first pattern
+      by ten half-periods and the second by three. For a run of fixed length, the
+      change at width 6 stays the same and the change at width 20 flips sign.
+      Their product flips sign too. For two widths in different
+      classes, <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/CommonParity.lean#L55">a shift no larger than their product</a>
+      always does this.</p>
+    <p>Let <i>U</i> be the largest allowed width. Fix a run length, shift the
+      starting point by the sum of a subset of 1 through <i>U</i>² and give
+      every subset equal weight. In the square of the total change,
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/CommonMean.lean#L77">all cross terms between different classes
+      average to zero</a>. This conclusion concerns that average. We still need an
+      estimate at the original starting point.</p>
+    <h3>What remains to prove?</h3>
+    <p>Return to the half-period identity with all rows included.
+      Add the signed changes within each class to get <i>G</i><sub>k</sub>.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/CommonCentre.lean#L76">bound for the original first group</a>
+      is ½ ∑<sub>k</sub> |<i>G</i><sub>k</sub>| plus an error that becomes
+      arbitrarily small relative to <i>S</i>. In the
+      <a href="prime-geometry.html#common">two examples</a>, that class sum after
+      halving costs 35.02% and 24.34% of <i>S</i>. These are finite measurements.</p>
+    <p><strong>Can one constant times <i>S</i> cover the class sum as the height grows?</strong>
+      This is open. It would control the first group. The
+      <a href="#prime-shift">criterion for the Riemann hypothesis</a> also needs the
+      remaining groups.</p>
+    <h3>Replay the proofs</h3>
+    <p>Download the <a href="assets/prime-geometry/prime-geometry-common.zip" download>studies, diagrams, data and Lean proofs (ZIP)</a>
+      and compare its SHA-256 with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/common-2027-01-02">release checksum</a>.
+      On Linux with Elan, Bash and Python 3, start in the extracted <code>prime-geometry</code> folder.</p>
+    <pre><code>cd analytic
+lake exe cache get
+lake build
+lake env lean Audit.lean
+./verify.sh</code></pre>
+    <p>Nanoda, con-ron and Lean accepted all 401 exported results at
+      <a href="https://github.com/PolyLabs-research/prime-geometry/commit/31289cd8ce152e96198ad94783cb3a512ec12a41">commit 31289cd</a>.
+      The audit found only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+      See the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/README.md#cancellation-across-widths">proof map</a>
+      or reproduce the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/UPPER.md#reproduce">paired estimates</a> and
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/COMMON.md#reproduce">common shifts and half-period sums</a>.</p>
   </section>
   <section class="prose" aria-labelledby="prime-reversal">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0</div>

@@ -258,13 +258,22 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [half-period release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/common-2027-01-02)
+supplies `upper-pairs.svg`, `common-shifts.svg`, `upper-examples.csv`, `upper-spans.csv`,
+`common-half.csv`, `common-trace.csv` and `prime-geometry-common.zip`. Match the
+ZIP to the release SHA256SUMS. The 36 rows of `common-half.csv` contain 18
+signed classes for each square root. The starting contribution is minus half
+the sum of the small and large parts, in billionths. The [research note](https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/COMMON.md)
+explains the separate trace of 8,192 shifts and the [Lean audit](https://github.com/PolyLabs-research/prime-geometry/blob/common-2027-01-02/analytic/README.md)
+covers 401 results.
+
 The [first reversal release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/reversal-2027-01-02)
 supplies the front interval, mixed sum and reversal diagrams, four CSV files and
 `prime-geometry-reversal.zip`. Check the ZIP against the release checksum.
 The [scan guide](https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/MIX.md#reproduce-the-examples)
 explains the two sets of 4,097 values in `mix-trace.csv`. These are integer
 enclosures in billionths. The [boundary scan](https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/REVERSAL.md#reproduce)
-measures the last step separately. The audit now covers 352 results. See the
+measures the last step separately. That audit covered 352 results. See the
 [proof guide](https://github.com/PolyLabs-research/prime-geometry/blob/reversal-2027-01-02/analytic/README.md).
 
 The [smaller intervals release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/shift-2027-01-01)

@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="728" viewBox="0 0 1000 728" role="img" aria-labelledby="title desc">
+  <title id="title">Where do the larger rows cancel?</title>
+  <desc id="desc">At width three, five hits give two opposite pairs and one leftover. In two scans the cost per pair is about 75% of the target. Taking magnitudes only after summing at each width costs less than 8%.</desc>
+  <rect width="1000" height="728" rx="18" fill="#0c171e" />
+  <text x="36" y="53" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#f2f7f8" text-anchor="start" font-weight="700">Where do the larger rows cancel?</text>
+  <text x="36" y="94" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#f2f7f8" text-anchor="start" font-weight="700">A small example</text>
+  <text x="250" y="94" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Add 2 to each quotient. Mark multiples of 3 with alternating signs.</text>
+  <line x1="65" y1="173" x2="923" y2="173" stroke="#314651" stroke-width="3" />
+  <text x="65" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">12</text>
+  <circle cx="65" cy="173" r="4" fill="#adc2cd" />
+  <text x="131" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">13</text>
+  <circle cx="131" cy="173" r="20" fill="#64d7ef" />
+  <text x="131" y="182" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <text x="197" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">14</text>
+  <circle cx="197" cy="173" r="4" fill="#adc2cd" />
+  <text x="263" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">15</text>
+  <circle cx="263" cy="173" r="4" fill="#adc2cd" />
+  <text x="329" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">16</text>
+  <circle cx="329" cy="173" r="20" fill="#64d7ef" />
+  <text x="329" y="182" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <text x="395" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">17</text>
+  <circle cx="395" cy="173" r="4" fill="#adc2cd" />
+  <text x="461" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">18</text>
+  <circle cx="461" cy="173" r="4" fill="#adc2cd" />
+  <text x="527" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">19</text>
+  <circle cx="527" cy="173" r="20" fill="#64d7ef" />
+  <text x="527" y="182" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <text x="593" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">20</text>
+  <circle cx="593" cy="173" r="4" fill="#adc2cd" />
+  <text x="659" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">21</text>
+  <circle cx="659" cy="173" r="4" fill="#adc2cd" />
+  <text x="725" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">22</text>
+  <circle cx="725" cy="173" r="20" fill="#64d7ef" />
+  <text x="725" y="182" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#0c171e" text-anchor="middle" font-weight="700">−</text>
+  <text x="791" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">23</text>
+  <circle cx="791" cy="173" r="4" fill="#adc2cd" />
+  <text x="857" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">24</text>
+  <circle cx="857" cy="173" r="4" fill="#adc2cd" />
+  <text x="923" y="135" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">25</text>
+  <circle cx="923" cy="173" r="20" fill="#ff9878" />
+  <text x="923" y="182" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#0c171e" text-anchor="middle" font-weight="700">+</text>
+  <line x1="131" y1="199" x2="131" y2="210" stroke="#64d7ef" stroke-width="2" />
+  <line x1="329" y1="199" x2="329" y2="210" stroke="#64d7ef" stroke-width="2" />
+  <line x1="131" y1="210" x2="329" y2="210" stroke="#64d7ef" stroke-width="2" />
+  <text x="230.0" y="243" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="700">Band 13 − band 16</text>
+  <line x1="527" y1="199" x2="527" y2="210" stroke="#64d7ef" stroke-width="2" />
+  <line x1="725" y1="199" x2="725" y2="210" stroke="#64d7ef" stroke-width="2" />
+  <line x1="527" y1="210" x2="725" y2="210" stroke="#64d7ef" stroke-width="2" />
+  <text x="626.0" y="243" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64d7ef" text-anchor="middle" font-weight="700">Band 19 − band 22</text>
+  <line x1="923" y1="199" x2="923" y2="210" stroke="#ff9878" stroke-width="2" />
+  <text x="962" y="243" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#ff9878" text-anchor="end" font-weight="700">One hit left</text>
+  <text x="36" y="284" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Pairing from the left puts any leftover at the narrow end, nearest the cutoff m.</text>
+  <line x1="36" y1="311" x2="964" y2="311" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="356" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#f2f7f8" text-anchor="start" font-weight="700">When do we take absolute values?</text>
+  <text x="36" y="392" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Final step on rows above m, as a percentage of m log² m. Lower means more cancellation.</text>
+  <line x1="300" y1="435" x2="326" y2="435" stroke="#64d7ef" stroke-width="12" />
+  <text x="340" y="442" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="400">m = 69,694,507</text>
+  <text x="36" y="508" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">After each pair</text>
+  <line x1="300" y1="490" x2="827.15" y2="490" stroke="#64d7ef" stroke-width="20" />
+  <text x="840.15" y="497" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="400">75.31%</text>
+  <text x="36" y="581" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">Per width and range</text>
+  <line x1="300" y1="563" x2="426.3" y2="563" stroke="#64d7ef" stroke-width="20" />
+  <text x="439.3" y="570" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="400">18.04%</text>
+  <text x="36" y="654" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">Per width, all ranges</text>
+  <line x1="300" y1="636" x2="355.61" y2="636" stroke="#64d7ef" stroke-width="20" />
+  <text x="368.61" y="643" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#64d7ef" text-anchor="start" font-weight="400">7.94%</text>
+  <line x1="650" y1="435" x2="676" y2="435" stroke="#ffd074" stroke-width="12" />
+  <text x="690" y="442" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#ffd074" text-anchor="start" font-weight="400">m = 87,931,248</text>
+  <line x1="300" y1="519" x2="829.38" y2="519" stroke="#ffd074" stroke-width="20" />
+  <text x="842.38" y="526" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ffd074" text-anchor="start" font-weight="400">75.63%</text>
+  <line x1="300" y1="592" x2="417.15999999999997" y2="592" stroke="#ffd074" stroke-width="20" />
+  <text x="430.15999999999997" y="599" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ffd074" text-anchor="start" font-weight="400">16.74%</text>
+  <line x1="300" y1="665" x2="349.37" y2="665" stroke="#ffd074" stroke-width="20" />
+  <text x="362.37" y="672" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#ffd074" text-anchor="start" font-weight="400">7.05%</text>
+  <text x="36" y="707" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Group pairs by their first quotient in doubling ranges. Unmatched hits are excluded.</text>
+</svg>

@@ -122,6 +122,10 @@
   <section class="prose" aria-labelledby="primes-geometry">
     <div class="eyebrow">With Geometry atlas · Updated 2 January 2027</div>
     <h2 id="primes-geometry"><a href="prime-geometry">The geometry of prime sums</a></h2>
+    <p><a href="prime-geometry#common">Can we recover a prime sum without waiting for it to change sign?</a>
+      Let each pattern run for half its period. In two scans their changes combine into
+      18 signed totals. <a href="proofs#prime-common">Lean proves the identity</a>
+      that recovers the starting value. A bound for every sufficiently large height remains open.</p>
     <p><a href="prime-geometry#reversal">Can sliding the weights change the sign of the sum?</a>
       The prime rows stay fixed. Try the first four positions, then explore all 4,097.
       A <a href="proofs#prime-reversal">single averaging argument</a> forces a
@@ -313,6 +317,7 @@
           <tr id="result-41"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#shift">Does moving a group always preserve its sign?</a></td><td><span class="badge bad">counterexample</span> At <i>m</i> = 65,536, the first group went from about −13,201 to +13,413. <a href="assets/prime-geometry/shift-examples.csv">Compare 19 groups at six heights (CSV)</a>.</td></tr>
           <tr id="result-42"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#front">How many rows share the first weight?</a></td><td><span class="badge ok">two scans</span> In the larger example, all 264,111,069 rows before the second copy enters have weight −32. <a href="assets/prime-geometry/front-examples.csv">Compare both intervals (CSV)</a>.</td></tr>
           <tr id="result-43"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#reversal">When does the sum first reverse?</a></td><td><span class="badge ok">two scans</span> The first opposite sign comes at shift 3 for <i>m</i> = 69,694,507 and shift 1 for <i>m</i> = 87,931,248. <a href="assets/prime-geometry/mix-trace.csv">All shifts through 4,096 (CSV)</a>.</td></tr>
+          <tr id="result-44"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#common">How much cancels between widths?</a></td><td><span class="badge ok">two scans</span> Adding the magnitudes of the 18 starting contributions costs 35.02% and 24.34% of the target. <a href="assets/prime-geometry/common-half.csv">Compare the classes (CSV)</a>.</td></tr>
         </tbody>
       </table>
     </div>
