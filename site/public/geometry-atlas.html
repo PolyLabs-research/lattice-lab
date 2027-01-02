@@ -161,6 +161,10 @@
   <section class="prose" aria-labelledby="ga-primes">
     <div class="eyebrow">With Primes · Updated 2 January 2027</div>
     <h2 id="ga-primes"><a href="prime-geometry">When does a sum of primes come back?</a></h2>
+    <p><a href="prime-geometry#upper">Which bands can we pair?</a>
+      Start where the quotient bands are widest. Each width can leave just one hit at
+      the narrow end. <a href="prime-geometry#common">Group the widths by powers of two</a>
+      to see which contributions cancel across the two scans.</p>
     <p><a href="prime-geometry#reversal-rows">Which rows matter as a sum crosses zero?</a>
       In the two scans, rows above <i>m</i> account for over 90% of the absolute
       cost by band in the final step. <a href="proofs#prime-reversal">Lean
@@ -502,6 +506,7 @@
           <tr id="result-76"><td>Prime intervals · 1 Jan</td><td><a href="prime-geometry#shift">How much does moving the early groups cost?</a></td><td><span class="badge ok">proved in Lean</span> The sum of the absolute changes divided by <i>m</i> (log <i>m</i>)² tends to zero. The <a href="proofs#prime-shift">new signed bound is equivalent to RH</a> and remains open.</td></tr>
           <tr id="result-77"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#reversal">Must the relocated sum reverse sign?</a></td><td><span class="badge ok">proved in Lean</span> One average cancels every row. Every nonzero starting sum has a strictly opposite sign within an explicit number of shifts.</td></tr>
           <tr id="result-78"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#reversal-rows">How much can one step cost on the first <i>m</i> rows?</a></td><td><span class="badge ok">proved in Lean</span> The absolute row cost divided by <i>m</i> (log <i>m</i>)² tends to zero uniformly in the shift. <a href="proofs#prime-reversal">The full signed bound remains open</a>.</td></tr>
+          <tr id="result-79"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#common">Can we read the starting sum directly?</a></td><td><span class="badge ok">proved in Lean</span> Summing the changes over one half-period per width gives minus twice the starting value. <a href="proofs#prime-common">See the identity and the open bound</a>.</td></tr>
         </tbody>
       </table>
     </div>

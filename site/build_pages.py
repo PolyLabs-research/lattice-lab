@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "Prime intervals, the Riemann hypothesis and the geometry of prime sums",
-        "Slide the weights on two prime sums, find the first sign change and see which bounds remain open in the Riemann hypothesis study. Replay the Lean proofs.",
+        "Explore how 18 groups of widths cancel in two prime sums. Compare 8,192 shifts and follow the Lean proof of the half-period identity and the open bound.",
         "geometry-atlas",
     ),
     "geometric-computation": (
