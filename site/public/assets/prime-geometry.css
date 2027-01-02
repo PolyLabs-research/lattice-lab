@@ -463,3 +463,26 @@
   .pg-endpoint-term { grid-template-columns:1fr auto; gap:0; }
   .pg-endpoint-term span { grid-column:1/-1; grid-row:2; height:24px; }
 }
+
+/* Compare the same terminal sum at four stages on a common 0–300% axis. */
+.pg-nest-law, .pg-nest-plot { display:grid; gap:12px; padding:18px; background:var(--paper); border-radius:8px; }
+.pg-nest-law { border-inline-start:3px solid var(--cell); }
+.pg-nest-law strong { font-size:clamp(1rem,2.5vw,1.6rem); color:var(--cell); }
+#pg-nest-demo:not([hidden]) { display:grid; gap:16px; min-width:0; }
+.pg-nest-controls { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:end; }
+.pg-nest-controls > div { display:grid; gap:4px; font-size:.9rem; }
+.pg-nest-controls button:focus-visible { outline-offset:-4px; }
+.pg-nest-plot div { display:grid; grid-template-columns:16rem 1fr 8ch; align-items:center; gap:12px;
+  font-size:.94rem; --bar:var(--gold); }
+.pg-nest-plot div:last-of-type { --bar:var(--cell); }
+.pg-nest-plot strong { font-family:var(--mono); color:var(--bar); text-align:right; }
+.pg-nest-plot span { height:12px; border-radius:3px; background:var(--line); }
+.pg-nest-plot span::before { content:""; display:block; height:100%; border-radius:3px;
+  background:var(--bar); width:var(--size); }
+#pg-nest-text { border-top:1px solid var(--line); padding-top:12px; }
+@media (max-width:740px) {
+  .pg-nest-plot div { grid-template-columns:1fr auto; gap:5px; }
+  .pg-nest-plot span { grid-column:1/-1; grid-row:2; }
+  .pg-nest-law, .pg-nest-plot { padding:12px; }
+  .pg-nest-controls .seg button { padding:9px 7px; font-size:.8rem; }
+}

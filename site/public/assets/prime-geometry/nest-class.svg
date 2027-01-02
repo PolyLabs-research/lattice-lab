@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="504" viewBox="0 0 1000 504" role="img" aria-labelledby="title desc">
+  <title id="title">One surviving width in a class</title>
+  <desc id="desc">Two real examples. Above the common denominator A a single error remains. Below A twice the error at u enters with minus the error at A.</desc>
+  <rect width="1000" height="504" rx="18" fill="#0c171e" />
+  <text x="35" y="52" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#f2f7f8" text-anchor="start" font-weight="700">One surviving width in a class</text>
+  <text x="36" y="91" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">The common denominator A decides whether the class reads one prime error or two.</text>
+  <text x="36" y="139" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="start" font-weight="700">First scan    ·    Class 17</text>
+  <text x="36" y="179" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="400">512 × 256 = 131,072</text>
+  <text x="36" y="212" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Coefficient   +24,576</text>
+  <line x1="480" y1="177" x2="879.6" y2="177" stroke="#314651" stroke-width="4" />
+  <line x1="568.8" y1="153" x2="568.8" y2="199" stroke="#ffd074" stroke-width="2" />
+  <circle cx="838.7733529628267" cy="177" r="8" fill="#64d7ef" />
+  <text x="568.8" y="143" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffd074" text-anchor="middle" font-weight="700">A = 81,510</text>
+  <text x="838.7733529628267" y="223" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="700">u = 131,072</text>
+  <text x="36" y="250" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">u ≥ A</text>
+  <text x="134" y="250" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">x(A)</text>
+  <line x1="36" y1="268" x2="964" y2="268" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="300" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="start" font-weight="700">Level 30    ·    Class 20</text>
+  <text x="36" y="340" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#64d7ef" text-anchor="start" font-weight="400">768 × 4,096 = 3,145,728</text>
+  <text x="36" y="373" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Coefficient   −458,752</text>
+  <line x1="480" y1="338" x2="879.6" y2="338" stroke="#314651" stroke-width="4" />
+  <line x1="568.8" y1="314" x2="568.8" y2="360" stroke="#ffd074" stroke-width="2" />
+  <circle cx="546.9687921653972" cy="338" r="8" fill="#64d7ef" />
+  <text x="568.8" y="304" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#ffd074" text-anchor="middle" font-weight="700">A = 3,308,400</text>
+  <text x="546.9687921653972" y="384" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#64d7ef" text-anchor="middle" font-weight="700">u = 3,145,728</text>
+  <text x="36" y="411" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">u &lt; A</text>
+  <text x="134" y="411" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">2x(u) − x(A)</text>
+  <line x1="36" y1="429" x2="964" y2="429" stroke="#314651" stroke-width="1.5" />
+  <text x="36" y="471" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Here x(b) means the prime error at ⌊m² / b⌋. Each reading is multiplied by its coefficient.</text>
+</svg>

@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="718" viewBox="0 0 1000 718" role="img" aria-labelledby="title desc">
+  <title id="title">What cancels at a repeated endpoint?</title>
+  <desc id="desc">At denominator 2,560 two opposite terms in class 9 cancel exactly. At 4,096 four classes keep separate coefficients. The cost of bounding the samples separately drops about 80 percent after merging.</desc>
+  <rect width="1000" height="718" rx="18" fill="#0c171e" />
+  <text x="36" y="52" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#f2f7f8" text-anchor="start" font-weight="700">What cancels at a repeated endpoint?</text>
+  <text x="37" y="94" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Both scans have the same coefficients here. Only terms in the same class can cancel.</text>
+  <line x1="500" y1="128" x2="500" y2="359" stroke="#314651" stroke-width="1.5" />
+  <text x="37" y="151" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f2f7f8" text-anchor="start" font-weight="700">Denominator 2,560</text>
+  <text x="540" y="151" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f2f7f8" text-anchor="start" font-weight="700">Denominator 4,096</text>
+  <text x="128" y="199" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">Width 512</text>
+  <rect x="45" y="218" width="166" height="55" rx="7" fill="#64d7ef" />
+  <text x="128" y="255" font-family="DejaVu Sans Mono, monospace" font-size="28" fill="#0c171e" text-anchor="middle" font-weight="700">+384</text>
+  <line x1="128" y1="273" x2="128" y2="291" stroke="#314651" stroke-width="1.5" />
+  <line x1="128" y1="291" x2="234" y2="291" stroke="#314651" stroke-width="1.5" />
+  <text x="339" y="199" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="middle" font-weight="400">Width 2,560</text>
+  <rect x="256" y="218" width="166" height="55" rx="7" fill="#ff9878" />
+  <text x="339" y="255" font-family="DejaVu Sans Mono, monospace" font-size="28" fill="#0c171e" text-anchor="middle" font-weight="700">−384</text>
+  <line x1="339" y1="273" x2="339" y2="291" stroke="#314651" stroke-width="1.5" />
+  <line x1="339" y1="291" x2="234" y2="291" stroke="#314651" stroke-width="1.5" />
+  <line x1="234" y1="291" x2="234" y2="311" stroke="#314651" stroke-width="1.5" />
+  <text x="234" y="342" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#f2f7f8" text-anchor="middle" font-weight="700">Class 9 adds to zero</text>
+  <text x="540" y="195" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Class 9</text>
+  <line x1="761" y1="189" x2="732.968" y2="189" stroke="#ff9878" stroke-width="15" />
+  <text x="723.968" y="195" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#ff9878" text-anchor="end" font-weight="700">−384</text>
+  <text x="540" y="228" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Class 10</text>
+  <line x1="761" y1="222" x2="732.968" y2="222" stroke="#ff9878" stroke-width="15" />
+  <text x="723.968" y="228" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#ff9878" text-anchor="end" font-weight="700">−384</text>
+  <text x="540" y="261" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Class 11</text>
+  <line x1="761" y1="255" x2="704.936" y2="255" stroke="#ff9878" stroke-width="15" />
+  <text x="695.936" y="261" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#ff9878" text-anchor="end" font-weight="700">−768</text>
+  <text x="540" y="294" font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#adc2cd" text-anchor="start" font-weight="400">Class 12</text>
+  <line x1="761" y1="288" x2="873.1279999999999" y2="288" stroke="#64d7ef" stroke-width="15" />
+  <text x="882.1279999999999" y="294" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#64d7ef" text-anchor="start" font-weight="700">+1,536</text>
+  <line x1="761" y1="174" x2="761" y2="303" stroke="#adc2cd" stroke-width="1" />
+  <text x="750" y="342" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="middle" font-weight="700">Four separate coefficients survive</text>
+  <line x1="37" y1="383" x2="963" y2="383" stroke="#314651" stroke-width="1.5" />
+  <text x="37" y="430" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#f2f7f8" text-anchor="start" font-weight="700">How much does merging save?</text>
+  <text x="37" y="467" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">Cost for errors bounded by 1/√b, divided by √A. Smaller values give tighter bounds.</text>
+  <text x="297" y="520" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">m = 69,694,507</text>
+  <text x="37" y="573" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Before merging</text>
+  <line x1="297" y1="566" x2="516.230984371908" y2="566" stroke="#ffd074" stroke-width="17" />
+  <text x="526.230984371908" y="573" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffd074" text-anchor="start" font-weight="700">54.81</text>
+  <text x="37" y="625" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">After merging</text>
+  <line x1="297" y1="618" x2="342.830797089324" y2="618" stroke="#64d7ef" stroke-width="17" />
+  <text x="352.830797089324" y="625" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="start" font-weight="700">11.46</text>
+  <text x="37" y="677" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="400">Exact worst case</text>
+  <line x1="297" y1="670" x2="328.305407942176" y2="670" stroke="#ff9878" stroke-width="17" />
+  <text x="338.305407942176" y="677" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ff9878" text-anchor="start" font-weight="700">7.83</text>
+  <text x="657" y="520" font-family="DejaVu Sans Mono, monospace" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">m = 87,931,248</text>
+  <line x1="657" y1="566" x2="880.586566023028" y2="566" stroke="#ffd074" stroke-width="17" />
+  <text x="890.586566023028" y="573" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ffd074" text-anchor="start" font-weight="700">55.90</text>
+  <line x1="657" y1="618" x2="700.3338662048" y2="618" stroke="#64d7ef" stroke-width="17" />
+  <text x="710.3338662048" y="625" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#64d7ef" text-anchor="start" font-weight="700">10.83</text>
+  <line x1="657" y1="670" x2="686.439760365088" y2="670" stroke="#ff9878" stroke-width="17" />
+  <text x="696.439760365088" y="677" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#ff9878" text-anchor="start" font-weight="700">7.36</text>
+</svg>

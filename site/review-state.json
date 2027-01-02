@@ -107,14 +107,14 @@
     "prime-geometry": {
       "repo": "PolyLabs-research/prime-geometry",
       "public": true,
-      "commit": "e9feeb0d368c19c3b054b2c150676592bf5e3a13",
+      "commit": "79daf00806683980125be9f1320f060db980fa6e",
       "pages": [
         "prime-geometry",
         "geometry-atlas",
         "primes",
         "proofs"
       ],
-      "note": "Reviewed on 2 January 2027 against class-2027-01-02. The endpoint test isolates a necessary prime error estimate. The two scans cover 13,792 active widths at or above the cutoff. The uniform class bound remains open. The Lean audit covers 428 results."
+      "note": "Reviewed on 2 January 2027 against nest-2027-01-02. Repeated endpoints cancel within classes. A bound on the selected comparison is equivalent to RH. The bound remains open. The two scans include 1,249 samples and the Lean audit covers 494 results."
     },
     "geometric-computation": {
       "repo": "PolyLabs-research/geometric-computation",

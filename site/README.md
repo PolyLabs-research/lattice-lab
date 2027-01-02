@@ -258,6 +258,17 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [nested intervals release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/nest-2027-01-02)
+supplies the three figures `repeat-endpoints.svg`, `nest-class.svg`, `nest-shells.svg`
+and the CSVs `repeat-endpoints.csv`, `nest-samples.csv`, `nest-costs.csv`. Verify
+`prime-geometry-nest.zip` against the published SHA256SUMS. Its SHA-256 is
+`b41e0dd56a1abcb4c8a0c999c934f910a6ec2abcd8bf622cc7a20ddcbd3ad1d8`.
+From the extracted project run `python3 repeat_checks.py`, `python3 nest_class.py`,
+`python3 nest_powers.py` and `python3 nest_checks.py`. The interactive subtotals use
+the 12 rows of `nest-costs.csv`, rounded to two decimal places as percentages of
+the target. Depths below the chosen cut are excluded. The 494-result Lean audit
+includes the RH equivalence, with the bound itself still open.
+
 The [endpoint release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/class-2027-01-02)
 supplies `class-endpoint.svg`, `class-endpoint.csv` and `prime-geometry-class.zip`.
 Compare the ZIP with the release SHA256SUMS. Its SHA-256 is

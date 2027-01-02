@@ -5,9 +5,13 @@
     <p class="lede">We started by asking when a sum of primes would return to its starting point.
       A staircase of square differences led to a second question. Can the primes in two
       neighbouring intervals tell us how closely primes follow their predicted growth?</p>
-    <p>Our latest test starts with a puzzle. Thousands of terms can cancel in groups.
-      <a href="#class-endpoints">What happens when one term has a whole group to itself?</a></p>
+    <p>Our latest result singles out one count. Give some primes double weight.
+      <a href="#surviving-class">How far can the total stray from its expected value?</a>
+      Lean proves that a precise bound on this error is equivalent to the Riemann hypothesis.</p>
     <div class="quick-links">
+      <a href="#surviving-class">See the new RH criterion</a>
+      <a href="#nested-intervals">Compare nested intervals</a>
+      <a href="#repeat-endpoints">Find the exact cancellation</a>
       <a href="#class-endpoints">Look inside class 17</a>
       <a href="#common">Explore the 18 classes</a>
       <a href="#upper">Pair the larger rows</a>
@@ -721,8 +725,8 @@
         these endpoints only.</p>
     </details>
     <p><span class="badge muted">Open</span> We have a sufficient test too. It asks for
-      tighter estimates at a whole list of endpoints at each large height. Can we
-      narrow the gap by adding terms that share an endpoint before taking their sizes?
+      tighter estimates at a whole list of endpoints at each large height. The <a href="#repeat-endpoints">next calculation</a>
+      combines terms with a shared endpoint before taking their sizes.
       The uniform bound and the Riemann hypothesis remain open.</p>
     <div class="quick-links">
       <a href="proofs.html#prime-class">Replay 428 results</a>
@@ -732,6 +736,142 @@
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassSufficient.lean">Sufficient estimate in Lean</a>
       <a href="assets/prime-geometry/class-endpoint.csv" id="pg-endpoint-data" download>Both scans (CSV, 1.8 MB)</a>
       <a href="assets/prime-geometry/prime-geometry-class.zip" download>Full study (ZIP)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="repeat-endpoints">
+    <div class="figure-head">
+      <h2 id="repeat-endpoints">What cancels when two counts end at the same prime?</h2>
+      <span class="eyebrow">Repeated endpoints · Two scans</span>
+    </div>
+    <p>Pick a square <i>m</i>². A denominator tells us how far to count.
+      Divide the square by the denominator, round down, and add the logarithm of
+      every prime up to that point. Subtract the endpoint itself to get the error.</p>
+    <p>Take five steps of width 512 or one of width 2,560. Both routes give the same
+      denominator and the same error. The two widths also contain the same number of factors
+      of two, so both go into class 9. Their weights are +384 and −384.
+      <strong>The error disappears, whatever the primes do.</strong></p>
+    <a href="assets/prime-geometry/repeat-endpoints.svg"><img class="pg-source" width="1000" height="718" loading="lazy"
+      src="assets/prime-geometry/repeat-endpoints.svg" alt="At 2,560 the weights cancel in class 9. At 4,096 they occupy four different classes. The estimated costs fall from 54.81 to 11.46 and from 55.90 to 10.83."></a>
+    <p>We take the magnitude of each class separately. At 4,096 the weights add to zero
+      across classes, so that cancellation is unavailable. Even so, combining repeated
+      endpoints cuts our upper estimates by <strong>79% and 81%</strong> in the two
+      scans. The signed totals themselves stay the same.</p>
+    <p>Lean proves that the surviving interior denominators lie on chains of doublings.
+      Each time we double a denominator, we halve the range of primes being counted.
+      What survives if we subtract consecutive counts?</p>
+    <div class="quick-links">
+      <a href="#surviving-class">Find the surviving width</a>
+      <a href="proofs.html#prime-repeat">How the weights cancel</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/REPEAT.md">Repeated endpoints</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/REPEAT-BOUNDS.md">The remaining logarithmic loss</a>
+      <a href="assets/prime-geometry/repeat-endpoints.csv" download>Class estimates (CSV)</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="surviving-class">
+    <div class="figure-head">
+      <h2 id="surviving-class">Can one surviving class test the Riemann hypothesis?</h2>
+      <span class="eyebrow">Nested intervals · Equivalence proved in Lean</span>
+    </div>
+    <p><strong>Yes.</strong> At every sufficiently large height, one class has a single
+      width with nonzero weight. All the earlier intervals cancel in that class.
+      The shared endpoint and at most the two deepest intervals contain its entire reading.</p>
+    <p>Here is the test. Count the logarithms of the primes once through <i>V</i>
+      and twice from just above <i>V</i> through <i>y</i>. Subtract the weighted length
+      2<i>y</i> − <i>V</i>. If the two endpoints coincide, every prime counts once.</p>
+    <div class="pg-nest-law">
+      <span class="eyebrow">The error to control</span>
+      <strong>|2<i>E</i>(<i>y</i>) − <i>E</i>(<i>V</i>)| ≤ <i>C m</i> √(log <i>m</i>)</strong>
+      <p><i>E</i>(<i>n</i>) is the sum of prime logarithms through <i>n</i>, minus <i>n</i>.
+        One constant <i>C</i> must work at every sufficiently large integer <i>m</i>.</p>
+    </div>
+    <p>Lean proves both directions for the endpoints selected below. This bound would
+      imply the Riemann hypothesis, and the Riemann hypothesis would give this bound.
+      <strong>Proving the bound independently remains open.</strong></p>
+    <a href="assets/prime-geometry/nest-class.svg"><img class="pg-source" width="1000" height="504" loading="lazy"
+      src="assets/prime-geometry/nest-class.svg" alt="Class 17 has width 131,072 above the common denominator 81,510. At level 30 the selected width 3,145,728 falls below 3,308,400 and two errors enter."></a>
+    <details class="numbers">
+      <summary>How do we pick the endpoints?</summary>
+      <p>Use the <a href="#front">first two surviving rows</a>. Set <i>L</i> = 1 + ⌊log <i>m</i>⌋,
+        <i>K</i> = 5<i>L</i> − 1 and <i>Q</i> = 15<i>L</i>. The row limit <i>R</i> is
+        the smaller of <i>K</i>³ and √(<i>Km</i>), divided by <i>Q</i> and rounded down.
+        Multiply the second surviving index after <i>R</i> by <i>Q</i> to get the shared denominator <i>A</i>.</p>
+      <p>Let <i>P</i> be the next power of two above <i>Q</i>. Use <i>P</i> if
+        4<i>Q</i> &lt; 3<i>P</i>, otherwise use 3<i>P</i>/2. Multiply that choice by the
+        largest power of two at most <i>R</i> to get the surviving width <i>u</i>.</p>
+      <p>Divide <i>m</i>² by <i>A</i> to get <i>V</i> and by the smaller of <i>u</i> and
+        <i>A</i> to get <i>y</i>. Round both down. In the first scan the two endpoints
+        coincide. At level 30 the extra interval is about 5.17% as long as the first.
+        That example illustrates the geometry only.</p>
+    </details>
+    <p>The earlier budget across all classes would allow only a constant times
+      <i>m</i> / log <i>m</i> for this reading. The equivalence gives us a more generous
+      allowance to aim for directly.</p>
+    <div class="quick-links">
+      <a href="proofs.html#prime-nest">Replay 494 results</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestSharp.lean#L102">RH equivalence in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestConverse.lean">What the class bound implies</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/NEST-CONVERSE.md">Follow the argument</a>
+      <a href="assets/prime-geometry/prime-geometry-nest.zip" download>Study and Lean proofs (ZIP)</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/nest-2027-01-02">Release and checksum</a>
+    </div>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="nested-intervals">
+    <div class="figure-head">
+      <h2 id="nested-intervals">How much cancels in the deepest intervals?</h2>
+      <span class="eyebrow">1,249 samples · Two square heights</span>
+    </div>
+    <p>Subtract the smaller count from the larger one. The interval left over is a shell.
+      At depth three, the same shell contributes to four counts. Add down each column
+      in the diagram. The +2 and −2 in one class cancel exactly.</p>
+    <a href="assets/prime-geometry/nest-shells.svg"><img class="pg-source" width="1000" height="836" loading="lazy"
+      src="assets/prime-geometry/nest-shells.svg" alt="At depth three the weights are −2, −1, 0 and +4. With all prime powers included, the final three depths and common term cost 59.1% and 25.8% of the target."></a>
+    <div id="pg-nest-demo" hidden>
+      <p>Choose which intervals to keep. Switch to prime powers to add log <i>p</i>
+        again at each square, cube and higher power of a prime <i>p</i>.</p>
+      <div class="pg-nest-controls">
+        <div><span id="pg-nest-m">Square root <i>m</i></span>
+          <div class="seg" role="group" aria-labelledby="pg-nest-m">
+            <button type="button" data-nest-m="69694507" aria-pressed="true">69,694,507</button>
+            <button type="button" data-nest-m="87931248" aria-pressed="false">87,931,248</button>
+          </div></div>
+        <div><span id="pg-nest-kind">Include</span>
+          <div class="seg" role="group" aria-labelledby="pg-nest-kind">
+            <button type="button" data-nest-kind="0" aria-pressed="true">Primes only</button>
+            <button type="button" data-nest-kind="1" aria-pressed="false">Prime powers</button>
+          </div></div>
+        <div><span id="pg-nest-cut">Depths</span>
+          <div class="seg" role="group" aria-labelledby="pg-nest-cut">
+            <button type="button" data-nest-cut="6" aria-pressed="true">6–8</button>
+            <button type="button" data-nest-cut="7" aria-pressed="false">7–8</button>
+            <button type="button" data-nest-cut="8" aria-pressed="false">8</button>
+          </div></div>
+      </div>
+      <div class="pg-nest-plot" aria-live="polite" aria-atomic="true">
+        <div>Each shell separately<span></span><strong></strong></div>
+        <div>Group by starting class and depth<span></span><strong></strong></div>
+        <div>Combine within each depth<span></span><strong></strong></div>
+        <div>Combine within each class<span></span><strong></strong></div>
+        <p id="pg-nest-text"></p>
+      </div>
+    </div>
+    <p>Each percentage uses the target <i>m</i>(log <i>m</i>)². The first three estimates
+      charge the common term separately. The last adds it before taking magnitudes.
+      <strong>These are subtotals.</strong> Depths 0 through 5 are excluded. Neither
+      sample establishes a bound as the height grows.</p>
+    <p>Including higher prime powers changes these finite examples substantially.
+      Lean proves that their effect on the <em>full</em> class cost eventually becomes
+      negligible relative to the target. The two uniform bounds are equivalent.</p>
+    <div class="quick-links">
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/NEST.md">Read the study</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestPowers.lean">Prime powers in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestLCM.lean">LCM quotients in Lean</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/NEST-OBSTRUCTION.md">Why size alone falls short</a>
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/NEST-BOUNDS.md">A sufficient test</a>
+      <a href="assets/prime-geometry/nest-costs.csv" id="pg-nest-data" download>Subtotals (CSV)</a>
+      <a href="assets/prime-geometry/nest-samples.csv" download>1,249 samples (CSV)</a>
     </div>
   </section>
 

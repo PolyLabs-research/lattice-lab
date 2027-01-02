@@ -92,6 +92,8 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-nest">One surviving class and the Riemann hypothesis</a>
+      <a href="#prime-repeat">When repeated endpoints cancel</a>
       <a href="#prime-class">When one width fills a whole class</a>
       <a href="#prime-common">Recovering the prime sum from half-periods</a>
       <a href="#prime-reversal">Why the prime sum changes sign</a>
@@ -189,6 +191,96 @@
     <p>Or try to <a href="emergent-mathematics#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-nest">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0 · 494 checked results</div>
+    <h2 id="prime-nest">Can one class detect the Riemann hypothesis?</h2>
+    <p>Count the logarithm of each prime once through a first endpoint <i>V</i>,
+      then twice for primes above <i>V</i> through a second endpoint <i>y</i>.
+      How far can the sum stray from the weighted length 2<i>y</i> − <i>V</i>?
+      The <a href="prime-geometry#surviving-class">choice of endpoints</a>
+      comes from a single class that survives cancellation.</p>
+    <p>Let <i>E</i>(<i>n</i>) be the sum of the logarithms of the primes through <i>n</i>,
+      minus <i>n</i>. The error in our count is 2<i>E</i>(<i>y</i>) − <i>E</i>(<i>V</i>).
+      At every sufficiently large integer <i>m</i>, choose the endpoints at height <i>m</i>²
+      by the same rule. Lean proves that the Riemann hypothesis (RH) is
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestSharp.lean#L102">equivalent to the following bound</a>
+      for a single constant <i>C</i> independent of <i>m</i>.</p>
+    <p><strong>|2<i>E</i>(<i>y</i>) − <i>E</i>(<i>V</i>)| ≤ <i>Cm</i> √(log <i>m</i>).</strong>
+      The bound itself remains open.</p>
+    <h3>How one class covers every large height</h3>
+    <p>Group the widths by how many factors of two they contain.
+      The earlier <a href="#prime-class">one-width argument</a> covered a special
+      family of heights. Now <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestSelect.lean#L154">select a jump in the band weights</a>
+      and multiply its location by the largest power of two the rows allow.
+      This gives the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestIsolate.lean#L54">only width with a nonzero coefficient</a>
+      in its class. Call it <i>u</i>. With <i>A</i> the common denominator,
+      <i>V</i> = ⌊<i>m</i>² / <i>A</i>⌋ and <i>y</i> = ⌊<i>m</i>² / min(<i>u</i>, <i>A</i>)⌋.
+      Whenever <i>u</i> reaches or exceeds <i>A</i>, the two endpoints coincide.</p>
+    <p>Even when the endpoints differ, the error at the larger endpoint carries double weight.
+      Solving for <i>E</i>(<i>y</i>) leaves only half of <i>E</i>(<i>V</i>).
+      For any large integer <i>n</i>, take the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestCross.lean#L159">first height that reaches or passes it</a>.
+      Lean bounds the cost of the overshoot. Taking a
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestCross.lean#L31">running maximum</a> absorbs that half
+      and recovers the usual prime error estimate at every integer. In the other
+      direction, RH bounds each of the two errors separately.</p>
+    <h3>Why the original target asks for more</h3>
+    <p>The proposed bound on the <a href="#prime-common">sum of class magnitudes</a>
+      would allow only a constant times <i>m</i> / log <i>m</i> for this comparison.
+      Lean <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestConverse.lean#L235">identifies that smaller allowance</a>
+      with a global error of order at most √(<i>n</i> log <i>n</i>).
+      Even <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestConverse.lean#L260">bounding the common term together with the deepest intervals</a>
+      would imply RH, because at most two depths are needed to retain the selected class.
+      The proof gives no converse for the sum of all classes.</p>
+    <h3>Replay both studies</h3>
+    <p>Download the <a href="assets/prime-geometry/prime-geometry-nest.zip" download>proofs, research notes, figures and data (ZIP)</a>
+      and compare its SHA-256 with the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/nest-2027-01-02">release checksum</a>.
+      On Linux with Elan, Bash and Python 3, start in the extracted <code>prime-geometry</code> folder.</p>
+    <pre><code>python3 repeat_checks.py
+python3 nest_class.py
+python3 nest_powers.py
+python3 nest_checks.py
+cd analytic
+lake exe cache get
+lake build
+lake env lean Audit.lean
+./verify.sh</code></pre>
+    <p>Nanoda, con-ron and Lean accepted all 494 exported results at
+      <a href="https://github.com/PolyLabs-research/prime-geometry/commit/79daf00806683980125be9f1320f060db980fa6e">commit 79daf00</a>.
+      The audit found only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+      Follow the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/README.md#nested-intervals-and-a-conditional-implication-to-rh">proof map</a>
+      or <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/NEST.md#reproduce">regenerate all 1,249 samples</a>. The proofs use none of the scan data.</p>
+  </section>
+  <section class="prose" aria-labelledby="prime-repeat">
+    <div class="eyebrow">Prime Geometry · Repeated endpoints and nested intervals</div>
+    <h2 id="prime-repeat">When do repeated prime counts cancel?</h2>
+    <p>In <a href="prime-geometry#repeat-endpoints">both examples</a>,
+      widths 512 and 2,560 reach the same denominator, 2,560. Both have nine factors of two.
+      Multiplying the same error by +384 and −384 cancels it in class 9.
+      At 4,096 the coefficients also sum to zero, but they belong to four classes.
+      Taking each class’s magnitude separately keeps those contributions apart.</p>
+    <p>Lean <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/RepeatGroup.lean#L68">collects matching endpoints</a> without changing
+      the class totals. Only <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/RepeatSparse.lean#L77">successive doublings of band locations</a>
+      can survive before the common denominator. Combining coefficients first cuts
+      the separate upper estimates by about 79% and 81% in the two examples.
+      The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/REPEAT-BOUNDS.md">growth estimates for worst-case errors</a>
+      are written arguments. The finite examples give no uniform bound on prime errors.</p>
+    <h3>From nested counts to disjoint intervals</h3>
+    <p>Doubling a denominator halves the counting range, up to rounding.
+      Subtracting successive counts leaves disjoint intervals along that chain.
+      Lean proves <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestShell.lean#L42">which coefficient vanishes</a>
+      and <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestIsolate.lean#L121">why the selected class survives</a>
+      when we drop the shallower intervals.</p>
+    <p>Count the logarithm of each prime again at every higher power of that prime.
+      Now each interval contributes the log of a
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestLCM.lean#L46">quotient of two least common multiples</a>.
+      Each quotient is squarefree. Only 2 and 3 can divide both members of an
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestLCM.lean#L85">adjacent pair</a> along a chain.
+      Lean proves that including these extra powers
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestPowers.lean#L65">preserves the question of boundedness</a>
+      for the full class cost. Their effect in a finite example can be large.</p>
+    <p><a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/README.md#repeated-endpoints">Find the repeated-endpoint proofs</a>
+      or <a href="#prime-nest">replay the full audit and both studies</a>.</p>
+  </section>
   <section class="prose" aria-labelledby="prime-class">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0 · 428 checked results</div>
     <h2 id="prime-class">What can one width tell us about the primes?</h2>
@@ -226,7 +318,7 @@
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/class-2027-01-02/analytic/ClassSufficient.lean#L76">stronger estimate that would suffice</a>
       across that entire list. Both estimates remain open. Bounding the class
       totals would control the <a href="#prime-common">first shifted group</a>.
-      The <a href="#prime-shift">criterion for the Riemann hypothesis</a> also requires the other groups.</p>
+      The <a href="#prime-shift">shifted-sum criterion</a> also includes the other groups. The newer <a href="#prime-nest">single-class argument</a> gives a separate route to RH.</p>
     <h3>Replay the proofs and the scan</h3>
     <p>Download the <a href="assets/prime-geometry/prime-geometry-class.zip" download>research note, diagram, data and Lean proofs (ZIP)</a>
       and check its SHA-256 against the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/class-2027-01-02">release checksum</a>.
