@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="648" viewBox="0 0 1000 648" role="img" aria-labelledby="title desc">
+  <title id="title">How much do neighbouring rows cancel?</title>
+  <desc id="desc">At n = 243,062,439,727, the two corrections reduce the area from -44,443,812 to 737. Pairing adjacent weighted rows saves only 496 out of 5,984,557.</desc>
+  <rect width="1000" height="648" rx="18" fill="#0c171e" />
+  <text x="40" y="53" font-family="Arial, Helvetica, sans-serif" font-size="35" fill="#f2f7f8" text-anchor="start" font-weight="700">How much do neighbouring rows cancel?</text>
+  <text x="40" y="89" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#adc2cd" text-anchor="start" font-weight="400">One endpoint at n = 243,062,439,727     ·     5,935 rows</text>
+  <line x1="40" y1="113" x2="960" y2="113" stroke="#314651" stroke-width="1.5" />
+  <text x="40" y="151" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">Weighted sum</text>
+  <text x="40" y="188" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#adc2cd" text-anchor="start" font-weight="400">−44,600,588</text>
+  <text x="228" y="188" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#f2f7f8" text-anchor="start" font-weight="400">→</text>
+  <text x="276" y="188" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#64d7ef" text-anchor="start" font-weight="400">−159,217</text>
+  <text x="535" y="151" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#f2f7f8" text-anchor="start" font-weight="700">Area</text>
+  <text x="535" y="188" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#adc2cd" text-anchor="start" font-weight="400">−44,443,812</text>
+  <text x="723" y="188" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#f2f7f8" text-anchor="start" font-weight="400">→</text>
+  <text x="771" y="188" font-family="DejaVu Sans Mono, monospace" font-size="25" fill="#64d7ef" text-anchor="start" font-weight="400">+737</text>
+  <line x1="40" y1="214" x2="960" y2="214" stroke="#314651" stroke-width="1.5" />
+  <text x="40" y="254" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#f2f7f8" text-anchor="start" font-weight="700">Sum of magnitudes after the two corrections</text>
+  <text x="40" y="287" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Start at row 1 and add the signed rows within each group before taking its magnitude.</text>
+  <line x1="95" y1="500.0" x2="921" y2="500.0" stroke="#314651" stroke-width="1.5" />
+  <text x="77" y="506.0" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">0</text>
+  <line x1="95" y1="443.33" x2="921" y2="443.33" stroke="#314651" stroke-width="1.5" />
+  <text x="77" y="449.33" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">2M</text>
+  <line x1="95" y1="386.67" x2="921" y2="386.67" stroke="#314651" stroke-width="1.5" />
+  <text x="77" y="392.67" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">4M</text>
+  <line x1="95" y1="330.0" x2="921" y2="330.0" stroke="#314651" stroke-width="1.5" />
+  <text x="77" y="336.0" font-family="DejaVu Sans Mono, monospace" font-size="18" fill="#adc2cd" text-anchor="end" font-weight="400">6M</text>
+  <text x="95.0" y="530" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">1</text>
+  <text x="160.9" y="530" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">2</text>
+  <text x="292.69" y="530" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">8</text>
+  <text x="424.48" y="530" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">32</text>
+  <text x="556.27" y="530" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">128</text>
+  <text x="688.06" y="530" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">512</text>
+  <text x="819.85" y="530" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">2,048</text>
+  <text x="921.0" y="530" font-family="DejaVu Sans Mono, monospace" font-size="17" fill="#adc2cd" text-anchor="middle" font-weight="400">5,935</text>
+  <line x1="95.0" y1="330.44" x2="160.9" y2="330.45" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="160.9" y1="330.45" x2="226.79" y2="331.72" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="226.79" y1="331.72" x2="292.69" y2="335.34" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="292.69" y1="335.34" x2="358.58" y2="340.75" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="358.58" y1="340.75" x2="424.48" y2="349.04" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="424.48" y1="349.04" x2="490.37" y2="360.43" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="490.37" y1="360.43" x2="556.27" y2="373.83" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="556.27" y1="373.83" x2="622.16" y2="381.97" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="622.16" y1="381.97" x2="688.06" y2="403.95" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="688.06" y1="403.95" x2="753.95" y2="479.2" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="753.95" y1="479.2" x2="819.85" y2="480.15" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="819.85" y1="480.15" x2="885.74" y2="480.15" stroke="#64d7ef" stroke-width="3.5" />
+  <line x1="885.74" y1="480.15" x2="921.0" y2="495.49" stroke="#64d7ef" stroke-width="3.5" />
+  <circle cx="95.0" cy="330.44" r="5.5" fill="#ffd074" />
+  <circle cx="160.9" cy="330.45" r="5.5" fill="#ffd074" />
+  <circle cx="226.79" cy="331.72" r="5.5" fill="#64d7ef" />
+  <circle cx="292.69" cy="335.34" r="5.5" fill="#64d7ef" />
+  <circle cx="358.58" cy="340.75" r="5.5" fill="#64d7ef" />
+  <circle cx="424.48" cy="349.04" r="5.5" fill="#64d7ef" />
+  <circle cx="490.37" cy="360.43" r="5.5" fill="#64d7ef" />
+  <circle cx="556.27" cy="373.83" r="5.5" fill="#64d7ef" />
+  <circle cx="622.16" cy="381.97" r="5.5" fill="#64d7ef" />
+  <circle cx="688.06" cy="403.95" r="5.5" fill="#64d7ef" />
+  <circle cx="753.95" cy="479.2" r="5.5" fill="#64d7ef" />
+  <circle cx="819.85" cy="480.15" r="5.5" fill="#64d7ef" />
+  <circle cx="885.74" cy="480.15" r="5.5" fill="#64d7ef" />
+  <circle cx="921.0" cy="495.49" r="5.5" fill="#64d7ef" />
+  <text x="126" y="394" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#ffd074" text-anchor="start" font-weight="700">Pairs save only 496</text>
+  <text x="126" y="422" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#adc2cd" text-anchor="start" font-weight="400">out of 5,984,557</text>
+  <text x="920" y="448" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64d7ef" text-anchor="end" font-weight="700">159,217</text>
+  <text x="502" y="563" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#f2f7f8" text-anchor="middle" font-weight="400">Rows per group</text>
+  <line x1="40" y1="582" x2="960" y2="582" stroke="#314651" stroke-width="1.5" />
+  <text x="40" y="620" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#adc2cd" text-anchor="start" font-weight="400">Restoring the two blocks gives</text>
+  <text x="960" y="620" font-family="DejaVu Sans Mono, monospace" font-size="22" fill="#f2f7f8" text-anchor="end" font-weight="700">−159,217 − 737 + 3,178 = −156,776</text>
+</svg>

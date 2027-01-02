@@ -761,18 +761,56 @@ async function checkNested(page) {
   }
 }
 
+async function checkFold(page) {
+  const slider = page.locator('#pg-fold-d');
+  await slider.waitFor();
+  assert.deepEqual(await page.locator('#pg-fold-rules span').allTextContents(),
+    ['−1 every 22', '−1 every 26', '+1 every 30']);
+  await page.click('#pg-fold-toggle');
+  assert.equal(await slider.inputValue(), '22');
+  assert.equal(await page.locator('#pg-fold-grid strong').nth(10).innerText(), '0');
+  await page.click('#pg-fold-toggle');
+  assert.equal(await slider.inputValue(), '16');
+  // Independent check using all divisors, with no odd/even pairing.
+  function mu(n) {
+    let v = 1;
+    for (let p = 2; p <= n; ++p) {
+      if (n % p) continue;
+      if (n % (p*p) === 0) return 0;
+      n /= p;
+      v *= -1;
+    }
+    return v;
+  }
+  for (let D = 4; D <= 32; ++D) {
+    const cells = await slider.evaluate((el, d) => {
+      el.value = d;
+      el.dispatchEvent(new Event('input'));
+      return [...document.querySelectorAll('#pg-fold-grid strong')]
+        .map(c => Number(c.textContent.replace('−','-')));
+    }, D);
+    const expected = Array.from({length:32}, (_, i) => {
+      let v = 0;
+      for (let d = 1; d <= D; ++d) if ((2*i+2) % d === 0) v += mu(d);
+      return v;
+    });
+    assert.deepEqual(cells, expected, 'D=' + D);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
+  }
+}
+
 async function checkRelease(page) {
-  for (const id of ['repeat-endpoints', 'surviving-class', 'nested-intervals', 'class-endpoints', 'common', 'upper', 'front', 'reversal', 'reversal-rows', 'shift-band', 'shift', 'combined', 'stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
+  for (const id of ['odd-columns', 'row-cancellation', 'direct-levels', 'repeat-endpoints', 'surviving-class', 'nested-intervals', 'class-endpoints', 'common', 'upper', 'front', 'reversal', 'reversal-rows', 'shift-band', 'shift', 'combined', 'stretches', 'interval-overlap', 'neighbours', 'first-pair', 'first-wave', 'staircase', 'readings', 'cutoff', 'types', 'winners', 'centres', 'mixed', 'double', 'paired']) {
     assert.equal(await page.locator('#' + id).count(), 1);
     assert.ok(await page.locator('#' + id).isVisible(), id);
   }
-  for (const name of ['repeat-endpoints', 'nest-class', 'nest-shells', 'class-endpoint', 'common-shifts', 'upper-pairs', 'front-interval', 'reversal-rows', 'shift-window', 'combined-cut', 'stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
+  for (const name of ['fold-strips', 'row-cancellation', 'direct-levels', 'repeat-endpoints', 'nest-class', 'nest-shells', 'class-endpoint', 'common-shifts', 'upper-pairs', 'front-interval', 'reversal-rows', 'shift-window', 'combined-cut', 'stretch-pairs', 'stretch-total', 'interval-overlap', 'interval-window', 'neighbour-signs', 'first-wave', 'staircase-error', 'strip-pairs', 'dyadic-blocks', 'readings', 'reading-profile', 'cutoff', 'types', 'winners', 'winning', 'centres', 'mixed', 'double', 'paired']) {
     const image = page.locator('img[src$="/prime-geometry/' + name + '.svg"]').first();
     await image.scrollIntoViewIfNeeded();
     await image.evaluate(img => img.decode());
     assert.ok(await image.evaluate(img => img.naturalWidth > 0 && img.alt.trim() && img.offsetWidth > 0), name);
   }
-  for (const name of ['prime-geometry-nest.zip', 'repeat-endpoints.csv', 'nest-samples.csv', 'nest-costs.csv', 'prime-geometry-class.zip', 'class-endpoint.csv', 'prime-geometry-common.zip', 'common-half.csv', 'common-trace.csv', 'upper-examples.csv', 'upper-spans.csv', 'prime-geometry-reversal.zip', 'front-examples.csv', 'mix-examples.csv', 'mix-trace.csv', 'mix-reversals.svg', 'reversal-examples.csv', 'prime-geometry-shift.zip', 'shift-examples.csv', 'combined-scan.csv', 'prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
+  for (const name of ['prime-geometry-fold.zip', 'direct-scan.csv', 'direct-endpoints.csv', 'row-scan.csv', 'fold-scan.csv', 'fold_odd.csv', 'prime-geometry-nest.zip', 'repeat-endpoints.csv', 'nest-samples.csv', 'nest-costs.csv', 'prime-geometry-class.zip', 'class-endpoint.csv', 'prime-geometry-common.zip', 'common-half.csv', 'common-trace.csv', 'upper-examples.csv', 'upper-spans.csv', 'prime-geometry-reversal.zip', 'front-examples.csv', 'mix-examples.csv', 'mix-trace.csv', 'mix-reversals.svg', 'reversal-examples.csv', 'prime-geometry-shift.zip', 'shift-examples.csv', 'combined-scan.csv', 'prime-geometry-stretches.zip', 'stretch-peaks.csv', 'stretch-exceptions.csv', 'prime-geometry-neighbours.zip', 'neighbour-peak.svg', 'neighbour-peaks.csv', 'neighbour-signs.csv', 'neighbour-examples.csv', 'prime-geometry-first-pair.zip', 'first-intervals.svg', 'first-pair.csv', 'dyadic-blocks.csv', 'reading-height.svg', 'repeat-windows.svg', 'prime-geometry-paired.zip', 'paired-widths.txt', 'prime-geometry-double.zip', 'double-widths.txt', 'prime-geometry-mixed.zip']) {
     const link = page.locator('a[href$="/prime-geometry/' + name + '"]').first();
     const response = await page.request.get(await link.evaluate(a => a.href));
     assert.equal(response.status(), 200);
@@ -843,8 +881,9 @@ async function main() {
     await endpoint.scrollIntoViewIfNeeded();
     await endpoint.evaluate(img => img.decode());
     assert.ok(await endpoint.isVisible());
+    assert.ok(await fallback.locator('#pg-fold-demo').isHidden());
     assert.ok(await fallback.locator('#pg-nest-demo').isHidden());
-    for (const name of ['repeat-endpoints', 'nest-class', 'nest-shells']) {
+    for (const name of ['fold-strips', 'row-cancellation', 'direct-levels', 'repeat-endpoints', 'nest-class', 'nest-shells']) {
       const img = fallback.locator('img[src$="/prime-geometry/' + name + '.svg"]');
       await img.scrollIntoViewIfNeeded();
       await img.evaluate(im => im.decode());
@@ -864,6 +903,7 @@ async function main() {
       await checkCommon(page);
       await checkEndpoints(page);
       await checkNested(page);
+      await checkFold(page);
       await checkSurvey(page);
       await checkHalf(page);
       await checkPaired(page);
@@ -889,7 +929,7 @@ async function main() {
       await checkRelease(page);
       assert.deepEqual(errors, []);
       await page.close();
-      console.log(width, 'px passed all 12 nested interval comparisons, 13,792 widths, 36 class totals, both sign reversals, all 59 shifted rows, 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, ten release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
+      console.log(width, 'px passed 928 even column weights, all 12 nested interval comparisons, 13,792 widths, 36 class totals, both sign reversals, all 59 shifted rows, 677 heights with separate and paired stretches, 209 density comparisons, all 99 squares at both weights, 702 cutoffs, 190 periods and winner counts, 20 offsets across 24,841 rivals, 100 two-raise splits, 17 mixed splits, 300 winning partitions, release diagrams, all listed release archives and the widths, 2,200 widths at seven twos, 141 at six twos, 95 turns at 1,301, both rings and the original walk');
     }
   } finally {
     await browser.close();

@@ -265,7 +265,7 @@ PAGES = {
     ),
     "prime-geometry": (
         "Prime intervals, the Riemann hypothesis and the geometry of prime sums",
-        "Explore nested prime counts, see which terms cancel and follow a Lean proof that one weighted error bound is equivalent to the Riemann hypothesis.",
+        "See why every even column can drop out of a prime count. Follow the Lean proof that a bound on the remaining odd rows and columns is equivalent to RH.",
         "geometry-atlas",
     ),
     "geometric-computation": (

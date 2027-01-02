@@ -258,6 +258,15 @@ the first 105 selections against that file. In the extracted ZIP run `python3 lo
 `python3 period_checks.py --full-nine`. In `lean/` run `lake build` and replay
 `lake env leanchecker --fresh PeriodCheck` and `lake env leanchecker --fresh Visibility`.
 
+The [odd rows and columns release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/fold-2027-01-02)
+supplies three diagrams and five CSVs for the direct comparison, row and column checks.
+Verify `prime-geometry-fold.zip` against the published SHA256SUMS. Its SHA-256 is
+`f707774eb8a5e7dd43c8a31ccfc594cb5bd347414ee725dc95653ed9527ebee9`.
+Run `python3 direct_checks.py`, `python3 row_checks.py`, `python3 fold_checks.py` and
+`python3 fold_odd_checks.py` from the extracted repository. See `analytic/README.md`
+for the 582-result audit. The browser check compares the 32 even column weights
+at each cutoff from 4 through 32 with independent divisor sums.
+
 The [nested intervals release](https://github.com/PolyLabs-research/prime-geometry/releases/tag/nest-2027-01-02)
 supplies the three figures `repeat-endpoints.svg`, `nest-class.svg`, `nest-shells.svg`
 and the CSVs `repeat-endpoints.csv`, `nest-samples.csv`, `nest-costs.csv`. Verify

@@ -122,11 +122,17 @@
   <section class="prose" aria-labelledby="primes-geometry">
     <div class="eyebrow">With Geometry atlas · Updated 2 January 2027</div>
     <h2 id="primes-geometry"><a href="prime-geometry">The geometry of prime sums</a></h2>
+    <p><a href="prime-geometry#odd-columns">How much of the prime count can we set aside?</a>
+      Every even multiple of 11 is a multiple of 22. Their weights cancel wherever
+      both divisors are in the list. Lean bounds the total left on all even columns
+      when the list ends. After <a href="prime-geometry#row-cancellation">two corrections</a>,
+      a bound on the remaining odd rows and columns is
+      <a href="proofs#prime-fold">equivalent to the Riemann hypothesis</a>.</p>
     <p><a href="prime-geometry#surviving-class">Which primes should count twice?</a>
       Count prime logarithms once up to one endpoint and twice from there to the next.
       The geometry chooses both endpoints. Lean proves that
       <a href="proofs#prime-nest">a bound on the error is equivalent to the Riemann hypothesis</a>.
-      The bound remains open.</p>
+      We still seek a geometric proof of the bound.</p>
     <p><a href="prime-geometry#class-endpoints">Why does width 131,072 contribute so little?</a>
       In both scans two terms, each about 12% of the target, leave less than 0.44% when added.
       <a href="proofs#prime-class">Lean shows what a uniform bound would require</a>
@@ -327,9 +333,12 @@
           <tr id="result-42"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#front">How many rows share the first weight?</a></td><td><span class="badge ok">two scans</span> In the larger example, all 264,111,069 rows before the second copy enters have weight −32. <a href="assets/prime-geometry/front-examples.csv">Compare both intervals (CSV)</a>.</td></tr>
           <tr id="result-43"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#reversal">When does the sum first reverse?</a></td><td><span class="badge ok">two scans</span> The first opposite sign comes at shift 3 for <i>m</i> = 69,694,507 and shift 1 for <i>m</i> = 87,931,248. <a href="assets/prime-geometry/mix-trace.csv">All shifts through 4,096 (CSV)</a>.</td></tr>
           <tr id="result-44"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#repeat-endpoints">What does combining equal endpoints save?</a></td><td><span class="badge ok">two scans</span> The separate upper estimates fall by about 79% and 81%. <a href="proofs#prime-repeat">The exact class totals stay the same</a>.</td></tr>
-          <tr id="result-45"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#surviving-class">Can one class detect RH?</a></td><td><span class="badge ok">equivalence proved</span> For the selected endpoints, an error of order at most <i>m</i> √(log <i>m</i>) is <a href="proofs#prime-nest">equivalent to RH</a>. The estimate remains open.</td></tr>
-          <tr id="result-46"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#class-endpoints">Can two terms cancel at a single width?</a></td><td><span class="badge ok">two scans</span> Class 17 contributes −0.4364% and −0.4082% of the target to the starting sum. <a href="assets/prime-geometry/class-endpoint.csv">Inspect the widths (CSV)</a>.</td></tr>
-          <tr id="result-47"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#common">How much cancels between widths?</a></td><td><span class="badge ok">two scans</span> Adding the magnitudes of the 18 starting contributions costs 35.02% and 24.34% of the target. <a href="assets/prime-geometry/common-half.csv">Compare the classes (CSV)</a>.</td></tr>
+          <tr id="result-45"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#surviving-class">Can one class detect RH?</a></td><td><span class="badge ok">equivalence proved</span> For the selected endpoints, an error of order at most <i>m</i> √(log <i>m</i>) is <a href="proofs#prime-nest">equivalent to RH</a>. We still seek an independent geometric proof.</td></tr>
+          <tr id="result-46"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#direct-levels">How often do the two endpoints agree?</a></td><td><span class="badge ok">paper proof</span> The limiting share over complete blocks is about 77.15% of levels. Each level counts once, however many heights it contains.</td></tr>
+          <tr id="result-47"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#row-cancellation">What do neighbouring rows save?</a></td><td><span class="badge ok">one example</span> At the largest single endpoint tested, pairing consecutive rows saves just 496 out of 5,984,557 in total magnitude.</td></tr>
+          <tr id="result-48"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#odd-columns">Which even columns survive at cutoff 16?</a></td><td><span class="badge ok">worked example</span> The total reduces to three signed sums over multiples of 22, 26 and 30. <a href="proofs#prime-fold">Lean bounds each complete sum</a>.</td></tr>
+          <tr id="result-49"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#class-endpoints">Can two terms cancel at a single width?</a></td><td><span class="badge ok">two scans</span> Class 17 contributes −0.4364% and −0.4082% of the target to the starting sum. <a href="assets/prime-geometry/class-endpoint.csv">Inspect the widths (CSV)</a>.</td></tr>
+          <tr id="result-50"><td>Prime intervals · 2 Jan</td><td><a href="prime-geometry#common">How much cancels between widths?</a></td><td><span class="badge ok">two scans</span> Adding the magnitudes of the 18 starting contributions costs 35.02% and 24.34% of the target. <a href="assets/prime-geometry/common-half.csv">Compare the classes (CSV)</a>.</td></tr>
         </tbody>
       </table>
     </div>

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prime intervals, the Riemann hypothesis and the geometry of prime sums · PolyLabs Research</title>
-<meta name="description" content="Explore nested prime counts, see which terms cancel and follow a Lean proof that one weighted error bound is equivalent to the Riemann hypothesis.">
+<meta name="description" content="See why every even column can drop out of a prime count. Follow the Lean proof that a bound on the remaining odd rows and columns is equivalent to RH.">
 <link rel="canonical" href="https://polylabs-research.net/prime-geometry">
 <meta property="og:url" content="https://polylabs-research.net/prime-geometry">
 <meta property="og:site_name" content="PolyLabs Research">
 <meta property="og:title" content="Prime intervals, the Riemann hypothesis and the geometry of prime sums">
-<meta property="og:description" content="Explore nested prime counts, see which terms cancel and follow a Lean proof that one weighted error bound is equivalent to the Riemann hypothesis.">
+<meta property="og:description" content="See why every even column can drop out of a prime count. Follow the Lean proof that a bound on the remaining odd rows and columns is equivalent to RH.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://polylabs-research.net/assets/og.png">
@@ -27,8 +27,8 @@
 <link rel="preload" href="assets/fonts/ibm-plex-mono-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css?v=c513d23d2adf">
-<link rel="stylesheet" href="assets/prime-geometry.css?v=e5cc4b013f60">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "Prime intervals, the Riemann hypothesis and the geometry of prime sums", "description": "Explore nested prime counts, see which terms cancel and follow a Lean proof that one weighted error bound is equivalent to the Riemann hypothesis.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
+<link rel="stylesheet" href="assets/prime-geometry.css?v=c746dc2b2f57">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://polylabs-research.net/prime-geometry", "url": "https://polylabs-research.net/prime-geometry", "name": "Prime intervals, the Riemann hypothesis and the geometry of prime sums", "description": "See why every even column can drop out of a prime count. Follow the Lean proof that a bound on the remaining odd rows and columns is equivalent to RH.", "inLanguage": "en-GB", "isPartOf": {"@id": "https://polylabs-research.net/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PolyLabs Research", "item": "https://polylabs-research.net/"}, {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://polylabs-research.net/research"}, {"@type": "ListItem", "position": 3, "name": "Geometry atlas", "item": "https://polylabs-research.net/geometry-atlas"}, {"@type": "ListItem", "position": 4, "name": "Prime geometry", "item": "https://polylabs-research.net/prime-geometry"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -82,11 +82,14 @@
     <p class="lede">We started by asking when a sum of primes would return to its starting point.
       A staircase of square differences led to a second question. Can the primes in two
       neighbouring intervals tell us how closely primes follow their predicted growth?</p>
-    <p>Our latest result singles out one count. Give some primes double weight.
-      <a href="#surviving-class">How far can the total stray from its expected value?</a>
-      Lean proves that a precise bound on this error is equivalent to the Riemann hypothesis.</p>
+    <p>We can now discard every even row and every even column after accounting for their
+      contribution. <a href="#odd-columns">Move the cutoff to watch the signs cancel.</a>
+      Lean proves that bounding what remains is equivalent to the Riemann hypothesis.</p>
     <div class="quick-links">
-      <a href="#surviving-class">See the new RH criterion</a>
+      <a href="#odd-columns">Try the odd-column test</a>
+      <a href="#row-cancellation">Pair neighbouring rows</a>
+      <a href="#direct-levels">When is one count enough?</a>
+      <a href="#surviving-class">See the weighted prime count</a>
       <a href="#nested-intervals">Compare nested intervals</a>
       <a href="#repeat-endpoints">Find the exact cancellation</a>
       <a href="#class-endpoints">Look inside class 17</a>
@@ -131,6 +134,104 @@
       <a href="#chains">Overlapping pairs</a>
     </div>
   </header>
+
+  <section class="figure pg-compare" aria-labelledby="odd-columns">
+    <div class="figure-head">
+      <h2 id="odd-columns">What disappears when we double a spacing?</h2>
+      <span class="eyebrow">The even columns</span>
+    </div>
+    <p>Mark every eleventh column with −1. Now give every twenty-second column a +1.
+      Look only at even columns. Every mark from 11 meets its opposite from 22.</p>
+    <p>Our staircase only uses divisors up to a cutoff <i>D</i>. At 16 we have the marks
+      from 11 but none from 22. After all the complete pairs cancel, just three patterns
+      remain on even columns. Subtract one at multiples of 22 and 26, and add one at multiples of 30.</p>
+    <div id="pg-fold-demo" hidden>
+      <div class="pg-fold-control">
+        <label for="pg-fold-d">Cutoff <i>D</i> = <output id="pg-fold-value" for="pg-fold-d">16</output></label>
+        <input id="pg-fold-d" type="range" min="4" max="32" value="16">
+        <button type="button" id="pg-fold-toggle">Try 22</button>
+      </div>
+      <div>
+        <div class="eyebrow">Surviving spacings</div>
+        <div id="pg-fold-rules" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="eyebrow">Even column number / total weight</div>
+        <div id="pg-fold-grid"></div>
+      </div>
+      <p id="pg-fold-result"></p>
+    </div>
+    <a href="assets/prime-geometry/fold-strips.svg"><img class="pg-source" width="1000" height="620" loading="lazy"
+      src="assets/prime-geometry/fold-strips.svg" alt="At cutoff 16 the odd divisors 1, 3, 5 and 7 cancel against their doubles. The unpaired divisors 11, 13 and 15 give spacings 22, 26 and 30."></a>
+    <p>Why does this help with primes? Put a dot at row <i>j</i> and column <i>k</i>
+      when <i>jk</i> ≤ <i>n</i>. Rows count prime powers. Each column adds up the signs of
+      its divisors through <i>D</i>. We can bound the error along a whole sequence of
+      equally spaced columns. That gives us control of all the even columns together.</p>
+    <div class="pg-nest-law">
+      <span class="eyebrow">What remains on odd rows and odd columns</span>
+      <strong>|2<i>R</i>(<i>y</i>) − <i>R</i>(<i>V</i>)| ≤ <i>C m</i> √(log <i>m</i>)</strong>
+      <p>Use the <a href="#surviving-class">two selected endpoints</a>. At each endpoint,
+        <i>R</i> adds the odd prime-power rows above 1 + ⌊log <i>m</i>⌋, with
+        <a href="proofs#prime-fold">two corrections to the odd column weights</a>.
+        The same constant <i>C</i> must work for every sufficiently large <i>m</i>.</p>
+    </div>
+    <p>At <i>m</i> = 178,490,000 the larger endpoint is 243,062,439,727.
+      Just 803 prime-power rows survive there. Lean proves that the inequality above
+      is equivalent to the Riemann hypothesis. We still need an independent proof of the inequality.</p>
+    <details class="numbers">
+      <summary>How do we assign signs and remove more columns?</summary>
+      <p>Give 1 the weight +1. Each distinct prime factor flips the sign. A repeated prime
+        factor makes the weight zero. On even columns, each odd divisor <i>d</i> with
+        2<i>d</i> ≤ <i>D</i> cancels against 2<i>d</i>. The others contribute their
+        signs at spacing 2<i>d</i>.</p>
+      <p>To remove multiples of 2 and 3, subtract each family and add back multiples of 6.
+        Each extra prime can double the number of terms. The
+        <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/FOLD-SIEVE.md">first growing sieve</a>
+        reduces the cutoff to stay within the same allowance.</p>
+    </details>
+    <p class="note"><a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/FOLD.md">Read the derivation</a> ·
+      <a href="assets/prime-geometry/fold-scan.csv" download>Column data</a> ·
+      <a href="assets/prime-geometry/fold_odd.csv" download>Odd rows and columns</a> ·
+      <a href="proofs#prime-fold">Check the Lean proofs</a> ·
+      <a href="assets/prime-geometry/prime-geometry-fold.zip" download>Download the release (ZIP)</a></p>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="row-cancellation">
+    <div class="figure-head">
+      <h2 id="row-cancellation">Can we pair neighbouring rows?</h2>
+      <span class="eyebrow">Before removing even rows</span>
+    </div>
+    <p>At the largest endpoint two large negative totals nearly agree. We can spread the
+      area term over the rows with two corrections. Now try adding adjacent rows in pairs
+      before taking absolute values. The saving is just 496 out of 5,984,557.</p>
+    <a href="assets/prime-geometry/row-cancellation.svg"><img class="pg-source" width="1000" height="648" loading="lazy"
+      src="assets/prime-geometry/row-cancellation.svg" alt="Two corrections leave an area of about 737. Adjacent pairing barely changes the total magnitude of the corrected rows."></a>
+    <p>Of two consecutive row numbers one must be even. An even number contributes only
+      if it is a power of two. Most odd rows with a contribution therefore have no help
+      from either neighbour. Pairing consecutive <em>nonempty</em> rows would be a different test.</p>
+    <p class="note"><a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/ROWS.md">Why adjacent pairs fall short</a> ·
+      <a href="assets/prime-geometry/row-scan.csv" download>Row data</a></p>
+  </section>
+
+  <section class="figure pg-compare" aria-labelledby="direct-levels">
+    <div class="figure-head">
+      <h2 id="direct-levels">How often do we need just one count?</h2>
+      <span class="eyebrow">Two runs of distinct endpoints</span>
+    </div>
+    <p>When <i>y</i> and <i>V</i> coincide, doubling the first count and subtracting the
+      second leaves one copy. Group the levels <i>L</i> = 1 + ⌊log <i>m</i>⌋ into blocks
+      according to the next power of two above 15<i>L</i>.</p>
+    <a href="assets/prime-geometry/direct-levels.svg"><img class="pg-source" width="1000" height="576" loading="lazy"
+      src="assets/prime-geometry/direct-levels.svg" alt="In a block of 546 levels the endpoints separate in two short runs. Between them a long band needs only one count."></a>
+    <p>As complete blocks grow, about <strong>77.15% of levels</strong> need just one count.
+      Each level covers many heights, so that percentage applies specifically to levels.
+      A paper argument shows why a uniform bound in the central bands of arbitrarily large blocks would suffice.</p>
+    <p class="note"><a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/DIRECT.md">The direct comparison</a> ·
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/DIRECT-WINDOW.md">The central bands</a> ·
+      <a href="assets/prime-geometry/direct-scan.csv" download>Selected heights</a> ·
+      <a href="assets/prime-geometry/direct-endpoints.csv" download>Endpoint data</a></p>
+  </section>
+
 
   <section class="figure pg-compare" id="pg-first" aria-labelledby="first-pair">
     <div class="figure-head">
@@ -2292,6 +2393,6 @@
   </div>
 </footer>
 <script src="assets/lib.js?v=c513d23d2adf"></script>
-<script src="assets/js/prime-geometry.js?v=e5cc4b013f60"></script>
+<script src="assets/js/prime-geometry.js?v=c746dc2b2f57"></script>
 </body>
 </html>
