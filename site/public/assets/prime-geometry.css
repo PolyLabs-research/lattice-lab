@@ -486,3 +486,24 @@
   .pg-nest-law, .pg-nest-plot { padding:12px; }
   .pg-nest-controls .seg button { padding:9px 7px; font-size:.8rem; }
 }
+
+#pg-fold-demo:not([hidden]) { display:grid; gap:16px; background:var(--paper); border-radius:8px; padding:16px; }
+.pg-fold-control, #pg-fold-rules { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.pg-fold-control input { flex:1; min-width:100px; accent-color:var(--cell); }
+.pg-fold-control button { background:transparent; color:var(--cell); font:inherit; border:1px solid currentColor;
+  border-radius:6px; padding:5px 12px; cursor:pointer; }
+.pg-fold-control label { font-weight:600; }
+#pg-fold-grid { display:grid; grid-template-columns:repeat(16,1fr); gap:4px; }
+#pg-fold-rules, #pg-fold-grid { margin-top:8px; font:500 .86rem var(--mono); color:var(--muted); }
+#pg-fold-grid span, #pg-fold-rules span { padding:6px 0; border-radius:4px; text-align:center; border:1px solid var(--line); }
+#pg-fold-grid strong { display:block; font-size:1rem; margin-top:3px; }
+#pg-fold-rules span { padding:5px 9px; }
+#pg-fold-demo .pg-fold-plus, #pg-fold-demo .pg-fold-minus { color:var(--cell); border-color:currentColor;
+  background:color-mix(in srgb, currentColor 9%, var(--paper)); }
+#pg-fold-demo .pg-fold-minus { color:var(--gold); }
+@media (max-width:800px) {
+  #pg-fold-grid { grid-template-columns:repeat(8,1fr); }
+  #pg-fold-demo:not([hidden]) { padding:10px; }
+  .pg-fold-control input { flex-basis:100%; order:1; }
+  .pg-fold-control button { margin-left:auto; font-size:.87rem; }
+}

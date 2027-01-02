@@ -10,6 +10,7 @@
       with only their namespaces renamed.</p>
     <div class="quick-links">
       <a href="https://github.com/PolyLabs-research/lattice-lab/tree/main/proofs#readme">Follow one period proof and replay the library ↗</a>
+      <a href="#prime-fold">Why we can keep only odd rows and columns</a>
       <a href="#prime-nest">One surviving class and the Riemann hypothesis</a>
       <a href="#prime-repeat">When repeated endpoints cancel</a>
       <a href="#prime-class">When one width fills a whole class</a>
@@ -109,6 +110,80 @@
     <p>Or try to <a href="emergent-mathematics.html#repair">repair a damaged record</a>. Lean checks the counting steps that limit how few questions can work. A separate finite search supplies a set of questions that succeeds.</p>
     <p>The <a href="https://github.com/tripptytrip/golden-spectrum/blob/v0.27.0/LEAN.md">proof guide</a> links the source and replay commands for 451 distinct declaration names across both guides. It identifies assumptions that still need numerical evidence or a written argument. The <a href="golden-spectrum.html#prime-gaps">four prime-gap exercises</a> use written arguments and finite checks.</p>
   </section>
+  <section class="prose" aria-labelledby="prime-fold">
+    <div class="eyebrow">Prime Geometry · Lean 4.35.0 · 582 checked results</div>
+    <h2 id="prime-fold">Why can we keep only odd rows and columns?</h2>
+    <p>Number the rows and columns from 1. Mark a dot wherever their product is at most <i>n</i>.
+      Give row 9 the weight log 3 because 9 is a power of 3. Row 10 gets zero.
+      In general a power of a prime <i>p</i> gets log <i>p</i>.
+      This lets us study the <a href="#prime-nest">error in a prime count</a>
+      by adding up columns of dots.</p>
+    <h3>What Lean bounds without assuming RH</h3>
+    <p>In column <i>k</i>, add the row weights, subtract <i>n</i>/<i>k</i>
+      and add 1 + Euler’s constant. Follow every multiple of a chosen spacing
+      through <i>n</i>. The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/DirectHarm.lean#L82">absolute value of this whole sum</a>
+      is at most 1 + log <i>n</i>, whatever the spacing.</p>
+    <p>Now weight each column by the sum of the Möbius signs of its divisors through
+      the cutoff <i>D</i>. Look beyond <i>D</i> at the columns divisible by <i>q</i> &gt; 1.
+      A divisor <i>d</i> contributes along the multiples of
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/FoldMultiple.lean#L50">the least common multiple of <i>d</i> and <i>q</i></a>.
+      That gives at most <i>D</i> complete sums. Their combined magnitude is
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/FoldMultiple.lean#L61">at most <i>D</i>(1 + log <i>n</i>)</a>.
+      Taking <i>q</i> = 2 covers <a href="prime-geometry.html#odd-columns">all even columns at once</a>.</p>
+    <p>On the other axis, every pair of consecutive rows contains an even row.
+      Only powers of two carry weight there. Lean
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/RowEven.lean#L71">bounds how much disjoint pairs can save</a>.
+      The <a href="prime-geometry.html#row-cancellation">alternative calculation</a>
+      subtracts two counts of multiples to account for the area under the curve.</p>
+    <h3>What still needs a geometric proof</h3>
+    <p>Take the <a href="prime-geometry.html#direct-levels">two endpoints</a> <i>V</i> and <i>y</i>
+      selected at height <i>m</i>². Put <i>D</i> = ⌈<i>m</i> / √(log <i>m</i>)⌉ and
+      <i>L</i> = 1 + ⌊log <i>m</i>⌋. Lean connects the Riemann hypothesis (RH)
+      to a bound on the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/DirectCriterion.lean#L85">signed sum beyond the cutoff</a>,
+      then to a bound using <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/RowCriterion.lean#L108">only odd rows above <i>L</i></a>.</p>
+    <p>To keep both axes odd, the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/FoldCentre.lean#L20">new corrections</a>
+      count odd multiples of 2<i>D</i> + 1 and of three times that spacing.
+      For each odd prime power <i>j</i> above <i>L</i> through ⌊<i>n</i> / (<i>D</i> + 1)⌋,
+      multiply its row weight by the corrected total of column weights through ⌊<i>n</i>/<i>j</i>⌋.
+      Call the sum <i>R</i>(<i>n</i>). Lean <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/FoldCost.lean#L94">bounds the cost of these changes</a>.</p>
+    <p><strong>|2<i>R</i>(<i>y</i>) − <i>R</i>(<i>V</i>)| ≤ <i>Cm</i> √(log <i>m</i>).</strong>
+      One constant <i>C</i> must work for all sufficiently large integers <i>m</i>.
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/FoldCriterion.lean#L126"><code>fold_odd_iff_RH</code></a> proves the
+      equivalence of this requirement with Mathlib’s <code>RiemannHypothesis</code>.
+      The proof uses <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/README.md#analytic-inputs-and-scope">conditional implications in both directions</a>.
+      It invokes no unconditional RH theorem. We still seek an independent geometric proof of the inequality.</p>
+    <h3>What if we remove more primes?</h3>
+    <p>Each extra prime can double the number of terms in the
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/FoldSieve.lean#L57">finite bound</a>. For <i>r</i> excluded primes,
+      take a positive cutoff <i>U</i>. Let <i>N</i> count the squarefree integers up to <i>U</i> that avoid all those primes.
+      If 2<sup><i>r</i></sup><i>N</i> ≤ <i>D</i> eventually, Lean proves
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/FoldCriterion.lean#L130">a separate equivalence</a> for the columns left at <i>U</i>.
+      Can we let <i>r</i> grow while keeping both the original cutoff and the same error bound?</p>
+    <p>The <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/DIRECT-LEVELS.md">frequency of equal endpoints</a>,
+      the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/ROW-CORRECTED.md">limits of grouping nearby rows</a> and the
+      <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/FOLD-SIEVE.md">density of the columns removed</a> have paper proofs.
+      The Lean audit covers the formal results. The numerical checks run separately.</p>
+    <h3>Replay the three studies</h3>
+    <p>Download the <a href="assets/prime-geometry/prime-geometry-fold.zip" download>proofs, notes, figures and data (ZIP)</a>
+      or see the <a href="https://github.com/PolyLabs-research/prime-geometry/releases/tag/fold-2027-01-02">GitHub release</a>.
+      The ZIP’s SHA-256 is <code style="overflow-wrap:anywhere">f707774eb8a5e7dd43c8a31ccfc594cb5bd347414ee725dc95653ed9527ebee9</code>.</p>
+    <p>Start in the extracted <code>prime-geometry</code> folder on Linux with Python 3.10 or later,
+      Bash and Elan. The Python scripts check the supplied data.</p>
+    <pre><code>python3 direct_checks.py
+python3 row_checks.py
+python3 fold_checks.py
+python3 fold_odd_checks.py
+cd analytic
+lake exe cache get
+lake build
+lake env lean Audit.lean
+./verify.sh</code></pre>
+    <p>At <a href="https://github.com/PolyLabs-research/prime-geometry/commit/ecb750c0b1837fd0e2911298fa91f031e513d65f">commit ecb750c</a>,
+      Nanoda, con-ron and Lean accepted the export of 582 named results and their dependencies.
+      The audit found only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+      Follow the <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/analytic/README.md#bounding-the-surviving-comparison-directly">proof map</a>
+      or <a href="https://github.com/PolyLabs-research/prime-geometry/blob/fold-2027-01-02/FOLD.md#numerical-checks">recreate the column scans</a>.</p>
+  </section>
   <section class="prose" aria-labelledby="prime-nest">
     <div class="eyebrow">Prime Geometry · Lean 4.35.0 · 494 checked results</div>
     <h2 id="prime-nest">Can one class detect the Riemann hypothesis?</h2>
@@ -124,7 +199,7 @@
       <a href="https://github.com/PolyLabs-research/prime-geometry/blob/nest-2027-01-02/analytic/NestSharp.lean#L102">equivalent to the following bound</a>
       for a single constant <i>C</i> independent of <i>m</i>.</p>
     <p><strong>|2<i>E</i>(<i>y</i>) − <i>E</i>(<i>V</i>)| ≤ <i>Cm</i> √(log <i>m</i>).</strong>
-      The bound itself remains open.</p>
+      The <a href="#prime-fold">odd rows and columns</a> give another way to approach that bound.</p>
     <h3>How one class covers every large height</h3>
     <p>Group the widths by how many factors of two they contain.
       The earlier <a href="#prime-class">one-width argument</a> covered a special

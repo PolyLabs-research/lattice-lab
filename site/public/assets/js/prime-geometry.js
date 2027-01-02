@@ -1444,3 +1444,62 @@ function primeDensityGroup(m, start) {
   render();
   demo.hidden = false;
 })();
+
+// On even columns an odd d cancels against 2d when both fit.
+(() => {
+  const demo = document.querySelector('#pg-fold-demo');
+  if (!demo) return;
+  const select = name => demo.querySelector('#pg-fold-' + name);
+  const slider = select('d');
+  const mu = [0, 1];
+  for (let d = 2; d <= Number(slider.max); ++d) {
+    mu[d] = 0;
+    for (let j = 1; j < d; ++j) if (d % j === 0) mu[d] -= mu[j];
+  }
+  const signed = v => v < 0 ? '−' + (-v) : v > 0 ? '+' + v : '0';
+  const mark = (parent, label, weight) => {
+    const node = document.createElement('span');
+    node.textContent = label;
+    node.dataset.weight = weight;
+    if (weight) node.className = weight > 0 ? 'pg-fold-plus' : 'pg-fold-minus';
+    parent.append(node);
+    return node;
+  };
+  function render() {
+    const D = Number(slider.value);
+    select('value').value = D;
+    select('toggle').textContent = D === 16 ? 'Try 22' : 'Reset to 16';
+    const rules = select('rules');
+    const grid = select('grid');
+    rules.replaceChildren();
+    grid.replaceChildren();
+    const survivors = [];
+    for (let d = 1; d <= D; d += 2) {
+      if (2*d <= D || !mu[d]) continue;
+      survivors.push(d);
+      mark(rules, signed(mu[d]) + ' every ' + 2*d, mu[d]);
+    }
+    // Fix the window so readers can follow column 22 across the cutoff.
+    let zeros = 0;
+    for (let k = 2; k <= 64; k += 2) {
+      const v = survivors.reduce((sum,d) => sum + (k % (2*d) ? 0 : mu[d]), 0);
+      if (!v) zeros++;
+      const cell = mark(grid, k, v);
+      const total = document.createElement('strong');
+      total.textContent = signed(v);
+      cell.append(total);
+    }
+    const reason = D < 11 ? 'Neither 11 nor 22 is included.' : D < 22
+      ? '11 contributes −1 at column 22. Its partner is missing.'
+      : '11 and 22 now cancel at column 22 and every multiple of 22.';
+    select('result').textContent = reason + ' At this cutoff, ' + zeros +
+      ' of these 32 even columns have total weight zero.';
+  }
+  select('toggle').addEventListener('click', () => {
+    slider.value = slider.value === '16' ? '22' : '16';
+    render();
+  });
+  slider.addEventListener('input', render);
+  render();
+  demo.hidden = false;
+})();
